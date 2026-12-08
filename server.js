@@ -57,16 +57,16 @@ wss.on('connection', (ws) => {
     let msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
 
-    // 创建房间：生成房间码，把自己放进去
+    // 创建房间：生成房间码，房主为 host（主机权威）
     if (msg.type === 'create') {
       const code = makeCode();
       rooms.set(code, new Set([id]));
       players.get(id).room = code;
-      ws.send(JSON.stringify({ type: 'created', code }));
+      ws.send(JSON.stringify({ type: 'created', code, id, role: 'host' }));
       return;
     }
 
-    // 加入房间：按房间码找人；不存在就回错误
+    // 加入房间：客人为 guest
     if (msg.type === 'join') {
       const code = String(msg.code || '').trim().toUpperCase();
       if (!rooms.has(code)) {
@@ -75,39 +75,44 @@ wss.on('connection', (ws) => {
       }
       players.get(id).room = code;
       inRoom(code).add(id);
-      ws.send(JSON.stringify({ type: 'joined', code }));
-      // 房间内其他人知道有新人进来
-      roomBroadcast(code, { type: 'join', id, name: msg.name });
+      ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest' }));
+      // 房间内其他人知道有新人进来（不发给自己）
+      roomBroadcast(code, { type: 'join', id, name: msg.name }, ws);
       return;
     }
 
-    // 上报自己最新状态 → 房间内广播给其他人
+    // 上报自己最新状态 → 房间内广播给其他人（不发回给自己）
     if (msg.type === 'state') {
       const me = players.get(id);
       if (!me || !me.room) return;
       roomBroadcast(me.room, {
         type: 'sync', id,
         name: msg.name, x: msg.x, z: msg.z, yaw: msg.yaw, hp: msg.hp
-      });
+      }, ws);
+      return;
     }
+
+    // 其他消息（如 hit 命中上报）：转发给房间内其他人，不发给自己
+    const me2 = players.get(id);
+    if (me2 && me2.room) roomBroadcast(me2.room, msg, ws);
   });
 
   ws.on('close', () => {
     const me = players.get(id);
     if (me && me.room) {
       inRoom(me.room).delete(id);
-      roomBroadcast(me.room, { type: 'leave', id });
+      roomBroadcast(me.room, { type: 'leave', id }, me.ws);
     }
     players.delete(id);
   });
 });
 
-// 只往同一个房间里的人转发
-function roomBroadcast(roomCode, msg) {
+// 只往同一个房间里的其他人转发，senderWs 不收回
+function roomBroadcast(roomCode, msg, senderWs) {
   const data = JSON.stringify(msg);
   inRoom(roomCode).forEach((pid) => {
     const p = players.get(pid);
-    if (p && p.ws.readyState === WebSocket.OPEN) p.ws.send(data);
+    if (p && p.ws !== senderWs && p.ws.readyState === WebSocket.OPEN) p.ws.send(data);
   });
 }
 
