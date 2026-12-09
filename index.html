@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index30 -->
+<!-- 版本编号：index31 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index30]</title>
+<title>屎命召唤：机长突围 2 [index31]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -118,7 +118,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index30</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index31</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
@@ -173,8 +173,8 @@
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index29、index30…） */
-const VERSION="index30";
+/* 版本编号（随交付递增：index30、index31…） */
+const VERSION="index31";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -401,8 +401,8 @@ function makeZombie(x,z,type,id){
   const scale=type==="boss"?1.9:type==="brute"?1.4:type==="runner"?.9:1;
   const body=new THREE.Mesh(new THREE.BoxGeometry(.8*scale,1.2*scale,.5*scale),cloth); body.position.y=1*scale;
   const head=new THREE.Mesh(new THREE.BoxGeometry(.55*scale,.55*scale,.55*scale),skin); head.position.y=1.9*scale;
-  const armL=new THREE.Mesh(new THREE.BoxGeometry(.25,.9*scale,.25),skin); armL.position.set(-.55*scale,1.3*scale,.2);
-  const armR=armL.clone(); armR.position.x=.55*scale;
+  const armL=new THREE.Mesh(new THREE.BoxGeometry(.25,.9*scale,.25),skin); armL.position.set(-.6*scale,1.25*scale,.25); armL.rotation.x=-.5;
+  const armR=armL.clone(); armR.position.x=.6*scale;
   g.add(body,head,armL,armR); g.position.set(x,0,z);
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;}); scene.add(g);
   const stats={
@@ -610,7 +610,7 @@ function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
   coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen,
-    zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),hp:z.hp})),
+    zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:z.hp})),
     drops: drops.map(d=>({x:+d.x.toFixed(2),z:+d.z.toFixed(2)}))}));
 }
 function sendHit(zid,dmg,rocket){
@@ -640,6 +640,7 @@ function applyZstate(msg){
     const isNew=!z;
     if(!z){ z=makeZombie(s.x,s.z,s.type,s.id); byId.set(s.id,z); }
     z.hp=s.hp; z.tx=s.x; z.tz=s.z;
+    if(s.yaw!==undefined) z.mesh.rotation.y=s.yaw;
     if(isNew){ z.x=s.x; z.z=s.z; z.mesh.position.set(s.x,0,s.z); }
   }
   for(let i=zombies.length-1;i>=0;i--){
@@ -1142,7 +1143,7 @@ function animate(){
           z.mesh.lookAt(best.x,0,best.z);
           if(bd>z.range){
             z.x+=dx/bd*z.speed*dt; z.z+=dz/bd*z.speed*dt;
-            z.walk+=dt*6; z.armL.rotation.x=Math.sin(z.walk)*.6; z.armR.rotation.x=-Math.sin(z.walk)*.6;
+            z.walk+=dt*6; z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
           }else{
             z.attackCd-=dt;
             if(z.attackCd<=0){
