@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index28 -->
+<!-- 版本编号：index30 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index28]</title>
+<title>屎命召唤：机长突围 2 [index30]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -118,7 +118,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index28</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index30</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
@@ -173,8 +173,8 @@
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index27、index28…） */
-const VERSION="index28";
+/* 版本编号（随交付递增：index29、index30…） */
+const VERSION="index30";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -394,6 +394,7 @@ const zombies=[];
 let zombieSeq=0;
 const SKIN={normal:0x6b8e4e,runner:0x8e6e4e,brute:0x4e5e3e,spitter:0x7a4e6e,boss:0x8e1f1f};
 function makeZombie(x,z,type,id){
+  type=type||"normal";
   const g=new THREE.Group();
   const skin=new THREE.MeshStandardMaterial({color:SKIN[type],roughness:.8});
   const cloth=new THREE.MeshStandardMaterial({color:0x3b3b30});
@@ -413,7 +414,7 @@ function makeZombie(x,z,type,id){
   }[type];
   let tag=null;
   if(type==="boss"){ tag=makeTag("💀 Boss","#e74c3c"); tag.position.y=2.6*scale; g.add(tag); }
-  const zb={id:id!==undefined?id:(++zombieSeq), mesh:g, x,z,type,hp:stats.hp,maxHp:stats.hp,speed:stats.speed,dmg:stats.dmg,
+  const zb={id:id!==undefined?id:(++zombieSeq), mesh:g, x,z,tx:x,tz:z,type,hp:stats.hp,maxHp:stats.hp,speed:stats.speed,dmg:stats.dmg,
     range:stats.range,attackCd:0,armL,armR,walk:0,scale,tag};
   zombies.push(zb);
   return zb;
@@ -561,7 +562,7 @@ function coopConnect(action){
     else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code); renderCoopRoster(); }
     else if(msg.type==='error'){ setCoopStatus(msg.msg||'加入失败'); }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
-    else if(msg.type==='zstate'){ applyZstate(msg); }
+    else if(msg.type==='zstate'){ if(myRole==='guest') applyZstate(msg); }
     else if(msg.type==='proj'){
       const o=new THREE.Vector3(msg.x,msg.y,msg.z);
       const d=new THREE.Vector3(msg.dx,msg.dy,msg.dz);
@@ -607,6 +608,7 @@ function sendCoopState(){
 let zstateTimer=0;
 function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+  if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
   coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen,
     zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),hp:z.hp})),
     drops: drops.map(d=>({x:+d.x.toFixed(2),z:+d.z.toFixed(2)}))}));
@@ -635,8 +637,10 @@ function applyZstate(msg){
   for(const s of msg.zombies||[]){
     seen.add(s.id);
     let z=byId.get(s.id);
+    const isNew=!z;
     if(!z){ z=makeZombie(s.x,s.z,s.type,s.id); byId.set(s.id,z); }
-    z.x=s.x; z.z=s.z; z.hp=s.hp; z.mesh.position.set(s.x,0,s.z);
+    z.hp=s.hp; z.tx=s.x; z.tz=s.z;
+    if(isNew){ z.x=s.x; z.z=s.z; z.mesh.position.set(s.x,0,s.z); }
   }
   for(let i=zombies.length-1;i>=0;i--){
     if(!seen.has(zombies[i].id)){ scene.remove(zombies[i].mesh); zombies.splice(i,1); }
@@ -1148,6 +1152,16 @@ function animate(){
           }
           z.mesh.position.set(z.x,0,z.z);
         }
+      }
+    }
+
+    /* 客人端：丧尸位置只跟随房主广播的目标点平滑逼近，不做本地 AI */
+    if(myRole==='guest'){
+      for(const z of zombies){
+        if(z.hp<=0) continue;
+        const k=Math.min(1,dt*10);
+        z.x+=(z.tx-z.x)*k; z.z+=(z.tz-z.z)*k;
+        z.mesh.position.set(z.x,0,z.z);
       }
     }
 
