@@ -3,7 +3,7 @@
  * 同一端口同时跑：HTTP 健康检查 + WebSocket 联机。
  *
  * 部署后游戏里填的联机地址：wss://你的项目名.onrender.com
- * 版本编号：index53（与前端 index.html 一致）
+ * 版本编号：index54（与前端 index.html 一致）
  * ============================================================ */
 
 const http = require('http');
@@ -12,7 +12,36 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
-const SERVER_VERSION = "index53";
+const SERVER_VERSION = "index54";
+
+// 静态资源白名单（音乐 / 图片等），防止目录遍历
+const MIME = {
+  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.wav': 'audio/wav',
+  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml'
+};
+function serveStatic(req, res) {
+  const urlPath = decodeURIComponent(req.url.split('?')[0]);
+  if (urlPath === '/') return false;
+  const ext = path.extname(urlPath).toLowerCase();
+  if (!MIME[ext]) return false;
+  const filePath = path.join(__dirname, path.normalize(urlPath));
+  if (!filePath.startsWith(__dirname)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('forbidden');
+    return true;
+  }
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('not found');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': MIME[ext], 'Cache-Control': 'public, max-age=300' });
+    res.end(data);
+  });
+  return true;
+}
 
 // 打开网址就返回游戏网页 index.html；WebSocket 走升级握手
 const server = http.createServer((req, res) => {
@@ -31,10 +60,11 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Poo-Version': SERVER_VERSION });
       res.end(data);
     });
-  } else {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('not found');
+    return;
   }
+  if (serveStatic(req, res)) return;
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('not found');
 });
 
 // WebSocket 挂在同一个 server 上，复用同一端口
