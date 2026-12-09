@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index31 -->
+<!-- 版本编号：index32 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index31]</title>
+<title>屎命召唤：机长突围 2 [index32]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -47,6 +47,7 @@
   #btnReload{right:124px;bottom:70px;width:56px;height:56px;border-radius:50%;background:rgba(212,175,55,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   #btnMed{left:164px;bottom:70px;width:56px;height:56px;border-radius:50%;background:rgba(46,204,113,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   #btnInteract{right:124px;bottom:146px;width:56px;height:56px;border-radius:50%;background:rgba(52,152,219,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
+  #btnRescue{right:60px;bottom:210px;width:56px;height:56px;border-radius:50%;background:rgba(46,204,113,.55);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   #btnRun{right:196px;bottom:110px;width:56px;height:56px;border-radius:50%;background:rgba(155,89,182,.45);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px}
   #btnGrenade{right:196px;bottom:40px;width:56px;height:56px;border-radius:50%;background:rgba(212,175,55,.45);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   body.touch-mode .touch{display:flex}
@@ -113,12 +114,13 @@
 <div id="btnReload" class="touch">换弹</div>
 <div id="btnMed" class="touch">打药</div>
 <div id="btnInteract" class="touch">拾取</div>
+<div id="btnRescue" class="touch">救援</div>
 <div id="btnGrenade" class="touch">手雷</div>
 <div id="btnRun" class="touch">跑</div>
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index31</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index32</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
@@ -173,8 +175,8 @@
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index30、index31…） */
-const VERSION="index31";
+/* 版本编号（随交付递增：index31、index32…） */
+const VERSION="index32";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -569,7 +571,7 @@ function coopConnect(action){
       spawnProj(o,d,msg.wpn||"pistol",true);
     }
     else if(msg.type==='rescue'){
-      if(msg.id===myId&&player.downed){ player.downed=false; player.hp=50; player.shield=8; playSound("heal"); message("队友把你拉起来了！有护盾护体",true); updateHud(); }
+      if(msg.id===myId){ revivePlayer(); playSound("heal"); message("队友把你拉起来了！有护盾护体",true); }
     }
     else if(msg.type==='hurt'){
       if(msg.id===myId) hurtPlayer(msg.dmg);
@@ -832,12 +834,21 @@ bindBtn('btnFire',()=>{autoFire=true;shoot();},()=>autoFire=false);
 bindBtn('btnReload',()=>reload());
 bindBtn('btnMed',()=>useMed());
 bindBtn('btnInteract',()=>interact());
+bindBtn('btnRescue',()=>doRescue());
 bindBtn('btnGrenade',()=>throwGrenade());
 bindBtn('btnRun',()=>runActive=true,()=>runActive=false);
 
 /* ============ 10. 动作 ============ */
 function canShoot(){ return !player.dead&&!player.won&&!player.downed&&!player.reloading&&player.fireCd<=0&&gameState==="playing"; }
 function inCoop(){ return !!(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size>0); }
+/* 被队友救起：清空所有受限状态，保证能走能开枪 */
+function revivePlayer(){
+  player.downed=false; player.dead=false; player.won=false;
+  player.reloading=false; player.fireCd=0; player.shield=8;
+  player.stamina=100; if(player.hp<50) player.hp=50;
+  rescueTarget=null; rescueProg=0;
+  updateHud();
+}
 function hurtPlayer(dmg){
   if(player.dead||player.won||player.downed) return;
   if(player.shield>0) dmg=Math.ceil(dmg/2);  /* 护盾减半伤害 */
@@ -894,6 +905,16 @@ function grantWeapon(key){
   curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
   buildGunModel(key);
   playSound("pick"); message("开出【"+WEAPONS[key].name+"】！",true); updateHud();
+}
+function doRescue(){
+  const p=player.pos;
+  for(const r of remote.values()){
+    if(r.downed&&Math.hypot(p.x-r.mesh.position.x,p.z-r.mesh.position.z)<2.3){
+      if(rescueTarget!==r.id){ rescueTarget=r.id; rescueProg=0; message("正在救援 "+r.name+"…"); }
+      return;
+    }
+  }
+  message("附近没有倒地的队友");
 }
 function interact(){
   const p=player.pos;
@@ -1160,9 +1181,11 @@ function animate(){
     if(myRole==='guest'){
       for(const z of zombies){
         if(z.hp<=0) continue;
-        const k=Math.min(1,dt*10);
+        const k=Math.min(1,dt*14);
         z.x+=(z.tx-z.x)*k; z.z+=(z.tz-z.z)*k;
         z.mesh.position.set(z.x,0,z.z);
+        /* 客人端也带轻微摆臂，看着在往前走 */
+        z.walk+=dt*6; z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
       }
     }
 
