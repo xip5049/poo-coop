@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index54 -->
+<!-- 版本编号：index64 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index54]</title>
+<title>屎命召唤：机长突围 2 [index64]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -37,6 +37,7 @@
 
   #waveTag{left:50%;top:14px;transform:translateX(-50%);font-size:17px;color:#e74c3c;letter-spacing:2px;text-align:center}
   #waveSub{left:50%;top:40px;transform:translateX(-50%);font-size:13px;opacity:.85;text-align:center}
+  #extract{left:50%;top:64px;transform:translateX(-50%);font-size:14px;font-weight:bold;color:#7dffb0;text-align:center;text-shadow:0 0 8px #000}
   #msg{left:50%;top:22%;transform:translateX(-50%);font-size:19px;color:#f5d76e;text-align:center;white-space:nowrap}
   #hint{left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;opacity:.75;text-align:center}
   .dmg-pop{position:fixed;left:50%;top:42%;transform:translateX(-50%);color:#ffd24a;font-weight:bold;font-size:20px;pointer-events:none;z-index:20;text-shadow:0 0 6px #000;animation:dmgUp .6s ease-out forwards}
@@ -90,6 +91,30 @@
   .switch.on::after{left:25px}
   .back{margin-top:24px}
   #toast{left:50%;top:34%;transform:translateX(-50%);background:rgba(0,0,0,.85);border:1px solid #666;padding:14px 20px;border-radius:8px;font-size:14px;line-height:1.8;max-width:340px;z-index:40}
+
+  /* ===== 横屏（手机横着拿）专用布局：按钮下移收小，HUD 收窄 ===== */
+  @media (orientation:landscape) and (max-height:560px){
+    #panel{left:8px;top:8px;font-size:11px;line-height:1.45;padding:5px 8px;max-width:150px;border-radius:6px}
+    .bar{height:8px;margin:3px 0}
+    #minimap{width:92px;height:92px;right:8px;top:8px;border-radius:6px}
+    #weapon{right:8px;bottom:6px;font-size:12px;padding:6px 9px;border-radius:6px}
+    #ammoText{font-size:17px}
+    #wpnName{font-size:10px}
+    #waveTag{top:6px;font-size:13px;letter-spacing:1px}
+    #waveSub{top:24px;font-size:11px}
+    #extract{top:44px;font-size:12px}
+    #msg{top:15%;font-size:15px}
+    #btnPause{left:8px;top:auto;bottom:8px;padding:5px 9px;font-size:12px}
+    #joyMove{left:14px;bottom:16px;width:92px;height:92px}
+    #joyKnob{width:40px;height:40px}
+    #btnFire{right:14px;bottom:12px;width:68px;height:68px;font-size:13px}
+    #btnReload{right:92px;bottom:12px;width:46px;height:46px;font-size:11px}
+    #btnRun{right:92px;bottom:66px;width:46px;height:46px;font-size:12px}
+    #btnGrenade{right:146px;bottom:12px;width:46px;height:46px;font-size:11px}
+    #btnInteract{right:14px;bottom:88px;width:46px;height:46px;font-size:11px}
+    #btnRescue{right:68px;bottom:88px;width:46px;height:46px;font-size:11px}
+    #btnMed{left:14px;bottom:116px;width:46px;height:46px;font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -118,6 +143,7 @@
 
 <div id="waveTag" class="hud hide"></div>
 <div id="waveSub" class="hud hide"></div>
+<div id="extract" class="hud hide"></div>
 <div id="msg" class="hud"></div>
 <div id="hint" class="hud hide">WASD 移动 · 左键射击 · R 换弹 · E 交互(救援/拾取) · 1 打药 · Q 手雷 · Shift 按住冲刺</div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
@@ -133,12 +159,11 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index54</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index64</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
   <button class="menu-btn" id="btnStart">开始游戏</button>
-  <button class="menu-btn alt" id="shopBtn">🛒 零件商店</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机怎么搭</button>
   <button class="menu-btn ghost" id="helpBtn">操作说明</button>
@@ -171,16 +196,6 @@
   <button class="menu-btn ghost back" id="settingsBack">返回</button>
 </div>
 
-<div id="shop" class="overlay hide">
-  <h1>零件商店</h1>
-  <p>持有零件：<b id="shopParts2">0</b></p>
-  <div class="setting-row"><label>弹药 +20（3 零件）</label><button id="shopAmmo" class="menu-btn ghost">购买</button></div>
-  <div class="setting-row"><label>手雷 +1（2 零件）</label><button id="shopGren" class="menu-btn ghost">购买</button></div>
-  <div class="setting-row"><label>护甲：挡一次伤害（3 零件）</label><button id="shopArmor" class="menu-btn ghost">购买</button></div>
-  <div class="setting-row"><label>兴奋剂 12 秒（3 零件）</label><button id="shopStim" class="menu-btn ghost">购买</button></div>
-  <div class="setting-row"><label>回血满（4 零件）</label><button id="shopHeal" class="menu-btn ghost">购买</button></div>
-  <button class="menu-btn ghost back" id="shopBack">返回</button>
-</div>
 
 <div id="coop" class="overlay hide">
   <h1>联机房间</h1>
@@ -202,13 +217,56 @@
   <button class="menu-btn ghost" id="menuBtn">回主菜单</button>
 </div>
 
+<div id="fatal" class="hide" style="position:fixed;inset:0;z-index:999;background:#1a0000;color:#ffdede;padding:24px;font-size:14px;line-height:1.9;overflow:auto">
+  <div style="font-size:18px;color:#ff6b6b;margin-bottom:10px">出错了（把这段发给豆包）</div>
+  <div id="fatalMsg" style="white-space:pre-wrap;font-family:monospace"></div>
+  <button class="menu-btn ghost" style="margin-top:20px" onclick="location.reload()">重新加载</button>
+</div>
+
+<div id="rotate" class="overlay hide" style="z-index:60;background:rgba(0,0,0,.94)">
+  <div style="font-size:70px;line-height:1;transform:rotate(90deg);margin-bottom:18px">📱</div>
+  <h1 style="font-size:26px;color:#f5d76e;letter-spacing:2px">请横屏游戏</h1>
+  <p style="margin-top:10px">横屏视野更宽、操作更顺手<br>把手机转向横着拿就行</p>
+  <button id="rotateGo" class="menu-btn" style="margin-top:22px">自动横屏</button>
+  <button id="rotateSkip" class="menu-btn ghost" style="margin-top:10px">还是竖屏玩</button>
+</div>
 <div id="toast" class="hud hide"></div>
 
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
+/* three.js 主 CDN 挂了就依次换备用源，避免整页黑屏 */
+if(typeof THREE==='undefined'){
+  document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
+}
+if(typeof THREE==='undefined'){
+  document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+}
+</script>
+<script>
 "use strict";
 /* 版本编号（随交付递增：index44、index45…） */
-const VERSION="index54";
+const VERSION="index64";
+/* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
+function showFatal(msg){
+  try{
+    const f=document.getElementById('fatal'), m=document.getElementById('fatalMsg');
+    if(!f) return;
+    m.textContent=(m.textContent?m.textContent+"\n\n":"")+msg;
+    f.classList.remove('hide');
+  }catch(e){}
+}
+window.addEventListener('error',e=>{
+  if(!e||!e.message) return;   /* 只处理真正的脚本报错，忽略资源加载噪音 */
+  if(e.message.indexOf('WebGL 不支持')>=0) return;   /* 自己抛的提示，不重复显示 */
+  if(e.message==='Script error.'||!e.filename){
+    showFatal('外部脚本（three.js）没加载成功，一般是预览窗口或网络把 CDN 拦了。\n解决办法：点右下角下载按钮，用手机浏览器打开这个 html；或者换个网络重试。');
+    return;
+  }
+  showFatal(e.message+"\n"+(e.filename||'')+":"+(e.lineno||''));
+});
+if(typeof THREE==='undefined'){
+  showFatal('three.js 加载失败：网络或预览窗口拦截了 CDN。\n解决办法：下载后用手机浏览器打开，或换个网络。');
+}
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -219,12 +277,29 @@ function saveSettings(){ try{ localStorage.setItem("poo2_settings",JSON.stringif
 
 /* ============ 1. 场景 ============ */
 const container=document.getElementById('game');
+/* 先探测 WebGL：豆包等 App 的内嵌预览窗口可能根本没有 WebGL，
+   那样 three.js 会在内部抛错（外层只能看到 "Script error."），这里提前拦下并给明确提示 */
+let webglOK=false;
+try{
+  const tc=document.createElement('canvas');
+  webglOK=!!(tc.getContext('webgl')||tc.getContext('experimental-webgl'));
+}catch(e){ webglOK=false; }
+if(!webglOK){
+  showFatal('这个窗口不支持 WebGL（3D 画面跑不起来）。\n请在预览框右下角点下载，用手机自带浏览器（Chrome / Safari）打开这个 html 文件，就能正常玩。');
+  throw new Error('WebGL 不支持');
+}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x101316);
 scene.fog=new THREE.Fog(0x101316,14,62);
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,200);
 camera.rotation.order='YXZ';
-const renderer=new THREE.WebGLRenderer({antialias:true});
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true});
+}catch(err){
+  showFatal('显卡/浏览器创建 3D 渲染器失败。\n换手机浏览器打开，或关闭“省电模式”后重试。');
+  throw err;
+}
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=settings.shadow;
 container.appendChild(renderer.domElement);
@@ -289,34 +364,44 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.15,.15,.34),mat,0,0,0);
       for(let q=-1;q<=1;q++) add(new THREE.CylinderGeometry(.03,.03,.3,6),dark,q*.05,.02,-.26).rotation.x=Math.PI/2;
       break;
-    case 'knife': { // 砍刀（柴刀）：钢刃 + 刀背 + 刃口 + 护手 + 缠绳木柄
-      const steel=new THREE.MeshStandardMaterial({color:0xd6dbe0,metalness:.55,roughness:.28});
-      const steelDark=new THREE.MeshStandardMaterial({color:0x9aa2a8,metalness:.5,roughness:.35});
-      const wood=new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.7});
-      const glint=new THREE.MeshStandardMaterial({color:0xf2f5f7,metalness:.7,roughness:.15});
-      /* 木柄 + 柄尾圆头 */
-      add(new THREE.BoxGeometry(.05,.055,.2),wood,.03,-.02,.2);
-      add(new THREE.SphereGeometry(.032,10,8),wood,.03,-.02,.31);
-      /* 缠绳两道 */
-      add(new THREE.BoxGeometry(.056,.061,.02),dark,.03,-.02,.16);
-      add(new THREE.BoxGeometry(.056,.061,.02),dark,.03,-.02,.24);
-      /* 护手格 + 刀颈 */
-      add(new THREE.BoxGeometry(.11,.04,.045),dark,.03,-.015,.08);
-      add(new THREE.BoxGeometry(.05,.03,.06),steelDark,.03,-.005,.04);
-      /* 主刃身 + 刀背厚脊 + 刃口亮线 */
-      add(new THREE.BoxGeometry(.078,.02,.32),steel,.03,0,-.13);
-      add(new THREE.BoxGeometry(.022,.03,.3),steelDark,.005,.005,-.13);
-      add(new THREE.BoxGeometry(.012,.01,.3),glint,.068,0,-.13);
-      /* 斜刀尖 */
-      const tip=add(new THREE.BoxGeometry(.078,.02,.09),steel,.035,0,-.31);
-      tip.rotation.y=.35;
+    case 'knife': { // 砍刀：竖立刀身 + 厚刀背 + 亮刃口 + 护手 + 木柄（刀身竖向，不再横躺）
+      const steel=new THREE.MeshStandardMaterial({color:0xd8dde2,metalness:.6,roughness:.26});
+      const steelDark=new THREE.MeshStandardMaterial({color:0x8f979e,metalness:.55,roughness:.34});
+      const wood=new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.72});
+      const glint=new THREE.MeshStandardMaterial({color:0xf4f7f9,metalness:.8,roughness:.12});
+      /* 木柄 + 柄尾 + 缠绳 */
+      add(new THREE.BoxGeometry(.042,.05,.17),wood,.02,-.02,.21);
+      add(new THREE.BoxGeometry(.05,.058,.022),dark,.02,-.02,.3);
+      add(new THREE.BoxGeometry(.047,.055,.012),dark,.02,-.02,.18);
+      add(new THREE.BoxGeometry(.047,.055,.012),dark,.02,-.02,.24);
+      /* 护手横挡 + 刀颈 */
+      add(new THREE.BoxGeometry(.085,.018,.03),steelDark,.02,-.012,.125);
+      /* 刀身：竖着的长条，厚刀背在上、刃口在下 */
+      add(new THREE.BoxGeometry(.026,.115,.3),steel,.02,.005,-.055);
+      add(new THREE.BoxGeometry(.034,.022,.3),steelDark,.02,.065,-.055);   /* 刀背厚脊 */
+      add(new THREE.BoxGeometry(.01,.014,.3),glint,.02,-.062,-.055);       /* 刃口反光 */
+      /* 斜刀尖：收窄的三角刀头 */
+      const tip=add(new THREE.ConeGeometry(.055,.12,4),steel,.02,.005,-.245);
+      tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.45,1,1);
       break;
     }
-    case 'hammer': // 大锤：长柄 + 方块锤头
-      add(new THREE.BoxGeometry(.045,.06,.4),dark,0,-.02,.1);
-      add(new THREE.BoxGeometry(.16,.13,.12),mat,0,.02,-.14);
-      add(new THREE.BoxGeometry(.05,.09,.06),mat,0,-.02,.28);
+    case 'hammer': { // 大锤：粗长柄 + 横置方形锤头 + 金属锤面
+      const steel=new THREE.MeshStandardMaterial({color:0x8a8f94,metalness:.55,roughness:.4});
+      const wood=new THREE.MeshStandardMaterial({color:0x6e5132,roughness:.72});
+      /* 长柄（向后延伸到玩家手边）+ 柄尾 */
+      add(new THREE.CylinderGeometry(.026,.03,.44,10),wood,0,-.02,.16).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.05,.055,.04),dark,0,-.02,.36);
+      /* 柄头金属箍 */
+      add(new THREE.BoxGeometry(.055,.06,.05),steel,0,-.02,-.02);
+      /* 锤头：横跨左右的方块 */
+      add(new THREE.BoxGeometry(.2,.13,.14),mat,0,.01,-.13);
+      /* 两侧锤面（打亮，看着像钢） */
+      add(new THREE.BoxGeometry(.026,.135,.145),steel,-.1,.01,-.13);
+      add(new THREE.BoxGeometry(.026,.135,.145),steel,.1,.01,-.13);
+      /* 顶部楔块 */
+      add(new THREE.BoxGeometry(.06,.03,.1),dark,0,.075,-.13);
       break;
+    }
     case 'repeater': // 连发弩：弩臂 + 上机匣 + 箭槽
       add(new THREE.BoxGeometry(.09,.11,.3),mat,0,0,0);
       add(new THREE.BoxGeometry(.03,.03,.26),dark,0,.02,-.24);
@@ -374,6 +459,166 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.18,.03,.04),dark,0,.02,-.1);
       add(new THREE.BoxGeometry(.06,.1,.12),dark,0,-.09,.16);
       break;
+    /* ===== 特殊机制武器造型 ===== */
+    case 'crossbow': { // 屎叉弩：横弩臂 + 弓弦 + 箭槽 + 握把
+      const string=new THREE.MeshStandardMaterial({color:0xe8e8e8,roughness:.6});
+      add(new THREE.BoxGeometry(.07,.08,.26),mat,0,0,-.02);
+      add(new THREE.BoxGeometry(.34,.035,.05),dark,0,.03,-.14);         /* 横向弩臂 */
+      add(new THREE.BoxGeometry(.3,.006,.02),string,0,.03,.02);         /* 弓弦 */
+      add(new THREE.BoxGeometry(.026,.026,.3),dark,0,.06,-.16);         /* 箭槽 */
+      add(new THREE.CylinderGeometry(.008,.008,.22,6),dark,0,.06,-.2).rotation.x=Math.PI/2;
+      add(new THREE.ConeGeometry(.02,.05,5),mat,0,.06,-.32).rotation.x=-Math.PI/2;
+      add(new THREE.BoxGeometry(.055,.1,.1),dark,0,-.08,.08);
+      break;
+    }
+    case 'flame': { // 喷屎火枪：燃料罐 + 长喷嘴 + 点火口
+      const fuel=new THREE.MeshStandardMaterial({color:0xd35400,metalness:.35,roughness:.5});
+      add(new THREE.CylinderGeometry(.075,.075,.2,12),mat,0,-.02,.08).rotation.x=Math.PI/2;
+      add(new THREE.CylinderGeometry(.05,.05,.16,10),fuel,0,-.11,.02).rotation.x=Math.PI/2;
+      add(new THREE.CylinderGeometry(.028,.042,.34,10),dark,0,.03,-.2).rotation.x=Math.PI/2;
+      add(new THREE.TorusGeometry(.042,.01,8,14),fuel,0,.03,-.36);
+      add(new THREE.CylinderGeometry(.012,.012,.06,6),fuel,.05,.03,-.32);
+      add(new THREE.BoxGeometry(.06,.1,.09),dark,0,-.1,.2);
+      break;
+    }
+    case 'dual': { // 双管粪喷：两根粗管并排
+      const steel=new THREE.MeshStandardMaterial({color:0x7a7f84,metalness:.5,roughness:.42});
+      add(new THREE.CylinderGeometry(.045,.045,.4,12),steel,-.05,.02,-.16).rotation.x=Math.PI/2;
+      add(new THREE.CylinderGeometry(.045,.045,.4,12),steel,.05,.02,-.16).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.15,.12,.2),mat,0,0,.06);
+      add(new THREE.BoxGeometry(.05,.06,.16),dark,0,.075,-.1);
+      add(new THREE.BoxGeometry(.06,.13,.09),dark,0,-.11,.16);
+      break;
+    }
+    case 'burst': { // 三连屎步枪：短机匣 + 三道散热片 + 发光导气
+      const glow=new THREE.MeshBasicMaterial({color:0x66d9ff});
+      add(new THREE.BoxGeometry(.1,.12,.28),mat,0,0,0);
+      add(new THREE.BoxGeometry(.045,.045,.26),dark,0,.03,-.26);
+      for(let i=0;i<3;i++) add(new THREE.BoxGeometry(.11,.02,.02),dark,0,.065,-.06-i*.07);
+      add(new THREE.BoxGeometry(.02,.02,.1),glow,0,.1,-.02);
+      add(new THREE.BoxGeometry(.06,.13,.08),dark,0,-.12,-.02);
+      add(new THREE.BoxGeometry(.06,.09,.12),dark,0,-.01,.19);
+      break;
+    }
+    case 'slug': { // 铅屎滑膛枪：单粗管 + 木托 + 大机匣
+      const wood=new THREE.MeshStandardMaterial({color:0x795548,roughness:.72});
+      add(new THREE.CylinderGeometry(.055,.055,.46,12),dark,0,.02,-.2).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.11,.13,.2),mat,0,0,.08);
+      add(new THREE.BoxGeometry(.075,.11,.2),wood,0,-.02,.26);
+      add(new THREE.BoxGeometry(.05,.08,.06),wood,0,-.08,.2);
+      add(new THREE.TorusGeometry(.055,.01,8,14),dark,0,.02,-.42);
+      break;
+    }
+    case 'taser': { // 电击枪：机身 + 双电极叉 + 蓝光爪
+      const lit=new THREE.MeshBasicMaterial({color:0x66e0ff});
+      add(new THREE.BoxGeometry(.09,.12,.24),mat,0,0,0);
+      add(new THREE.BoxGeometry(.05,.09,.1),dark,0,-.09,.1);
+      /* 两根前伸电极 */
+      add(new THREE.CylinderGeometry(.008,.008,.2,6),dark,-.028,.015,-.2).rotation.x=Math.PI/2;
+      add(new THREE.CylinderGeometry(.008,.008,.2,6),dark,.028,.015,-.2).rotation.x=Math.PI/2;
+      /* 电极尖端蓝光 */
+      add(new THREE.SphereGeometry(.016,8,8),lit,-.028,.015,-.3);
+      add(new THREE.SphereGeometry(.016,8,8),lit,.028,.015,-.3);
+      /* 侧面电弧片 */
+      add(new THREE.BoxGeometry(.012,.05,.1),lit,0,.075,-.06);
+      break;
+    }
+    case 'cryo': { // 冰冻喷射枪：圆罐 + 粗喷嘴 + 霜环
+      const frost=new THREE.MeshStandardMaterial({color:0xdff4ff,metalness:.2,roughness:.6});
+      add(new THREE.CylinderGeometry(.075,.075,.26,12),mat,0,-.02,.04).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.09,.09,.14),dark,0,.01,-.13);
+      /* 喇叭喷嘴 */
+      add(new THREE.CylinderGeometry(.055,.09,.14,12),dark,0,.01,-.22).rotation.x=Math.PI/2;
+      /* 罐上的霜环与液位 */
+      add(new THREE.TorusGeometry(.08,.012,8,16),frost,0,-.02,.06).rotation.y=Math.PI/2;
+      add(new THREE.BoxGeometry(.03,.03,.2),frost,0,.05,-.02);
+      add(new THREE.BoxGeometry(.06,.1,.08),dark,0,-.1,.18);
+      break;
+    }
+    case 'railgun': { // 磁轨炮：两根平行长轨 + 线圈环 + 后置电池
+      const coil=new THREE.MeshStandardMaterial({color:0x7fb8ff,metalness:.6,roughness:.3});
+      add(new THREE.BoxGeometry(.12,.13,.34),mat,0,0,.02);
+      /* 上下两条轨道 */
+      add(new THREE.BoxGeometry(.026,.026,.46),coil,0,.055,-.26);
+      add(new THREE.BoxGeometry(.026,.026,.46),coil,0,-.055,-.26);
+      /* 三圈加速线圈 */
+      for(let i=0;i<3;i++){
+        const t=add(new THREE.TorusGeometry(.062,.011,8,16),coil,0,0,-.12-i*.12);
+        t.rotation.y=Math.PI/2;
+      }
+      /* 后置电池与握把 */
+      add(new THREE.BoxGeometry(.1,.14,.12),dark,0,.01,.22);
+      add(new THREE.BoxGeometry(.06,.11,.09),dark,0,-.12,.02);
+      break;
+    }
+    case 'toxin': { // 毒液喷枪：圆罐 + 软管 + 喷嘴
+      const toxic=new THREE.MeshStandardMaterial({color:0x9acd32,metalness:.2,roughness:.5,emissive:0x2f4f00});
+      add(new THREE.CylinderGeometry(.08,.08,.24,12),mat,0,-.03,.06).rotation.x=Math.PI/2;
+      add(new THREE.SphereGeometry(.055,10,8),toxic,0,.03,-.16);
+      add(new THREE.CylinderGeometry(.03,.045,.12,10),dark,0,.03,-.25).rotation.x=Math.PI/2;
+      /* 软管 */
+      add(new THREE.CylinderGeometry(.014,.014,.22,6),dark,0,-.05,.02).rotation.z=Math.PI/2;
+      add(new THREE.BoxGeometry(.06,.11,.09),dark,0,-.12,.16);
+      break;
+    }
+    case 'sonic': { // 音波炮：大喇叭口 + 环状振膜
+      const wave=new THREE.MeshStandardMaterial({color:0xc39bd3,metalness:.3,roughness:.4});
+      add(new THREE.BoxGeometry(.14,.14,.26),mat,0,0,.06);
+      /* 喇叭：从窄到宽的锥筒 */
+      add(new THREE.CylinderGeometry(.055,.16,.24,14,1,true),wave,0,.01,-.16).rotation.x=Math.PI/2;
+      add(new THREE.TorusGeometry(.16,.014,8,18),dark,0,.01,-.28);
+      add(new THREE.TorusGeometry(.1,.01,8,16),wave,0,.01,-.14);
+      add(new THREE.BoxGeometry(.06,.11,.1),dark,0,-.12,.16);
+      break;
+    }
+    case 'scythe': { // 死神镰：长柄 + 横向弯刃
+      const blade=new THREE.MeshStandardMaterial({color:0xb0bec5,metalness:.65,roughness:.25});
+      /* 长柄 */
+      add(new THREE.CylinderGeometry(.022,.026,.52,8),dark,0,-.03,.14).rotation.x=Math.PI/2;
+      /* 刃根 + 刃身（斜向下弯） */
+      const b1=add(new THREE.BoxGeometry(.02,.05,.18),blade,0,.055,-.2);
+      b1.rotation.x=.5;
+      const b2=add(new THREE.BoxGeometry(.02,.045,.2),blade,0,.12,-.36);
+      b2.rotation.x=.9;
+      add(new THREE.BoxGeometry(.024,.03,.08),dark,0,.02,-.1);
+      /* 柄尾配重 */
+      add(new THREE.BoxGeometry(.05,.05,.05),dark,0,-.03,.38);
+      break;
+    }
+    case 'flail': { // 连枷：短柄 + 链条 + 带刺铁球
+      const iron=new THREE.MeshStandardMaterial({color:0x6b6b6b,metalness:.6,roughness:.5});
+      add(new THREE.CylinderGeometry(.022,.026,.3,8),dark,0,-.03,.14).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.05,.05,.05),dark,0,-.03,.3);
+      /* 链条：几节小环 */
+      for(let i=0;i<4;i++){
+        const l=add(new THREE.TorusGeometry(.022,.007,6,10),iron,0,-.01-i*.005,-.02-i*.06);
+        l.rotation.y=i%2?Math.PI/2:0;
+      }
+      /* 铁球 + 尖刺 */
+      add(new THREE.SphereGeometry(.075,12,10),iron,0,-.04,-.3);
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2;
+        add(new THREE.ConeGeometry(.016,.05,5),iron,Math.cos(a)*.09,-.04,-.3+Math.sin(a)*.09).rotation.z=-a;
+      }
+      break;
+    }
+    case 'greatsword': { // 巨剑：宽刃 + 大护手 + 长柄
+      const blade=new THREE.MeshStandardMaterial({color:0xcfd8dc,metalness:.65,roughness:.24});
+      const glint=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.8,roughness:.1});
+      /* 柄 + 配重球 */
+      add(new THREE.CylinderGeometry(.026,.03,.2,8),dark,0,-.02,.26).rotation.x=Math.PI/2;
+      add(new THREE.SphereGeometry(.035,10,8),dark,0,-.02,.36);
+      /* 大十字护手 */
+      add(new THREE.BoxGeometry(.24,.03,.04),dark,0,-.01,.14);
+      /* 宽刃身（竖立） */
+      add(new THREE.BoxGeometry(.055,.16,.4),blade,0,.02,-.1);
+      add(new THREE.BoxGeometry(.062,.02,.4),dark,0,.1,-.1);       /* 刀背 */
+      add(new THREE.BoxGeometry(.012,.02,.4),glint,0,-.06,-.1);    /* 刃口反光 */
+      /* 剑尖 */
+      const gtip=add(new THREE.ConeGeometry(.078,.16,4),blade,0,.02,-.36);
+      gtip.rotation.x=-Math.PI/2; gtip.rotation.y=Math.PI/4; gtip.scale.set(.5,1,1);
+      break;
+    }
     default: // 弩 / 喷火枪等通用造型
       add(new THREE.BoxGeometry(.1,.12,.3),mat,0,0,0);
       add(new THREE.BoxGeometry(.05,.05,.28),dark,0,.02,-.26);
@@ -455,6 +700,9 @@ const player={
 };
 camera.position.copy(player.pos);
 let evacOpen=false;
+/* 撤离阶段：必须在圈里守够时间，期间尸潮不断涌来（必须穿越） */
+const EXTRACT_TIME=20;
+let extractProg=0, extractTold=false, evacSpawnT=0;
 
 const WEAPONS={
   pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x7a8b3a,scale:1},
@@ -481,7 +729,16 @@ const WEAPONS={
   katana:{name:"屎光太刀",dmg:22,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
   tommy:{name:"坨子冲锋枪",dmg:2,rpm:850,mag:35,reserve:140,spread:.04,auto:true,color:0x5d4037,scale:1},
   assault:{name:"大屎突击步枪",dmg:4,rpm:500,mag:25,reserve:100,spread:.015,auto:true,color:0x37474f,scale:1.1},
-  heavybow:{name:"复合屎弓",dmg:12,rpm:100,mag:3,reserve:12,spread:.005,auto:false,color:0x4e342e,scale:1.2}
+  heavybow:{name:"复合屎弓",dmg:12,rpm:100,mag:3,reserve:12,spread:.005,auto:false,color:0x4e342e,scale:1.2},
+  /* ===== 特殊机制武器（不是换皮，命中效果都不同）===== */
+  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,chain:2,stun:.8},
+  cryo:{name:"冻屎喷射枪",dmg:1,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3},
+  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4},
+  toxin:{name:"毒屎喷枪",dmg:1,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true},
+  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,pierce:2,knock:1.1},
+  scythe:{name:"死神屎镰",dmg:34,rpm:120,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2c3e50,scale:1.3,melee:true,lifesteal:.5,sweep:2.7},
+  flail:{name:"屎链连枷",dmg:26,rpm:95,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.25,melee:true,knock:1.3,sweep:3.0},
+  greatsword:{name:"巨屎大剑",dmg:72,rpm:52,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x455a64,scale:1.5,melee:true,sweep:3.2,knock:.5,lifesteal:.2}
 };
 let curWpn="pistol";
 function wpn(){ return WEAPONS[curWpn]; }
@@ -575,19 +832,37 @@ function makeZombie(x,z,type,id){
   g.add(body,head,armL,armR); g.position.set(x,0,z);
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;}); scene.add(g);
   const stats={
-    normal:{hp:2,speed:1.7,dmg:12,range:1.2},
-    runner:{hp:1,speed:3.0,dmg:8,range:1.1},
-    brute:{hp:6,speed:1.1,dmg:24,range:1.5},
-    spitter:{hp:2,speed:1.4,dmg:10,range:7},
-    exploder:{hp:3,speed:1.8,dmg:25,range:2.6},
-    boss:{hp:30,speed:1.0,dmg:30,range:1.8}
+    normal:{hp:5,speed:1.7,dmg:12,range:1.2},
+    runner:{hp:3,speed:3.0,dmg:8,range:1.1},
+    brute:{hp:14,speed:1.1,dmg:24,range:1.5},
+    spitter:{hp:5,speed:1.4,dmg:8,range:6},
+    exploder:{hp:7,speed:1.8,dmg:25,range:2.6},
+    boss:{hp:80,speed:1.0,dmg:30,range:1.8}
   }[type];
   let tag=null;
   if(type==="boss"){ tag=makeTag("💀 Boss","#e74c3c"); tag.position.y=2.6*scale; g.add(tag); }
   const zb={id:id!==undefined?id:(++zombieSeq), mesh:g, x,z,tx:x,tz:z,type,hp:stats.hp,maxHp:stats.hp,speed:stats.speed,dmg:stats.dmg,
-    range:stats.range,attackCd:0,armL,armR,walk:0,scale,tag,burnT:0,burnDps:0,burnTick:0};
+    range:stats.range,attackCd:0,armL,armR,walk:0,scale,tag,burnT:0,burnDps:0,burnTick:0,slowT:0,stunT:0,
+    windup:0,aimX:x,aimZ:z,aimSelf:true,aimId:null,aimGlow:null,wind:0};
   zombies.push(zb);
   return zb;
+}
+
+/* 喷吐者蓄力：锁定期间头上冒紫光，蓄满才吐 */
+const SPIT_WINDUP=0.9;
+function setAimGlow(z,on){
+  if(on){
+    if(z.aimGlow) return;
+    const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),
+      new THREE.MeshBasicMaterial({color:0xc64bff,transparent:true,opacity:.5,
+        blending:THREE.AdditiveBlending,depthWrite:false}));
+    m.position.set(0,1.9*(z.scale||1),.55*(z.scale||1));
+    z.mesh.add(m); z.aimGlow=m;
+  }else if(z.aimGlow){
+    z.mesh.remove(z.aimGlow);
+    z.aimGlow.geometry.dispose(); z.aimGlow.material.dispose();
+    z.aimGlow=null;
+  }
 }
 function spawnWave(n){
   const final=n===TOTAL_WAVES&&gameMode==="standard";
@@ -608,6 +883,19 @@ function spawnWave(n){
   for(let b=0;b<bossCount;b++){
     const a=Math.random()*Math.PI*2,r=30+Math.random()*24;
     makeZombie(Math.cos(a)*r,Math.sin(a)*r,"boss");
+  }
+}
+
+/* 撤离尸潮：围着撤离点一圈刷，玩家必须打穿才能进圈 */
+function spawnEvacHorde(initial){
+  const n=initial?14:2;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2;
+    const r=initial?(9+Math.random()*9):(13+Math.random()*6);
+    const roll=Math.random();
+    let type=roll<.32?"runner":roll>.76?"brute":roll>.56?"spitter":"normal";
+    if(roll>.46&&roll<.54) type="exploder";
+    makeZombie(evacPos.x+Math.cos(a)*r,evacPos.z+Math.sin(a)*r,type);
   }
 }
 
@@ -758,6 +1046,16 @@ function coopConnect(action){
       const d=new THREE.Vector3(msg.dx,msg.dy,msg.dz);
       spawnProj(o,d,msg.wpn||"pistol",true);
     }
+    else if(msg.type==='over'){
+      /* 主机宣布结束 → 客人端同步弹结算 */
+      if(myRole==='guest'&&!player.dead&&!player.won){
+        player.deathCause=msg.cause||'zombie';
+        endGame(!!msg.won);
+      }
+    }
+    else if(msg.type==='spit'){
+      spawnSpitVisual(msg.x,msg.z,msg.tx,msg.tz);   /* 客人端只放视觉 */
+    }
     else if(msg.type==='rescue'){
       if(msg.id===myId){ revivePlayer(); playSound("heal"); message("队友把你拉起来了！有护盾护体",true); }
     }
@@ -780,6 +1078,10 @@ function coopConnect(action){
       if(hz&&hz.hp>0){
         hz.hp-=msg.dmg;
         if(msg._from) hz.lastBy=msg._from;
+        /* 武器特殊效果由主机权威落地 */
+        if(msg.slow){ hz.slowT=Math.max(hz.slowT||0,msg.slow); if(!hz._frozen){ hz._frozen=true; tintZombie(hz,0x7fd4ff); } }
+        if(msg.stun){ hz.stunT=Math.max(hz.stunT||0,msg.stun); }
+        if(msg.poison){ hz.burnT=Math.max(hz.burnT,3.5); hz.burnDps=Math.max(hz.burnDps,2); }
         if(msg.rocket){ for(const z2 of zombies){ if(z2.hp>0&&Math.hypot(z2.x-hz.x,z2.z-hz.z)<3.2) z2.hp-=msg.dmg; } }
       }
     }
@@ -810,14 +1112,14 @@ const partsBy=new Map(); // 主机权威：各方零件数 {id:count}
 function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
-  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen,
+  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1),
     endless, mode:gameMode, kills:Object.fromEntries(killsBy), parts:Object.fromEntries(partsBy),
-    zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:z.hp})),
+    zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:z.hp,wind:z.windup>0?1:0})),
     drops: drops.map(d=>({x:+d.x.toFixed(2),z:+d.z.toFixed(2)}))}));
 }
-function sendHit(zid,dmg,rocket){
+function sendHit(zid,dmg,rocket,extra){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
-  coopWs.send(JSON.stringify({type:'hit', id:zid, dmg, rocket:!!rocket}));
+  coopWs.send(JSON.stringify(Object.assign({type:'hit', id:zid, dmg, rocket:!!rocket},extra||{})));
 }
 function sendKill(byId){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
@@ -849,8 +1151,8 @@ function applyZstate(msg){
     let z=byId.get(s.id);
     const isNew=!z;
     if(!z){ z=makeZombie(s.x,s.z,s.type,s.id); byId.set(s.id,z); }
-    z.hp=s.hp; z.tx=s.x; z.tz=s.z;
-    if(s.yaw!==undefined) z.mesh.rotation.y=s.yaw;
+    z.hp=s.hp; z.tx=s.x; z.tz=s.z; z.wind=s.wind?1:0;
+    /* 朝向不再照搬主机，由客人端按最近玩家本地计算（见 animate 客人分支） */
     if(isNew){ z.x=s.x; z.z=s.z; z.mesh.position.set(s.x,0,s.z); }
   }
   for(let i=zombies.length-1;i>=0;i--){
@@ -858,6 +1160,7 @@ function applyZstate(msg){
   }
   wave=msg.wave||0;
   if(msg.evac!==undefined) evacOpen=msg.evac;
+  if(msg.ext!==undefined) extractProg=msg.ext;
   if(msg.endless!==undefined) endless=!!msg.endless;
   if(msg.mode) gameMode=msg.mode;
   if(msg.kills&&myId&&msg.kills[myId]!==undefined) player.kill=msg.kills[myId];
@@ -878,6 +1181,46 @@ function applyZstate(msg){
 
 /* ============ 7. 投射物 ============ */
 const projectiles=[];
+/* 紫色喷吐者的酸液弹：飞行中可见，落地才判定伤害（避免隔空掉血） */
+const spits=[];
+function spawnSpitVisual(fx,fz,tx,tz,dmg,selfTarget,targetId){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.18,8,8),
+    new THREE.MeshBasicMaterial({color:0x9b59b6}));
+  m.position.set(fx,1.2,fz); scene.add(m);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.32,8,8),
+    new THREE.MeshBasicMaterial({color:0xc39bd3,transparent:true,opacity:.35}));
+  glow.position.copy(m.position); scene.add(glow);
+  spits.push({mesh:m,glow,fx,fz,tx,tz,t:0,dur:.7,dmg:dmg||0,selfTarget:!!selfTarget,targetId:targetId||null});
+}
+function updateSpits(dt){
+  for(let i=spits.length-1;i>=0;i--){
+    const s=spits[i]; s.t+=dt;
+    const k=Math.min(1,s.t/s.dur);
+    s.mesh.position.x=s.fx+(s.tx-s.fx)*k;
+    s.mesh.position.z=s.fz+(s.tz-s.fz)*k;
+    s.mesh.position.y=1.2+Math.sin(k*Math.PI)*.5;   /* 抛物线 */
+    s.glow.position.copy(s.mesh.position);
+    if(k>=1){
+      /* 命中判定只由主机执行；目标是"落点"，人跑开了就打空 */
+      if(myRole!=='guest'&&s.dmg>0){
+        if(s.selfTarget){
+          const dist=Math.hypot(player.pos.x-s.tx,player.pos.z-s.tz);
+          if(dist<1.35&&!player.dead&&!player.won) hurtPlayer(s.dmg,"zombie");
+          else if(dist<1.35) { /* 无敌状态，不算伤害 */ }
+        }else if(s.targetId){
+          const r=remote.get(s.targetId);
+          if(r&&Math.hypot(r.mesh.position.x-s.tx,r.mesh.position.z-s.tz)<1.6) sendHurt(s.targetId,s.dmg);
+        }
+      }
+      /* 落点小溅射特效，直观看到"打在你脚边" */
+      const spl=new THREE.Mesh(new THREE.SphereGeometry(.55,10,10),
+        new THREE.MeshBasicMaterial({color:0x9b59b6,transparent:true,opacity:.5}));
+      spl.position.set(s.tx,.5,s.tz); scene.add(spl);
+      setTimeout(()=>scene.remove(spl),180);
+      scene.remove(s.mesh); scene.remove(s.glow); spits.splice(i,1);
+    }
+  }
+}
 const PROJ_SPEED=30;
 function spawnProj(origin,dir,wpnKey,fromMate){
   const w=WEAPONS[wpnKey];
@@ -885,7 +1228,8 @@ function spawnProj(origin,dir,wpnKey,fromMate){
   const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:w.color}));
   mesh.position.copy(origin); scene.add(mesh);
   projectiles.push({mesh,dir:dir.clone().normalize(),life:1.4,dmg:w.dmg,wpn:wpnKey,
-    rocket:!!w.rocket,fromMate:!!fromMate,scale:w.scale});
+    rocket:!!w.rocket,fromMate:!!fromMate,scale:w.scale,
+    pierce:w.pierce||0,hitIds:new Set()});
 }
 
 /* ===== 手雷（独立按键投掷，抛物线 + 延时爆炸） ===== */
@@ -954,7 +1298,61 @@ function visualBoom(x,z,radius){
   shake=Math.max(shake,.3);
 }
 
-/* ============ 8. 音效 ============ */
+/* ============ 8. 武器命中特效 ============ */
+/* 闪电链：从命中点连到附近最多 n 个丧尸，附带伤害与短暂麻痹 */
+function chainFx(z,n,baseDmg){
+  const pts=zombies.filter(o=>o.hp>0&&o!==z)
+    .map(o=>({o,d:Math.hypot(o.x-z.x,o.z-z.z)}))
+    .filter(it=>it.d<6.5).sort((a,b)=>a.d-b.d).slice(0,n);
+  let px=z.x,py=1.2*z.scale,pz=z.z;
+  for(const it of pts){
+    const geo=new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(px,py,pz),new THREE.Vector3(it.o.x,1.2*it.o.scale,it.o.z)]);
+    const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x66e0ff,transparent:true,opacity:.9}));
+    scene.add(line); setTimeout(()=>scene.remove(line),130);
+    if(myRole==='guest') sendHit(it.o.id,Math.max(1,Math.round(baseDmg*.6)),false,{stun:.5});
+    else{ it.o.hp-=Math.max(1,Math.round(baseDmg*.6)); it.o.stunT=.5; floatDamage(baseDmg,it.o); }
+    px=it.o.x; py=1.2*it.o.scale; pz=it.o.z;
+  }
+  playSound("hit");
+}
+/* 击退：把丧尸沿远离玩家方向推一段 */
+function knockZombie(z,power){
+  const dx=z.x-player.pos.x, dz=z.z-player.pos.z, d=Math.hypot(dx,dz)||1;
+  z.x+=dx/d*power; z.z+=dz/d*power; z.tx=z.x; z.tz=z.z;
+}
+/* 麻痹/冰冻的视觉：身体染成偏蓝 */
+function tintZombie(z,hex){
+  z.mesh.traverse(o=>{ if(o.isMesh&&o.material&&o.material.color&&!o.material._raw){ o.material._raw=o.material.color.getHex(); } });
+  z.mesh.traverse(o=>{ if(o.isMesh&&o.material&&o.material.color) o.material.color.setHex(hex); });
+}
+function untintZombie(z){
+  z.mesh.traverse(o=>{ if(o.isMesh&&o.material&&o.material.color&&o.material._raw!==undefined) o.material.color.setHex(o.material._raw); });
+}
+/* 命中后按武器属性施加效果（本地/主机执行；客人端通过 sendHit 让主机执行） */
+function applyWeaponFx(z,w,dmg){
+  if(!w) return;
+  if(w.chain){ chainFx(z,w.chain,dmg); }
+  if(w.knock){ knockZombie(z,w.knock); }
+  if(w.freeze&&myRole!=='guest'){ z.slowT=Math.max(z.slowT||0,w.freeze); if(!z._frozen){ z._frozen=true; tintZombie(z,0x7fd4ff); } }
+  if(w.stun&&myRole!=='guest'){ z.stunT=Math.max(z.stunT||0,w.stun); }
+  if(w.poison&&myRole!=='guest'){ z.burnT=Math.max(z.burnT,3.5); z.burnDps=Math.max(z.burnDps,2); }
+  if(w.lifesteal&&dmg>0){
+    player.hp=Math.min(100,player.hp+Math.max(1,Math.round(dmg*w.lifesteal)));
+    updateHud();
+  }
+}
+/* 命中时给主机附带的同步字段（客人端用） */
+function fxExtra(w){
+  const ex={};
+  if(!w) return ex;
+  if(w.freeze) ex.slow=w.freeze;
+  if(w.stun) ex.stun=w.stun;
+  if(w.poison) ex.poison=1;
+  return ex;
+}
+
+/* ============ 9. 音效 ============ */
 let audioCtx=null;
 function initAudio(){
   if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
@@ -1166,21 +1564,28 @@ function hurtPlayer(dmg,cause){
 function shoot(){
   if(!canShoot()) return;
   const w=wpn();
-  /* 近战刀：身前扇形挥砍，不耗弹药 */
+  /* 近战：身前扇形挥砍，不耗弹药；范围/击退/吸血因武器而异 */
   if(w.melee){
     player.fireCd=60/w.rpm;
     const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
+    const reach=w.sweep||2.3;
+    let hitAny=false;
     for(const z of zombies){
       if(z.hp<=0) continue;
       const dx=z.x-player.pos.x, dz=z.z-player.pos.z, d=Math.hypot(dx,dz);
-      if(d>2.3||d===0) continue;
+      if(d>reach||d===0) continue;
       const dot=(dx*fx+dz*fz)/d;
-      if(dot>0.5){
-        if(myRole==='guest'){ z.hp-=w.dmg; sendHit(z.id,w.dmg,false); } else z.hp-=w.dmg;
-        floatDamage(w.dmg,z);
+      if(dot>0.4){
+        const dmg=w.dmg;
+        if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w)); }
+        else{ z.hp-=dmg; }
+        applyWeaponFx(z,w,dmg);
+        floatDamage(dmg,z);
+        hitAny=true;
       }
     }
-    playSound("shoot"); recoil=.6; flashT=1; updateHud();
+    if(w.sweep&&w.sweep>2.5){ shake=Math.max(shake,.35); vibrate(40); }  /* 大范围重击有点震感 */
+    playSound(hitAny?"hit":"shoot"); recoil=w.sweep>2.5?.9:.6; flashT=1; updateHud();
     return;
   }
   if(player.ammo<=0){ reload(); return; }
@@ -1212,15 +1617,17 @@ function useMed(){
   playSound("heal"); message("回血 +50"); updateHud();
 }
 function rollWeapon(){
-  const pool=[["pistol",.14],["knife",.05],["mace",.03],["hammer",.03],["uzi",.11],["smg",.11],["rifle",.09],["repeater",.06],["revolver",.05],["pulse",.06],["crossbow",.05],["flame",.04],["shotgun",.04],["burst",.04],["dual",.03],["grenade",.02],["minigun",.02],["slug",.02],["sniper",.015],["rocket",.015],["pike",.025],["katana",.025],["tommy",.04],["assault",.035],["heavybow",.025]];
-  let r=Math.random();
+  const pool=[["pistol",10],["knife",4],["mace",3],["hammer",3],["uzi",8],["smg",8],["rifle",7],["repeater",5],["revolver",4],["pulse",5],["crossbow",4],["flame",3],["shotgun",3],["burst",3],["dual",3],["grenade",2],["minigun",2],["slug",2],["sniper",2],["rocket",1.5],["pike",4],["katana",4],["tommy",4],["assault",4],["heavybow",3],
+    ["taser",3],["cryo",3],["railgun",2],["toxin",3],["sonic",2.5],["scythe",2.5],["flail",2.5],["greatsword",2]];
+  let total=0; for(const [,w] of pool) total+=w;
+  let r=Math.random()*total;
   for(const [key,w] of pool){ r-=w; if(r<=0) return key; }
   return "pistol";
 }
 function grantWeapon(key){
   curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
   buildGunModel(key); sendWeapon(key);
-  playSound("pick"); message("开出【"+WEAPONS[key].name+"】！",true); updateHud();
+  playSound("pick"); message("开出【"+WEAPONS[key].name+"】"+(wpnTrait(key)?"（"+wpnTrait(key)+"）":""),true); updateHud();
 }
 function nearInteractive(){
   const p=player.pos; let rescue=false, pickup=false;
@@ -1300,6 +1707,7 @@ function interact(){
 
 /* ============ 11. 波次状态 ============ */
 let gameState="menu";
+let orientHold=false;   /* 竖屏提示时冻结玩法，但不改 gameState，避免画面停摆 */
 let wave=0,breakTimer=0,breakState=false;
 let gameMode="standard";
 let endless=false,endlessWait=10;
@@ -1316,6 +1724,21 @@ function startWave(n){
 function remainingZombies(){ return zombies.filter(z=>z.hp>0).length; }
 
 /* ============ 12. HUD / 小地图 ============ */
+/* 武器特性标签：让"机制不同"在界面上看得见 */
+function wpnTrait(key){
+  const w=WEAPONS[key]; if(!w) return "";
+  if(w.chain) return "闪电链";
+  if(w.freeze) return "冰冻减速";
+  if(w.pierce) return "穿透 x"+w.pierce;
+  if(w.poison) return "持续中毒";
+  if(w.lifesteal&&w.melee) return "吸血";
+  if(w.knock&&w.melee) return "范围击退";
+  if(w.knock) return "击退";
+  if(w.rocket) return "爆炸";
+  if(w.melee) return "近战";
+  if(w.pellets) return "散射 x"+w.pellets;
+  return "";
+}
 function updateHud(){
   document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp));
   document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina))+(player.stim>0?" ⚡"+Math.ceil(player.stim):"");
@@ -1324,7 +1747,7 @@ function updateHud(){
   document.getElementById('killText').textContent=player.kill;
   document.getElementById('partText').textContent=player.parts;
   document.getElementById('lootText').textContent=player.loot;
-  document.getElementById('wpnName').textContent=wpn().name;
+  document.getElementById('wpnName').textContent=wpn().name+(wpnTrait(curWpn)?" · "+wpnTrait(curWpn):"");
   document.querySelector('#hpbar i').style.width=Math.max(0,player.hp)+'%';
   document.querySelector('#hpbar i').style.background=player.shield>0?"#3498db":"#c0392b";
   document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp))+(player.shield>0?" 🛡":"");
@@ -1377,6 +1800,7 @@ function drawMinimap(){
 
 /* ============ 13. 结算 ============ */
 function endGame(won){
+  if(player.dead||player.won) return;  /* 已经结算过就不重复弹 */
   player.dead=!won; player.won=won;
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
@@ -1388,6 +1812,10 @@ function endGame(won){
     `撑过 <b>${wave}</b> 波${endless?"（无尽）":""} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`+
     (won?"<br>成功跑路！":"");
   document.getElementById('end').classList.remove('hide');
+  /* 主机广播结算，保证客人端也弹同一个结束界面 */
+  if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
+    coopWs.send(JSON.stringify({type:'over',won:!!won,cause:player.deathCause||'zombie'}));
+  }
 }
 
 /* ============ 14. 爆炸 ============ */
@@ -1409,7 +1837,8 @@ function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05);
   bgmTick();
-  if(gameState==="playing"&&!player.dead&&!player.won){
+  updateSpits(dt);
+  if(gameState==="playing"&&!player.dead&&!player.won&&!orientHold){
     checkTeamDown();
     /* 移动 */
     let mx=0,mz=0;
@@ -1498,6 +1927,7 @@ function animate(){
       }
       if(!hit) for(const z of zombies){
         if(z.hp<=0)continue;
+        if(pr.hitIds&&pr.hitIds.has(z.id)) continue;
         if(Math.hypot(pr.mesh.position.x-z.x,pr.mesh.position.z-z.z)<.9*z.scale&&
            Math.abs(pr.mesh.position.y-1.2*z.scale)<1.4*z.scale){
           player.hits++;
@@ -1507,10 +1937,14 @@ function animate(){
           }else{
             const head=pr.mesh.position.y>1.3*z.scale;
             const dmg=head?pr.dmg*2:pr.dmg;
-            if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false); }
+            const w=WEAPONS[pr.wpn];
+            if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w)); }
             else{ z.hp-=dmg; playSound("hit"); hitMarker(); }
             if(pr.wpn==='flame'){ z.burnT=2.5; z.burnDps=2; }
+            applyWeaponFx(z,w,dmg);
             floatDamage(dmg,z,head);
+            /* 穿透型子弹：记下命中目标继续飞，剩余穿透次数减一 */
+            if(pr.pierce>0){ pr.hitIds.add(z.id); pr.pierce--; continue; }
           }
           hit=true; break;
         }
@@ -1550,14 +1984,14 @@ function animate(){
     if(myRole!=='guest'){
       for(const z of zombies){
         if(z.hp<=0&&z.mesh.visible){
-          z.mesh.visible=false; player.kill++; player.parts++;
+          z.mesh.visible=false; player.kill++; player.parts++; setAimGlow(z,false);
           const killer=z.lastBy&&z.lastBy!==myId?z.lastBy:myId;
           killsBy.set(killer,(killsBy.get(killer)||0)+1);
           partsBy.set(killer,(partsBy.get(killer)||0)+1);
           if(z.lastBy&&z.lastBy!==myId) sendKill(z.lastBy);
           killStreak++; streakTimer=3;
           if(z.type==="boss"){
-            const good=["rifle","shotgun","rocket","grenade","crossbow","repeater","revolver","pulse","minigun","flame","sniper","dual","burst","slug","uzi","tommy","assault","heavybow","katana","pike"];
+            const good=["rifle","shotgun","rocket","grenade","crossbow","repeater","revolver","pulse","minigun","flame","sniper","dual","burst","slug","uzi","tommy","assault","heavybow","katana","pike","taser","cryo","railgun","toxin","sonic","scythe","flail","greatsword"];
             grantWeapon(good[Math.floor(Math.random()*good.length)]);
             addDrop(z.x+0.6,z.z); addDrop(z.x-0.6,z.z);
             message("打爆精英 Boss！掉落好枪！",true);
@@ -1581,6 +2015,30 @@ function animate(){
           z.burnT-=dt; z.burnTick+=dt;
           if(z.burnTick>=0.5){ z.burnTick=0; z.hp-=z.burnDps; floatDamage(z.burnDps,z); }
         }
+        /* 冰冻减速计时 */
+        if(z.slowT>0){
+          z.slowT-=dt;
+          if(z.slowT<=0&&z._frozen){ z._frozen=false; untintZombie(z); }
+        }
+        /* 麻痹：原地不动 */
+        if(z.stunT>0){ z.stunT-=dt; z.mesh.position.set(z.x,0,z.z); continue; }
+        /* 喷吐者锁定僵直：站定不动、蓄力发光，蓄满才吐（落点锁在锁定那一刻） */
+        if(z.windup>0){
+          z.windup-=dt;
+          const wp=1-Math.max(0,z.windup)/SPIT_WINDUP;
+          if(z.aimGlow){ z.aimGlow.scale.setScalar(.5+wp*.9); z.aimGlow.material.opacity=.35+wp*.55; }
+          z.mesh.lookAt(z.aimX,0,z.aimZ);
+          z.mesh.position.set(z.x,0,z.z);
+          if(z.windup<=0){
+            spawnSpitVisual(z.x,z.z,z.aimX,z.aimZ,z.dmg,z.aimSelf,z.aimSelf?null:z.aimId);
+            if(coopWs&&coopWs.readyState===WebSocket.OPEN){
+              coopWs.send(JSON.stringify({type:'spit',x:+z.x.toFixed(2),z:+z.z.toFixed(2),tx:+z.aimX.toFixed(2),tz:+z.aimZ.toFixed(2)}));
+            }
+            setAimGlow(z,false);
+          }
+          continue;
+        }
+        const zspd=z.speed*(z.slowT>0?.35:1);
         let best=targets[0],bd=Math.hypot(targets[0].x-z.x,targets[0].z-z.z);
         for(const t of targets){ const d=Math.hypot(t.x-z.x,t.z-z.z); if(d<bd){bd=d;best=t;} }
         if(bd<60){
@@ -1593,13 +2051,20 @@ function animate(){
             continue;
           }
           if(bd>z.range){
-            z.x+=dx/bd*z.speed*dt; z.z+=dz/bd*z.speed*dt;
-            z.walk+=dt*6; z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
+            z.x+=dx/bd*zspd*dt; z.z+=dz/bd*zspd*dt;
+            z.walk+=dt*6*(z.slowT>0?.4:1); z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
           }else{
             z.attackCd-=dt;
             if(z.attackCd<=0){
-              z.attackCd=1;
-              if(best.self) hurtPlayer(z.dmg); else sendHurt(best.id,z.dmg);
+              if(z.type==="spitter"){
+                /* 喷吐者：先僵直锁定 0.9 秒（站定、张嘴发光）再吐，不再边追边吐 */
+                z.attackCd=2.0; z.windup=SPIT_WINDUP;
+                z.aimX=best.x; z.aimZ=best.z; z.aimSelf=best.self; z.aimId=best.id;
+                setAimGlow(z,true);
+              }else{
+                z.attackCd=1;
+                if(best.self) hurtPlayer(z.dmg); else sendHurt(best.id,z.dmg);
+              }
             }
           }
           z.mesh.position.set(z.x,0,z.z);
@@ -1614,8 +2079,24 @@ function animate(){
         const k=Math.min(1,dt*14);
         z.x+=(z.tx-z.x)*k; z.z+=(z.tz-z.z)*k;
         z.mesh.position.set(z.x,0,z.z);
+        /* 朝向按本地最近的玩家算，不然永远朝着主机那边 */
+        let bx=player.pos.x, bz=player.pos.z, bd=Math.hypot(bx-z.x,bz-z.z);
+        for(const r of remote.values()){
+          const d=Math.hypot(r.mesh.position.x-z.x,r.mesh.position.z-z.z);
+          if(d<bd){ bd=d; bx=r.mesh.position.x; bz=r.mesh.position.z; }
+        }
+        if(bd<45){
+          const want=Math.atan2(-(bx-z.x),-(bz-z.z));
+          let diff=want-z.mesh.rotation.y;
+          while(diff>Math.PI) diff-=Math.PI*2;
+          while(diff<-Math.PI) diff+=Math.PI*2;
+          z.mesh.rotation.y+=diff*Math.min(1,dt*9);
+        }
         /* 客人端也带轻微摆臂，看着在往前走 */
         z.walk+=dt*6; z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
+        /* 房主端正在蓄力：客人也看到紫光，知道它要吐了 */
+        setAimGlow(z,!!z.wind);
+        if(z.aimGlow) z.aimGlow.scale.setScalar(.7+Math.sin(performance.now()/70)*.2);
       }
     }
 
@@ -1675,7 +2156,8 @@ function animate(){
         }else if(wave>=TOTAL_WAVES){
           if(!evacOpen){
             evacOpen=true; evac.material.color.set(0x27ae60); evac.material.opacity=.5; evacLight.intensity=1.6;
-            message("守住了！快去绿色撤离点跑路！",true);
+            spawnEvacHorde(true);
+            message("守住了！撤离点被尸潮围住，打穿它们进圈！",true);
           }
         }else{
           breakState=true; breakTimer=5;
@@ -1700,7 +2182,26 @@ function animate(){
     }
     updateWaveUI();
 
-    if(evacOpen&&Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<3.2) endGame(true);
+    /* 撤离：必须在圈内守满 EXTRACT_TIME 秒，期间尸潮持续补充 */
+    if(evacOpen){
+      const inEvac=!player.downed&&!player.dead;
+      if(myRole!=='guest'&&inEvac){
+        const dist=Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z);
+        if(dist<3.4){
+          if(!extractTold){ extractTold=true; message("开始撤离！在圈里守 "+EXTRACT_TIME+" 秒",true); }
+          extractProg=Math.min(EXTRACT_TIME,extractProg+dt);
+          evacSpawnT-=dt;
+          if(evacSpawnT<=0){ evacSpawnT=2.0; spawnEvacHorde(false); }
+          if(extractProg>=EXTRACT_TIME){ endGame(true); }
+        }
+      }
+      const exEl=document.getElementById('extract');
+      const nearEvacNow=Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<3.4;
+      if(extractProg>0||nearEvacNow){
+        exEl.classList.remove('hide');
+        exEl.textContent="撤离中 "+Math.ceil(EXTRACT_TIME-extractProg)+" 秒 · 守住别出圈";
+      }else exEl.classList.add('hide');
+    }
     if(streakTimer>0){ streakTimer-=dt; if(streakTimer<=0) killStreak=0; }
     stateTimer+=dt;
     if(stateTimer>=0.06){ stateTimer=0; sendCoopState(); }
@@ -1719,18 +2220,23 @@ animate();
 
 /* ============ 16. 菜单绑定 ============ */
 function showGameUI(on){
-  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
+  ['panel','minimap','weapon','waveTag','waveSub','extract','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
 }
 function startGame(mode){
   initAudio(); gameState="playing"; bgmMode="";
   gameMode=mode; endless=(mode==="endless");
   player.kill=0; player.hits=0; player.shots=0; killsBy.clear(); partsBy.clear();
+  evacOpen=false; evac.material.color.set(0x555555); evac.material.opacity=.35; evacLight.intensity=0;
+  extractProg=0; extractTold=false; evacSpawnT=0; document.getElementById('extract').classList.add('hide');
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.add('hide');
   document.getElementById('modeMenu').classList.add('hide');
   showGameUI(true);
   startWave(1); updateHud();
   if(!isTouch) renderer.domElement.requestPointerLock();
+  /* 手机端自动切横屏，竖着拿就先弹提示 */
+  tryLandscape();
+  setTimeout(checkOrient,350);
 }
 document.getElementById('btnStart').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
@@ -1766,7 +2272,7 @@ document.getElementById('setCross').onchange=e=>{ settings.cross=e.target.value;
 
 let settingsFrom="menu";
 function openSettings(from){
-  settingsFrom=from; syncSettingsUI(); refreshShop();
+  settingsFrom=from; syncSettingsUI();
   document.getElementById('menu').classList.add('hide');
   document.getElementById('settings').classList.remove('hide');
   document.getElementById('settingsBack').textContent = from==="pause" ? "继续行动" : "返回";
@@ -1781,31 +2287,6 @@ function resumeGame(){ closeSettings(); }
 document.getElementById('settingBtn').onclick=()=>openSettings("menu");
 document.getElementById('settingsBack').onclick=closeSettings;
 document.getElementById('btnPause').onclick=pauseGame;
-/* 零件商店（独立面板，从设置入口进入） */
-function refreshShop(){
-  const p2=document.getElementById('shopParts2'); if(p2) p2.textContent=player.parts;
-}
-function openShop(){
-  refreshShop();
-  document.getElementById('menu').classList.add('hide');
-  document.getElementById('settings').classList.add('hide');
-  document.getElementById('shop').classList.remove('hide');
-}
-function closeShop(){
-  document.getElementById('shop').classList.add('hide');
-  document.getElementById('menu').classList.remove('hide');
-}
-function shopBuy(cost,apply){
-  if(player.parts<cost){ message("零件不够"); return; }
-  player.parts-=cost; apply(); playSound("pick"); refreshShop(); updateHud();
-}
-document.getElementById('shopBtn').onclick=openShop;
-document.getElementById('shopBack').onclick=closeShop;
-document.getElementById('shopAmmo').onclick=()=>shopBuy(3,()=>{ if(isFinite(player.reserve)) player.reserve+=20; message("弹药 +20"); });
-document.getElementById('shopGren').onclick=()=>shopBuy(2,()=>{ player.grenades=Math.min(6,player.grenades+1); message("手雷 +1"); });
-document.getElementById('shopArmor').onclick=()=>shopBuy(3,()=>{ player.shield=1; message("护甲：可挡下一次攻击"); });
-document.getElementById('shopStim').onclick=()=>shopBuy(3,()=>{ player.stim=12; message("兴奋剂生效：加速 12 秒"); });
-document.getElementById('shopHeal').onclick=()=>shopBuy(4,()=>{ player.hp=100; message("回血满"); });
 document.getElementById('coopBtn').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
@@ -1828,7 +2309,29 @@ document.getElementById('helpBtn').onclick=()=>{
 document.getElementById('restartBtn').onclick=()=>location.reload();
 document.getElementById('menuBtn').onclick=()=>location.reload();
 
-addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); setTimeout(checkOrient,150); });
+/* ===== 横屏适配 ===== */
+let rotateDismissed=false;
+function checkOrient(){
+  const r=document.getElementById('rotate'); if(!r) return;
+  const portrait=window.innerHeight>window.innerWidth;
+  const active=gameState==="playing"&&!player.dead&&!player.won;
+  const need=isTouch&&portrait&&!rotateDismissed&&(active||orientHold);
+  r.classList.toggle('hide',!need);
+  orientHold=need;     /* 只冻结玩法，不动 gameState，画面照常渲染 */
+}
+function tryLandscape(){
+  if(!isTouch) return;
+  try{
+    /* 只尝试锁定方向，不主动申请全屏（部分浏览器全屏会直接黑屏） */
+    if(screen.orientation&&screen.orientation.lock){
+      screen.orientation.lock('landscape').catch(()=>{});
+    }
+  }catch(e){}
+}
+if(screen.orientation&&screen.orientation.addEventListener) screen.orientation.addEventListener('change',()=>setTimeout(checkOrient,150));
+document.getElementById('rotateSkip').onclick=()=>{ rotateDismissed=true; checkOrient(); };
+document.getElementById('rotateGo').onclick=()=>{ tryLandscape(); setTimeout(checkOrient,500); };
 syncSettingsUI(); updateHud();
 </script>
 </body>
