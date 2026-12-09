@@ -3,7 +3,7 @@
  * 同一端口同时跑：HTTP 健康检查 + WebSocket 联机。
  *
  * 部署后游戏里填的联机地址：wss://你的项目名.onrender.com
- * 版本编号：index54（与前端 index.html 一致）
+ * 版本编号：index70（与前端 index.html 一致）
  * ============================================================ */
 
 const http = require('http');
@@ -12,7 +12,7 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
-const SERVER_VERSION = "index54";
+const SERVER_VERSION = "index70";
 
 // 静态资源白名单（音乐 / 图片等），防止目录遍历
 const MIME = {
@@ -129,10 +129,11 @@ wss.on('connection', (ws) => {
     if (msg.type === 'state') {
       const me = players.get(id);
       if (!me || !me.room) return;
-      roomBroadcast(me.room, {
-        type: 'sync', id,
-        name: msg.name, x: msg.x, z: msg.z, yaw: msg.yaw, hp: msg.hp, downed: !!msg.downed
-      }, ws);
+      /* 除 type 外全部字段原样转发（角色 ch、武器 wpn、举盾 sh 等都要过去，
+         否则队友颜色/盾牌/后坐力状态永远不同步） */
+      const out = Object.assign({}, msg, { type: 'sync', id });
+      delete out.code;
+      roomBroadcast(me.room, out, ws);
       return;
     }
 
