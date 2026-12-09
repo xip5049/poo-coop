@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index87 -->
+<!-- 版本编号：1.88 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index87]</title>
+<title>屎命召唤：机长突围 2 [1.88]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -225,7 +225,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index87</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">1.88</span></div>
   <p>空降屎尸城，联机叫上朋友一起突围。<br>
   地图中间有一整栋教学楼可以钻进去打，搜补给、开空投、炸油桶。<br>
   只剩一个人站着时全场都会响起紧张音乐（最后那个人也倒了就停）。<br>三个角色：机长（迎宾酒 + 请客吃意面 + 召唤会员制餐厅服务员）· 猪屎盾（举盾撞人 + 钩子）· 肥企鹅（烟雾 + 三连手炮）。<br>
@@ -328,8 +328,8 @@ if(typeof THREE==='undefined'){
 </script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index44、index45…） */
-const VERSION="index87";
+/* 版本编号（随交付递增：1.88、1.89…） */
+const VERSION="1.88";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2346,9 +2346,23 @@ function buildWaiter(nm){
   for(const sx of [-1,1]){
     const sh=new THREE.Mesh(new THREE.BoxGeometry(.16,.08,.30),shoeM); sh.position.set(sx*.10,.04,.06); g.add(sh);
   }
-  /* 西装袖子（两手空着，意面直接从身前甩出去） */
-  const armL=new THREE.Mesh(new THREE.BoxGeometry(.14,.52,.14),suit); armL.position.set(-.40,1.22,.04); armL.rotation.x=-.3; g.add(armL);
-  const armR=new THREE.Mesh(new THREE.BoxGeometry(.14,.52,.14),suit); armR.position.set(.40,1.22,.04); armR.rotation.x=-.3; g.add(armR);
+  /* 西装袖子（前伸端着盘子） */
+  const armL=new THREE.Mesh(new THREE.BoxGeometry(.14,.52,.14),suit); armL.position.set(-.34,1.22,.10); armL.rotation.x=-.55; g.add(armL);
+  const armR=new THREE.Mesh(new THREE.BoxGeometry(.14,.52,.14),suit); armR.position.set(.34,1.22,.10); armR.rotation.x=-.55; g.add(armR);
+  /* 手 + 端着的肉酱意面盘子 */
+  for(const sx of [-1,1]){
+    const hand=new THREE.Mesh(new THREE.BoxGeometry(.12,.10,.14),skin); hand.position.set(sx*.30,1.02,.26); g.add(hand);
+  }
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(.28,.23,.035,18),new THREE.MeshStandardMaterial({color:0xf2f4f7,roughness:.35,metalness:.05}));
+  plate.position.set(0,1.00,.28); g.add(plate);
+  const pastaMound=new THREE.Mesh(new THREE.SphereGeometry(.20,14,10),new THREE.MeshStandardMaterial({color:0xe9c76d,roughness:.75}));
+  pastaMound.position.set(0,1.06,.28); pastaMound.scale.set(1,.52,1); g.add(pastaMound);
+  const sauceMound=new THREE.Mesh(new THREE.SphereGeometry(.155,12,9),new THREE.MeshStandardMaterial({color:0xa5311c,roughness:.5}));
+  sauceMound.position.set(0,1.11,.28); sauceMound.scale.set(1,.45,1); g.add(sauceMound);
+  for(let i=0;i<4;i++){
+    const herb=new THREE.Mesh(new THREE.BoxGeometry(.035,.02,.035),new THREE.MeshStandardMaterial({color:0x4f7d33,roughness:.8}));
+    herb.position.set((Math.random()-.5)*.22,1.14,(Math.random()-.5)*.22+.28); g.add(herb);
+  }
   const tag=makeTag(nm||"服务员","#e67e22"); tag.position.y=2.28; g.add(tag);
   scene.add(g);
   return {mesh:g,legL,legR,walkT:0,fireCd:.5,ttl:WAITER_LIFE,name:nm||"服务员"};
