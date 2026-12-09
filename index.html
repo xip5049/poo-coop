@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index53 -->
+<!-- 版本编号：index54 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index53]</title>
+<title>屎命召唤：机长突围 2 [index54]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -133,7 +133,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index53</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index54</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
@@ -208,7 +208,7 @@
 <script>
 "use strict";
 /* 版本编号（随交付递增：index44、index45…） */
-const VERSION="index53";
+const VERSION="index54";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -289,11 +289,29 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.15,.15,.34),mat,0,0,0);
       for(let q=-1;q<=1;q++) add(new THREE.CylinderGeometry(.03,.03,.3,6),dark,q*.05,.02,-.26).rotation.x=Math.PI/2;
       break;
-    case 'knife': // 砍刀：长刃 + 护手 + 木柄，斜握向前
-      add(new THREE.BoxGeometry(.035,.09,.3),mat,0,.03,-.05);
-      add(new THREE.BoxGeometry(.05,.03,.05),dark,0,-.02,.12);
-      add(new THREE.BoxGeometry(.045,.08,.16),dark,0,-.02,.22);
+    case 'knife': { // 砍刀（柴刀）：钢刃 + 刀背 + 刃口 + 护手 + 缠绳木柄
+      const steel=new THREE.MeshStandardMaterial({color:0xd6dbe0,metalness:.55,roughness:.28});
+      const steelDark=new THREE.MeshStandardMaterial({color:0x9aa2a8,metalness:.5,roughness:.35});
+      const wood=new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.7});
+      const glint=new THREE.MeshStandardMaterial({color:0xf2f5f7,metalness:.7,roughness:.15});
+      /* 木柄 + 柄尾圆头 */
+      add(new THREE.BoxGeometry(.05,.055,.2),wood,.03,-.02,.2);
+      add(new THREE.SphereGeometry(.032,10,8),wood,.03,-.02,.31);
+      /* 缠绳两道 */
+      add(new THREE.BoxGeometry(.056,.061,.02),dark,.03,-.02,.16);
+      add(new THREE.BoxGeometry(.056,.061,.02),dark,.03,-.02,.24);
+      /* 护手格 + 刀颈 */
+      add(new THREE.BoxGeometry(.11,.04,.045),dark,.03,-.015,.08);
+      add(new THREE.BoxGeometry(.05,.03,.06),steelDark,.03,-.005,.04);
+      /* 主刃身 + 刀背厚脊 + 刃口亮线 */
+      add(new THREE.BoxGeometry(.078,.02,.32),steel,.03,0,-.13);
+      add(new THREE.BoxGeometry(.022,.03,.3),steelDark,.005,.005,-.13);
+      add(new THREE.BoxGeometry(.012,.01,.3),glint,.068,0,-.13);
+      /* 斜刀尖 */
+      const tip=add(new THREE.BoxGeometry(.078,.02,.09),steel,.035,0,-.31);
+      tip.rotation.y=.35;
       break;
+    }
     case 'hammer': // 大锤：长柄 + 方块锤头
       add(new THREE.BoxGeometry(.045,.06,.4),dark,0,-.02,.1);
       add(new THREE.BoxGeometry(.16,.13,.12),mat,0,.02,-.14);
@@ -1115,6 +1133,12 @@ bindBtn('btnRun',()=>runActive=true,()=>runActive=false);
 /* ============ 10. 动作 ============ */
 function canShoot(){ return !player.dead&&!player.won&&!player.downed&&!player.reloading&&player.fireCd<=0&&gameState==="playing"; }
 function inCoop(){ return !!(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size>0); }
+/* 联机全员倒地（自己+队友都倒地）即结束对局 */
+function checkTeamDown(){
+  if(gameState!=="playing"||player.dead||player.won) return;
+  if(!inCoop()) return;
+  if(player.downed && [...remote.values()].every(r=>r.downed===true)) endGame(false);
+}
 /* 被队友救起：清空所有受限状态，保证能走能开枪 */
 function revivePlayer(){
   player.downed=false; player.dead=false; player.won=false;
@@ -1386,6 +1410,7 @@ function animate(){
   const dt=Math.min(clock.getDelta(),.05);
   bgmTick();
   if(gameState==="playing"&&!player.dead&&!player.won){
+    checkTeamDown();
     /* 移动 */
     let mx=0,mz=0;
     if(joy.active){ mx=joy.dx; mz=joy.dy; }
