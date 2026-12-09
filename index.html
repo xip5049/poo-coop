@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index27 -->
+<!-- 版本编号：index28 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index27]</title>
+<title>屎命召唤：机长突围 2 [index28]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -64,6 +64,10 @@
   #damage{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(180,0,0,.6));z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
 
   .setting-row{display:flex;align-items:center;justify-content:space-between;width:320px;margin:14px 0;font-size:15px}
+  .roster{width:320px;margin:12px 0;padding:10px 12px;background:rgba(0,0,0,.4);border:1px solid #555;border-radius:8px;text-align:left;font-size:14px;line-height:1.9}
+  .roster-me{color:#f5d76e}
+  .roster-item{color:#74c3f3}
+  .roster-empty{color:#888;font-size:13px}
   .setting-row label{text-align:left}
   .setting-row input[type=range]{width:140px}
   .setting-row select{background:#222;color:#eee;border:1px solid #555;border-radius:4px;padding:5px}
@@ -114,7 +118,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index27</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index28</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
@@ -147,11 +151,13 @@
 <div id="coop" class="overlay hide">
   <h1>联机房间</h1>
   <p id="coopStatus" style="font-size:14px;color:#999;margin:10px 0">建房后把 6 位房间码发给朋友；朋友输码即可加入。需先跑后端服务器。</p>
+  <div id="roster" class="roster"></div>
   <div class="setting-row"><label>昵称</label><input type="text" id="coopName" maxlength="10" placeholder="机长"></div>
   <div class="setting-row"><label>服务器地址（留空自动）</label><input type="text" id="coopHost" placeholder="留空自动连本站"></div>
   <div class="setting-row"><label>房间码</label><input type="text" id="coopCode" maxlength="6" placeholder="6 位码"></div>
   <button class="menu-btn" id="coopCreate">创建房间</button>
   <button class="menu-btn alt" id="coopJoin">输入码加入</button>
+  <button class="menu-btn" id="coopStart" style="display:none">开始游戏</button>
   <button class="menu-btn ghost back" id="coopBack">返回</button>
 </div>
 
@@ -167,8 +173,8 @@
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index26、index27…） */
-const VERSION="index27";
+/* 版本编号（随交付递增：index27、index28…） */
+const VERSION="index28";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -463,6 +469,19 @@ const RESCUE_TIME=1.5;
 let rescueTarget=null, rescueProg=0;
 const remote=new Map();
 function setCoopStatus(t){ document.getElementById('coopStatus').textContent=t; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderCoopRoster(){
+  const el=document.getElementById('roster'); if(!el) return;
+  const me=document.getElementById('coopName').value.trim()||'机长';
+  const roleTag=myRole==='host'?'（房主）':myRole==='guest'?'（队友）':'（单机）';
+  let html='<div class="roster-me">你：'+esc(me)+roleTag+'</div>';
+  if(remote.size===0){ html+='<div class="roster-empty">还没人加入，把房间码发给朋友</div>'; }
+  else{ for(const r of remote.values()){ html+='<div class="roster-item">· '+esc(r.name||r.id)+'</div>'; } }
+  el.innerHTML=html;
+  const start=document.getElementById('coopStart');
+  const open=coopWs&&coopWs.readyState===WebSocket.OPEN;
+  start.style.display=open?'block':'none';
+}
 function buildRemote(id,name){
   const g=new THREE.Group();
   const body=new THREE.Mesh(new THREE.BoxGeometry(.7,1.1,.45),new THREE.MeshStandardMaterial({color:0x2c5e80})); body.position.y=.9;
@@ -495,7 +514,9 @@ function refreshRemoteTag(r){
 }
 function upsertRemote(id,data){
   let r=remote.get(id);
+  let isNew=!r, nameChanged=false;
   if(!r){ r=buildRemote(id,data.name||id); remote.set(id,r); }
+  if(data.name&&data.name!==r.name){ nameChanged=true; }
   r.name=data.name||r.name;
   r.mesh.position.set(data.x||0,0,data.z||0);
   if(data.yaw!==undefined) r.mesh.rotation.y=data.yaw;
@@ -507,10 +528,11 @@ function upsertRemote(id,data){
   if(r.downed){ r.body.position.y=.35; r.head.position.y=.4; }
   else{ r.body.position.y=.9; r.head.position.y=1.65; }
   updateRemoteBar(r);
+  if(isNew||nameChanged) renderCoopRoster();
 }
 function removeRemote(id){
   const r=remote.get(id);
-  if(r){ scene.remove(r.mesh); remote.delete(id); }
+  if(r){ scene.remove(r.mesh); remote.delete(id); renderCoopRoster(); }
 }
 function defaultHost(){
   if(location.protocol==='https:') return 'wss://'+location.host;
@@ -535,8 +557,8 @@ function coopConnect(action){
   };
   ws.onmessage=(ev)=>{
     let msg; try{ msg=JSON.parse(ev.data); }catch(e){ return; }
-    if(msg.type==='created'){ myId=msg.id; myRole='host'; setCoopStatus('房间已创建，房间码：'+msg.code); }
-    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code); }
+    if(msg.type==='created'){ myId=msg.id; myRole='host'; setCoopStatus('房间已创建，房间码：'+msg.code); renderCoopRoster(); }
+    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code); renderCoopRoster(); }
     else if(msg.type==='error'){ setCoopStatus(msg.msg||'加入失败'); }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
     else if(msg.type==='zstate'){ applyZstate(msg); }
@@ -570,8 +592,9 @@ function coopConnect(action){
       }
     }
     else if(msg.type==='leave'){ removeRemote(msg.id); }
+    else if(msg.type==='join'){ upsertRemote(msg.id,{id:msg.id,name:msg.name}); renderCoopRoster(); }
   };
-  ws.onclose=()=>{ setCoopStatus('连接已关闭'); };
+  ws.onclose=()=>{ setCoopStatus('连接已关闭'); myRole='solo'; renderCoopRoster(); };
   ws.onerror=()=>{ setCoopStatus('连接出错：检查服务器地址/防火墙'); };
 }
 function sendCoopState(){
@@ -1227,7 +1250,9 @@ function showGameUI(on){
 function startGame(mode){
   initAudio(); gameState="playing";
   gameMode=mode; endless=(mode==="endless");
-  document.getElementById('menu').classList.add('hide'); showGameUI(true);
+  document.getElementById('menu').classList.add('hide');
+  document.getElementById('coop').classList.add('hide');
+  showGameUI(true);
   startWave(1); updateHud();
   if(!isTouch) renderer.domElement.requestPointerLock();
 }
@@ -1272,9 +1297,15 @@ document.getElementById('btnPause').onclick=pauseGame;
 document.getElementById('coopBtn').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
+  renderCoopRoster();
 };
 document.getElementById('coopCreate').onclick=()=>coopConnect('create');
 document.getElementById('coopJoin').onclick=()=>coopConnect('join');
+document.getElementById('coopName').oninput=renderCoopRoster;
+document.getElementById('coopStart').onclick=()=>{
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN){ setCoopStatus('先创建房间或加入房间'); return; }
+  startGame('standard');
+};
 document.getElementById('coopBack').onclick=()=>{
   document.getElementById('coop').classList.add('hide');
   document.getElementById('menu').classList.remove('hide');
