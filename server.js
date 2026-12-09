@@ -3,6 +3,7 @@
  * 同一端口同时跑：HTTP 健康检查 + WebSocket 联机。
  *
  * 部署后游戏里填的联机地址：wss://你的项目名.onrender.com
+ * 版本编号：index53（与前端 index.html 一致）
  * ============================================================ */
 
 const http = require('http');
@@ -11,9 +12,15 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
+const SERVER_VERSION = "index53";
 
 // 打开网址就返回游戏网页 index.html；WebSocket 走升级握手
 const server = http.createServer((req, res) => {
+  if (req.url === '/version') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ version: SERVER_VERSION, ok: true }));
+    return;
+  }
   if (req.url === '/' || req.url === '/index.html') {
     fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
       if (err) {
@@ -21,7 +28,7 @@ const server = http.createServer((req, res) => {
         res.end('index.html 没找到');
         return;
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Poo-Version': SERVER_VERSION });
       res.end(data);
     });
   } else {
@@ -62,6 +69,7 @@ wss.on('connection', (ws) => {
       const code = makeCode();
       rooms.set(code, new Set([id]));
       players.get(id).room = code;
+      if (msg.name) players.get(id).name = msg.name;
       ws.send(JSON.stringify({ type: 'created', code, id, role: 'host' }));
       return;
     }
@@ -74,8 +82,14 @@ wss.on('connection', (ws) => {
         return;
       }
       players.get(id).room = code;
+      if (msg.name) players.get(id).name = msg.name;
       inRoom(code).add(id);
-      ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest' }));
+      /* 把房间里现有成员一次性回传给新客人，名单秒显 */
+      const members = [...inRoom(code)].filter(p => p !== id).map(pid => {
+        const p = players.get(pid);
+        return { id: pid, name: p ? p.name : '玩家' };
+      });
+      ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest', members }));
       // 房间内其他人知道有新人进来（不发给自己）
       roomBroadcast(code, { type: 'join', id, name: msg.name }, ws);
       return;
@@ -87,14 +101,14 @@ wss.on('connection', (ws) => {
       if (!me || !me.room) return;
       roomBroadcast(me.room, {
         type: 'sync', id,
-        name: msg.name, x: msg.x, z: msg.z, yaw: msg.yaw, hp: msg.hp
+        name: msg.name, x: msg.x, z: msg.z, yaw: msg.yaw, hp: msg.hp, downed: !!msg.downed
       }, ws);
       return;
     }
 
-    // 其他消息（如 hit 命中上报）：转发给房间内其他人，不发给自己
+    // 其他消息（如 hit 命中上报）：转发给房间内其他人，不发给自己，并附发送者 id
     const me2 = players.get(id);
-    if (me2 && me2.room) roomBroadcast(me2.room, msg, ws);
+    if (me2 && me2.room) roomBroadcast(me2.room, { ...msg, _from: id }, ws);
   });
 
   ws.on('close', () => {
@@ -117,5 +131,5 @@ function roomBroadcast(roomCode, msg, senderWs) {
 }
 
 server.listen(PORT, () => {
-  console.log('联机服务器已启动, 端口:', PORT);
+  console.log('联机服务器已启动, 端口:', PORT, '版本:', SERVER_VERSION);
 });

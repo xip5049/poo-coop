@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：index32 -->
+<!-- 版本编号：index53 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [index32]</title>
+<title>屎命召唤：机长突围 2 [index53]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -39,6 +39,9 @@
   #waveSub{left:50%;top:40px;transform:translateX(-50%);font-size:13px;opacity:.85;text-align:center}
   #msg{left:50%;top:22%;transform:translateX(-50%);font-size:19px;color:#f5d76e;text-align:center;white-space:nowrap}
   #hint{left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;opacity:.75;text-align:center}
+  .dmg-pop{position:fixed;left:50%;top:42%;transform:translateX(-50%);color:#ffd24a;font-weight:bold;font-size:20px;pointer-events:none;z-index:20;text-shadow:0 0 6px #000;animation:dmgUp .6s ease-out forwards}
+  .dmg-pop.head{color:#ff5a5a;font-size:24px}
+  @keyframes dmgUp{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-34px}}
 
   .touch{position:fixed;z-index:15;display:none;align-items:center;justify-content:center}
   #joyMove{left:24px;bottom:90px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
@@ -63,6 +66,14 @@
   .menu-btn:hover{filter:brightness(1.15)}
   .hide{display:none!important}
   #damage{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(180,0,0,.6));z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+  #lowHp{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .25s;
+    background:radial-gradient(ellipse at center,transparent 28%,rgba(190,0,0,.5) 72%,rgba(140,0,0,.78))}
+  #lowHp.pulse{animation:lowHpPulse 1s ease-in-out infinite}
+  @keyframes lowHpPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+  #stimFx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .2s;
+    background:radial-gradient(ellipse at center,rgba(245,207,74,.18) 30%,rgba(245,166,35,.34) 100%)}
+  #stimFx.pulse{animation:stimFxPulse .6s ease-in-out infinite}
+  @keyframes stimFxPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5)}}
 
   .setting-row{display:flex;align-items:center;justify-content:space-between;width:320px;margin:14px 0;font-size:15px}
   .roster{width:320px;margin:12px 0;padding:10px 12px;background:rgba(0,0,0,.4);border:1px solid #555;border-radius:8px;text-align:left;font-size:14px;line-height:1.9}
@@ -84,6 +95,8 @@
 <body>
 <div id="game"></div>
 <div id="damage"></div>
+<div id="lowHp"></div>
+<div id="stimFx"></div>
 
 <div id="crosshair" class="hud"></div>
 <div id="hitmark" class="hud"></div>
@@ -106,7 +119,7 @@
 <div id="waveTag" class="hud hide"></div>
 <div id="waveSub" class="hud hide"></div>
 <div id="msg" class="hud"></div>
-<div id="hint" class="hud hide">WASD 移动 · 鼠标视角 · 左键射击 · R 换弹 · E 拾取 · 1 打药 · Q 手雷 · Shift 冲刺</div>
+<div id="hint" class="hud hide">WASD 移动 · 左键射击 · R 换弹 · E 交互(救援/拾取) · 1 打药 · Q 手雷 · Shift 按住冲刺</div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 
 <div id="joyMove" class="touch"><div id="joyKnob"></div></div>
@@ -120,15 +133,23 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index32</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">index53</span></div>
   <p>你是机长，空降屎尸城，联机叫上朋友一起突围。<br>
   用猪屎肉轰退一波波屎尸，搜补给、开空投、炸油桶，活过 5 波再跑路。<br>
   队友头顶有蓝色名牌，敌人是红色，别打错人。</p>
-  <button class="menu-btn" id="btnStandard">标准突围（5 波）</button>
-  <button class="menu-btn alt" id="btnEndless">无尽模式</button>
+  <button class="menu-btn" id="btnStart">开始游戏</button>
+  <button class="menu-btn alt" id="shopBtn">🛒 零件商店</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机怎么搭</button>
   <button class="menu-btn ghost" id="helpBtn">操作说明</button>
+</div>
+
+<div id="modeMenu" class="overlay hide">
+  <h1>选择模式</h1>
+  <p>标准突围：守住 5 波，清完去撤离点跑路。<br>无尽模式：尸潮无限刷，看你能撑到第几波。</p>
+  <button class="menu-btn" id="btnStandard">标准突围（5 波）</button>
+  <button class="menu-btn alt" id="btnEndless">无尽模式</button>
+  <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
 <div id="settings" class="overlay hide">
@@ -148,6 +169,17 @@
     </select>
   </div>
   <button class="menu-btn ghost back" id="settingsBack">返回</button>
+</div>
+
+<div id="shop" class="overlay hide">
+  <h1>零件商店</h1>
+  <p>持有零件：<b id="shopParts2">0</b></p>
+  <div class="setting-row"><label>弹药 +20（3 零件）</label><button id="shopAmmo" class="menu-btn ghost">购买</button></div>
+  <div class="setting-row"><label>手雷 +1（2 零件）</label><button id="shopGren" class="menu-btn ghost">购买</button></div>
+  <div class="setting-row"><label>护甲：挡一次伤害（3 零件）</label><button id="shopArmor" class="menu-btn ghost">购买</button></div>
+  <div class="setting-row"><label>兴奋剂 12 秒（3 零件）</label><button id="shopStim" class="menu-btn ghost">购买</button></div>
+  <div class="setting-row"><label>回血满（4 零件）</label><button id="shopHeal" class="menu-btn ghost">购买</button></div>
+  <button class="menu-btn ghost back" id="shopBack">返回</button>
 </div>
 
 <div id="coop" class="overlay hide">
@@ -175,8 +207,8 @@
 <script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：index31、index32…） */
-const VERSION="index32";
+/* 版本编号（随交付递增：index44、index45…） */
+const VERSION="index53";
 const versionTagEl=document.getElementById('versionTag');
 if(versionTagEl) versionTagEl.textContent=VERSION;
 /* ============ 0. 设置 ============ */
@@ -205,7 +237,7 @@ viewModel.scale.set(1.5,1.5,1.5);
 camera.add(viewModel);
 const flash=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xffd24a,transparent:true,opacity:.95}));
 flash.position.set(0,.02,-.46); flash.visible=false; viewModel.add(flash);
-let recoil=0, bobT=0, flashT=0;
+let recoil=0, bobT=0, flashT=0, shake=0;
 function clearViewModel(){ while(viewModel.children.length) viewModel.remove(viewModel.children[0]); }
 function buildGunModel(key){
   clearViewModel();
@@ -257,6 +289,73 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.15,.15,.34),mat,0,0,0);
       for(let q=-1;q<=1;q++) add(new THREE.CylinderGeometry(.03,.03,.3,6),dark,q*.05,.02,-.26).rotation.x=Math.PI/2;
       break;
+    case 'knife': // 砍刀：长刃 + 护手 + 木柄，斜握向前
+      add(new THREE.BoxGeometry(.035,.09,.3),mat,0,.03,-.05);
+      add(new THREE.BoxGeometry(.05,.03,.05),dark,0,-.02,.12);
+      add(new THREE.BoxGeometry(.045,.08,.16),dark,0,-.02,.22);
+      break;
+    case 'hammer': // 大锤：长柄 + 方块锤头
+      add(new THREE.BoxGeometry(.045,.06,.4),dark,0,-.02,.1);
+      add(new THREE.BoxGeometry(.16,.13,.12),mat,0,.02,-.14);
+      add(new THREE.BoxGeometry(.05,.09,.06),mat,0,-.02,.28);
+      break;
+    case 'repeater': // 连发弩：弩臂 + 上机匣 + 箭槽
+      add(new THREE.BoxGeometry(.09,.11,.3),mat,0,0,0);
+      add(new THREE.BoxGeometry(.03,.03,.26),dark,0,.02,-.24);
+      add(new THREE.BoxGeometry(.16,.03,.04),dark,0,.02,-.12);
+      add(new THREE.BoxGeometry(.06,.1,.12),dark,0,-.09,.16);
+      break;
+    case 'revolver': // 左轮：短机匣 + 转轮 + 握把
+      add(new THREE.BoxGeometry(.08,.1,.2),mat,0,0,0);
+      add(new THREE.CylinderGeometry(.045,.045,.1,.10),dark,0,-.02,.02).rotation.z=Math.PI/2;
+      add(new THREE.BoxGeometry(.06,.13,.09),dark,0,-.1,.08);
+      break;
+    case 'grenade': // 榴弹枪：粗筒 + 榴弹腔 + 握把
+      add(new THREE.BoxGeometry(.13,.13,.36),mat,0,0,0);
+      add(new THREE.CylinderGeometry(.09,.09,.16,10),dark,0,0,-.24).rotation.x=Math.PI/2;
+      add(new THREE.BoxGeometry(.07,.1,.12),dark,0,-.11,.18);
+      break;
+    case 'pulse': // 脉冲枪：细长机身 + 发光槽
+      add(new THREE.BoxGeometry(.07,.1,.3),mat,0,0,0);
+      add(new THREE.BoxGeometry(.02,.03,.24),dark,0,.04,-.2);
+      add(new THREE.BoxGeometry(.06,.09,.1),dark,0,-.09,.16);
+      break;
+    case 'mace': // 铁球锤：短柄 + 带刺锤头
+      add(new THREE.BoxGeometry(.04,.05,.26),dark,0,-.02,.1);
+      add(new THREE.BoxGeometry(.12,.11,.1),mat,0,.02,-.12);
+      break;
+    case 'uzi': // 微型滋水枪：短机匣 + 下弹匣
+      add(new THREE.BoxGeometry(.08,.1,.22),mat,0,0,0);
+      add(new THREE.BoxGeometry(.04,.04,.14),dark,0,.02,-.16);
+      add(new THREE.BoxGeometry(.05,.12,.07),dark,0,-.13,-.02);
+      break;
+    case 'pike': // 长矛：长杆 + 尖锥矛头
+      add(new THREE.BoxGeometry(.035,.04,.5),dark,0,-.02,.08);
+      add(new THREE.ConeGeometry(.05,.16,8),mat,0,.02,-.2).rotation.x=-Math.PI/2;
+      break;
+    case 'katana': // 太刀：长刃 + 护手 + 柄
+      add(new THREE.BoxGeometry(.03,.08,.36),mat,0,.03,-.06);
+      add(new THREE.BoxGeometry(.05,.03,.05),dark,0,-.01,.14);
+      add(new THREE.BoxGeometry(.045,.07,.14),dark,0,-.02,.24);
+      break;
+    case 'tommy': // 坨子冲锋枪：短管 + 圆筒弹匣 + 木托
+      add(new THREE.BoxGeometry(.09,.12,.26),mat,0,0,0);
+      add(new THREE.CylinderGeometry(.035,.035,.14,8),dark,0,-.13,0).rotation.x=0;
+      add(new THREE.BoxGeometry(.06,.1,.12),dark,0,-.01,.2);
+      add(new THREE.BoxGeometry(.04,.04,.1),dark,0,.02,-.18);
+      break;
+    case 'assault': // 突击步枪：长枪管 + 直弹匣 + 瞄具
+      add(new THREE.BoxGeometry(.1,.13,.3),mat,0,0,0);
+      add(new THREE.BoxGeometry(.05,.05,.28),dark,0,.02,-.28);
+      add(new THREE.BoxGeometry(.06,.12,.08),dark,0,-.12,-.02);
+      add(new THREE.BoxGeometry(.04,.05,.12),dark,0,.09,0);
+      break;
+    case 'heavybow': // 复合重弩：弩臂 + 上机匣 + 箭槽
+      add(new THREE.BoxGeometry(.09,.11,.3),mat,0,0,0);
+      add(new THREE.BoxGeometry(.03,.03,.26),dark,0,.02,-.24);
+      add(new THREE.BoxGeometry(.18,.03,.04),dark,0,.02,-.1);
+      add(new THREE.BoxGeometry(.06,.1,.12),dark,0,-.09,.16);
+      break;
     default: // 弩 / 喷火枪等通用造型
       add(new THREE.BoxGeometry(.1,.12,.3),mat,0,0,0);
       add(new THREE.BoxGeometry(.05,.05,.28),dark,0,.02,-.26);
@@ -270,11 +369,14 @@ const hemi=new THREE.HemisphereLight(0x9db8d6,0x2a2618,0.35); scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe0b0,0.7);
 sun.position.set(20,30,10); sun.castShadow=settings.shadow;
 scene.add(sun);
+/* 玩家手电：跟随相机的暖色补光 */
+const flashlight=new THREE.PointLight(0xfff2d8,1.1,13);
+scene.add(flashlight);
 
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(130,130),
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),
   new THREE.MeshStandardMaterial({color:0x25281f,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
-const grid=new THREE.GridHelper(130,26,0x3a3f33,0x2c3026); grid.position.y=.01; scene.add(grid);
+const grid=new THREE.GridHelper(200,40,0x3a3f33,0x2c3026); grid.position.y=.01; scene.add(grid);
 
 /* ============ 2. 障碍与碰撞 ============ */
 /* 撤离点固定位置，周围留开阔空地，不生成建筑 */
@@ -289,13 +391,13 @@ function addBlock(x,z,w,h,d,color){
 const bColors=[0x3d444c,0x46403a,0x3a3f3a,0x4b4448];
 const nearEvac=(x,z)=>Math.hypot(x-evacPos.x,z-evacPos.z)<6;
 for(let i=0;i<16;i++){
-  const a=(i/16)*Math.PI*2,r=36+Math.random()*10;
+  const a=(i/16)*Math.PI*2,r=56+Math.random()*12;
   const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
   if(nearEvac(bx,bz)) continue;
   addBlock(bx,bz,6+Math.random()*6,5+Math.random()*9,6+Math.random()*6,bColors[i%4]);
 }
 for(let i=0;i<22;i++){
-  const x=(Math.random()-.5)*52,z=(Math.random()-.5)*52;
+  const x=(Math.random()-.5)*80,z=(Math.random()-.5)*80;
   if(Math.hypot(x,z)<6||nearEvac(x,z)) continue;
   addBlock(x,z,2+Math.random()*2,1.2+Math.random()*1.6,2+Math.random()*2,0x55504a);
 }
@@ -329,8 +431,8 @@ const TOTAL_WAVES=5;
 const player={
   pos:new THREE.Vector3(0,1.7,0),
   hp:100,stamina:100,yaw:0,pitch:0,
-  reloading:false,dead:false,won:false,downed:false,shield:0,
-  speed:5,kill:0,loot:0,parts:0,meds:1,grenades:3,
+  reloading:false,dead:false,won:false,downed:false,shield:0,deathCause:"zombie",
+  speed:5,kill:0,loot:0,parts:0,meds:1,grenades:3,stim:0,
   fireCd:0,ammo:12,reserve:48,shots:0,hits:0
 };
 camera.position.copy(player.pos);
@@ -345,28 +447,45 @@ const WEAPONS={
   crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1},
   minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3},
   flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2},
-  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4}
+  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4},
+  dual:{name:"双管粪喷",dmg:2,rpm:100,mag:8,reserve:24,spread:.08,auto:false,color:0x8e44ad,scale:1.15,pellets:6},
+  burst:{name:"三连屎步枪",dmg:2,rpm:600,mag:24,reserve:90,spread:.02,auto:true,color:0x2c3e50,scale:1.05},
+  slug:{name:"铅屎滑膛枪",dmg:8,rpm:80,mag:2,reserve:10,spread:.01,auto:false,color:0x795548,scale:1.2},
+  knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
+  hammer:{name:"粪锤大锤",dmg:55,rpm:80,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6e5132,scale:1.2,melee:true},
+  repeater:{name:"屎钉连发弩",dmg:3,rpm:320,mag:18,reserve:72,spread:.02,auto:true,color:0x5d6d3a,scale:1.05},
+  revolver:{name:"屎管左轮",dmg:8,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1},
+  grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,rocket:true},
+  pulse:{name:"屎光脉冲枪",dmg:2,rpm:480,mag:24,reserve:96,spread:.02,auto:true,color:0x2a7a6b,scale:1},
+  mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
+  uzi:{name:"微型滋水枪",dmg:1,rpm:900,mag:24,reserve:96,spread:.05,auto:true,color:0x3a6b7a,scale:.9},
+  pike:{name:"屎叉长矛",dmg:28,rpm:150,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6b7a3a,scale:1.3,melee:true},
+  katana:{name:"屎光太刀",dmg:22,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
+  tommy:{name:"坨子冲锋枪",dmg:2,rpm:850,mag:35,reserve:140,spread:.04,auto:true,color:0x5d4037,scale:1},
+  assault:{name:"大屎突击步枪",dmg:4,rpm:500,mag:25,reserve:100,spread:.015,auto:true,color:0x37474f,scale:1.1},
+  heavybow:{name:"复合屎弓",dmg:12,rpm:100,mag:3,reserve:12,spread:.005,auto:false,color:0x4e342e,scale:1.2}
 };
 let curWpn="pistol";
 function wpn(){ return WEAPONS[curWpn]; }
 buildGunModel("pistol");
 
 /* ============ 4. 世界物件 ============ */
-const supplyBoxes=[], meds=[], airdrops=[], barrels=[], drops=[];
+const supplyBoxes=[], meds=[], airdrops=[], barrels=[], drops=[], ammoDrops=[], armors=[], stims=[];
+let killStreak=0, streakTimer=0;
 function spawnSupply(x,z){
   const m=new THREE.Mesh(new THREE.BoxGeometry(1,.8,1),
     new THREE.MeshStandardMaterial({color:0xd4ac0d,roughness:.5}));
   m.position.set(x,.4,z); m.castShadow=true; scene.add(m);
   supplyBoxes.push({mesh:m,x,z,taken:false});
 }
-spawnSupply(13,-11); spawnSupply(-16,9); spawnSupply(7,19);
+spawnSupply(13,-11); spawnSupply(-16,9);
 
 function spawnPickup(arr,x,z,color,size){
   const m=new THREE.Mesh(new THREE.BoxGeometry(size,.25,size),
     new THREE.MeshStandardMaterial({color}));
   m.position.set(x,.2,z); scene.add(m); arr.push({mesh:m,x,z,taken:false});
 }
-[[-8,-12],[18,6],[-4,16],[20,-14],[-18,-6]].forEach(p=>spawnPickup(meds,p[0],p[1],0x2ecc71,.5));
+[[-8,-12],[18,6],[-4,16]].forEach(p=>spawnPickup(meds,p[0],p[1],0x2ecc71,.5));
 
 /* 动态掉落（丧尸死亡随机掉的药包，随 zstate 跨端同步） */
 function addDrop(x,z){
@@ -374,6 +493,36 @@ function addDrop(x,z){
     new THREE.MeshStandardMaterial({color:0x2ecc71}));
   m.position.set(x,.2,z); scene.add(m); drops.push({mesh:m,x,z,taken:false});
 }
+/* 弹药补给包（本地资源，金色盒） */
+function addAmmoDrop(x,z){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.5),
+    new THREE.MeshStandardMaterial({color:0xf5d76e}));
+  m.position.set(x,.25,z); scene.add(m); ammoDrops.push({mesh:m,x,z,taken:false});
+}
+/* 护甲甲片（蓝色，加护盾） */
+function addArmor(x,z){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.45,.3,.45),
+    new THREE.MeshStandardMaterial({color:0x3498db}));
+  m.position.set(x,.25,z); scene.add(m); armors.push({mesh:m,x,z,taken:false});
+}
+/* 兴奋剂：针管造型（红针筒 + 针头 + 推杆） */
+function addStim(x,z){
+  const g=new THREE.Group();
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.34,10),
+    new THREE.MeshStandardMaterial({color:0xe74c3c,transparent:true,opacity:.85}));
+  tube.rotation.z=Math.PI/2;
+  const needle=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.16,6),
+    new THREE.MeshStandardMaterial({color:0xcccccc,roughness:.3}));
+  needle.rotation.z=Math.PI/2; needle.position.x=.25;
+  const plunger=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.06),
+    new THREE.MeshStandardMaterial({color:0x888888}));
+  plunger.position.x=-.22;
+  g.add(tube,needle,plunger);
+  g.position.set(x,.3,z); g.rotation.y=Math.random()*Math.PI*2;
+  scene.add(g); stims.push({mesh:g,x,z,taken:false});
+}
+[[10,-16]].forEach(p=>addArmor(p[0],p[1]));
+[[14,-8]].forEach(p=>addStim(p[0],p[1]));
 
 /* 油桶：可爆炸 */
 function spawnBarrel(x,z){
@@ -394,13 +543,13 @@ evacLight.position.set(evacPos.x,3,evacPos.z); scene.add(evacLight);
 /* ============ 5. 丧尸 ============ */
 const zombies=[];
 let zombieSeq=0;
-const SKIN={normal:0x6b8e4e,runner:0x8e6e4e,brute:0x4e5e3e,spitter:0x7a4e6e,boss:0x8e1f1f};
+const SKIN={normal:0x6b8e4e,runner:0x8e6e4e,brute:0x4e5e3e,spitter:0x7a4e6e,boss:0x8e1f1f,exploder:0xd35400};
 function makeZombie(x,z,type,id){
   type=type||"normal";
   const g=new THREE.Group();
   const skin=new THREE.MeshStandardMaterial({color:SKIN[type],roughness:.8});
   const cloth=new THREE.MeshStandardMaterial({color:0x3b3b30});
-  const scale=type==="boss"?1.9:type==="brute"?1.4:type==="runner"?.9:1;
+  const scale=type==="boss"?1.9:type==="brute"?1.4:type==="runner"?.9:type==="exploder"?.95:1;
   const body=new THREE.Mesh(new THREE.BoxGeometry(.8*scale,1.2*scale,.5*scale),cloth); body.position.y=1*scale;
   const head=new THREE.Mesh(new THREE.BoxGeometry(.55*scale,.55*scale,.55*scale),skin); head.position.y=1.9*scale;
   const armL=new THREE.Mesh(new THREE.BoxGeometry(.25,.9*scale,.25),skin); armL.position.set(-.6*scale,1.25*scale,.25); armL.rotation.x=-.5;
@@ -412,12 +561,13 @@ function makeZombie(x,z,type,id){
     runner:{hp:1,speed:3.0,dmg:8,range:1.1},
     brute:{hp:6,speed:1.1,dmg:24,range:1.5},
     spitter:{hp:2,speed:1.4,dmg:10,range:7},
+    exploder:{hp:3,speed:1.8,dmg:25,range:2.6},
     boss:{hp:30,speed:1.0,dmg:30,range:1.8}
   }[type];
   let tag=null;
   if(type==="boss"){ tag=makeTag("💀 Boss","#e74c3c"); tag.position.y=2.6*scale; g.add(tag); }
   const zb={id:id!==undefined?id:(++zombieSeq), mesh:g, x,z,tx:x,tz:z,type,hp:stats.hp,maxHp:stats.hp,speed:stats.speed,dmg:stats.dmg,
-    range:stats.range,attackCd:0,armL,armR,walk:0,scale,tag};
+    range:stats.range,attackCd:0,armL,armR,walk:0,scale,tag,burnT:0,burnDps:0,burnTick:0};
   zombies.push(zb);
   return zb;
 }
@@ -428,8 +578,9 @@ function spawnWave(n){
   if(final) count=Math.round(count*1.8);
   if(endless) count+=(n-1)*2;
   for(let i=0;i<count;i++){
-    const a=Math.random()*Math.PI*2,r=16+Math.random()*24,roll=Math.random();
+    const a=Math.random()*Math.PI*2,r=24+Math.random()*36,roll=Math.random();
     let type=roll<.22?"runner":roll>.8?"brute":roll>.6?"spitter":"normal";
+    if(roll>.42&&roll<.5) type="exploder";
     if(final&&roll>.7) type=Math.random()<.5?"brute":"runner";
     if(endless&&roll<.15) type="brute";
     makeZombie(Math.cos(a)*r,Math.sin(a)*r,type);
@@ -437,7 +588,7 @@ function spawnWave(n){
   /* 精英 Boss：第 3 波起每波一只，无尽波数越多 Boss 越多 */
   const bossCount=n>=3?1+Math.floor((n-3)/4):0;
   for(let b=0;b<bossCount;b++){
-    const a=Math.random()*Math.PI*2,r=22+Math.random()*14;
+    const a=Math.random()*Math.PI*2,r=30+Math.random()*24;
     makeZombie(Math.cos(a)*r,Math.sin(a)*r,"boss");
   }
 }
@@ -490,6 +641,10 @@ function buildRemote(id,name){
   const body=new THREE.Mesh(new THREE.BoxGeometry(.7,1.1,.45),new THREE.MeshStandardMaterial({color:0x2c5e80})); body.position.y=.9;
   const head=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshStandardMaterial({color:0xe0ac69})); head.position.y=1.65;
   g.add(body,head);
+  /* 右手枪模（随武器同步换色） */
+  const gunMat=new THREE.MeshStandardMaterial({color:0x7a8b3a,roughness:.5});
+  const gun=new THREE.Mesh(new THREE.BoxGeometry(.09,.12,.4),gunMat);
+  gun.position.set(.42,.95,.15); g.add(gun);
   /* 头顶血条 */
   const barBg=new THREE.Mesh(new THREE.PlaneGeometry(.8,.09),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.6,depthTest:false}));
   barBg.position.y=2.05;
@@ -498,7 +653,12 @@ function buildRemote(id,name){
   g.add(barBg,barFg);
   scene.add(g);
   const tag=makeTag(name,"#3498db"); g.add(tag);
-  return {id,name,mesh:g,tag,body,head,barBg,barFg,hp:100,downed:false};
+  return {id,name,mesh:g,tag,body,head,barBg,barFg,hp:100,downed:false,wpn:"pistol",gun};
+}
+function updateRemoteGun(r){
+  const w=WEAPONS[r.wpn]||WEAPONS.pistol;
+  r.gun.material.color.set(w.color);
+  r.gun.scale.set(1,1,w.scale||1);
 }
 function updateRemoteBar(r){
   const ratio=Math.max(0,Math.min(1,r.hp/100));
@@ -515,6 +675,10 @@ function refreshRemoteTag(r){
   r.tag.material.map.dispose();
   r.tag.material.map=new THREE.CanvasTexture(c);
 }
+function compassDir(dx,dz){
+  const a=Math.atan2(dx,-dz); const dirs=["北","东北","东","东南","南","西南","西","西北"];
+  return dirs[((Math.round(a/(Math.PI/4))%8)+8)%8];
+}
 function upsertRemote(id,data){
   let r=remote.get(id);
   let isNew=!r, nameChanged=false;
@@ -524,9 +688,14 @@ function upsertRemote(id,data){
   r.mesh.position.set(data.x||0,0,data.z||0);
   if(data.yaw!==undefined) r.mesh.rotation.y=data.yaw;
   if(data.hp!==undefined) r.hp=data.hp;
+  if(data.wpn&&data.wpn!==r.wpn){ r.wpn=data.wpn; updateRemoteGun(r); }
   const wasDown=r.downed;
   r.downed=!!data.downed;
   if(r.downed!==wasDown) refreshRemoteTag(r);
+  if(r.downed&&!wasDown){
+    const dd=Math.hypot(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z);
+    message("⚠ 队友 "+r.name+" 在"+compassDir(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z)+"约"+Math.round(dd)+"米倒地，快去救！",true);
+  }
   /* 倒地姿态：身体下沉贴地 */
   if(r.downed){ r.body.position.y=.35; r.head.position.y=.4; }
   else{ r.body.position.y=.9; r.head.position.y=1.65; }
@@ -561,7 +730,8 @@ function coopConnect(action){
   ws.onmessage=(ev)=>{
     let msg; try{ msg=JSON.parse(ev.data); }catch(e){ return; }
     if(msg.type==='created'){ myId=msg.id; myRole='host'; setCoopStatus('房间已创建，房间码：'+msg.code); renderCoopRoster(); }
-    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code); renderCoopRoster(); }
+    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code);
+      (msg.members||[]).forEach(m=>upsertRemote(m.id,{id:m.id,name:m.name})); renderCoopRoster(); }
     else if(msg.type==='error'){ setCoopStatus(msg.msg||'加入失败'); }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
     else if(msg.type==='zstate'){ if(myRole==='guest') applyZstate(msg); }
@@ -591,8 +761,17 @@ function coopConnect(action){
       const hz=zombies.find(x=>x.id===msg.id);
       if(hz&&hz.hp>0){
         hz.hp-=msg.dmg;
+        if(msg._from) hz.lastBy=msg._from;
         if(msg.rocket){ for(const z2 of zombies){ if(z2.hp>0&&Math.hypot(z2.x-hz.x,z2.z-hz.z)<3.2) z2.hp-=msg.dmg; } }
       }
+    }
+    else if(msg.type==='kill'){
+      killsBy.set(msg.by,(killsBy.get(msg.by)||0)+1);
+      partsBy.set(msg.by,(partsBy.get(msg.by)||0)+1);
+      if(msg.by===myId) player.kill++;
+    }
+    else if(msg.type==='weapon'){
+      const r=remote.get(msg._from); if(r){ r.wpn=msg.key; updateRemoteGun(r); }
     }
     else if(msg.type==='leave'){ removeRemote(msg.id); }
     else if(msg.type==='join'){ upsertRemote(msg.id,{id:msg.id,name:msg.name}); renderCoopRoster(); }
@@ -603,21 +782,28 @@ function coopConnect(action){
 function sendCoopState(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'state',name:document.getElementById('coopName').value.trim()||'机长',
-    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed}));
+    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,wpn:curWpn}));
 }
 
 /* ===== 丧尸状态同步（主机权威） ===== */
-let zstateTimer=0;
+let zstateTimer=0, stateTimer=0;
+const killsBy=new Map(); // 主机权威：各方击杀数 {id:count}
+const partsBy=new Map(); // 主机权威：各方零件数 {id:count}
 function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
   coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen,
+    endless, mode:gameMode, kills:Object.fromEntries(killsBy), parts:Object.fromEntries(partsBy),
     zombies: zombies.filter(z=>z.hp>0).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:z.hp})),
     drops: drops.map(d=>({x:+d.x.toFixed(2),z:+d.z.toFixed(2)}))}));
 }
 function sendHit(zid,dmg,rocket){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'hit', id:zid, dmg, rocket:!!rocket}));
+}
+function sendKill(byId){
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+  coopWs.send(JSON.stringify({type:'kill', by:byId}));
 }
 function sendProj(origin,dir,wpnKey){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
@@ -632,6 +818,10 @@ function sendHurt(targetId,dmg){
 function sendPickup(x,z){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'pickup',x:+x.toFixed(2),z:+z.toFixed(2)}));
+}
+function sendWeapon(key){
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+  coopWs.send(JSON.stringify({type:'weapon',key}));
 }
 function applyZstate(msg){
   const seen=new Set();
@@ -650,6 +840,10 @@ function applyZstate(msg){
   }
   wave=msg.wave||0;
   if(msg.evac!==undefined) evacOpen=msg.evac;
+  if(msg.endless!==undefined) endless=!!msg.endless;
+  if(msg.mode) gameMode=msg.mode;
+  if(msg.kills&&myId&&msg.kills[myId]!==undefined) player.kill=msg.kills[myId];
+  if(msg.parts&&myId&&msg.parts[myId]!==undefined) player.parts=msg.parts[myId];
   /* 同步动态掉落药包 */
   const msgDrops=msg.drops||[];
   for(let i=drops.length-1;i>=0;i--){
@@ -672,8 +866,8 @@ function spawnProj(origin,dir,wpnKey,fromMate){
   const geo=w.scale>1.2?new THREE.SphereGeometry(.3,8,8):new THREE.SphereGeometry(.14,7,7);
   const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:w.color}));
   mesh.position.copy(origin); scene.add(mesh);
-  projectiles.push({mesh,dir:dir.clone().normalize(),life:1.4,dmg:w.dmg,
-    rocket:wpnKey==="rocket",fromMate:!!fromMate,scale:w.scale});
+  projectiles.push({mesh,dir:dir.clone().normalize(),life:1.4,dmg:w.dmg,wpn:wpnKey,
+    rocket:!!w.rocket,fromMate:!!fromMate,scale:w.scale});
 }
 
 /* ===== 手雷（独立按键投掷，抛物线 + 延时爆炸） ===== */
@@ -691,17 +885,55 @@ function throwGrenade(){
   grenades.push({mesh,vel,fuse:1.2});
   updateHud();
 }
-function explodeGrenade(gx,gz){
+function explodeAt(x,z,opts){
+  const radius=opts.radius||3.5, dmg=opts.dmg||30,
+        selfDmg=opts.selfDmg!=null?opts.selfDmg:dmg, remoteFlag=!!opts.remote;
   playSound("boom"); hitMarker();
   if(myRole==='guest'){
-    for(const z of zombies){ if(z.hp>0&&Math.hypot(z.x-gx,z.z-gz)<3.5) sendHit(z.id,30,false); }
+    for(const zo of zombies){ if(zo.hp>0&&Math.hypot(zo.x-x,zo.z-z)<radius) sendHit(zo.id,dmg,false); }
   }else{
-    for(const z of zombies){ if(z.hp>0&&Math.hypot(z.x-gx,z.z-gz)<3.5) z.hp-=30; }
+    for(const zo of zombies){ if(zo.hp>0&&Math.hypot(zo.x-x,zo.z-z)<radius){ zo.hp-=dmg; floatDamage(dmg,zo); } }
   }
-  const flash=new THREE.Mesh(new THREE.SphereGeometry(1.2,10,10),
+  /* 爆炸波及玩家（含自己），按距离衰减，近满伤远半伤 */
+  const dSelf=Math.hypot(player.pos.x-x,player.pos.z-z);
+  if(dSelf<radius&&!remoteFlag){
+    const sd=Math.max(6,Math.round(selfDmg*(1-(dSelf/radius)*0.5)));
+    hurtPlayer(sd,"explode");
+  }
+  if(myRole!=='guest'){
+    for(const r of remote.values()){
+      if(r.downed) continue;
+      const rd=Math.hypot(r.mesh.position.x-x,r.mesh.position.z-z);
+      if(rd<radius){ const rdmg=Math.max(6,Math.round(selfDmg*(1-(rd/radius)*0.5))); sendHurt(r.id,rdmg); }
+    }
+  }
+  /* 爆炸闪光 + 冲击波球 */
+  const flash=new THREE.Mesh(new THREE.SphereGeometry(radius*.35,12,12),
     new THREE.MeshBasicMaterial({color:0xffaa33,transparent:true,opacity:.8}));
-  flash.position.set(gx,1,gz); scene.add(flash);
-  setTimeout(()=>scene.remove(flash),180);
+  flash.position.set(x,1,z); scene.add(flash);
+  const ring=new THREE.Mesh(new THREE.SphereGeometry(radius,12,12),
+    new THREE.MeshBasicMaterial({color:0xff6622,transparent:true,opacity:.25}));
+  ring.position.set(x,0.6,z); scene.add(ring);
+  setTimeout(()=>{scene.remove(flash);scene.remove(ring);},220);
+  /* 按离玩家距离分级：近大震动，远小震动 */
+  const d=dSelf;
+  let vib, sh;
+  if(d<4){ vib=[160,80,160]; sh=1.6; }
+  else if(d<8){ vib=90; sh=.7; }
+  else { vib=30; sh=.3; }
+  vibrate(vib); shake=Math.max(shake,sh);
+}
+function explodeGrenade(gx,gz){ explodeAt(gx,gz,{radius:4.5,dmg:25,selfDmg:100}); }
+/* 纯视觉爆炸：远端队友的火箭弹在本地只出特效，不伤人不扣血 */
+function visualBoom(x,z,radius){
+  const flash=new THREE.Mesh(new THREE.SphereGeometry(radius*.35,12,12),
+    new THREE.MeshBasicMaterial({color:0xffaa33,transparent:true,opacity:.8}));
+  flash.position.set(x,1,z); scene.add(flash);
+  const ring=new THREE.Mesh(new THREE.SphereGeometry(radius,12,12),
+    new THREE.MeshBasicMaterial({color:0xff6622,transparent:true,opacity:.25}));
+  ring.position.set(x,0.6,z); scene.add(ring);
+  setTimeout(()=>{scene.remove(flash);scene.remove(ring);},220);
+  shake=Math.max(shake,.3);
 }
 
 /* ============ 8. 音效 ============ */
@@ -709,6 +941,35 @@ let audioCtx=null;
 function initAudio(){
   if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume();
+  bgmInit();
+}
+/* ============ 音乐（文件放进项目目录，文件名填下面即可） ============
+   bgm-stim：兴奋剂生效期间循环播放；bgm-last：联机只剩自己一人时播放。
+   填 "" 不播；支持 mp3 / ogg / m4a。优先级：兴奋剂 > 仅剩一人。
+*/
+const BGM={ stim:"bgm-stim.mp3", last:"bgm-last.mp3" };
+let bgmStim=null,bgmLast=null,bgmMode="";
+function bgmInit(){
+  if(bgmStim||!settings.sound) return;
+  try{
+    if(BGM.stim){ bgmStim=new Audio(BGM.stim); bgmStim.loop=true; bgmStim.volume=.5; }
+    if(BGM.last){ bgmLast=new Audio(BGM.last); bgmLast.loop=true; bgmLast.volume=.5; }
+  }catch(e){}
+}
+function bgmPlay(a){ if(a&&settings.sound){ a.currentTime=0; a.play().catch(()=>{}); } }
+function bgmStop(a){ if(a) a.pause(); }
+function bgmTick(){
+  if(!bgmStim) bgmInit();
+  let target="";
+  if(gameState==="playing"){
+    if(player.stim>0) target="stim";
+    else if(inCoop()&&[...remote.values()].every(r=>r.downed)) target="last";
+  }
+  if(target===bgmMode) return;
+  bgmMode=target;
+  bgmStop(bgmStim); bgmStop(bgmLast);
+  if(target==="stim") bgmPlay(bgmStim);
+  else if(target==="last") bgmPlay(bgmLast);
 }
 function vibrate(pattern){
   if(!settings.vibrate||!navigator.vibrate) return;
@@ -730,6 +991,19 @@ function playSound(kind){
   else if(kind==="wave"){o.type="triangle";o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(330,t+.15);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);}
   else if(kind==="boom"){o.type="sawtooth";o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(30,t+.3);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);}
   o.start(t); o.stop(t+.35);
+}
+/* 残血压迫心跳：低沉两连跳，血量越低拍得越快 */
+function playLowHp(){
+  if(!settings.sound||!audioCtx) return;
+  const t=audioCtx.currentTime;
+  const thump=(tt,f,vol)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(f,tt);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30,f*.6),tt+.22);
+    g.gain.setValueAtTime(vol,tt); g.gain.exponentialRampToValueAtTime(.001,tt+.28);
+    o.connect(g); g.connect(audioCtx.destination); o.start(tt); o.stop(tt+.3);
+  };
+  thump(t,72,.22); thump(t+.18,54,.15);
 }
 
 /* ============ 9. 输入 ============ */
@@ -844,29 +1118,47 @@ function inCoop(){ return !!(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.
 /* 被队友救起：清空所有受限状态，保证能走能开枪 */
 function revivePlayer(){
   player.downed=false; player.dead=false; player.won=false;
-  player.reloading=false; player.fireCd=0; player.shield=8;
+  player.reloading=false; player.fireCd=0; player.shield=0; player.stim=0;
   player.stamina=100; if(player.hp<50) player.hp=50;
   rescueTarget=null; rescueProg=0;
   updateHud();
 }
-function hurtPlayer(dmg){
+function hurtPlayer(dmg,cause){
   if(player.dead||player.won||player.downed) return;
-  if(player.shield>0) dmg=Math.ceil(dmg/2);  /* 护盾减半伤害 */
+  if(player.stim>0) return;  /* 兴奋剂期间无敌，无视任何攻击 */
+  if(player.shield>0){  /* 护盾：挡下这一次伤害后消失 */
+    player.shield=0; playSound("pick"); message("护盾挡下了一次攻击！",true); updateHud(); return;
+  }
+  player.deathCause=cause||"zombie";
   player.hp-=dmg; playSound("hurt");
   const d=document.getElementById('damage'); d.style.opacity=1; setTimeout(()=>d.style.opacity=0,180);
   if(player.hp<=0){
-    if(player.shield>0){ player.hp=1; }  /* 护盾内不会倒地 */
-    else{
-      player.hp=0;
-      if(inCoop()){ player.downed=true; message("你倒地了！等队友过来救你",true); }
-      else{ endGame(false); }
-    }
+    player.hp=0;
+    if(inCoop()){ player.downed=true; message("你倒地了！等队友过来救你",true); }
+    else{ endGame(false); }
   }
   updateHud();
 }
 function shoot(){
   if(!canShoot()) return;
   const w=wpn();
+  /* 近战刀：身前扇形挥砍，不耗弹药 */
+  if(w.melee){
+    player.fireCd=60/w.rpm;
+    const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
+    for(const z of zombies){
+      if(z.hp<=0) continue;
+      const dx=z.x-player.pos.x, dz=z.z-player.pos.z, d=Math.hypot(dx,dz);
+      if(d>2.3||d===0) continue;
+      const dot=(dx*fx+dz*fz)/d;
+      if(dot>0.5){
+        if(myRole==='guest'){ z.hp-=w.dmg; sendHit(z.id,w.dmg,false); } else z.hp-=w.dmg;
+        floatDamage(w.dmg,z);
+      }
+    }
+    playSound("shoot"); recoil=.6; flashT=1; updateHud();
+    return;
+  }
   if(player.ammo<=0){ reload(); return; }
   player.ammo--; player.fireCd=60/w.rpm;
   const dir=lookDir();
@@ -896,15 +1188,27 @@ function useMed(){
   playSound("heal"); message("回血 +50"); updateHud();
 }
 function rollWeapon(){
-  const pool=[["pistol",.28],["smg",.24],["rifle",.16],["crossbow",.1],["flame",.08],["shotgun",.06],["minigun",.04],["sniper",.02],["rocket",.02]];
+  const pool=[["pistol",.14],["knife",.05],["mace",.03],["hammer",.03],["uzi",.11],["smg",.11],["rifle",.09],["repeater",.06],["revolver",.05],["pulse",.06],["crossbow",.05],["flame",.04],["shotgun",.04],["burst",.04],["dual",.03],["grenade",.02],["minigun",.02],["slug",.02],["sniper",.015],["rocket",.015],["pike",.025],["katana",.025],["tommy",.04],["assault",.035],["heavybow",.025]];
   let r=Math.random();
   for(const [key,w] of pool){ r-=w; if(r<=0) return key; }
   return "pistol";
 }
 function grantWeapon(key){
   curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
-  buildGunModel(key);
+  buildGunModel(key); sendWeapon(key);
   playSound("pick"); message("开出【"+WEAPONS[key].name+"】！",true); updateHud();
+}
+function nearInteractive(){
+  const p=player.pos; let rescue=false, pickup=false;
+  for(const r of remote.values()){ if(r.downed&&Math.hypot(p.x-r.mesh.position.x,p.z-r.mesh.position.z)<2.3){rescue=true;break;} }
+  for(const s of supplyBoxes){ if(!s.taken&&Math.hypot(p.x-s.x,p.z-s.z)<2.3){pickup=true;break;} }
+  for(const a of airdrops){ if(!a.taken&&Math.hypot(p.x-a.x,p.z-a.z)<2.3){pickup=true;break;} }
+  for(const m of meds){ if(!m.taken&&Math.hypot(p.x-m.x,p.z-m.z)<2){pickup=true;break;} }
+  for(const d of drops){ if(!d.taken&&Math.hypot(p.x-d.x,p.z-d.z)<2){pickup=true;break;} }
+  for(const a of ammoDrops){ if(!a.taken&&Math.hypot(p.x-a.x,p.z-a.z)<2){pickup=true;break;} }
+  for(const a of armors){ if(!a.taken&&Math.hypot(p.x-a.x,p.z-a.z)<2){pickup=true;break;} }
+  for(const s of stims){ if(!s.taken&&Math.hypot(p.x-s.x,p.z-s.z)<2){pickup=true;break;} }
+  return {rescue,pickup};
 }
 function doRescue(){
   const p=player.pos;
@@ -949,6 +1253,25 @@ function interact(){
       playSound("pick"); message("捡到药品包"); updateHud(); return;
     }
   }
+  for(const a of ammoDrops){
+    if(!a.taken&&Math.hypot(p.x-a.x,p.z-a.z)<2){
+      a.taken=true; a.mesh.visible=false;
+      if(isFinite(player.reserve)) player.reserve+=20;
+      playSound("pick"); message("捡到弹药 +20"); updateHud(); return;
+    }
+  }
+  for(const a of armors){
+    if(!a.taken&&Math.hypot(p.x-a.x,p.z-a.z)<2){
+      a.taken=true; a.mesh.visible=false; player.shield=1;
+      playSound("pick"); message("护甲：可挡下一次攻击"); updateHud(); return;
+    }
+  }
+  for(const s of stims){
+    if(!s.taken&&Math.hypot(p.x-s.x,p.z-s.z)<2){
+      s.taken=true; s.mesh.visible=false; player.stim=12;
+      playSound("pick"); message("兴奋剂生效：加速 12 秒"); updateHud(); return;
+    }
+  }
 }
 
 /* ============ 11. 波次状态 ============ */
@@ -971,8 +1294,8 @@ function remainingZombies(){ return zombies.filter(z=>z.hp>0).length; }
 /* ============ 12. HUD / 小地图 ============ */
 function updateHud(){
   document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp));
-  document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina));
-  document.getElementById('ammoText').textContent=`${player.ammo}/${player.reserve}`;
+  document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina))+(player.stim>0?" ⚡"+Math.ceil(player.stim):"");
+  document.getElementById('ammoText').textContent=wpn().melee?"近战 ∞":`${player.ammo}/${player.reserve}`;
   document.getElementById('grenText').textContent=player.grenades;
   document.getElementById('killText').textContent=player.kill;
   document.getElementById('partText').textContent=player.parts;
@@ -993,6 +1316,14 @@ function message(t,big){
   el.textContent=t; el.style.color=big?"#f5d76e":"#e8f0e8"; el.style.fontSize=big?"25px":"18px";
   clearTimeout(msgTimer); msgTimer=setTimeout(()=>el.textContent="",2200);
 }
+function floatDamage(dmg,z,head){
+  const el=document.createElement('div');
+  el.className='dmg-pop'+(head?' head':'');
+  el.textContent='-'+Math.round(dmg);
+  el.style.left=(50+(Math.random()-.5)*18)+'%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),600);
+}
 let hitMarkTimer=null;
 function hitMarker(){ const h=document.getElementById('hitmark'); h.style.opacity=1; clearTimeout(hitMarkTimer); hitMarkTimer=setTimeout(()=>h.style.opacity=0,120); }
 function toast(html){
@@ -1002,7 +1333,7 @@ function toast(html){
 
 const mm=document.getElementById('mmCanvas').getContext('2d');
 function drawMinimap(){
-  const S=150,scale=S/130;
+  const S=150,scale=S/200;
   mm.clearRect(0,0,S,S); mm.fillStyle="rgba(20,20,20,.8)"; mm.fillRect(0,0,S,S);
   const toMM=(x,z)=>[S/2+x*scale,S/2+z*scale];
   let [ex,ez]=toMM(evacPos.x,evacPos.z);
@@ -1010,6 +1341,9 @@ function drawMinimap(){
   for(const s of supplyBoxes){ if(s.taken)continue; let [lx,lz]=toMM(s.x,s.z); mm.fillStyle="#f5d76e"; mm.fillRect(lx-3,lz-3,6,6); }
   for(const z of zombies){ if(z.hp<=0)continue; let [zx,zz]=toMM(z.x,z.z); mm.fillStyle="#e74c3c"; mm.fillRect(zx-2,zz-2,4,4); }
   for(const d of drops){ if(d.taken)continue; let [dx,dz]=toMM(d.x,d.z); mm.fillStyle="#2ecc71"; mm.fillRect(dx-2,dz-2,4,4); }
+  for(const a of ammoDrops){ if(a.taken)continue; let [ax,az]=toMM(a.x,a.z); mm.fillStyle="#f5d76e"; mm.fillRect(ax-2,az-2,4,4); }
+  for(const a of armors){ if(a.taken)continue; let [ax,az]=toMM(a.x,a.z); mm.fillStyle="#3498db"; mm.fillRect(ax-2,az-2,4,4); }
+  for(const s of stims){ if(s.taken)continue; let [sx,sz]=toMM(s.x,s.z); mm.fillStyle="#e74c3c"; mm.fillRect(sx-2,sz-2,4,4); }
   for(const tm of teammates){ let [tx,tz]=toMM(tm.pos.x,tm.pos.z); mm.fillStyle="#2ecc71"; mm.beginPath(); mm.arc(tx,tz,3,0,7); mm.fill(); }
   for(const r of remote.values()){ let [tx,tz]=toMM(r.mesh.position.x,r.mesh.position.z); mm.fillStyle="#3498db"; mm.beginPath(); mm.arc(tx,tz,3,0,7); mm.fill(); }
   let [px,pz]=toMM(player.pos.x,player.pos.z);
@@ -1020,8 +1354,10 @@ function drawMinimap(){
 /* ============ 13. 结算 ============ */
 function endGame(won){
   player.dead=!won; player.won=won;
+  const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
+  const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
   if(document.exitPointerLock) document.exitPointerLock();
-  document.getElementById('endTitle').textContent=won?"成功突围！":"被屎尸淹没了";
+  document.getElementById('endTitle').textContent=won?"成功突围！":(player.deathCause==="explode"?"你被炸死了":"被屎尸淹没了");
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
   document.getElementById('endText').innerHTML=
     `击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`+
@@ -1033,10 +1369,8 @@ function endGame(won){
 /* ============ 14. 爆炸 ============ */
 function explodeBarrel(b,remote){
   if(b.boom) return; b.boom=true;
-  playSound("boom");
-  for(const z of zombies){
-    if(z.hp>0&&Math.hypot(z.x-b.x,z.z-b.z)<3.5) z.hp-=10;
-  }
+  /* 油桶走手雷式通用爆炸：范围伤害丧尸+玩家，带闪光和分级震屏 */
+  explodeAt(b.x,b.z,{radius:3.5,dmg:12,selfDmg:50,remote:remote});
   /* 炸到旁边油桶连锁（连锁不再二次广播） */
   for(const o of barrels){ if(!o.boom&&Math.hypot(o.x-b.x,o.z-b.z)<3) explodeBarrel(o,true); }
   scene.remove(b.mesh);
@@ -1046,19 +1380,24 @@ function explodeBarrel(b,remote){
 
 /* ============ 15. 主循环 ============ */
 const clock=new THREE.Clock();
+let lowHpBeat=0;
 function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),.05);
+  bgmTick();
   if(gameState==="playing"&&!player.dead&&!player.won){
     /* 移动 */
     let mx=0,mz=0;
     if(joy.active){ mx=joy.dx; mz=joy.dy; }
     else{ if(keys['KeyW'])mz-=1; if(keys['KeyS'])mz+=1; if(keys['KeyA'])mx-=1; if(keys['KeyD'])mx+=1; }
     if(player.downed){ mx=0; mz=0; }
-    const sprint=keys['ShiftLeft']||runActive||(isTouch&&player.stamina>20&&Math.hypot(mx,mz)>.9);
-    let spd=player.speed*(sprint?1.55:1);
-    if(sprint){ player.stamina-=18*dt; if(player.stamina<=0)spd=player.speed; }
-    else player.stamina=Math.min(100,player.stamina+5*dt);
+    if(player.stim>0) player.stim-=dt;
+    const stimOn=player.stim>0;
+    const sprint=keys['ShiftLeft']||runActive;
+    /* 兴奋剂：自动高速奔跑，免体力、免伤，不用再按跑 */
+    let spd=player.speed*(stimOn?2.0:(sprint?1.55:1));
+    if(!stimOn&&sprint&&player.stamina>0){ player.stamina-=18*dt; if(player.stamina<=0){player.stamina=0; spd=player.speed;} }
+    else if(!stimOn&&!sprint) player.stamina=Math.min(100,player.stamina+5*dt);
     const fwd=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
     const right=new THREE.Vector3(-fwd.z,0,fwd.x);
     const move=new THREE.Vector3().addScaledVector(fwd,-mz).addScaledVector(right,mx);
@@ -1068,10 +1407,38 @@ function animate(){
       if(!collide(nx,player.pos.z))player.pos.x=nx;
       if(!collide(player.pos.x,nz))player.pos.z=nz;
     }
-    player.pos.x=Math.max(-58,Math.min(58,player.pos.x));
-    player.pos.z=Math.max(-58,Math.min(58,player.pos.z));
+    player.pos.x=Math.max(-90,Math.min(90,player.pos.x));
+    player.pos.z=Math.max(-90,Math.min(90,player.pos.z));
     camera.position.copy(player.pos);
     camera.rotation.set(player.pitch,player.yaw,0);
+    if(shake>0.02){
+      const a=shake, t=performance.now()/28;
+      camera.position.x+=(Math.random()-.5)*a*.9+Math.sin(t)*a*.35;
+      camera.position.y+=(Math.random()-.5)*a*.7+Math.cos(t*1.3)*a*.25;
+      camera.rotation.z+=(Math.random()-.5)*a*.18;
+      camera.rotation.x+=(Math.random()-.5)*a*.08;
+      shake*=Math.pow(0.02,dt);
+    }else shake=0;
+    flashlight.position.copy(camera.position);
+    flashlight.position.y+=0.4;
+
+    /* 残血压迫：红边脉冲 + 心跳节拍，血量越低越急促 */
+    const lowHpEl=document.getElementById('lowHp');
+    const low=player.hp<=35&&!player.downed;
+    if(low){
+      const ratio=1-player.hp/35;
+      lowHpEl.classList.add('pulse');
+      lowHpEl.style.opacity=(0.4+ratio*0.4).toFixed(2);
+      lowHpBeat-=dt;
+      if(lowHpBeat<=0){ playLowHp(); lowHpBeat=1.0-ratio*0.45; }
+    }else{
+      lowHpEl.classList.remove('pulse'); lowHpEl.style.opacity=0;
+    }
+
+    /* 兴奋剂：黄光脉冲视觉 */
+    const stimFxEl=document.getElementById('stimFx');
+    if(stimOn){ stimFxEl.classList.add('pulse'); stimFxEl.style.opacity=1; }
+    else{ stimFxEl.classList.remove('pulse'); stimFxEl.style.opacity=0; }
 
     /* 枪模动画：后坐回弹 + 走路摆动 + 换弹下压 */
     recoil=Math.max(0,recoil-dt*5);
@@ -1089,7 +1456,7 @@ function animate(){
     if(player.ammo===0&&player.reserve>0&&!player.reloading) reload();
     if(autoFire||(wpn().auto&&keys['Space'])) shoot();
     player.fireCd-=dt;
-    if(player.shield>0) player.shield-=dt;
+    document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina))+(player.stim>0?" ⚡"+Math.ceil(player.stim):"");
 
     /* 投射物推进（高速直飞） */
     for(let i=projectiles.length-1;i>=0;i--){
@@ -1109,14 +1476,32 @@ function animate(){
         if(Math.hypot(pr.mesh.position.x-z.x,pr.mesh.position.z-z.z)<.9*z.scale&&
            Math.abs(pr.mesh.position.y-1.2*z.scale)<1.4*z.scale){
           player.hits++;
-          if(myRole==='guest'){ sendHit(z.id,pr.dmg,pr.rocket); hit=true; break; }
           if(pr.rocket){
-            for(const z2 of zombies){ if(z2.hp>0&&Math.hypot(z2.x-z.x,z2.z-z.z)<3.2) z2.hp-=pr.dmg; }
-            playSound("boom"); hitMarker();
-          }else{ z.hp-=pr.dmg; playSound("hit"); hitMarker(); }
+            explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
+            pr.boomed=true;
+          }else{
+            const head=pr.mesh.position.y>1.3*z.scale;
+            const dmg=head?pr.dmg*2:pr.dmg;
+            if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false); }
+            else{ z.hp-=dmg; playSound("hit"); hitMarker(); }
+            if(pr.wpn==='flame'){ z.burnT=2.5; z.burnDps=2; }
+            floatDamage(dmg,z,head);
+          }
           hit=true; break;
         }
       }
+      }
+      /* 远端火箭弹：命中丧尸/油桶或落地，本地都出纯视觉爆炸（不伤人） */
+      if(pr.fromMate&&pr.rocket&&!pr.boomed){
+        let boom=false;
+        for(const z of zombies){ if(z.hp>0&&Math.hypot(pr.mesh.position.x-z.x,pr.mesh.position.z-z.z)<.9*z.scale){boom=true;break;} }
+        if(!boom) for(const b of barrels){ if(!b.boom&&Math.hypot(pr.mesh.position.x-b.x,pr.mesh.position.z-b.z)<.8){boom=true;break;} }
+        if(boom||pr.life<=0){ visualBoom(pr.mesh.position.x,pr.mesh.position.z,5); pr.boomed=true; }
+      }
+      /* 自己的火箭弹飞到期（没撞到东西）也落地爆炸 */
+      if(pr.rocket&&!pr.boomed&&!pr.fromMate&&pr.life<=0){
+        explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
+        pr.boomed=true;
       }
       if(hit||pr.life<=0){ scene.remove(pr.mesh); projectiles.splice(i,1); }
     }
@@ -1141,12 +1526,22 @@ function animate(){
       for(const z of zombies){
         if(z.hp<=0&&z.mesh.visible){
           z.mesh.visible=false; player.kill++; player.parts++;
+          const killer=z.lastBy&&z.lastBy!==myId?z.lastBy:myId;
+          killsBy.set(killer,(killsBy.get(killer)||0)+1);
+          partsBy.set(killer,(partsBy.get(killer)||0)+1);
+          if(z.lastBy&&z.lastBy!==myId) sendKill(z.lastBy);
+          killStreak++; streakTimer=3;
           if(z.type==="boss"){
-            const good=["rifle","shotgun","rocket","crossbow","minigun","flame","sniper"];
+            const good=["rifle","shotgun","rocket","grenade","crossbow","repeater","revolver","pulse","minigun","flame","sniper","dual","burst","slug","uzi","tommy","assault","heavybow","katana","pike"];
             grantWeapon(good[Math.floor(Math.random()*good.length)]);
             addDrop(z.x+0.6,z.z); addDrop(z.x-0.6,z.z);
             message("打爆精英 Boss！掉落好枪！",true);
-          }else if(Math.random()<.18){ addDrop(z.x,z.z); }
+          }else if(Math.random()<.10){ addDrop(z.x,z.z); }
+          if(killStreak>=5&&killStreak%5===0){ message("连杀 "+killStreak+"！掉弹药补给",true); addAmmoDrop(z.x,z.z); }
+          else if(Math.random()<.08){ addAmmoDrop(z.x,z.z); }
+          if(Math.random()<.07&&player.grenades<6){ player.grenades++; message("捡到一颗手雷！"); }
+          if(Math.random()<.03) addArmor(z.x+.5,z.z);
+          else if(Math.random()<.03) addStim(z.x-.5,z.z);
         }
       }
     }
@@ -1157,11 +1552,21 @@ function animate(){
       for(const r of remote.values()){ if(!r.downed) targets.push({id:r.id,x:r.mesh.position.x,z:r.mesh.position.z,self:false}); }
       for(const z of zombies){
         if(z.hp<=0)continue;
+        if(z.burnT>0){
+          z.burnT-=dt; z.burnTick+=dt;
+          if(z.burnTick>=0.5){ z.burnTick=0; z.hp-=z.burnDps; floatDamage(z.burnDps,z); }
+        }
         let best=targets[0],bd=Math.hypot(targets[0].x-z.x,targets[0].z-z.z);
         for(const t of targets){ const d=Math.hypot(t.x-z.x,t.z-z.z); if(d<bd){bd=d;best=t;} }
-        if(bd<24){
+        if(bd<60){
           const dx=best.x-z.x,dz=best.z-z.z;
           z.mesh.lookAt(best.x,0,best.z);
+          /* 自爆丧尸：冲到贴身距离就引爆，范围伤人 */
+          if(z.type==="exploder"&&bd<=z.range){
+            explodeAt(z.x,z.z,{radius:2.6,dmg:z.dmg,selfDmg:z.dmg});
+            z.hp=0; z.mesh.visible=false; scene.remove(z.mesh);
+            continue;
+          }
           if(bd>z.range){
             z.x+=dx/bd*z.speed*dt; z.z+=dz/bd*z.speed*dt;
             z.walk+=dt*6; z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
@@ -1260,7 +1665,7 @@ function animate(){
       }
     }
     /* 每 2 波丢一个空投 */
-    if(wave>0&&wave%2===0&&airdrops.length<Math.floor(wave/2)&&Math.random()<.005){
+    if(wave>0&&wave%2===0&&airdrops.length<Math.floor(wave/2)&&Math.random()<.002){
       const a=Math.random()*Math.PI*2,r=8+Math.random()*14;
       const m=new THREE.Mesh(new THREE.BoxGeometry(1,.8,1),
         new THREE.MeshStandardMaterial({color:0x2980b9,roughness:.5}));
@@ -1271,9 +1676,15 @@ function animate(){
     updateWaveUI();
 
     if(evacOpen&&Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<3.2) endGame(true);
-    sendCoopState();
+    if(streakTimer>0){ streakTimer-=dt; if(streakTimer<=0) killStreak=0; }
+    stateTimer+=dt;
+    if(stateTimer>=0.06){ stateTimer=0; sendCoopState(); }
     zstateTimer+=dt;
     if(zstateTimer>=0.12){ zstateTimer=0; broadcastZstate(); }
+    /* 交互按钮：靠近目标才显示 */
+    const near=nearInteractive();
+    const btnR=document.getElementById('btnRescue'), btnP=document.getElementById('btnInteract');
+    if(isTouch){ btnR.style.display=near.rescue?'flex':'none'; btnP.style.display=near.pickup?'flex':'none'; }
     updateHud();
     drawMinimap();
   }
@@ -1286,14 +1697,24 @@ function showGameUI(on){
   ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
 }
 function startGame(mode){
-  initAudio(); gameState="playing";
+  initAudio(); gameState="playing"; bgmMode="";
   gameMode=mode; endless=(mode==="endless");
+  player.kill=0; player.hits=0; player.shots=0; killsBy.clear(); partsBy.clear();
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.add('hide');
+  document.getElementById('modeMenu').classList.add('hide');
   showGameUI(true);
   startWave(1); updateHud();
   if(!isTouch) renderer.domElement.requestPointerLock();
 }
+document.getElementById('btnStart').onclick=()=>{
+  document.getElementById('menu').classList.add('hide');
+  document.getElementById('modeMenu').classList.remove('hide');
+};
+document.getElementById('modeBack').onclick=()=>{
+  document.getElementById('modeMenu').classList.add('hide');
+  document.getElementById('menu').classList.remove('hide');
+};
 document.getElementById('btnStandard').onclick=()=>startGame('standard');
 document.getElementById('btnEndless').onclick=()=>startGame('endless');
 
@@ -1310,14 +1731,17 @@ function syncSettingsUI(){
 document.getElementById('setSens').oninput=e=>{ settings.sens=parseFloat(e.target.value); saveSettings(); };
 document.getElementById('setInvX').onclick=e=>{ settings.invX=!settings.invX; e.currentTarget.classList.toggle('on',settings.invX); saveSettings(); };
 document.getElementById('setInvY').onclick=e=>{ settings.invY=!settings.invY; e.currentTarget.classList.toggle('on',settings.invY); saveSettings(); };
-document.getElementById('setSound').onclick=e=>{ settings.sound=!settings.sound; e.currentTarget.classList.toggle('on',settings.sound); saveSettings(); };
+document.getElementById('setSound').onclick=e=>{ settings.sound=!settings.sound; e.currentTarget.classList.toggle('on',settings.sound); saveSettings();
+  if(!settings.sound){ bgmStim&&bgmStop(bgmStim); bgmLast&&bgmStop(bgmLast); bgmMode=""; }
+  else{ bgmMode=""; bgmInit(); }
+};
 document.getElementById('setVibrate').onclick=e=>{ settings.vibrate=!settings.vibrate; e.currentTarget.classList.toggle('on',settings.vibrate); saveSettings(); };
 document.getElementById('setShadow').onclick=e=>{ settings.shadow=!settings.shadow; e.currentTarget.classList.toggle('on',settings.shadow); renderer.shadowMap.enabled=settings.shadow; sun.castShadow=settings.shadow; saveSettings(); };
 document.getElementById('setCross').onchange=e=>{ settings.cross=e.target.value; document.documentElement.style.setProperty('--cross',settings.cross); saveSettings(); };
 
 let settingsFrom="menu";
 function openSettings(from){
-  settingsFrom=from; syncSettingsUI();
+  settingsFrom=from; syncSettingsUI(); refreshShop();
   document.getElementById('menu').classList.add('hide');
   document.getElementById('settings').classList.remove('hide');
   document.getElementById('settingsBack').textContent = from==="pause" ? "继续行动" : "返回";
@@ -1332,6 +1756,31 @@ function resumeGame(){ closeSettings(); }
 document.getElementById('settingBtn').onclick=()=>openSettings("menu");
 document.getElementById('settingsBack').onclick=closeSettings;
 document.getElementById('btnPause').onclick=pauseGame;
+/* 零件商店（独立面板，从设置入口进入） */
+function refreshShop(){
+  const p2=document.getElementById('shopParts2'); if(p2) p2.textContent=player.parts;
+}
+function openShop(){
+  refreshShop();
+  document.getElementById('menu').classList.add('hide');
+  document.getElementById('settings').classList.add('hide');
+  document.getElementById('shop').classList.remove('hide');
+}
+function closeShop(){
+  document.getElementById('shop').classList.add('hide');
+  document.getElementById('menu').classList.remove('hide');
+}
+function shopBuy(cost,apply){
+  if(player.parts<cost){ message("零件不够"); return; }
+  player.parts-=cost; apply(); playSound("pick"); refreshShop(); updateHud();
+}
+document.getElementById('shopBtn').onclick=openShop;
+document.getElementById('shopBack').onclick=closeShop;
+document.getElementById('shopAmmo').onclick=()=>shopBuy(3,()=>{ if(isFinite(player.reserve)) player.reserve+=20; message("弹药 +20"); });
+document.getElementById('shopGren').onclick=()=>shopBuy(2,()=>{ player.grenades=Math.min(6,player.grenades+1); message("手雷 +1"); });
+document.getElementById('shopArmor').onclick=()=>shopBuy(3,()=>{ player.shield=1; message("护甲：可挡下一次攻击"); });
+document.getElementById('shopStim').onclick=()=>shopBuy(3,()=>{ player.stim=12; message("兴奋剂生效：加速 12 秒"); });
+document.getElementById('shopHeal').onclick=()=>shopBuy(4,()=>{ player.hp=100; message("回血满"); });
 document.getElementById('coopBtn').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
@@ -1349,7 +1798,7 @@ document.getElementById('coopBack').onclick=()=>{
   document.getElementById('menu').classList.remove('hide');
 };
 document.getElementById('helpBtn').onclick=()=>{
-  toast("电脑：WASD 移动，鼠标转视角，左键射击，R 换弹，E 拾取，1 打药，Q 扔手雷，Shift 冲刺。<br>手机：左摇杆移动，右半屏滑动转视角，右侧按钮开火/换弹/打药/拾取/手雷。");
+  toast("电脑：WASD 移动，鼠标转视角，左键射击，R 换弹，E 交互(救援/拾取)，1 打药，Q 手雷，按住 Shift 冲刺。<br>手机：左摇杆移动，右半屏滑动转视角；靠近队友/箱子才出救援/拾取按钮，按住“跑”才冲刺。");
 };
 document.getElementById('restartBtn').onclick=()=>location.reload();
 document.getElementById('menuBtn').onclick=()=>location.reload();
