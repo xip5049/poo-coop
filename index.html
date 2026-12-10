@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.18 -->
+<!-- 版本编号：2.19 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.18]</title>
+<title>屎命召唤：机长突围 2 [2.19]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -39,6 +39,14 @@
   #itemsBar b{color:#f5d76e}
   #itemsBar .hide{display:none}
   body.touch-mode #itemsBar{bottom:8px;font-size:12px;padding:5px 10px;gap:9px}
+  /* 菜单/选干员/设置阶段：整个游戏 HUD 透明度 0，一点都看不见 */
+  body.in-menu .hud,
+  body.in-menu .touch,
+  body.in-menu #crosshair,
+  body.in-menu #damage,
+  body.in-menu #lowHp,
+  body.in-menu #stimFx,
+  body.in-menu #bossBar{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
   #wpnName{font-size:12px;opacity:.85}
 
   #waveTag{left:50%;top:14px;transform:translateX(-50%);font-size:17px;color:#e74c3c;letter-spacing:2px;text-align:center}
@@ -82,7 +90,7 @@
   body.touch-mode .touch{display:flex}
   body.touch-mode #hint{display:none}
 
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px;overflow:auto}
+  .overlay{position:fixed;inset:0;background:#0a0a0b;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px;overflow:auto}
   .overlay h1{font-size:36px;letter-spacing:4px;color:#c0392b;margin-bottom:8px}
   .overlay .sub{font-size:14px;color:#999;margin-bottom:20px;letter-spacing:1px}
   .overlay p{font-size:14px;line-height:2;opacity:.9;max-width:430px}
@@ -301,7 +309,7 @@
   }
 </style>
 </head>
-<body>
+<body class="in-menu">
 <div id="game"></div>
 <div id="damage"></div>
 <div id="lowHp"></div>
@@ -358,7 +366,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.18</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.19</span></div>
   <p>搜补给 · 守 5 波 · 跑撤离</p>
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
@@ -458,8 +466,8 @@ if(typeof THREE==='undefined'){
 </script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：2.01、2.18…） */
-const VERSION="2.18";
+/* 版本编号（随交付递增：2.01、2.19…） */
+const VERSION="2.19";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -4881,6 +4889,7 @@ animate();
 
 /* ============ 16. 菜单绑定 ============ */
 function showGameUI(on){
+  document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
   ['panel','minimap','weapon','itemsBar','waveTag','waveSub','extract','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
 }
 function startGame(mode){
@@ -5045,7 +5054,7 @@ document.getElementById('helpBtn').onclick=()=>{
   toast("电脑：WASD 移动，左键射击，R 换弹，E 交互，1 打药，Q 手雷，<b>F / G / H 放技能</b>，Shift 冲刺。<br>手机：左摇杆移动，右半屏滑视角，左下两个紫色圆按扭是技能。<br><br>角色（开始界面选）：<br>· 机长 —— 喝迎宾酒（自己回 30 血）+ 强制请客吃意面（8 米内队友一起回 25 血）+ 召唤会员制餐厅服务员（西装不打领带、下面只有一条丁字裤，空手甩肉酱意面，火力很猛，只待 60 秒，冷却 150 秒；联机时它头顶显示你的昵称）<br>· 猪屎盾 —— 举盾（点一下举、长按 0.9 秒卸；举前面正面全免、背后减伤 25%；把盾收到背后掏枪时背部减伤 50%、前面没保护；撞人能撞倒；开盾时间总共只能 120 秒）+ 猪屎钩<br>· 肥企鹅 —— 烟雾弹（里面丧尸变瞎变慢）+ 手炮（三连发，弹丸落地才炸）+ 大招（20 秒打针状态：跑得快但照样会挨打，每杀一只回 15 血、回 50 体力、续 5 秒）<br><br>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。");
 };
 document.getElementById('restartBtn').onclick=()=>location.reload();
-document.getElementById('menuBtn').onclick=()=>location.reload();
+document.getElementById('menuBtn').onclick=()=>{ showGameUI(false); location.reload(); };
 
 addEventListener('resize',()=>{ applyAspectFov(); renderer.setSize(innerWidth,innerHeight); fitViewModel(); setTimeout(()=>{ checkOrient(); fitViewModel(); },200); });
 /* ===== 横屏适配 ===== */
