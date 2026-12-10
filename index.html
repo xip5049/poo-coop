@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：1.95 -->
+<!-- 版本编号：1.98 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [1.95]</title>
+<title>屎命召唤：机长突围 2 [1.98]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -226,7 +226,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">1.95</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">1.98</span></div>
   <p>空降屎尸城，联机叫上朋友一起突围。<br>
   地图中间有一整栋教学楼可以钻进去打，搜补给、开空投、炸油桶。<br>
   只剩一个人站着时全场都会响起紧张音乐（最后那个人也倒了就停）。<br>三个角色：机长（迎宾酒 + 请客吃意面 + 召唤会员制餐厅服务员）· 猪屎盾（举盾撞人 + 钩子）· 肥企鹅（烟雾 + 三连手炮）。<br>
@@ -256,7 +256,7 @@
 
 <div id="settings" class="overlay hide">
   <h1>设置</h1>
-  <div class="setting-row"><label>视角灵敏度</label><input type="range" id="setSens" min="0.5" max="3" step="0.1"></div>
+  <div class="setting-row"><label>视角灵敏度</label><input type="range" id="setSens" min="0.5" max="6" step="0.1"><span id="setSensVal" style="margin-left:8px;font-size:12px;color:#9fe6a0;min-width:32px;display:inline-block;text-align:right">1.2</span></div>
   <div class="setting-row"><label>反转左右视角</label><div class="switch" id="setInvX"></div></div>
   <div class="setting-row"><label>反转上下视角</label><div class="switch" id="setInvY"></div></div>
   <div class="setting-row"><label>音效</label><div class="switch on" id="setSound"></div></div>
@@ -329,8 +329,8 @@ if(typeof THREE==='undefined'){
 </script>
 <script>
 "use strict";
-/* 版本编号（随交付递增：1.95、1.95…） */
-const VERSION="1.95";
+/* 版本编号（随交付递增：1.97、1.98…） */
+const VERSION="1.98";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -375,7 +375,7 @@ if(!webglOK){
 }
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x101316);
-scene.fog=new THREE.Fog(0x101316,14,62);
+scene.fog=new THREE.Fog(0x101316,8,42);
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,200);
 /* 竖屏时把纵向视角放大，免得左右只剩一条缝 */
 function applyAspectFov(){
@@ -899,43 +899,47 @@ scene.add(sun);
 const flashlight=new THREE.PointLight(0xfff2d8,1.1,13);
 scene.add(flashlight);
 
-const WORLD=128;           /* 可活动边界 ±128，地图从 200 扩到 270 */
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(280,280),
+const WORLD=48;            /* 小地图：±48 边界，四周用楼围起来 */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(130,130),
   new THREE.MeshStandardMaterial({color:0x25281f,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
-const grid=new THREE.GridHelper(280,56,0x3a3f33,0x2c3026); grid.position.y=.01; scene.add(grid);
+const grid=new THREE.GridHelper(130,26,0x3a3f33,0x2c3026); grid.position.y=.01; scene.add(grid);
 
 /* ============ 2. 障碍与碰撞 ============ */
-/* 撤离点固定位置，周围留开阔空地，不生成建筑 */
-const evacPos=new THREE.Vector3(-26,0,-24);
+/* 撤离点固定位置，周围留空地，不生成建筑 */
+const evacPos=new THREE.Vector3(-24,0,-20);
 const colliders=[];
 function addBlock(x,z,w,h,d,color){
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
     new THREE.MeshStandardMaterial({color:color||0x4a4f55,roughness:.9}));
   m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
-  colliders.push({x,z,hw:w/2,hd:d/2}); return m;
+  colliders.push({x,z,hw:w/2,hd:d/2,h:h}); return m;
 }
 const bColors=[0x3d444c,0x46403a,0x3a3f3a,0x4b4448];
 const nearEvac=(x,z)=>Math.hypot(x-evacPos.x,z-evacPos.z)<6;
-const SCHOOL={x:12,z:46,w:48,d:32};      /* 校园主楼（可进楼打） */
+const SCHOOL={x:2,z:29,w:34,d:22};       /* 校园主楼（可进楼打） */
 const inSchool=(x,z,pad)=>Math.abs(x-SCHOOL.x)<SCHOOL.w/2+(pad||4)&&Math.abs(z-SCHOOL.z)<SCHOOL.d/2+(pad||4);
-for(let i=0;i<18;i++){
-  const a=(i/18)*Math.PI*2,r=84+Math.random()*16;
+/* 主通道：出生点直通教学楼正门，这条走廊不放障碍 */
+const inLane=(x,z)=>Math.abs(x-2)<5&&z>-6&&z<20;
+
+/* 外圈：16 栋楼贴着边围一圈，把整个场地关起来（不再一望无际） */
+for(let i=0;i<16;i++){
+  const a=(i/16)*Math.PI*2,r=40+Math.random()*6;
   const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
-  if(nearEvac(bx,bz)||inSchool(bx,bz)) continue;
-  addBlock(bx,bz,6+Math.random()*6,5+Math.random()*9,6+Math.random()*6,bColors[i%4]);
+  if(nearEvac(bx,bz)||inSchool(bx,bz,3)) continue;
+  addBlock(bx,bz,7+Math.random()*5,6+Math.random()*9,7+Math.random()*5,bColors[i%4]);
 }
-for(let i=0;i<30;i++){
-  const x=(Math.random()-.5)*108,z=(Math.random()-.5)*108;
-  if(Math.hypot(x,z)<6||nearEvac(x,z)||inSchool(x,z,2)) continue;
+/* 场内散点掩体 */
+for(let i=0;i<22;i++){
+  const x=(Math.random()-.5)*48,z=(Math.random()-.5)*48;
+  if(Math.hypot(x,z)<6||nearEvac(x,z)||inSchool(x,z,2)||inLane(x,z)) continue;
   addBlock(x,z,2+Math.random()*2,1.2+Math.random()*1.6,2+Math.random()*2,0x55504a);
 }
 
-/* ===== 校园主楼：四面外墙留门 + 中间走廊 + 四间教室 + 课桌掩体 ===== */
+/* ===== 校园主楼（缩小塞进小地图）：四面墙留门 + 走廊 + 两排教室 ===== */
 (function buildSchool(){
   const cx=SCHOOL.x, cz=SCHOOL.z, hw=SCHOOL.w/2, hd=SCHOOL.d/2;
-  const W=0x8a8578, T=1;
-  const DOOR=5;                       /* 门宽 */
+  const W=0x8a8578, T=1, DOOR=5;
   /* 南北外墙：中间留门 */
   for(const sz of [-1,1]){
     const z=cz+sz*hd, seg=(SCHOOL.w-DOOR)/2;
@@ -948,35 +952,39 @@ for(let i=0;i<30;i++){
     addBlock(x,cz-(DOOR/2+seg/2),T,5,seg,W);
     addBlock(x,cz+(DOOR/2+seg/2),T,5,seg,W);
   }
-  /* 中间走廊两侧的隔墙，留两个过道口 */
+  /* 中间走廊两侧隔墙，留过道口 */
   for(const sz of [-1,1]){
-    const z=cz+sz*4;
+    const z=cz+sz*3;
     const segLen=(SCHOOL.w-9)/3;
     for(let i=0;i<3;i++){
       const x=cx-hw+segLen/2+i*(segLen+4.5);
-      if(i===2) continue;              /* 最后一段留空当门 */
+      if(i===2) continue;
       addBlock(x,z,segLen,4.2,T,W);
     }
   }
   /* 教室之间的竖向隔墙 */
   for(const side of [-1,1]){
-    for(const px of [-14,0,14]){
-      const z=cz+side*(4+(hd-4)/2);
-      addBlock(cx+px,z,T,4.2,(hd-4)-1.2,W);
+    for(const px of [-10,0,10]){
+      const z=cz+side*(3+(hd-3)/2);
+      addBlock(cx+px,z,T,4.2,(hd-3)-1.2,W);
     }
   }
-  /* 课桌掩体（矮块，能挡子弹也能绕） */
+  /* 课桌掩体 */
   for(const side of [-1,1]){
-    for(let i=0;i<8;i++){
-      const px=cx-18+i*5.2+(i%2?1.2:0);
-      const pz=cz+side*(9+((i%3)*3));
+    for(let i=0;i<6;i++){
+      const px=cx-12+i*4.6+(i%2?1:0);
+      const pz=cz+side*(7+((i%3)*2));
       addBlock(px,pz,1.8,.9,1.1,0x6b5b45);
     }
   }
-  /* 楼里一盏应急灯，免得黑漆漆 */
   const lamp=new THREE.PointLight(0xffd9a0,.9,26); lamp.position.set(cx,4,cz); scene.add(lamp);
 })();
 
+/* 飞行物用的碰撞查询：超过楼高就不算撞墙 */
+function collideY(nx,nz,y){
+  for(const c of colliders){ if(Math.abs(nx-c.x)<c.hw+.25&&Math.abs(nz-c.z)<c.hd+.25&&y<(c.h||6)+.2) return true; }
+  return false;
+}
 function collide(nx,nz){
   for(const c of colliders) if(Math.abs(nx-c.x)<c.hw+.4&&Math.abs(nz-c.z)<c.hd+.4) return true;
   return false;
@@ -1184,7 +1192,7 @@ function makeZombie(x,z,type,id){
   if(type==="screamer"){
     head.scale.set(1.25,1.3,1.1); head.position.y=2.05;
     const mouth=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.1),new THREE.MeshStandardMaterial({color:0x3a0d0d}));
-    mouth.position.set(0,1.95,.32); g.add(mouth);
+    mouth.position.set(0,1.96,.32); g.add(mouth);
   }
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;}); scene.add(g);
   const stats={
@@ -1255,8 +1263,8 @@ function spawnWave(n){
   for(let i=plan.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=plan[i]; plan[i]=plan[j]; plan[j]=t; }
 
   for(const type of plan){
-    let a=Math.random()*Math.PI*2, r=28+Math.random()*48;
-    for(let k=0;k<8;k++){ if(!collide(Math.cos(a)*r,Math.sin(a)*r)) break; a=Math.random()*Math.PI*2; r=28+Math.random()*48; }
+    let a=Math.random()*Math.PI*2, r=20+Math.random()*26;
+    for(let k=0;k<8;k++){ if(!collide(Math.cos(a)*r,Math.sin(a)*r)&&Math.hypot(Math.cos(a)*r,Math.sin(a)*r)<46) break; a=Math.random()*Math.PI*2; r=20+Math.random()*26; }
     makeZombie(Math.cos(a)*r,Math.sin(a)*r,type);
   }
   /* 精英 Boss：第 3 波起每波一只，无尽波数越多 Boss 越多 */
@@ -2420,7 +2428,7 @@ function buildWaiter(nm){
   for(const sx of [-1,1]){
     const eye=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.02),darkM); eye.position.set(sx*.08,1.84,.17); g.add(eye);
   }
-  const brow=new THREE.Mesh(new THREE.BoxGeometry(.26,.035,.02),darkM); brow.position.set(0,1.95,.17); g.add(brow);
+  const brow=new THREE.Mesh(new THREE.BoxGeometry(.26,.035,.02),darkM); brow.position.set(0,1.96,.17); g.add(brow);
   /* 下半身：没穿裤子，只一条丁字裤 */
   const hip=new THREE.Mesh(new THREE.BoxGeometry(.34,.18,.24),skin); hip.position.y=.86; g.add(hip);
   const thong=new THREE.Mesh(new THREE.BoxGeometry(.26,.10,.24),darkM); thong.position.y=.82; g.add(thong);
@@ -3393,6 +3401,12 @@ function animate(){
       pr.mesh.rotation.x+=dt*8; pr.mesh.rotation.y+=dt*6;
       pr.life-=dt;
       let hit=false;
+      /* 打到墙/楼：火箭原地炸，普通子弹直接吃掉 */
+      if(collideY(pr.mesh.position.x,pr.mesh.position.z,pr.mesh.position.y)){
+        if(pr.rocket) explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
+        scene.remove(pr.mesh); scene.remove(pr.glow); projectiles.splice(i,1);
+        continue;
+      }
       /* 远端队友的弹道只显示，不参与本地命中判定 */
       if(!pr.fromMate){
       /* 先判油桶 */
@@ -3460,8 +3474,14 @@ function animate(){
     /* 手雷：抛物线飞行 + 落地弹跳 + 延时爆炸 */
     for(let i=grenades.length-1;i>=0;i--){
       const g=grenades[i];
+      const gpx=g.mesh.position.x, gpz=g.mesh.position.z;
       g.vel.y-=9.8*dt;
       g.mesh.position.addScaledVector(g.vel,dt);
+      /* 撞到楼/墙：原路弹回，不再穿墙 */
+      if(collideY(g.mesh.position.x,g.mesh.position.z,g.mesh.position.y)){
+        g.mesh.position.x=gpx; g.mesh.position.z=gpz;
+        g.vel.x*=-0.42; g.vel.z*=-0.42; g.vel.y*=.55;
+      }
       if(g.mesh.position.y<=0.16){
         g.mesh.position.y=0.16; g.vel.y*=-0.3; g.vel.x*=0.6; g.vel.z*=0.6;
       }
@@ -3928,6 +3948,7 @@ document.getElementById('btnEndless').onclick=()=>startGame('endless');
 
 function syncSettingsUI(){
   document.getElementById('setSens').value=settings.sens;
+  const sv=document.getElementById('setSensVal'); if(sv) sv.textContent=settings.sens.toFixed(1);
   document.getElementById('setInvX').classList.toggle('on',settings.invX);
   document.getElementById('setInvY').classList.toggle('on',settings.invY);
   document.getElementById('setSound').classList.toggle('on',settings.sound);
@@ -3937,7 +3958,7 @@ function syncSettingsUI(){
   document.getElementById('setCross').value=settings.cross;
   document.documentElement.style.setProperty('--cross',settings.cross);
 }
-document.getElementById('setSens').oninput=e=>{ settings.sens=parseFloat(e.target.value); saveSettings(); };
+document.getElementById('setSens').oninput=e=>{ settings.sens=parseFloat(e.target.value); saveSettings(); const sv=document.getElementById('setSensVal'); if(sv) sv.textContent=settings.sens.toFixed(1); };
 document.getElementById('setInvX').onclick=e=>{ settings.invX=!settings.invX; e.currentTarget.classList.toggle('on',settings.invX); saveSettings(); };
 document.getElementById('setInvY').onclick=e=>{ settings.invY=!settings.invY; e.currentTarget.classList.toggle('on',settings.invY); saveSettings(); };
 document.getElementById('setSound').onclick=e=>{ settings.sound=!settings.sound; e.currentTarget.classList.toggle('on',settings.sound); saveSettings();
