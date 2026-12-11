@@ -94,9 +94,19 @@ wss.on('connection', (ws) => {
     let msg;
     try { msg = JSON.parse(raw); } catch (e) { return; }
 
-    // 创建房间：生成房间码，房主为 host（主机权威）
+    // 创建房间：生成房间码（支持前端自定义码），房主为 host（主机权威）
     if (msg.type === 'create') {
-      const code = makeCode();
+      let code = String(msg.code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length >= 4 && code.length <= 6 && !rooms.has(code)) {
+        // 自定义码可用
+      } else if (code && rooms.has(code)) {
+        ws.send(JSON.stringify({ type: 'error', msg: '房间码 ' + code + ' 已经有人用了，换一个' }));
+        return;
+      } else {
+        code = makeCode();
+        let guard = 0;
+        while (rooms.has(code) && guard++ < 50) code = makeCode();
+      }
       rooms.set(code, new Set([id]));
       players.get(id).room = code;
       if (msg.name) players.get(id).name = msg.name;
@@ -147,6 +157,8 @@ wss.on('connection', (ws) => {
     if (me && me.room) {
       inRoom(me.room).delete(id);
       roomBroadcast(me.room, { type: 'leave', id }, me.ws);
+      // 房间空了就把码回收，自定义码下次还能用
+      if (inRoom(me.room).size === 0) rooms.delete(me.room);
     }
     players.delete(id);
   });
