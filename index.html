@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.48 -->
+<!-- 版本编号：2.53 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.48]</title>
+<title>屎命召唤：机长突围 2 [2.53]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -370,7 +370,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.48</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.53</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -475,10 +475,13 @@
   <p id="endHint" style="font-size:13px;color:#888;margin-top:12px"></p>
 </div>
 
-<div id="fatal" class="hide" style="position:fixed;inset:0;z-index:999;background:#1a0000;color:#ffdede;padding:24px;font-size:14px;line-height:1.9;overflow:auto">
-  <div style="font-size:18px;color:#ff6b6b;margin-bottom:10px">出错了（把这段发给豆包）</div>
-  <div id="fatalMsg" style="white-space:pre-wrap;font-family:monospace"></div>
-  <button class="menu-btn ghost" style="margin-top:20px" onclick="location.reload()">重新加载</button>
+<div id="fatal" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(58,0,0,.93);color:#ffdede;padding:12px 16px 14px;font-size:13px;line-height:1.7;max-height:52vh;overflow:auto;border-top:2px solid #ff6b6b">
+  <div style="font-size:15px;color:#ff8a8a;margin-bottom:6px">出了个小错（把这段发给开发者）</div>
+  <div id="fatalMsg" style="white-space:pre-wrap;font-family:monospace;font-size:12px"></div>
+  <div style="margin-top:12px;display:flex;gap:10px">
+    <button class="menu-btn ghost" style="width:auto;padding:8px 18px;margin:0;font-size:14px" onclick="document.getElementById('fatal').classList.add('hide')">继续玩</button>
+    <button class="menu-btn" style="width:auto;padding:8px 18px;margin:0;font-size:14px" onclick="location.reload()">重新加载</button>
+  </div>
 </div>
 
 <div id="rotate" class="overlay hide" style="z-index:60;background:rgba(0,0,0,.94)">
@@ -503,7 +506,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.48";
+const VERSION="2.53";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1946,7 +1949,7 @@ function upsertRemote(id,data){
     r.shieldM.visible=!!st;
     if(st){ r.shieldM.position.z=(r.sh===1?-0.40:0.36); }
     const back=r.shieldM.userData.back;
-    if(back){ back.visible=st&&r.sh===2; }
+    if(back){ back.visible=!!(st&&r.sh===2); }   /* 必须真布尔：Three 只认 visible===false，数字 0 照样渲染 */
   }
   r.downed=!!data.downed;
   if(r.downed!==wasDown) refreshRemoteTag(r);
@@ -2325,7 +2328,8 @@ function applyZstate(msg){
     }
   }
   for(let i=zombies.length-1;i>=0;i--){
-    if(!seen.has(zombies[i].id)){
+    const zz=zombies[i]; if(!zz) continue;
+    if(!seen.has(zz.id)){
       despawnZombie(zombies[i]); zombies.splice(i,1);   /* 主机那边没了就同步消失 */
     }
   }
@@ -2377,7 +2381,7 @@ function spawnSpitVisual(fx,fz,tx,tz,dmg,selfTarget,targetId){
 }
 function updateSpits(dt){
   for(let i=spits.length-1;i>=0;i--){
-    const s=spits[i]; s.t+=dt;
+    const s=spits[i]; if(!s) continue; s.t+=dt;
     const k=Math.min(1,s.t/s.dur);
     s.mesh.position.x=s.fx+(s.tx-s.fx)*k;
     s.mesh.position.z=s.fz+(s.tz-s.fz)*k;
@@ -2443,7 +2447,7 @@ function bossSlam(z){
 }
 function updateBossBolts(dt){
   for(let i=bossBolts.length-1;i>=0;i--){
-    const b=bossBolts[i];
+    const b=bossBolts[i]; if(!b) continue;   /* 数组可能已被清空，兜底别读 undefined */
     b.x+=b.vx*dt; b.z+=b.vz*dt; b.life-=dt;
     b.mesh.position.set(b.x,1.5,b.z); b.glow.position.copy(b.mesh.position);
     let gone=b.life<=0||collide(b.x,b.z);
@@ -2506,7 +2510,7 @@ function createVortex(x,z){
 }
 function updateVortexes(dt){
   for(let i=vortexes.length-1;i>=0;i--){
-    const v=vortexes[i];
+    const v=vortexes[i]; if(!v) continue;
     v.t-=dt;
     v.ring.rotation.z+=dt*7; v.ring.rotation.x+=dt*2.6;
     v.ring2.rotation.z-=dt*9;
@@ -2544,7 +2548,7 @@ function stickBomb(z,dmg){
 }
 function updateStuckBombs(dt){
   for(let i=stuckBombs.length-1;i>=0;i--){
-    const b=stuckBombs[i];
+    const b=stuckBombs[i]; if(!b) continue;
     b.t-=dt;
     if(b.z&&b.z.hp>0) b.mesh.position.set(b.z.x,1.1*(b.z.scale||1),b.z.z);
     if(b.t<=0){
@@ -2566,7 +2570,7 @@ function trailDot(x,y,z,color){
 }
 function updateTrailDots(dt){
   for(let i=trailDots.length-1;i>=0;i--){
-    const d=trailDots[i]; d.t-=dt;
+    const d=trailDots[i]; if(!d) continue; d.t-=dt;
     d.m.material.opacity=Math.max(0,d.t/.55)*.6;
     if(d.t<=0){ scene.remove(d.m); d.m.material.dispose(); trailDots.splice(i,1); }
   }
@@ -3102,6 +3106,7 @@ const skillCd={heal:0,guard:0,hook:0,smoke:0,cannon:0,aid:0,waiter:0,rage:0};
 let skT=0;
 /* 盾：长按举、长按卸；正面免伤、背面照打、爆炸减伤；累计 120 秒后超载 */
 let shieldOn=false, shieldUse=0, shieldOver=false, guardHoldStart=0, blockMsgT=0;
+const GUARD_CD=60;                    /* 盾是大招：举起来能撑 120 秒，主动卸掉就取消大招，得重新等 60 秒 CD */
 let shieldBack=false;    /* 盾已经掏出来、但收到背后掏枪（仍算开盾时间） */
 let shieldSide=false;    /* 举盾状态下正在冲刺：盾斜到一边，前后都不挡 */
 let shieldSideK=0;       /* 侧盾插值 0=身前 1=右侧斜挎 */
@@ -3330,7 +3335,7 @@ function landSmoke(x,z){
 }
 function updateSmokeBombs(dt){
   for(let i=smokeBombs.length-1;i>=0;i--){
-    const b=smokeBombs[i];
+    const b=smokeBombs[i]; if(!b) continue;
     b.v.y-=20*dt;
     const nx=b.mesh.position.x+b.v.x*dt, nz=b.mesh.position.z+b.v.z*dt;
     const ny=b.mesh.position.y+b.v.y*dt;
@@ -3437,7 +3442,7 @@ function pastaBoom(x,z){
 }
 function updatePastas(dt){
   for(let i=pastas.length-1;i>=0;i--){
-    const p=pastas[i], m=p.mesh; p.t-=dt;
+    const p=pastas[i]; if(!p) continue; const m=p.mesh; p.t-=dt;
     m.position.x+=p.vx*dt; m.position.z+=p.vz*dt;
     m.rotation.x+=dt*10; m.rotation.y+=dt*7;
     let hit=p.t<=0||collide(m.position.x,m.position.z);
@@ -3465,7 +3470,7 @@ function summonWaiter(){
 }
 function updateAllies(dt){
   for(let i=allies.length-1;i>=0;i--){
-    const a=allies[i], m=a.mesh;
+    const a=allies[i]; if(!a) continue; const m=a.mesh;
     a.ttl-=dt;
     if(a.ttl<=0){
       scene.remove(m); allies.splice(i,1); broadcastAllies(true);
@@ -3602,7 +3607,7 @@ function fireCannon(){
 function updateCannonBalls(dt){
   if(gameState!=="playing") return;   /* 暂停/结算时弹丸别继续飞和炸 */
   for(let i=cannonBalls.length-1;i>=0;i--){
-    const b=cannonBalls[i];
+    const b=cannonBalls[i]; if(!b) continue;
     b.mesh.position.addScaledVector(b.dir,44*dt);
     b.life-=dt;
     const bp=b.mesh.position;
@@ -3623,7 +3628,9 @@ function lowerShield(){
   if(!shieldOn&&!shieldBack) return;
   shieldOn=false; shieldBack=false; guardHoldStart=0; guardMesh.visible=false;
   shieldRaiseK=0; shieldSideK=0;
-  playSound("pick"); message(shieldOver?"卸盾了，先缓一缓体力":"卸盾了");
+  shieldUse=0; shieldOver=false;        /* 卸盾：红盾当场清掉，但技能要重新装填 */
+  skillCd['guard']=GUARD_CD;
+  playSound("pick"); message("大招取消，盾 "+GUARD_CD+" 秒后能再开",true);
 }
 /* 收盾（才能开枪）：0.75 秒，期间打不了枪 */
 function startShieldStow(){
@@ -3682,7 +3689,11 @@ function sendHeal(id,dmg){
 function useSkill(i){
   if(player.dead||player.downed||player.knockT>0||gameState!=="playing") return;
   const sk=charSkills()[i]; if(!sk) return;
-  if(skillCd[sk.id]>0){ message(sk.n+" 冷却中 "+Math.ceil(skillCd[sk.id])+" 秒"); return; }
+  if(skillCd[sk.id]>0){
+    if(sk.id==='guard') message("盾 CD 中 "+Math.ceil(skillCd[sk.id])+" 秒",true);
+    else message(sk.n+" 冷却中 "+Math.ceil(skillCd[sk.id])+" 秒");
+    return;
+  }
   skillCd[sk.id]=sk.cd;
   if(sk.id==='heal'){
     player.hp=Math.min(100,player.hp+30); playSound("heal"); message("干了一杯迎宾酒 +30 血",true); updateHud();
@@ -3751,7 +3762,7 @@ function updateSkillUI(){
       continue;
     }
     const cd=Math.ceil(skillCd[sk.id]||0);
-    el.textContent=cd>0?(cd+"s"):sk.n;
+    el.textContent=cd>0?((sk.id==='guard'?'盾 ':'')+cd+"s"):sk.n;   /* 盾的 CD 一眼看得懂 */
     el.style.opacity=cd>0?.55:1;
     el.style.fontSize='';
   }
@@ -4215,10 +4226,7 @@ function endGame(won){
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
   shieldOn=false; shieldSide=false; shieldStow=0; guardMesh.visible=false;
-  for(const b of cannonBalls){ scene.remove(b.mesh); } cannonBalls.length=0;
-  for(const b of bossBolts){ scene.remove(b.mesh); scene.remove(b.glow); } bossBolts.length=0;
-  for(const b of stuckBombs) scene.remove(b.mesh); stuckBombs.length=0;
-  for(const v of vortexes) scene.remove(v.mesh); vortexes.length=0;
+  worldClearPending=true;              /* 延到帧末再清：此刻可能正在 for 循环里遍历这些数组，原地清空会让循环拿到 undefined */
   if(document.exitPointerLock) document.exitPointerLock();
   document.getElementById('endTitle').textContent=won?"成功突围！":(player.deathCause==="explode"?"你被炸死了":"被屎尸淹没了");
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
@@ -4299,7 +4307,7 @@ function animate(){
   for(const k in skillCd){
     if(k==='rage'&&player.rage>0) continue;
     if(k==='waiter'&&allies.length) continue;
-    if(skillCd[k]>0) skillCd[k]=Math.max(0,skillCd[k]-dt);
+    if(skillCd[k]>0) skillCd[k]=Math.max(0,skillCd[k]-tdt);   /* 低帧率也按真实时间走 */
   }
   if(blockMsgT>0) blockMsgT-=dt;
   if(bumpCd>0) bumpCd-=dt;
@@ -4371,7 +4379,8 @@ function animate(){
         r.shieldM.position.y-=inv*0.60;   /* 别抬到地底下穿模 */
         r.shieldM.rotation.x=-0.5*inv;
       }
-      const b=r.shieldM.userData.back; if(b) b.visible=st&&r.sh===2;
+      const b=r.shieldM.userData.back; if(b) b.visible=!!(st&&r.sh===2);   /* 同上：0 不是 false，会一直被画出来 */
+      if(b&&(r.ch||'')!=='hog') b.visible=false;   /* 非猪屎盾角色身上不留盾框 */
     }
     const k=Math.min(1,Math.max(0,(r.knockT||0)/0.12));
     let hurt=0;
@@ -5241,7 +5250,16 @@ function animate(){
     if(mmT>=0.066){ mmT=0; drawMinimap(); }
   }
   renderer.render(scene,camera);
+  if(worldClearPending){ worldClearPending=false; clearTransientWorld(); }
 }
+/* 结算后把场上飞着的东西收掉（帧末调用，安全） */
+function clearTransientWorld(){
+  for(const b of cannonBalls) scene.remove(b.mesh); cannonBalls.length=0;
+  for(const b of bossBolts){ scene.remove(b.mesh); scene.remove(b.glow); } bossBolts.length=0;
+  for(const b of stuckBombs) scene.remove(b.mesh); stuckBombs.length=0;
+  for(const v of vortexes) scene.remove(v.mesh); vortexes.length=0;
+}
+let worldClearPending=false;
 animate();
 
 /* ============ 16. 菜单绑定 ============ */
