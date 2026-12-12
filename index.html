@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.41 -->
+<!-- 版本编号：2.48 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.41]</title>
+<title>屎命召唤：机长突围 2 [2.48]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -91,6 +91,10 @@
   .overlay h1{font-size:36px;letter-spacing:4px;color:#c0392b;margin-bottom:8px}
   .overlay .sub{font-size:14px;color:#999;margin-bottom:20px;letter-spacing:1px}
   .overlay p{font-size:14px;line-height:2;opacity:.9;max-width:430px}
+  .overlay .story{max-width:430px;margin:2px 0 6px;text-align:left}
+  .overlay .story p{font-size:12.5px;line-height:1.72;margin:0 0 7px;color:#9c9c9c;opacity:1;max-width:none}
+  .overlay .story em{font-style:normal;color:#d9a441}
+  .overlay .howto{font-size:13px;color:#6f6f6f;letter-spacing:1px;margin:2px 0 0}
   .menu-btn{margin-top:14px;padding:13px 44px;font-size:18px;background:#c0392b;color:#fff;border:none;border-radius:6px;cursor:pointer;width:260px}
   .menu-btn.alt{background:#34495e}
   .menu-btn.ghost{background:transparent;border:1px solid #666}
@@ -366,8 +370,18 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.41</span></div>
-  <p>搜补给 · 守 5 波 · 跑撤离</p>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.48</span></div>
+  <div class="story">
+    <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
+    <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
+    <p>天上那层烟三个月没散。白天和黑夜一个颜色，你已经想不起太阳是什么样。</p>
+    <p>航站楼里堆满行李，一个人也没有。广播还在念登机口，念到的那些航班，早就不存在了。</p>
+    <p>无线电先是电流声，贴耳朵听两天，第三天连电流声都没了。塔台那边，再没人回话。</p>
+    <p>捡来的枪经常只剩三发子弹。队友一个接一个，连句遗言都没留下。</p>
+    <p>撤离门只肯开 <em>20 秒</em>，还得先扛住 <em>5 波尸潮</em>。可就算真上了那架飞机，前面也未必还有活人待的地方。</p>
+    <p>子弹要省，队友要拉，猪屎肉千万别吃。剩下的，跑。</p>
+  </div>
+  <p class="howto">搜补给 · 守 5 波 · 跑撤离</p>
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
@@ -489,7 +503,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.41";
+const VERSION="2.48";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1993,12 +2007,20 @@ function coopConnect(action){
     else if(msg.type==='error'){ setCoopStatus(msg.msg||'加入失败'); }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
     else if(msg.type==='restartReq'){
-      /* 客人求开下一把：房主如果已经结算了就直接重开，没结算就提示一下 */
+      /* 客人申请再来一局：房主这边飘个小气泡，开不开由房主自己点“再来一局”决定 */
       if(myRole!=='guest'){
-        const endShown=!document.getElementById('end').classList.contains('hide');
-        if(endShown){ document.getElementById('end').classList.add('hide'); startGame(gameMode||'standard'); }
-        else message("队友想开下一把，这局再撑一会",true);
+        const r=remote.get(msg._from);
+        const nm=r?(r.name||msg._from):(msg._from||'队友');
+        const tag=nm+(r&&r.name?'（'+msg._from+'）':'');
+        if(!pendingReqs.includes(tag)){
+          pendingReqs.push(tag);
+          message(nm+' 申请再来一局',true);
+          refreshEndHintReqs();
+        }
       }
+    }
+    else if(msg.type==='restartAns'){
+      if(myRole==='guest'&&msg.ok) message('房主开了下一局',true);
     }
     else if(msg.type==='start'){
       if(myRole==='guest'){
@@ -4213,8 +4235,12 @@ function endGame(won){
     rb.disabled=false;
   }
   if(cb) cb.classList.toggle('hide',!isCoop);
-  if(ht) ht.textContent=isGuest?'这局由房主开，你点“申请再来一局”，房主那边会直接开下一把'
-    :isCoop?'点“再来一局”会把这局的队友一起拉进新一局':'';
+  if(ht){
+    ht.textContent=isGuest?'这局由房主开，你点“申请再来一局”，房主同意后才开'
+      :isCoop?'点“再来一局”会把这局的队友一起拉进新一局':'';
+    ht.dataset.base='';                    /* 文案换了，缓存作废 */
+  }
+  refreshEndHintReqs();                    /* 有队友早就在申请的话，直接挂在提示后面 */
   if(won){ stopFailBgm(); playWinBgm(); } else { stopWinBgm(); playFailBgm(); }
   /* 主机广播结算，保证客人端也弹同一个结束界面 */
   if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
@@ -5260,6 +5286,10 @@ function startGame(mode){
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless");
   player.kill=0; player.hits=0; player.shots=0; killsBy.clear(); partsBy.clear();
+  /* 开新局：清掉申请记录，按钮文案复原 */
+  pendingReqs.length=0;
+  const rbEl=document.getElementById('restartBtn'); if(rbEl) rbEl.textContent=(inCoop()&&myRole==='guest')?'申请再来一局':'再来一局';
+  const htEl=document.getElementById('endHint'); if(htEl) htEl.dataset.base='';
   evacOpen=false; evac.material.color.set(0x555555); evac.material.opacity=.35; evacLight.intensity=0;
   for(const k in skillCd) skillCd[k]=0;
   shieldOn=false; shieldBack=false; shieldSide=false; shieldUse=0; shieldOver=false; guardHoldStart=0; shieldStow=0; bumpCd=0; knockAnim=0;
@@ -5430,7 +5460,8 @@ document.getElementById('restartBtn').onclick=()=>{
     /* 客人不能自己开一局，只能求房主开 */
     if(coopWs&&coopWs.readyState===WebSocket.OPEN){
       coopWs.send(JSON.stringify({type:'restartReq'}));
-      message("已经跟房主申请开下一把",true);
+      document.getElementById('restartBtn').textContent='已申请，等房主同意…';
+      message("申请已发给房主，等他点同意",true);
     }
     return;
   }
@@ -5447,6 +5478,15 @@ document.getElementById('backCoopBtn').onclick=()=>{
   coopPane(myRole?'room':'home');
   renderCoopRoster();
 };
+/* ===== 队友申请再来一局：只飘气泡，房主自己点“再来一局”就是同意 ===== */
+const pendingReqs=[];
+function refreshEndHintReqs(){
+  const ht=document.getElementById('endHint'); if(!ht) return;
+  if(!ht.dataset.base) ht.dataset.base=ht.textContent;
+  if(!pendingReqs.length){ ht.textContent=ht.dataset.base; return; }
+  const names=pendingReqs.slice(0,3).join('、')+(pendingReqs.length>3?' 等'+pendingReqs.length+'人':'');
+  ht.textContent=ht.dataset.base+'　·　'+names+' 申请再来一局';
+}
 document.getElementById('menuBtn').onclick=()=>{
   document.getElementById('end').classList.add('hide');
   showGameUI(false);
