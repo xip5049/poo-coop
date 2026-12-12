@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.30 -->
+<!-- 版本编号：2.41 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.30]</title>
+<title>屎命召唤：机长突围 2 [2.41]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -366,7 +366,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.30</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.41</span></div>
   <p>搜补给 · 守 5 波 · 跑撤离</p>
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
@@ -489,7 +489,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.30";
+const VERSION="2.41";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1178,40 +1178,11 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.07,.1,.14),dark,0,-.1,.18);
       break;
   }
-  /* —— 辨识度统一处理：整枪放大一点，枪口加发光圈，让轮廓一眼看清 —— */
+  /* 按“总长”归一：长短枪在画面里比例稳定，一眼能分出是手枪还是长枪；不额外加圆环/纹路，保持原低模风格 */
   const wrap=new THREE.Group();
   while(viewModel.children.length) wrap.add(viewModel.children[0]);
   const bb=new THREE.Box3().setFromObject(wrap);
   const sz=new THREE.Vector3(); bb.getSize(sz);
-  const accCol=(w&&w.color)||0x888888;
-  const accMat=new THREE.MeshBasicMaterial({color:accCol});
-  /* 枪口亮圈 + 中点小灯：指哪打哪看得见 */
-  const ringR=Math.max(.014, Math.min(.05, sz.y*.3));
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(ringR,.006,6,16), accMat);
-  ring.position.set(0,(bb.min.y+bb.max.y)/2, bb.min.z+.012);
-  wrap.add(ring);
-  const dot=new THREE.Mesh(new THREE.SphereGeometry(ringR*.55,8,8), accMat);
-  dot.position.set(0,(bb.min.y+bb.max.y)/2, bb.min.z+.004);
-  wrap.add(dot);
-  /* 通用枪械细节：套筒防滑纹 + 扳机护圈 + 抛壳口，先保证“一看就是枪” */
-  const wdt=Math.max(.02,sz.x), hgt=Math.max(.02,sz.y);
-  for(let i=0;i<4;i++){
-    const sl=new THREE.Mesh(new THREE.BoxGeometry(wdt*1.04,.008,sz.z*.035), dark);
-    sl.position.set(0, bb.max.y*.42, bb.max.z*.55 + i*sz.z*.055);
-    wrap.add(sl);
-  }
-  const port=new THREE.Mesh(new THREE.BoxGeometry(wdt*1.05,hgt*.14,sz.z*.16), dark);
-  port.position.set(0, bb.max.y*.2, bb.max.z*.30);
-  wrap.add(port);
-  const guard=new THREE.Mesh(new THREE.TorusGeometry(Math.max(.018,hgt*.3),Math.max(.005,hgt*.06),6,14,Math.PI), dark);
-  guard.position.set(0, bb.min.y+hgt*.18, bb.max.z*.10);
-  guard.rotation.set(Math.PI/2,0,0);
-  wrap.add(guard);
-  /* 侧面配色条：同色系武器也能靠长短/位置区分 */
-  const strip=new THREE.Mesh(new THREE.BoxGeometry(sz.x*1.06,.014,Math.max(.08,sz.z*.45)), accMat);
-  strip.position.set(0,bb.max.y*.55,0);
-  wrap.add(strip);
-  /* 按“总长”归一：长短枪在画面里比例稳定，一眼能分出是手枪还是长枪 */
   const LEN={pistol:.34,revolver:.34,marker:.32,taser:.33,smg:.38,tommy:.4,uzi:.36,
     assault:.44,rifle:.46,sniper:.52,slug:.47,shotgun:.43,dual:.43,minigun:.42,
     railgun:.5,laser:.38,nailer:.4,ricochet:.36,crossbow:.4,rocket:.44,grenade:.42,
@@ -1220,15 +1191,9 @@ function buildGunModel(key){
   const targetLen=LEN[key]||.4;
   const rawLen=Math.max(.05,sz.z);
   wrap.scale.setScalar(targetLen/rawLen);
-  /* 枪身稍微往画面里侧歪一点，露出侧面轮廓（正对着看只能看到枪屁股） */
-  wrap.rotation.set(.03,.22,-.05);
-  wrap.position.set(-.02,.01,-.02);
   viewModel.add(wrap);
-  /* 枪口火焰重新挂回来（clearViewModel 会把它一起清掉） */
+  /* 不再挂枪口火光：低模枪管上挂球会卡在中间，直接去掉 */
   flash.visible=false;
-  flash.position.set(0,(bb.min.y+bb.max.y)/2, bb.min.z-.02);
-  flash.scale.setScalar(.8);
-  wrap.add(flash);
 }
 
 scene.add(new THREE.AmbientLight(0x8899aa,0.5));
@@ -1319,7 +1284,7 @@ const player={
   hp:100,stamina:100,knockT:0,yaw:0,pitch:0,
   reloading:false,dead:false,won:false,downed:false,shield:0,bleedT:20,deathCause:"zombie",
   speed:5,kill:0,loot:0,parts:0,meds:1,grenades:3,traps:3,stim:0,rage:0,slideT:0,slideCd:0,
-  fireCd:0,ammo:12,reserve:48,shots:0,hits:0,heat:0,overT:0
+  fireCd:0,ammo:12,reserve:48,shots:0,hits:0,heat:0,overT:0,tired:false
 };
 camera.position.copy(player.pos);
 let evacOpen=false;
@@ -1867,18 +1832,18 @@ function buildRemote(id,name){
     const hb=new THREE.Mesh(new THREE.BoxGeometry(.26,.05,.05),rimMat);
     hb.position.set(0,hy-.02,.03); shieldBack.add(hb);
   }
-  shieldBack.position.set(0,1.12,-0.34); shieldBack.visible=false; g.add(shieldBack);
+  shieldBack.position.set(0,1.12,0.36); shieldBack.visible=false; g.add(shieldBack);
   /* 队友看到的盾也缠铁丝网，别两边不一样 */
   (()=>{
-    const wm=new THREE.MeshStandardMaterial({color:0x9ba1a7,roughness:.4,metalness:.65});
+    const wm=new THREE.MeshBasicMaterial({color:0xc9ced6});   /* 不受光，暗处也看得见 */
     const pm=new THREE.MeshStandardMaterial({color:0x6d4b20,roughness:.96});
     for(const y of [-.24,-.40,-.56]){
-      const w=new THREE.Mesh(new THREE.CylinderGeometry(.010,.010,.98,6),wm);
-      w.rotation.z=Math.PI/2; w.position.set(0,y,.014); shieldM.add(w);
+      const w=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,.98,6),wm);
+      w.rotation.z=Math.PI/2; w.position.set(0,y,.03); shieldM.add(w);
     }
     for(const x of [-.46,.46]){
-      const v=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,1.24,6),wm);
-      v.position.set(x,0,.014); shieldM.add(v);
+      const v=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,1.24,6),wm);
+      v.position.set(x,0,.03); shieldM.add(v);
     }
     for(const [x,y,r] of [[-.24,-.34,.06],[.20,-.50,.05],[.34,-.24,.04]]){
       const m=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),pm);
@@ -1939,6 +1904,7 @@ function upsertRemote(id,data){
   let r=remote.get(id);
   let isNew=!r, nameChanged=false;
   if(!r){ r=buildRemote(id,data.name||id); remote.set(id,r); }
+  r.t=performance.now();   /* 心跳：主循环据此清理掉线队友 */
   if(data.name&&data.name!==r.name){ nameChanged=true; }
   r.name=data.name||r.name;
   /* 记录目标点，animate 里插值逼近；跨太大距离直接瞬移过去 */
@@ -1957,12 +1923,14 @@ function upsertRemote(id,data){
   if(data.ch&&data.ch!==r.ch&&CHARS[data.ch]){ r.ch=data.ch; applyRemoteLook(r,data.ch); }
   if(data.dead!==undefined) r.dead=!!data.dead;
   const wasDown=r.downed;
-  const shBefore=!!r.sh;
-  r.sh=!!data.sh; if(r.sh!==shBefore) refreshRemoteTag(r);
+  const shBefore=r.sh|0;
+  r.sh=+(data.sh||0); if(r.sh!==shBefore) refreshRemoteTag(r);
+  if(r.sh&&!shBefore) r.raiseT=0;                 /* 刚举盾：远端也演一遍抬盾 */
+  r.sg=data.sg?1:0;
   if(r.shieldM){
     const st=(r.sh|0)&&!r.downed;
     r.shieldM.visible=!!st;
-    if(st){ r.shieldM.position.z=(r.sh===1?0.44:-0.40); }
+    if(st){ r.shieldM.position.z=(r.sh===1?-0.40:0.36); }
     const back=r.shieldM.userData.back;
     if(back){ back.visible=st&&r.sh===2; }
   }
@@ -2003,6 +1971,9 @@ function coopConnect(action){
   if(action==='join'&&code.length<4){ setCoopStatus('先输入房主给你的房间码'); return; }
   if(action==='create'&&code&&!/^[A-Z0-9]{4,6}$/.test(code)){ setCoopStatus('房间码只能用字母和数字，4-6 位'); return; }
   if(coopWs){ try{coopWs.close();}catch(e){} coopWs=null; }
+  /* 换房间/重连：先把上一局名单清干净，不然旧队友会变幽灵占位 */
+  for(const id of [...remote.keys()]) removeRemote(id);
+  coopBgm.mode=''; coopBgm.idx=0;
   setCoopStatus('正在连接 '+host+' …');
   let ws;
   try{ ws=new WebSocket(host); }catch(e){ setCoopStatus('地址无效：'+e.message); return; }
@@ -2187,13 +2158,20 @@ function coopConnect(action){
       }
     }
   };
-  ws.onclose=()=>{ setCoopStatus('连接已关闭'); myRole='solo'; renderCoopRoster(); };
+  ws.onclose=()=>{
+    if(coopWs!==ws) return;                     /* 旧连接的回调别干扰新连接 */
+    setCoopStatus('连接已关闭');
+    const hadMates=remote.size>0;
+    for(const id of [...remote.keys()]) removeRemote(id);   /* 断线不留幽灵队友 */
+    if(hadMates&&myRole==='guest') message('和房主断开连接，已切回单机',true);
+    myRole='solo'; renderCoopRoster();
+  };
   ws.onerror=()=>{ setCoopStatus('连接出错：检查服务器地址/防火墙'); };
 }
 function sendCoopState(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'state',name:document.getElementById('coopName').value.trim()||'机长',
-    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,dead:player.dead?1:0,wpn:curWpn,ch:myChar,sh:shieldOn?1:(shieldBack?2:0)}));
+    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,dead:player.dead?1:0,wpn:curWpn,ch:myChar,sh:shieldOn?1:(shieldBack?2:0),sg:(shieldOn&&shieldSide)?1:0}));
 }
 
 /* ===== 丧尸状态同步（主机权威） ===== */
@@ -2279,15 +2257,32 @@ function beginZombieDeath(z,ax,az){
     coopWs.send(JSON.stringify({type:'die',id:z.id}));
   }
 }
+/* 客人端：本地已经打死的丧尸 id → 时间戳。主机快照晚到时别把它复活（不然看着"打不死"） */
+const guestLocalDead=new Map();
 function applyZstate(msg){
   const seen=new Set();
   const byId=new Map(zombies.map(z=>[z.id,z]));
+  const nowZ=performance.now();
   for(const s of msg.zombies||[]){
+    if(myRole==='guest'&&guestLocalDead.has(s.id)){
+      if(nowZ-guestLocalDead.get(s.id)<2000){ seen.add(s.id); continue; }   /* 本地刚判死，2 秒内不复活 */
+      guestLocalDead.delete(s.id);
+    }
     seen.add(s.id);
     let z=byId.get(s.id);
     const isNew=!z;
     if(!z){ z=makeZombie(s.x,s.z,s.type,s.id); byId.set(s.id,z); }
-    z.hp=s.hp; z.tx=s.x; z.tz=s.z;
+    /* 本地打出的伤害主机还没确认时，血条别往回弹（1.2 秒内以本地更低的血为准） */
+    if(myRole==='guest'){
+      if(z.hp!==undefined&&z.hp<s.hp){
+        if(!z._lhT) z._lhT=nowZ;
+        if(nowZ-z._lhT>1200){ z.hp=s.hp; z._lhT=0; }
+      }else{ z._lhT=0; z.hp=s.hp; }
+      if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(s.id,nowZ); }
+    }else{
+      z.hp=s.hp;
+    }
+    z.tx=s.x; z.tz=s.z;
     if(s.hp>0&&!z.mesh.visible) z.mesh.visible=true;   /* 房主说还活着就复原，防误杀 */
     if(s.tb&&!(z.tbT>0)) z.tbT=1.2;      /* 被盾撞倒：客人端也播倒地 */
     /* 快照入缓冲：客人端不是"追最新点"，而是按时间插值播放 */
@@ -2495,13 +2490,22 @@ function updateVortexes(dt){
     v.ring2.rotation.z-=dt*9;
     v.mesh.scale.setScalar(1+Math.sin((1.8-v.t)*6)*.06);
     if(myRole!=='guest'){
+      v.hit=(v.hit===undefined?0:v.hit)-dt;
+      const doHit=v.hit<=0; if(doHit) v.hit=.45;
       for(const z of zombies){
         if(z.hp<=0||z.type==='boss') continue;
         const dx=v.x-z.x, dz=v.z-z.z, d=Math.hypot(dx,dz);
-        if(d>7.5||d<.001) continue;
-        const pull=Math.min(2.6,4.6-d*.35)*dt*2.2;
-        z.x+=dx/d*pull; z.z+=dz/d*pull; z.tx=z.x; z.tz=z.z;
+        if(d>7.5) continue;
+        if(d>.001){
+          const pull=Math.min(2.6,4.6-d*.35)*dt*2.2;
+          z.x+=dx/d*pull; z.z+=dz/d*pull; z.tx=z.x; z.tz=z.z;
+        }
         z.slowT=Math.max(z.slowT||0,.5);
+        /* 吸进去的会被绞：每 0.45 秒刮一层，越近越疼 */
+        if(doHit){
+          const gd=Math.round(5+Math.max(0,(5-d))*2);
+          z.hp-=gd; markHit(z,myId||'me'); floatDamage(gd,z);
+        }
       }
     }
     if(v.t<=0){ scene.remove(v.mesh); vortexes.splice(i,1); }
@@ -3067,7 +3071,7 @@ function startSlide(){
 const CHARS={
   captain:{name:"机长",tip:"喝酒回血，还能喊人帮忙。<br>怕死就选他。",color:0x3f7fa8,skills:[{id:"heal",n:"迎宾酒",cd:22,d:"喝一口迎宾酒，自己回 30 血"},{id:"aid",n:"请客",cd:30,d:"强制请 8 米内全体吃肉酱意面，一起回 25 血"},{id:"waiter",n:"召唤",cd:150,d:"召唤会员制餐厅服务员帮你打 60 秒，火力很猛；他在场期间冷却条不走"}]},
   hog:{name:"猪屎盾",tip:"举盾顶前面，见谁撞谁。<br>正面咬不掉血。",color:0x8e6e4e,skills:[{id:"guard",n:"举盾",cd:0,d:"长期举盾：正面免咬、爆炸减伤，走着撞人把人撞倒"},{id:"hook",n:"猪屎钩",cd:12,d:"勾住 30 米内丧尸拉到面前"}]},
-  reddog:{name:"肥企鹅",tip:"扔烟跑路，手炮三连。<br>乱，但很爽。",color:0xb03a2e,skills:[{id:"smoke",n:"烟雾弹",cd:16,d:"扔出去，落地冒烟 6 秒，烟里丧尸变瞎变慢"},{id:"cannon",n:"手炮",cd:11,d:"三连发，弹丸落地才炸，会误伤队友"},{id:"rage",n:"超载",cd:75,d:"超载 10 秒：跑得快、不是无敌，每杀一只回血回体力 +0.5 秒；超载结束前冷却不走"}]}
+  reddog:{name:"肥企鹅",tip:"扔烟跑路，手炮三连。<br>乱，但很爽。",color:0xb03a2e,skills:[{id:"smoke",n:"烟雾弹",cd:16,d:"扔出去，落地冒烟 6 秒，烟里丧尸变瞎变慢"},{id:"cannon",n:"手炮",cd:11,d:"三连发，弹丸落地才炸，会误伤队友"},{id:"rage",n:"超载",cd:75,d:"超载 15 秒：跑得快、不是无敌，每杀一只 +8 血 +20 体力 续 1 秒；超载结束前冷却不走"}]}
 };
 let myChar="captain";
 try{ const c=localStorage.getItem('poo2_char'); if(c&&CHARS[c]) myChar=c; }catch(e){}
@@ -3077,6 +3081,11 @@ let skT=0;
 /* 盾：长按举、长按卸；正面免伤、背面照打、爆炸减伤；累计 120 秒后超载 */
 let shieldOn=false, shieldUse=0, shieldOver=false, guardHoldStart=0, blockMsgT=0;
 let shieldBack=false;    /* 盾已经掏出来、但收到背后掏枪（仍算开盾时间） */
+let shieldSide=false;    /* 举盾状态下正在冲刺：盾斜到一边，前后都不挡 */
+let shieldSideK=0;       /* 侧盾插值 0=身前 1=右侧斜挎 */
+let shieldRaiseK=0;      /* 抬盾动作插值 0=在下面 1=举到位 */
+let playerMoving=false;  /* 本帧是否在移动（由移动段写入，盾姿态/减伤读取） */
+let playerSprint=false;  /* 本帧是否在冲刺（走路不斜盾，只有跑起来才斜） */
 const shieldActive=()=>shieldOn||shieldBack;
 const STOW_TIME=0.75;          /* 收盾/掏枪耗时（秒） */
 let shieldStow=0, bumpCd=0;   /* shieldStow：收盾读条；bumpCd：撞人冷却 */
@@ -3145,13 +3154,33 @@ function shieldPose(t){
   guardMesh.position.y=camera.position.y+ly;
   guardMesh.rotation.set(-0.05-0.22*t, player.yaw-1.45*t, 0.55*t);
 }
+/* 举盾跑动：从“身前”滑到“右侧斜挎”，像三角洲那样侧着带，视野留出来；raise 0→1 是抬盾动作 */
+function shieldSidePose(k, raise){
+  const fwd=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
+  const rgt=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));
+  const L=0.47/Math.tan(camera.fov*Math.PI/360);
+  const mix=(a,b)=>a+(b-a)*k;
+  const px=mix(0,L*(camera.aspect<1?1.3:0.95)), py=mix(-0.04,-0.26), pz=mix(-L,-L*1.06);
+  guardMesh.position.copy(camera.position).addScaledVector(fwd,-pz).addScaledVector(rgt,px);
+  guardMesh.position.y=camera.position.y+py;
+  guardMesh.rotation.set(mix(-0.05,-0.20), mix(player.yaw,player.yaw-1.12), mix(0,0.26));
+  /* 抬盾：从画面下方提上来，顺带往前顶一下，看着有个“举起”的过程 */
+  if(raise<0.999){
+    const e=raise*raise*(3-2*raise);       /* smoothstep */
+    const inv=1-e;
+    guardMesh.position.y-=inv*1.05;        /* 从下面提上来 */
+    guardMesh.position.addScaledVector(fwd,-inv*0.18);
+    guardMesh.rotation.x+=inv*0.55;        /* 一开始是斜躺着的，抬起才立正 */
+    guardMesh.rotation.z+=inv*0.18;
+  }
+}
 const guardMesh=(()=>{
   const g=new THREE.Group();
   const plate=new THREE.MeshStandardMaterial({color:0x31373f,roughness:.72,metalness:.22});
   const plateD=new THREE.MeshStandardMaterial({color:0x22272d,roughness:.85,metalness:.15});
   const edge=new THREE.MeshStandardMaterial({color:0x777f8a,roughness:.4,metalness:.45});
   const W=1.20, H=1.06, d=0.07;
-  const wx2=0.40, wyT=0.24, wyB=-0.16;          /* 观察窗：宽 0.78 高 0.40，略高于视线中线 */
+  const wx2=0.40, wyT=0.28, wyB=-0.20;          /* 观察窗：宽 0.80 高 0.48，中心对准视线 */
   const bx=(w,h,x,y,m)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||plate); b.position.set(x,y,0); g.add(b); return b; };
   /* 四面钢板围着观察窗 */
   bx(W,H/2-wyT,0,(H/2+wyT)/2);                  /* 上 */
@@ -3571,6 +3600,7 @@ function updateCannonBalls(dt){
 function lowerShield(){
   if(!shieldOn&&!shieldBack) return;
   shieldOn=false; shieldBack=false; guardHoldStart=0; guardMesh.visible=false;
+  shieldRaiseK=0; shieldSideK=0;
   playSound("pick"); message(shieldOver?"卸盾了，先缓一缓体力":"卸盾了");
 }
 /* 收盾（才能开枪）：0.75 秒，期间打不了枪 */
@@ -3640,7 +3670,7 @@ function useSkill(i){
     shieldOn=true; shieldBack=false; shieldStow=0; skillCd[sk.id]=0;
     pushZombiesNear(player.pos.x,player.pos.z,2.6);
     playSound("pick");
-    message(fromBack?"盾从背后举回身前：正面免伤，背后减伤 25%":"举盾：正面免伤、背后减伤 25%，只能撑 120 秒",true);
+    message(fromBack?"盾从背后举回身前：静止正面免伤，冲刺侧盾挡朝盾一侧":"举盾：不耗体力只回得慢；静止正面免伤；冲刺侧盾只挡朝盾一侧、背后不防、不能肘倒，撑 120 秒",true);
     guardHoldStart=performance.now();
   }else if(sk.id==='hook'){
     fireHook();
@@ -3649,9 +3679,9 @@ function useSkill(i){
   }else if(sk.id==='cannon'){
     fireCannon();
   }else if(sk.id==='rage'){
-    player.rage=Math.max(player.rage,10);
+    player.rage=Math.max(player.rage,15);
     playSound("heal"); vibrate([40,30,120]);
-    message("超载启动：10 秒跑得快（不免伤），杀一只 +8 血 +0.5 秒；超载结束前冷却不走",true);
+    message("超载启动：15 秒跑得快（不免伤），杀一只 +8 血 +1 秒；超载结束前冷却不走",true);
   }else if(sk.id==='waiter'){
     summonWaiter();
   }else if(sk.id==='aid'){
@@ -3729,12 +3759,12 @@ function checkTeamDown(){
 /* 倒地不再能靠杀怪自救：只能等队友在倒计时内拉起来 */
 function onMyKill(){
   /* 兴奋剂就是固定的 12 秒加速+免伤，杀怪不续时（续时是大招的机制） */
-  /* 肥企鹅超载期间：杀一只回血回体力，再续 0.5 秒 */
+  /* 肥企鹅超载期间：杀一只回血回体力，再续 1 秒 */
   if(player.rage>0){
-    player.rage=Math.min(45,player.rage+0.5);
+    player.rage=Math.min(60,player.rage+1);
     player.hp=Math.min(100,player.hp+8);
     player.stamina=Math.min(100,player.stamina+20);
-    message("+8 血  +20 体力  +0.5 秒",false);
+    message("+8 血  +20 体力  +1 秒",false);
     updateHud();
   }
 }
@@ -3743,7 +3773,7 @@ function revivePlayer(){
   player.downed=false; player.dead=false; player.won=false;
   player.reloading=false; player.fireCd=0; player.shield=0; player.stim=0; player.rage=0;
   player.stamina=100; if(player.hp<50) player.hp=50; player.bleedT=DOWN_BLEED;
-  shieldOn=false; shieldBack=false; shieldOver=false; guardHoldStart=0; shieldStow=0; guardMesh.visible=false; player.knockT=0; player.pull=null; knockAnim=0;
+  shieldOn=false; shieldBack=false; shieldSide=false; shieldOver=false; guardHoldStart=0; shieldStow=0; guardMesh.visible=false; player.knockT=0; player.pull=null; knockAnim=0;
   rescueTarget=null; rescueProg=0;
   updateHud();
 }
@@ -3752,23 +3782,31 @@ function hurtPlayer(dmg,cause,ax,az){
   if(player.stim>0) return;  /* 兴奋剂期间无敌，无视任何攻击 */
   if(shieldActive()){
     const hasDir=(ax!=null&&az!=null);
-    let dot=0;
+    let dot=0,dotR=0;
     if(hasDir){
       const dx=ax-player.pos.x, dz=az-player.pos.z, dd=Math.hypot(dx,dz)||1;
       const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
+      const rx=Math.cos(player.yaw), rz=-Math.sin(player.yaw);   /* 右手方向 */
       dot=(dx/dd)*fx+(dz/dd)*fz;   /* >0 表示从正面来 */
+      dotR=(dx/dd)*rx+(dz/dd)*rz;  /* >0 表示从右边（盾那一侧）来 */
     }
+    const side=shieldOn&&shieldSide;   /* 冲刺侧盾：只挡盾那一侧，正面和背后都不防 */
     if(cause==='explode'){
       /* 爆炸：按当次姿势减伤 */
-      if(shieldOn){
+      if(shieldOn&&!side){
         dmg=Math.max(2,Math.round(dmg*0.4));
         if(blockMsgT<=0){ blockMsgT=2; message("盾扛下大半爆炸，还是掉了点血",true); }
       }else{
         dmg=Math.max(2,Math.round(dmg*0.5));
         if(blockMsgT<=0){ blockMsgT=2; message("盾在背后垫了一下，爆炸伤害减半",true); }
       }
-    }else if(shieldOn&&hasDir&&dot>0.1){
-      /* 举在前面 + 正面来：完全免伤 */
+    }else if(side&&hasDir&&dotR>0.45){
+      /* 侧盾：只有盾斜过去的那一侧能挡，正面/背后都白给 */
+      playSound("pick");
+      if(blockMsgT<=0){ blockMsgT=1.2; message("侧盾挡住了盾这一侧的攻击"); }
+      return;
+    }else if(shieldOn&&!side&&hasDir&&dot>0.1){
+      /* 前盾：正面/斜前方来，完全免伤 */
       playSound("pick");
       if(blockMsgT<=0){ blockMsgT=1.2; message("盾挡住了（正面全免，背后减伤 25%）"); }
       return;
@@ -3777,10 +3815,11 @@ function hurtPlayer(dmg,cause,ax,az){
         dmg=Math.max(1,Math.round(dmg*0.5));   /* 背在背后：背部减伤 50% */
         if(blockMsgT<=0){ blockMsgT=2; message("背后的盾卸掉一半伤害",true); }
       }
-    }else if(shieldOn&&hasDir){
+    }else if(shieldOn&&hasDir&&!side){
       dmg=Math.max(1,Math.round(dmg*0.75));    /* 举着盾被绕背：减伤 25% */
       if(blockMsgT<=0){ blockMsgT=2; message("背后被咬，盾只卸掉两成半",true); }
     }
+    /* 侧盾被绕到背后：不减免，全额吃伤 */
   }
   if(player.shield>0){  /* 护盾：挡下这一次伤害后消失 */
     player.shield=0; playSound("pick"); message("护盾挡下了一次攻击！",true); updateHud(); return;
@@ -3793,7 +3832,7 @@ function hurtPlayer(dmg,cause,ax,az){
     if(inCoop()){
       player.downed=true;
       /* 倒地：盾自动收掉，可以慢慢爬、还能开枪 */
-      shieldOn=false; shieldBack=false; shieldStow=0; shieldVis=0; guardMesh.visible=false;
+      shieldOn=false; shieldBack=false; shieldSide=false; shieldStow=0; shieldVis=0; guardMesh.visible=false;
       player.bleedT=DOWN_BLEED;
       message("你倒地了！"+DOWN_BLEED+"秒内没人救就阵亡，能爬能开枪，快去拖住",true);
     }
@@ -3820,7 +3859,8 @@ function shoot(){
       const dot=(dx*fx+dz*fz)/d;
       if(dot>0.4){
         const dmg=w.dmg*(z.markT>0?1.6:1);
-        if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w)); }
+        if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
+          if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
         else{ z.hp-=dmg; markHit(z,myId||'me'); }
         applyWeaponFx(z,w,dmg);
         floatDamage(dmg,z);
@@ -3890,7 +3930,7 @@ function useMed(){
 }
 /* 武器分三档：普通最常出，高级枪稀有。同类机制不重复（锤/太刀/钢管那几把换皮的已下架） */
 const WPN_TIERS={
-  common:[["pistol",14],["knife",11],["smg",10],["assault",9],["revolver",9],["shotgun",9],["crossbow",8],["nailer",8],["pike",8],["hammer",8],["tommy",7],["rifle",6],["dual",6],["slug",5]],
+  common:[["pistol",14],["knife",11],["smg",10],["assault",9],["revolver",9],["shotgun",9],["crossbow",8],["nailer",8],["pike",8],["hammer",8],["katana",7],["pipe",7],["mace",6],["tommy",7],["rifle",6],["dual",6],["slug",5]],
   rare:[["flame",10],["minigun",9],["grenade",9],["taser",8],["marker",7],["cryo",7],["ricochet",6],["toxin",6]],
   epic:[["sniper",5],["rocket",4],["railgun",3],["sonic",3],["laser",3],["flail",3],["sticky",2],["boomerang",2]],
   legend:[["scythe",3],["greatsword",3],["bowling",2],["homing",2],["split",2],["vortex",1]]
@@ -4148,10 +4188,11 @@ function drawMinimap(){
 /* ============ 13. 结算 ============ */
 function endGame(won){
   if(player.dead||player.won) return;  /* 已经结算过就不重复弹 */
+  gameState='over';                    /* 先冻结世界：结算界面后面别再跑丧尸 AI */
   player.dead=!won; player.won=won;
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
-  shieldOn=false; shieldStow=0; guardMesh.visible=false;
+  shieldOn=false; shieldSide=false; shieldStow=0; guardMesh.visible=false;
   for(const b of cannonBalls){ scene.remove(b.mesh); } cannonBalls.length=0;
   for(const b of bossBolts){ scene.remove(b.mesh); scene.remove(b.glow); } bossBolts.length=0;
   for(const b of stuckBombs) scene.remove(b.mesh); stuckBombs.length=0;
@@ -4211,7 +4252,11 @@ function degradeQuality(){
 let lowHpBeat=0;
 function animate(){
   requestAnimationFrame(animate);
-  const dt=Math.min(clock.getDelta(),.05);
+  const rawDt=clock.getDelta();
+  const dt=Math.min(rawDt,.05);
+  /* 计时器（波次休整/倒地倒计时/撤离读条）按真实时间走：
+     低帧率手机原来会被 dt 截断，20 秒倒计时拖到 40 秒，玩家以为卡死了 */
+  const tdt=Math.min(rawDt,.2);
   qT+=dt; qF++;
   if(qT>=2){
     const fps=qF/qT; qT=0; qF=0;
@@ -4236,17 +4281,19 @@ function animate(){
   if(player.knockT>0) knockAnim=Math.min(1,knockAnim+dt*9);
   else knockAnim=Math.max(0,knockAnim-dt*5);
   if(shieldActive()&&!player.downed&&!player.dead&&gameState==="playing"){
-    shieldUse+=dt;
-    if(shieldOn) player.stamina=Math.max(0,player.stamina-0.85*dt);
+    shieldUse+=tdt;
+    /* 举盾本身不耗体力，只回得慢（回速在移动段处理） */
     if(shieldUse>=120&&!shieldOver){
       shieldOver=true; player.stamina=0;
       message("盾超载！移速暴跌、体力清零，长按技能键卸盾",true); vibrate(120);
     }
   }
   if(shieldOn&&!player.downed&&!player.dead&&gameState==="playing"){
-    shieldVis=Math.max(0,shieldVis-dt*6);      /* 从右边甩回身前 */
+    shieldSide=playerSprint;   /* 只有冲刺才侧盾，走路/停下都在身前 */
+    shieldSideK=shieldSideK+((shieldSide?1:0)-shieldSideK)*Math.min(1,dt*8);
+    shieldRaiseK=Math.min(1,shieldRaiseK+dt/0.32);   /* 0.32 秒把盾举上来 */
     guardMesh.visible=true;
-    shieldPose(shieldVis);
+    shieldSidePose(shieldSideK,shieldRaiseK);
     /* 长按技能键（0.9 秒）卸盾 */
     const gi=charSkills().findIndex(k=>k.id==='guard');
     const held=gi>=0&&((gi===0?(keys['KeyF']||skillDown[0]):(keys['KeyG']||skillDown[1])));
@@ -4255,6 +4302,9 @@ function animate(){
       if(performance.now()-guardHoldStart>900) lowerShield();
     }else guardHoldStart=0;
   }else{
+    shieldSide=false;
+    shieldSideK=0;
+    shieldRaiseK=0;
     if(shieldStow>0){
       /* 收盾：贴图往下沉 + 变淡，放完才能开枪 */
       shieldStow=Math.max(0,shieldStow-dt);
@@ -4266,12 +4316,37 @@ function animate(){
       shieldVis=Math.min(1,shieldVis+dt*9);
       guardMesh.visible=shieldVis<0.999;
       if(guardMesh.visible) shieldPose(shieldVis);
+      else guardMesh.visible=false;
     }
     if(!shieldOn) guardHoldStart=0;
   }
   viewModel.visible=!(shieldOn||shieldStow>0);
+  if(myChar!=='hog') guardMesh.visible=false;   /* 只有猪屎盾才带盾，别的角色第一人称绝不留盾 */
   /* 队友被撞倒：整体躺平，0.5 秒后起身；被打会往后哆嗦一下；倒地是慢慢躺下去 */
   for(const r of remote.values()){
+    /* 盾牌可见性每帧按 r.sh 强制门控，防止残留框/盾漏出来 */
+    const st=(r.sh|0)&&!r.downed;
+    if(r.shieldM){
+      r.shieldM.visible=!!st;
+      if(st){
+        if(r.sh===1){
+          /* 举盾：跑动时跟本机一样斜挎到右侧，静止回到身前（模型朝 -z，身前是负 z） */
+          const k=r.sg?1:0;
+          r.shieldM.position.set(.40*k,1.12,-.44+.28*k);
+          r.shieldM.rotation.y=-0.85*k;
+        }else{
+          r.shieldM.position.set(0,1.12,.36);
+          r.shieldM.rotation.y=0;
+        }
+        /* 抬盾：刚举起来时盾从下面提上来，顺带把倾斜立正（跟本机一个感觉） */
+        r.raiseT=Math.min(1,(r.raiseT||0)+dt/0.32);
+        const e=r.raiseT*r.raiseT*(3-2*r.raiseT);
+        const inv=1-e;
+        r.shieldM.position.y-=inv*0.60;   /* 别抬到地底下穿模 */
+        r.shieldM.rotation.x=-0.5*inv;
+      }
+      const b=r.shieldM.userData.back; if(b) b.visible=st&&r.sh===2;
+    }
     const k=Math.min(1,Math.max(0,(r.knockT||0)/0.12));
     let hurt=0;
     if((r.hurtT||0)>0){
@@ -4279,10 +4354,11 @@ function animate(){
       const t=Math.min(1,1-Math.max(0,r.hurtT)/.34);
       hurt=Math.sin(Math.PI*t)*(r.downed?.8:.45);
     }
-    const wantDown=(r.downed||r.dead)?1:0;
+    /* 被肘/被撞也按倒地一样整个人躺平，起身再自己起来 */
+    const wantDown=(r.downed||r.dead||(r.knockT||0)>0)?1:0;
     r.fallK=(r.fallK||0)+(wantDown-(r.fallK||0))*Math.min(1,dt*7);
     r.mesh.rotation.x=-1.35*r.fallK-1.4*k-hurt;
-    if(k>0) setRemotePose(r,'knock');
+    setRemotePose(r,(r.downed||r.dead||(r.knockT||0)>0)?'down':(k>0?'knock':'up'));
   }
   updateSmokeBombs(dt);
   updateTrailDots(dt);
@@ -4336,19 +4412,43 @@ function animate(){
     const stimOn=player.stim>0;
     const rageOn=player.rage>0;
     const sprint=keys['ShiftLeft']||runActive;
+    playerMoving=(Math.abs(mx)+Math.abs(mz))>0.1;
+    /* 体力见底：强制退出跑步。不然会卡成"跑不动但一直算在跑"——体力永远回不来，盾也一直斜挂着 */
+    if(player.stamina<=0.05&&!stimOn&&!rageOn) player.tired=true;
+    if(player.tired&&player.stamina>=28) player.tired=false;
+    playerSprint=sprint&&playerMoving&&!player.tired&&!player.downed&&!player.dead;
     /* 兴奋剂：自动高速奔跑，免体力、免伤，不用再按跑 */
     let spd=player.speed*(stimOn?2.0:(rageOn?1.8:(sprint?1.55:1)));
     if(player.slideT>0) spd=Math.max(spd,player.speed*2.6);   /* 滑铲冲刺 */
     if(player.downed) spd=player.speed*0.28;   /* 倒地爬行：很慢，但能挪 */
     if(shieldOn){
-      /* 举盾：慢走；超载后挪不动 */
-      spd=player.speed*(shieldOver?0.28:0.62);
-      if(shieldOver) player.stamina=0;
-    }else if(shieldBack&&shieldOver){
-      /* 背在背后也一样超载：移速暴跌、体力清零 */
-      spd=player.speed*0.28; player.stamina=0;
-    }else if(!stimOn&&!rageOn&&sprint&&player.stamina>0){ player.stamina-=18*dt; if(player.stamina<=0){player.stamina=0; spd=player.speed;} }
-    else if(!stimOn&&!sprint) player.stamina=Math.min(100,player.stamina+(rageOn?14:5)*dt);
+      if(shieldOver){ spd=player.speed*0.28; player.stamina=0; }
+      else if(playerSprint){ spd=player.speed*1.32; }  /* 举盾冲刺：比空手跑就慢一点点 */
+      else { spd=player.speed*0.7; }                   /* 举盾走路：正面挡 */
+    }else if(shieldBack){
+      if(shieldOver){ spd=player.speed*0.28; player.stamina=0; }
+      else if(playerSprint){ spd=player.speed*1.22; }  /* 背盾跑：再慢一点点 */
+      else { spd=player.speed*0.62; }
+    }
+    if(!stimOn&&!rageOn){
+      if(playerSprint&&player.stamina>0&&!player.downed&&!shieldOver){
+        /* 只要能跑就得耗体力；持盾狂耗，背盾比举盾更狠 */
+        const drain=shieldOn?32:(shieldBack?38:18);
+        player.stamina-=drain*dt;
+        if(player.stamina<=0){
+          player.stamina=0;
+          spd=player.speed*(shieldOn?0.7:(shieldBack?0.62:1));
+        }
+      }else if(player.tired){
+        /* 脱力：边走边回，回到 28 才能再跑（持盾回得慢一点） */
+        player.stamina=Math.min(100,player.stamina+(shieldActive()?6:9)*dt);
+      }else if(shieldActive()){
+        /* 只走不跑：不耗体力，但回得很慢 */
+        player.stamina=Math.min(100,player.stamina+2*dt);
+      }else if(!sprint){
+        player.stamina=Math.min(100,player.stamina+(rageOn?14:5)*dt);
+      }
+    }
     const fwd=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
     const right=new THREE.Vector3(-fwd.z,0,fwd.x);
     const move=new THREE.Vector3().addScaledVector(fwd,-mz).addScaledVector(right,mx);
@@ -4360,8 +4460,8 @@ function animate(){
     }
     player.pos.x=Math.max(-WORLD,Math.min(WORLD,player.pos.x));
     player.pos.z=Math.max(-WORLD,Math.min(WORLD,player.pos.z));
-    /* 举着盾往前拱 → 撞人（丧尸撞倒、队友撞倒 0.5 秒） */
-    if(shieldOn&&shieldStow<=0&&!player.downed&&(Math.abs(mx)+Math.abs(mz))>0.1){
+    /* 举着盾往前拱 → 撞人（丧尸撞倒、队友撞倒 0.5 秒）；侧盾只挡伤害，不肘倒 */
+    if(shieldOn&&!shieldSide&&shieldStow<=0&&!player.downed&&(Math.abs(mx)+Math.abs(mz))>0.1){
       shieldBump(player.pos.x,player.pos.z,player.yaw);
     }
     camera.position.copy(player.pos);
@@ -4373,7 +4473,11 @@ function animate(){
       camera.rotation.z+=0.17*k;
       camera.fov=Math.min(96,baseFovVal()+6*k);
       camera.updateProjectionMatrix();
-    }else if(Math.abs(camera.fov-baseFovVal())>0.5){ applyAspectFov(); fitViewModel(); }
+    }else{
+      /* 跑动时视野稍微拉开一点，速度感能感觉到（持盾跑也算跑） */
+      const wantFov=baseFovVal()+((playerSprint||stimOn||rageOn)&&playerMoving?3.5:0);
+      if(Math.abs(camera.fov-wantFov)>0.4){ camera.fov=wantFov; camera.updateProjectionMatrix(); }
+    }
     /* 被盾撞倒：镜头塌到地上并歪一下，起来再升回来 */
     if(knockAnim>0.01){
       camera.position.y-=1.25*knockAnim;
@@ -4418,7 +4522,7 @@ function animate(){
     if(Math.abs(camera.aspect-(window.__lastFitA||0))>0.04){ window.__lastFitA=camera.aspect; fitViewModel(); }
     /* 枪模动画：后坐回弹 + 走路摆动 + 换弹下压 */
     recoil=Math.max(0,recoil-dt*5);
-    flashT=Math.max(0,flashT-dt*8); flash.visible=flashT>0;
+    flashT=Math.max(0,flashT-dt*8); flash.visible=false;   /* 枪口火光已去掉 */
     if(move.lengthSq()>0) bobT+=dt*spd*1.6;
     let bobY=0,bobX=0;
     if(move.lengthSq()>0){ bobY=Math.sin(bobT*2)*0.012; bobX=Math.cos(bobT)*0.008; }
@@ -4533,7 +4637,8 @@ function animate(){
             const head=pr.mesh.position.y>1.3*z.scale;
             const dmg=(head?pr.dmg*2:pr.dmg)*(z.markT>0?1.6:1);
             const w=WEAPONS[pr.wpn];
-            if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w)); }
+            if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
+              if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); }   /* 本地先判死，不等主机回包 */ }
             else{ z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker(); }
             if(pr.wpn==='flame'){ z.burnT=2.5; z.burnDps=2; }
             applyWeaponFx(z,w,dmg);
@@ -5022,7 +5127,7 @@ function animate(){
         }
       }
       if(breakState){
-        breakTimer-=dt;
+        breakTimer-=tdt;
         document.getElementById('waveSub').textContent="下一波 "+Math.ceil(breakTimer)+" 秒";
         if(breakTimer<=0) startWave(wave+1);
       }
@@ -5045,7 +5150,7 @@ function animate(){
         const dist=Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z);
         if(dist<3.4){
           if(!extractTold){ extractTold=true; message("开始撤离！在圈里守 "+EXTRACT_TIME+" 秒",true); }
-          extractProg=Math.min(EXTRACT_TIME,extractProg+dt);
+          extractProg=Math.min(EXTRACT_TIME,extractProg+tdt);
           if(myRole!=='guest'){
             evacSpawnT-=dt;
             if(evacSpawnT<=0){ evacSpawnT=2.0; spawnEvacHorde(false); }
@@ -5067,11 +5172,18 @@ function animate(){
       }else exEl.classList.add('hide');
     }
     if(streakTimer>0){ streakTimer-=dt; if(streakTimer<=0) killStreak=0; }
+    /* 队友心跳：3.5 秒没收到同步就当他掉线了，清掉。否则幽灵队友会让“全员倒地”永远判定不成立 */
+    if(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size){
+      const nowT=performance.now();
+      for(const [rid,rr] of [...remote]){
+        if(rr.t&&nowT-rr.t>3500){ message('队友 '+rr.name+' 掉线了',true); removeRemote(rid); }
+      }
+    }
     checkTeamDown();   /* 每帧检查：全队倒地先进入垂死挣扎窗口 */
     /* 倒地倒计时：到点没人救 = 当场阵亡，本局结束 */
     const bleedEl=document.getElementById('bleedTip');
     if(player.downed&&!player.dead){
-      player.bleedT=Math.max(0,(player.bleedT||DOWN_BLEED)-dt);
+      player.bleedT=Math.max(0,(player.bleedT||DOWN_BLEED)-tdt);
       if(bleedEl){
         bleedEl.style.display='block';
         bleedEl.textContent='倒地 '+Math.ceil(player.bleedT)+' 秒 · 队友来救，否则阵亡';
@@ -5150,7 +5262,7 @@ function startGame(mode){
   player.kill=0; player.hits=0; player.shots=0; killsBy.clear(); partsBy.clear();
   evacOpen=false; evac.material.color.set(0x555555); evac.material.opacity=.35; evacLight.intensity=0;
   for(const k in skillCd) skillCd[k]=0;
-  shieldOn=false; shieldBack=false; shieldUse=0; shieldOver=false; guardHoldStart=0; shieldStow=0; bumpCd=0; knockAnim=0;
+  shieldOn=false; shieldBack=false; shieldSide=false; shieldUse=0; shieldOver=false; guardHoldStart=0; shieldStow=0; bumpCd=0; knockAnim=0;
   player.traps = (myChar==='hog') ? 3 : 0;   /* 屎雷是猪屎盾专属 */
   guardMesh.visible=false; player.knockT=0; player.pull=null;
   for(const b of cannonBalls){ scene.remove(b.mesh); } cannonBalls.length=0;
