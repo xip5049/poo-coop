@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.78 -->
+<!-- 版本编号：2.80 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.78]</title>
+<title>屎命召唤：机长突围 2 [2.80]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -397,7 +397,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.78</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.80</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -460,15 +460,24 @@
   <p id="friendStatus" style="font-size:14px;color:#999;margin:10px 0">加好友要对方同意；同意后能互邀进房、一键进房</p>
     <div id="acctBox" style="max-width:560px;width:100%;margin:0 auto 14px;border:1px solid #262b33;border-radius:12px;padding:12px 14px;background:#14171b">
         <div style="font-size:12px;color:#8a929b;letter-spacing:1px">账号 · 注册后好友能看到你在哪个房，一键进</div>
-        <div class="setting-row"><label>账号名</label><input type="text" id="acctName" maxlength="12" placeholder="2-12 个字"></div>
-        <div class="setting-row"><label>密码</label><input type="password" id="acctPass" maxlength="20" placeholder="至少 3 位"></div>
-        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
-          <button class="menu-btn" id="acctLogin" style="width:auto;padding:9px 20px;margin:0;font-size:14px">登录</button>
-          <button class="menu-btn alt" id="acctReg" style="width:auto;padding:9px 20px;margin:0;font-size:14px">注册</button>
-          <button class="menu-btn ghost" id="acctOut" style="width:auto;padding:9px 16px;margin:0;font-size:13px;display:none">退出登录</button>
+        <div id="acctForm">
+          <div class="setting-row"><label>账号名</label><input type="text" id="acctName" maxlength="12" placeholder="2-12 个字"></div>
+          <div class="setting-row"><label>密码</label><input type="password" id="acctPass" maxlength="20" placeholder="至少 3 位"></div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+            <button class="menu-btn" id="acctLogin" style="width:auto;padding:9px 20px;margin:0;font-size:14px">登录</button>
+            <button class="menu-btn alt" id="acctReg" style="width:auto;padding:9px 20px;margin:0;font-size:14px">注册</button>
+          </div>
+        </div>
+        <div id="acctOutRow" style="display:none;text-align:center;margin-top:10px">
+          <button class="menu-btn ghost" id="acctOut" style="width:auto;padding:9px 18px;margin:0;font-size:13px">退出登录 / 换账号</button>
         </div>
         <div id="acctLine" style="font-size:13px;color:#8a929b;margin-top:9px;line-height:1.5">不想注册也行，直接用下面昵称当游客进房</div>
         <div id="friendWrap" class="hide" style="margin-top:12px;border-top:1px solid #232830;padding-top:11px">
+          <div id="noticeBox" class="hide" style="margin-bottom:11px">
+            <div style="font-size:12px;color:#8a929b;letter-spacing:1px;margin-bottom:7px">消息</div>
+            <div id="noticeList" style="display:flex;flex-direction:column;gap:6px"></div>
+            <button class="menu-btn ghost" id="noticeClear" style="width:auto;padding:5px 12px;margin:8px 0 0;font-size:12px">知道了，清掉</button>
+          </div>
           <div id="inviteWrap" class="hide" style="margin-bottom:11px">
           <div style="font-size:12px;color:#7fd1ff;letter-spacing:1px;margin-bottom:7px">好友邀你进房</div>
           <div id="inviteList" style="display:flex;flex-direction:column;gap:7px"></div>
@@ -482,8 +491,6 @@
           <div class="setting-row" style="margin-top:11px"><label>搜账号</label><input type="text" id="searchName" maxlength="12" placeholder="输名字搜人"></div>
         <button class="menu-btn ghost" id="searchBtn" style="width:auto;padding:8px 16px;margin:8px auto 0;font-size:13px;display:block">搜索</button>
         <div id="searchResult" style="display:flex;flex-direction:column;gap:7px;margin-top:9px"></div>
-        <div class="setting-row" style="margin-top:11px"><label>加好友</label><input type="text" id="friendAddName" maxlength="12" placeholder="对方账号名"></div>
-          <button class="menu-btn ghost" id="friendAddBtn" style="width:auto;padding:8px 16px;margin:8px auto 0;font-size:13px;display:block">加好友</button>
         </div>
       </div>
   <button class="menu-btn ghost back" id="friendsBack">返回</button>
@@ -584,7 +591,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.78";
+const VERSION="2.80";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2797,7 +2804,9 @@ function coopConnect(action){
     }
     else if(msg.type==='created'){ myId=msg.id; myRole='host'; myRoomCode=msg.code; setCoopStatus('房间已创建，房间码：'+msg.code+'（发给朋友让他们加入）'); coopPane('room'); renderCoopRoster(); rememberRoom(msg.code,'我的房'); showInviteBtn(msg.code);
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){} }
-    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; myRoomCode=msg.code; setCoopStatus('已加入房间 '+msg.code); coopPane('room');
+    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; myRoomCode=msg.code; setCoopStatus('已进房间 '+msg.code+' —— 已经准备，等房主点开始'); coopPane('room');
+      /* 客人进房自动准备，房主那边不用再等人点按钮 */
+      setTimeout(function(){ try{ if(myRole==='guest'&&!myReady&&coopWs&&coopWs.readyState===WebSocket.OPEN) setReady(true); }catch(e){} },500);
       { let hostName=''; (msg.members||[]).forEach(function(m){ if(!hostName&&m.id!==msg.id) hostName=m.name; }); rememberRoom(msg.code,hostName||'朋友'); }
       (msg.members||[]).forEach(m=>upsertRemote(m.id,{id:m.id,name:m.name})); renderCoopRoster();
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); ws.send(JSON.stringify({type:'askmode'})); }catch(e){} }
@@ -8048,10 +8057,10 @@ document.getElementById('coopBtn').onclick=()=>{
   setTimeout(autoJoin,900);
 })();
 /* ================= 账号 / 好友（走服务端，持久化） ================= */
-let acctWs=null, myUser='', acctGuest=true, acctFriends=[], acctReqs=[], acctInvites=[], acctQueue=[];
+let acctWs=null, myUser='', acctGuest=true, acctFriends=[], acctReqs=[], acctInvites=[], acctNotices=[], acctQueue=[];
 
 function updateCoopDot(){
-  const n=acctReqs.length+acctInvites.length;
+  const n=acctReqs.length+acctInvites.length+acctNotices.length;
   const d=document.getElementById('friendDot'); if(d) d.style.display=n?'block':'none';
   const d2=document.getElementById('coopDot'); if(d2) d2.style.display=n?'block':'none';
   const bar=document.getElementById('acctBarTxt');
@@ -8093,11 +8102,13 @@ function ensureAcct(){
         const nm=document.getElementById('coopName'); if(nm) nm.value=myUser;
         try{ localStorage.setItem('poo2_nick',myUser); }catch(e){}
       }
-      const outEl=document.getElementById('acctOut'); if(outEl) outEl.style.display=(myUser&&!acctGuest)?'':'none';
+      const outRow=document.getElementById('acctOutRow'); if(outRow) outRow.style.display=(myUser&&!acctGuest)?'block':'none';
+      const form=document.getElementById('acctForm'); if(form) form.style.display=(myUser&&!acctGuest)?'none':'';
+      const passEl=document.getElementById('acctPass'); if(passEl) passEl.value='';
       document.getElementById('friendWrap').classList.toggle('hide', acctGuest);
       if(!acctGuest) acctSend({type:'social'});
     }
-    else if(m.type==='social'){ acctFriends=m.friends||[]; acctReqs=m.requests||[]; acctInvites=m.invites||[]; renderFriends(); renderInvites(); updateCoopDot(); }
+    else if(m.type==='social'){ acctFriends=m.friends||[]; acctReqs=m.requests||[]; acctInvites=m.invites||[]; acctNotices=m.notices||[]; renderFriends(); renderInvites(); renderNotices(); updateCoopDot(); }
     else if(m.type==='friendAsk'){
       if(acctReqs.indexOf(m.from)<0) acctReqs.push(m.from);
       updateCoopDot(); renderFriends();
@@ -8113,7 +8124,7 @@ function ensureAcct(){
     }
     else if(m.type==='searchResult'){ renderSearch(m.list||[]); }
     else if(m.type==='friendAccepted'){ acctLine(m.by+' 同意了你的好友请求，可以去他房间了'); acctSend({type:'social'}); }
-    else if(m.type==='friendRejected'){ acctLine(m.by+' 拒绝了你的好友请求'); }
+    else if(m.type==='friendRejected'){ acctLine(m.by+' 拒绝了你的好友请求'); acctSend({type:'social'}); }
     else if(m.type==='socialPing'){ acctSend({type:'social'}); }
     else if(m.type==='ok'){ acctLine(m.msg||'好了'); acctSend({type:'social'}); }
     else if(m.type==='friendRoom'){
@@ -8129,6 +8140,18 @@ function ensureAcct(){
     acctWs=null;
     if(acctQueue.length) acctLine('账号服务连不上，检查上面的服务器地址');
   };
+}
+function renderNotices(){
+  const box=document.getElementById('noticeBox'), list=document.getElementById('noticeList');
+  if(!box||!list) return;
+  list.innerHTML='';
+  box.classList.toggle('hide', !acctNotices.length);
+  acctNotices.forEach(function(n){
+    const d=document.createElement('div');
+    d.style.cssText='font-size:13px;color:#cfd6de';
+    d.textContent = n.type==='reject' ? (n.from+' 拒绝了你的好友请求') : (n.from+'：'+n.type);
+    list.appendChild(d);
+  });
 }
 function renderInvites(){
   const box=document.getElementById('inviteWrap'), list=document.getElementById('inviteList');
@@ -8275,10 +8298,12 @@ document.getElementById('acctOut').onclick=function(){
   try{ localStorage.removeItem('poo2_token'); }catch(e){}
   myUser=''; acctGuest=true; acctFriends=[];
   document.getElementById('friendWrap').classList.add('hide');
-  document.getElementById('acctOut').style.display='none';
+  const outRow2=document.getElementById('acctOutRow'); if(outRow2) outRow2.style.display='none';
+  const form2=document.getElementById('acctForm'); if(form2) form2.style.display='';
   acctLine('已退出，可以换账号登录');
 };
-document.getElementById('friendAddBtn').onclick=function(){
+var _fb=document.getElementById('friendAddBtn');
+if(_fb) _fb.onclick=function(){
   const n=(document.getElementById('friendAddName').value||'').trim();
   if(n.length<2){ acctLine('写对方账号名'); return; }
   acctDo({type:'friendAdd',name:n});
@@ -8302,6 +8327,8 @@ function openCoop(){
   coopPane('home');
   renderRecentRooms(); renderCoopRoster();
 }
+var _nc=document.getElementById('noticeClear');
+if(_nc) _nc.onclick=function(){ acctNotices=[]; renderNotices(); updateCoopDot(); acctDo({type:'noticeClear'}); };
 document.getElementById('friendsBtn').onclick=openFriends;
 document.getElementById('friendsBack').onclick=closeFriends;
 document.getElementById('goFriends').onclick=function(){ openFriends(); };
@@ -8313,8 +8340,9 @@ document.getElementById('searchBtn').onclick=function(){
 document.getElementById('searchName').onkeydown=function(e){
   if(e.key==='Enter') document.getElementById('searchBtn').click();
 };
-document.getElementById('friendAddName').onkeydown=function(e){
-  if(e.key==='Enter') document.getElementById('friendAddBtn').click();
+var _fn=document.getElementById('friendAddName');
+if(_fn) _fn.onkeydown=function(e){
+  if(e.key==='Enter'&&_fb) _fb.click();
 };
 /* 有登录记录就静默连上，别人发好友请求时能收到红点 */
 (function(){
