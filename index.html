@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.69 -->
+<!-- 版本编号：2.78 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.69]</title>
+<title>屎命召唤：机长突围 2 [2.78]</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -28,6 +28,8 @@
   #stbar i{background:#2980b9}
   #sanbar i{background:#8e44ad}
   #blackout{position:fixed;inset:0;pointer-events:none;z-index:6;background:#000;opacity:0;transition:opacity 1.2s}
+  #errTip{display:none;position:fixed;left:0;right:0;top:0;z-index:9999;padding:8px 12px;font-size:12px;line-height:1.5;
+    color:#fff;background:rgba(150,20,20,.92);text-align:center;word-break:break-all}
   /* 理智低的时候：四周压黑 + 细噪点，越崩越重 */
   #sanFx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .5s;
     background:
@@ -342,6 +344,7 @@
 <div id="stimFx"></div>
 <div id="sanFx"></div>
 <div id="blackout"></div>
+<div id="errTip"></div>
 
 <div id="crosshair" class="hud"></div>
 <div id="hitmark" class="hud"></div>
@@ -394,7 +397,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.69</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.78</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -409,6 +412,7 @@
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
+  <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
   <button class="menu-btn ghost" id="helpBtn">操作说明</button>
 </div>
 
@@ -451,12 +455,47 @@
 </div>
 
 
+<div id="friends" class="overlay hide">
+  <h1>好友</h1>
+  <p id="friendStatus" style="font-size:14px;color:#999;margin:10px 0">加好友要对方同意；同意后能互邀进房、一键进房</p>
+    <div id="acctBox" style="max-width:560px;width:100%;margin:0 auto 14px;border:1px solid #262b33;border-radius:12px;padding:12px 14px;background:#14171b">
+        <div style="font-size:12px;color:#8a929b;letter-spacing:1px">账号 · 注册后好友能看到你在哪个房，一键进</div>
+        <div class="setting-row"><label>账号名</label><input type="text" id="acctName" maxlength="12" placeholder="2-12 个字"></div>
+        <div class="setting-row"><label>密码</label><input type="password" id="acctPass" maxlength="20" placeholder="至少 3 位"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+          <button class="menu-btn" id="acctLogin" style="width:auto;padding:9px 20px;margin:0;font-size:14px">登录</button>
+          <button class="menu-btn alt" id="acctReg" style="width:auto;padding:9px 20px;margin:0;font-size:14px">注册</button>
+          <button class="menu-btn ghost" id="acctOut" style="width:auto;padding:9px 16px;margin:0;font-size:13px;display:none">退出登录</button>
+        </div>
+        <div id="acctLine" style="font-size:13px;color:#8a929b;margin-top:9px;line-height:1.5">不想注册也行，直接用下面昵称当游客进房</div>
+        <div id="friendWrap" class="hide" style="margin-top:12px;border-top:1px solid #232830;padding-top:11px">
+          <div id="inviteWrap" class="hide" style="margin-bottom:11px">
+          <div style="font-size:12px;color:#7fd1ff;letter-spacing:1px;margin-bottom:7px">好友邀你进房</div>
+          <div id="inviteList" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+        <div id="friendReqBox" class="hide" style="margin-bottom:11px">
+            <div style="font-size:12px;color:#f5d76e;letter-spacing:1px;margin-bottom:7px">新的好友请求</div>
+            <div id="friendReqList" style="display:flex;flex-direction:column;gap:7px"></div>
+          </div>
+          <div style="font-size:12px;color:#8a929b;letter-spacing:1px;margin-bottom:8px">好友</div>
+          <div id="friendList" style="display:flex;flex-direction:column;gap:7px"></div>
+          <div class="setting-row" style="margin-top:11px"><label>搜账号</label><input type="text" id="searchName" maxlength="12" placeholder="输名字搜人"></div>
+        <button class="menu-btn ghost" id="searchBtn" style="width:auto;padding:8px 16px;margin:8px auto 0;font-size:13px;display:block">搜索</button>
+        <div id="searchResult" style="display:flex;flex-direction:column;gap:7px;margin-top:9px"></div>
+        <div class="setting-row" style="margin-top:11px"><label>加好友</label><input type="text" id="friendAddName" maxlength="12" placeholder="对方账号名"></div>
+          <button class="menu-btn ghost" id="friendAddBtn" style="width:auto;padding:8px 16px;margin:8px auto 0;font-size:13px;display:block">加好友</button>
+        </div>
+      </div>
+  <button class="menu-btn ghost back" id="friendsBack">返回</button>
+</div>
+
 <div id="coop" class="overlay hide">
   <h1>联机房间</h1>
   <p id="coopStatus" style="font-size:14px;color:#999;margin:10px 0">想当房主就左边创建，想进朋友的局就右边输码</p>
 
   <!-- 一屏两个入口，都在这里，不用再点进去 -->
   <div id="coopHome">
+    <div id="acctBar" style="font-size:13px;color:#8a929b;margin:0 0 10px">账号：<span id="acctBarTxt">未登录（点右边登录）</span> · <button class="menu-btn ghost" id="goFriends" style="width:auto;padding:6px 13px;margin:0 0 0 6px;font-size:12px">账号 / 好友</button></div>
     <div class="setting-row"><label>昵称</label><input type="text" id="coopName" maxlength="10" placeholder="机长"></div>
     <div class="setting-row"><label>服务器地址（留空自动）</label><input type="text" id="coopHost" placeholder="留空自动连本站"></div>
     <div class="coop-two">
@@ -472,6 +511,10 @@
         <p class="coop-tip">输房主给你的房间码</p>
         <button class="menu-btn alt" id="coopJoin">加入房间</button>
       </div>
+    </div>
+    <div id="coopRecent" class="hide" style="max-width:560px;width:100%;margin-top:16px">
+      <div style="font-size:12px;color:#8a929b;margin-bottom:8px;letter-spacing:1px">最近一起玩过的 · 点一下直接进他的房间</div>
+      <div id="coopRecentList" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
     </div>
     <button class="menu-btn ghost back" id="coopBack">返回</button>
   </div>
@@ -541,7 +584,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.69";
+const VERSION="2.78";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -575,13 +618,34 @@ function saveSettings(){ try{ localStorage.setItem("poo2_settings",JSON.stringif
 const container=document.getElementById('game');
 /* 先探测 WebGL：豆包等 App 的内嵌预览窗口可能根本没有 WebGL，
    那样 three.js 会在内部抛错（外层只能看到 "Script error."），这里提前拦下并给明确提示 */
-let webglOK=false;
-try{
-  const tc=document.createElement('canvas');
-  webglOK=!!(tc.getContext('webgl')||tc.getContext('experimental-webgl'));
-}catch(e){ webglOK=false; }
+let webglOK=false, glCtx=null;
+/* 自己建 canvas 和 WebGL 上下文：iPhone 上常见的两个坑
+   ① 根本拿不到上下文 → 直接给明确提示；
+   ② 拿到了，但 getShaderPrecisionFormat() 返回 null（iOS 隐私模式 / 低电量 / 驱动抽风），
+      three 内部会崩成 "null is not an object (evaluating '...precision')"，
+      这里给它兜一个假值，页面就不会整片崩掉 */
+const glCanvas=document.createElement('canvas');
+glCanvas.id='glcv';
+function makeGL(cv){
+  const opt={antialias:!('ontouchstart' in window),alpha:false,depth:true,stencil:false,
+             preserveDrawingBuffer:false,powerPreference:'default',failIfMajorPerformanceCaveat:false};
+  let gl=null;
+  /* 先要 WebGL2（新版 three 只认它），拿不到再退回 WebGL1（0.128 也吃） */
+  try{ gl=cv.getContext('webgl2',opt)||cv.getContext('webgl',opt)||cv.getContext('experimental-webgl',opt); }catch(e){ gl=null; }
+  if(gl&&gl.getShaderPrecisionFormat){
+    const raw=gl.getShaderPrecisionFormat.bind(gl);
+    gl.getShaderPrecisionFormat=function(a,b){
+      let r=null;
+      try{ r=raw(a,b); }catch(e){ r=null; }
+      if(r&&typeof r.precision==='number') return r;
+      return {rangeMin:127,rangeMax:127,precision:23};
+    };
+  }
+  return gl;
+}
+try{ glCtx=makeGL(glCanvas); webglOK=!!glCtx; }catch(e){ webglOK=false; }
 if(!webglOK){
-  showFatal('这个窗口不支持 WebGL（3D 画面跑不起来）。\n请在预览框右下角点下载，用手机自带浏览器（Chrome / Safari）打开这个 html 文件，就能正常玩。');
+  showFatal('这个窗口不支持 WebGL（3D 画面跑不起来）。\n点右下角下载，用手机自带浏览器（Safari / Chrome）打开这个 html 文件就能玩。\niPhone 记得关掉“低电量模式”。');
   throw new Error('WebGL 不支持');
 }
 const scene=new THREE.Scene();
@@ -602,13 +666,55 @@ applyAspectFov();
 camera.rotation.order='YXZ';
 let renderer;
 try{
-  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer=new THREE.WebGLRenderer({canvas:glCanvas,context:glCtx,antialias:!('ontouchstart' in window)});
 }catch(err){
-  showFatal('显卡/浏览器创建 3D 渲染器失败。\n换手机浏览器打开，或关闭“省电模式”后重试。');
+  showFatal('创建 3D 渲染器失败：'+((err&&err.message)||'未知原因')+'\n换手机自带浏览器（Safari / Chrome）打开，或关掉“低电量模式”再试。');
   throw err;
+}
+if(glCtx&&glCtx.isContextLost&&glCtx.isContextLost()){
+  showFatal('3D 上下文刚建好就被系统回收了。关掉后台其他 App 再刷新一下。');
 }
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=settings.shadow;
+/* ===== 黑屏兜底：真出错就把原因顶在屏幕上，别让人对着一片黑猜 ===== */
+(function(){
+  function tip(t,bg){
+    try{
+      const box=document.getElementById('errTip'); if(!box) return;
+      box.textContent=t; box.style.background=bg||'rgba(150,20,20,.92)'; box.style.display='block';
+    }catch(e){}
+  }
+  window.__tip=tip;
+  window.addEventListener('error',function(ev){
+    const m=(ev&&ev.message)||'未知错误';
+    tip('页面出错：'+String(m).slice(0,90)+' —— 截图发给房主');
+  });
+  if(renderer&&renderer.domElement){
+    renderer.domElement.addEventListener('webglcontextlost',function(e){
+      e.preventDefault();
+      showFatal('3D 渲染被系统掐断了（多半是手机显存不够）。刷新一下页面就能继续。');
+    });
+  }
+  setTimeout(function(){
+    try{
+      if(!renderer) return;
+      const f=renderer.info&&renderer.info.render&&renderer.info.render.frame;
+      if(!f) tip('3D 画面还没出来。要是就一直黑着：换 Chrome / Safari 打开，别用微信或 App 里的内置浏览器','rgba(150,90,10,.92)');
+    }catch(e){}
+  },7000);
+})();
+/* 切到后台就闭嘴：失败/胜利音乐别在后台一直响 */
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden) return;
+  try{
+    endMusicOn="";
+    [bgmStim,bgmLast,bgmLast2,bgmFail,bgmWin].forEach(function(a){
+      if(!a) return;
+      if(a._kickT){ clearInterval(a._kickT); a._kickT=null; }
+      if(!a.paused) a.pause();
+    });
+  }catch(e){}
+});
 container.appendChild(renderer.domElement);
 scene.add(camera);
 
@@ -2228,11 +2334,70 @@ function buildTeammate(id,offsetX,offsetZ,color){
 const teammates=[];
 
 /* ============ 联机客户端（房间码） ============ */
-let coopWs=null, pendingAction=null, myId=null, myRole='solo';
+let coopWs=null, pendingAction=null, myId=null, myRole='solo', myRoomCode='';
 const RESCUE_TIME=1.5;
 let rescueTarget=null, rescueProg=0;
 const remote=new Map();
 function setCoopStatus(t){ document.getElementById('coopStatus').textContent=t; }
+/* ===== 轻量"好友"：只记房间码和对方昵称，存在本机，不用注册 ===== */
+function rememberRoom(code,name){
+  try{
+    if(!code) return;
+    let a=[];
+    try{ a=JSON.parse(localStorage.getItem('poo2_rooms')||'[]'); }catch(e){ a=[]; }
+    a=a.filter(function(x){ return x&&x.code!==code; });
+    a.unshift({code:code,name:name||'朋友',ts:Date.now()});
+    localStorage.setItem('poo2_rooms',JSON.stringify(a.slice(0,6)));
+  }catch(e){}
+}
+function renderRecentRooms(){
+  const box=document.getElementById('coopRecent'), list=document.getElementById('coopRecentList');
+  if(!box||!list) return;
+  let a=[]; try{ a=JSON.parse(localStorage.getItem('poo2_rooms')||'[]'); }catch(e){}
+  list.innerHTML='';
+  if(!a.length){ box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  a.forEach(function(r){
+    const btn=document.createElement('button');
+    btn.className='menu-btn ghost';
+    btn.style.cssText='width:auto;padding:8px 14px;margin:0;font-size:13px';
+    btn.textContent=(r.name||'朋友')+' · '+r.code;
+    btn.onclick=function(){
+      const nm=document.getElementById('coopName').value.trim();
+      if(nm) try{ localStorage.setItem('poo2_nick',nm); }catch(e){}
+      document.getElementById('coopCode').value=r.code;
+      coopConnect('join');
+    };
+    list.appendChild(btn);
+  });
+}
+function inviteUrl(code){ return location.origin+location.pathname+'?r='+encodeURIComponent(code); }
+function showInviteBtn(code){
+  const room=document.getElementById('coopRoom'); if(!room) return;
+  let b=document.getElementById('coopInvite');
+  if(!b){
+    b=document.createElement('button');
+    b.id='coopInvite'; b.className='menu-btn alt';
+    b.style.cssText='width:auto;padding:9px 18px;margin:10px auto 0;font-size:13px;display:block';
+    room.appendChild(b);
+  }
+  const url=inviteUrl(code);
+  b.textContent='复制邀请链接 · 好友点开直接进房';
+  b.onclick=function(){
+    function done(ok){
+      b.textContent=ok?'已复制，发给他就行':'复制失败，长按下面链接复制';
+      if(!ok) setCoopStatus('链接：'+url);
+      setTimeout(function(){ b.textContent='复制邀请链接 · 好友点开直接进房'; },2600);
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ done(true); },function(){ done(false); });
+      }else if(window.prompt){ window.prompt('复制这个链接发给朋友：',url); done(true); }
+      else done(false);
+    }catch(e){ done(false); }
+  };
+}
+
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function allReady(){
   if(remote.size===0) return false;
@@ -2256,7 +2421,7 @@ function renderCoopRoster(){
   if(typeof renderCharPick==='function') renderCharPick();   /* 进房间就能点角色卡换干员，不用先进选人菜单 */
   const el=document.getElementById('roster'); if(!el) return;
   const me=document.getElementById('coopName').value.trim()||'机长';
-  const roleTag=myRole==='host'?'（房主）':myRole==='guest'?'（队友）':'（单机）';
+  const roleTag=myRole==='host'?'（房主）':myRole==='guest'?(pvpMode()?'（对手）':'（队友）'):'（单机）';
   let html='<div class="roster-me">你：'+esc(me)+roleTag+'</div>';
   if(remote.size===0){ html+='<div class="roster-empty">还没人加入，把房间码发给朋友</div>'; }
   else{
@@ -2552,7 +2717,7 @@ function upsertRemote(id,data){
   if(r.downed!==wasDown) refreshRemoteTag(r);
   if(r.downed&&!wasDown){
     const dd=Math.hypot(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z);
-    message("⚠ 队友 "+r.name+" 在"+compassDir(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z)+"约"+Math.round(dd)+"米倒地，快去救！",true);
+    message(pvpMode()?("⚠ 对手 "+r.name+" 在"+compassDir(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z)+"约"+Math.round(dd)+"米倒下"):("⚠ 队友 "+r.name+" 在"+compassDir(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z)+"约"+Math.round(dd)+"米倒地，快去救！"),true);
   }
   /* 倒地姿态：身体下沉贴地 */
   setRemotePose(r, (r.downed||r.dead)?'down':(r.knockT>0?'knock':'up'));
@@ -2590,8 +2755,11 @@ function coopPane(show){
 function coopConnect(action){
   pendingAction=action;
   let host=document.getElementById('coopHost').value.trim();
+  if(!host){ try{ host=localStorage.getItem('poo2_host')||''; }catch(e){} }
   if(!host) host=defaultHost();
+  try{ localStorage.setItem('poo2_host',host); }catch(e){}
   const name=document.getElementById('coopName').value.trim()||'机长';
+  try{ localStorage.setItem('poo2_nick',name); }catch(e){}
   const codeEl=document.getElementById(action==='join'?'coopCode':'coopCreateCode');
   const code=(codeEl?codeEl.value:'').trim().toUpperCase();
   if(action==='join'&&code.length<4){ setCoopStatus('先输入房主给你的房间码'); return; }
@@ -2604,16 +2772,33 @@ function coopConnect(action){
   let ws;
   try{ ws=new WebSocket(host); }catch(e){ setCoopStatus('地址无效：'+e.message); return; }
   coopWs=ws;
+  const go=()=>{
+    try{
+      if(pendingAction==='create') ws.send(JSON.stringify({type:'create',name,code:code||''}));
+      else if(pendingAction==='join') ws.send(JSON.stringify({type:'join',code,name}));
+    }catch(e){}
+  };
   ws.onopen=()=>{
     setCoopStatus('已连接');
-    if(pendingAction==='create') ws.send(JSON.stringify({type:'create',name,code:code||''}));
-    else if(pendingAction==='join') ws.send(JSON.stringify({type:'join',code,name}));
+    /* 已登录账号：先把这条连接绑到账号上，好友才看得到你在这房里 */
+    let tk=''; try{ tk=localStorage.getItem('poo2_token')||''; }catch(e){}
+    if(tk){
+      ws._go=go;
+      try{ ws.send(JSON.stringify({type:'resume',token:tk})); }catch(e){ ws._go=null; go(); }
+      setTimeout(function(){ if(ws._go){ ws._go=null; go(); } },800);
+    }else{
+      go();
+    }
   };
   ws.onmessage=(ev)=>{
     let msg; try{ msg=JSON.parse(ev.data); }catch(e){ return; }
-    if(msg.type==='created'){ myId=msg.id; myRole='host'; setCoopStatus('房间已创建，房间码：'+msg.code+'（发给朋友让他们加入）'); coopPane('room'); renderCoopRoster();
+    if(msg.type==='authed'){
+      if(ws._go){ const g=ws._go; ws._go=null; g(); }
+    }
+    else if(msg.type==='created'){ myId=msg.id; myRole='host'; myRoomCode=msg.code; setCoopStatus('房间已创建，房间码：'+msg.code+'（发给朋友让他们加入）'); coopPane('room'); renderCoopRoster(); rememberRoom(msg.code,'我的房'); showInviteBtn(msg.code);
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){} }
-    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; setCoopStatus('已加入房间 '+msg.code); coopPane('room');
+    else if(msg.type==='joined'){ myId=msg.id; myRole='guest'; myRoomCode=msg.code; setCoopStatus('已加入房间 '+msg.code); coopPane('room');
+      { let hostName=''; (msg.members||[]).forEach(function(m){ if(!hostName&&m.id!==msg.id) hostName=m.name; }); rememberRoom(msg.code,hostName||'朋友'); }
       (msg.members||[]).forEach(m=>upsertRemote(m.id,{id:m.id,name:m.name})); renderCoopRoster();
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); ws.send(JSON.stringify({type:'askmode'})); }catch(e){} }
     else if(msg.type==='error'){ setCoopStatus(msg.msg||'加入失败'); }
@@ -2627,7 +2812,7 @@ function coopConnect(action){
       }
     }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
-    else if(msg.type==='siegeact'){ if(myRole!=='guest') handleSiegeAct(msg._from,msg.k,msg.i); }
+    else if(msg.type==='siegeact'){ if(myRole!=='guest') handleSiegeAct(msg._from,msg.k,msg.i,msg); }
     else if(msg.type==='loot'){ if(msg.to===myId) applyLoot(msg); }
     else if(msg.type==='start'){
       /* 房主开局/重开：客人无条件跟着重开。之前客人还站着的时候 gameState 一直是 playing，
@@ -2663,7 +2848,7 @@ function coopConnect(action){
           }
         }
       }else if(msg.k==='choir'){
-        if(myRole!=='guest') summonChoirAt(msg.x,msg.z);
+        if(myRole!=='guest') summonChoirAt(msg.x,msg.z,msg._from);
       }else if(msg.k==='hook'){
         if(myRole!=='guest'){
           const r=remote.get(msg._from), z=zombies.find(o=>o.id===msg.id);
@@ -2707,7 +2892,7 @@ function coopConnect(action){
           else if(msg.won){ player.deathCause=msg.cause||'zombie'; endGame(true); }  /* 队友撤成功了，一起赢 */
           else if(player.downed){                                                    /* 自己也倒了，没得救，一起结束 */
             player.deathCause=msg.cause||'zombie'; endGame(false);
-          }else message("队友出局了，剩下的你自己跑",true);                          /* 自己还站着，继续打 */
+          }else message(pvpMode()?"对手出局了，剩下的你自己跑":"队友出局了，剩下的你自己跑",true);                          /* 自己还站着，继续打 */
         }
       }else{
         checkTeamDown();
@@ -3526,7 +3711,7 @@ function playFailBgm(){
   bgmStop(bgmStim); bgmStop(bgmLast); bgmStop(bgmLast2); bgmMode="";
   endMusicOn="fail"; bindEndMusic(); endMusicPlay(bgmFail);
 }
-function stopFailBgm(){ if(bgmFail){ bgmFail.pause(); bgmFail.currentTime=0; } if(endMusicOn==="fail") endMusicOn=""; }
+function stopFailBgm(){ if(bgmFail){ if(bgmFail._kickT){ clearInterval(bgmFail._kickT); bgmFail._kickT=null; } bgmFail.pause(); bgmFail.currentTime=0; } if(endMusicOn==="fail") endMusicOn=""; }
 /* 胜利音乐：结算成功时播一次 */
 function playWinBgm(){
   if(!settings.sound) return;
@@ -3534,7 +3719,7 @@ function playWinBgm(){
   bgmStop(bgmStim); bgmStop(bgmLast); bgmStop(bgmLast2); bgmMode="";
   endMusicOn="win"; bindEndMusic(); endMusicPlay(bgmWin);
 }
-function stopWinBgm(){ if(bgmWin){ bgmWin.pause(); bgmWin.currentTime=0; } if(endMusicOn==="win") endMusicOn=""; }
+function stopWinBgm(){ if(bgmWin){ if(bgmWin._kickT){ clearInterval(bgmWin._kickT); bgmWin._kickT=null; } bgmWin.pause(); bgmWin.currentTime=0; } if(endMusicOn==="win") endMusicOn=""; }
 /* 场上还站着几个人（自己 + 没倒地的队友） */
 function aliveCount(){
   let n=(player.dead||player.downed)?0:1;
@@ -3763,7 +3948,7 @@ const CHARS={
   captain:{name:"机长",tip:"喝酒回血，还能喊人帮忙。<br>怕死就选他。",color:0x3f7fa8,skills:[{id:"heal",n:"迎宾酒",cd:22,d:"喝一口迎宾酒，自己回 30 血"},{id:"aid",n:"请客",cd:30,d:"强制请 8 米内全体吃肉酱意面，一起回 25 血"},{id:"waiter",n:"召唤",cd:150,d:"召唤会员制餐厅服务员帮你打 60 秒，火力很猛；他在场期间冷却条不走"}]},
   hog:{name:"猪屎盾",tip:"举盾顶前面，见谁撞谁。<br>正面咬不掉血。",color:0x8e6e4e,skills:[{id:"guard",n:"举盾",cd:0,d:"长期举盾：正面免咬、爆炸减伤，走着撞人把人撞倒"},{id:"hook",n:"猪屎钩",cd:12,d:"勾住 30 米内丧尸拉到面前"}]},
   reddog:{name:"肥企鹅",tip:"扔烟跑路，手炮三连。<br>乱，但很爽。",color:0xb03a2e,skills:[{id:"smoke",n:"烟雾弹",cd:16,d:"扔出去，落地冒烟 6 秒，烟里丧尸变瞎变慢"},{id:"cannon",n:"手炮",cd:11,d:"三连发，弹丸落地才炸，会误伤队友"},{id:"rage",n:"超载",cd:75,d:"超载 15 秒：跑得快、不是无敌，每杀一只 +8 血 +20 体力 续 1 秒；超载结束前冷却不走"}]},
-  sixseven:{name:"六七小子",tip:"6 和 7 是他的幸运数。<br>喊六、砸七、叫合唱团。",color:0xc0398c,skills:[{id:"s6",n:"喊六",cd:18,d:"吼一嗓子：6 米内屎尸震懵 2 秒、掉 6 血，自己回 6 血"},{id:"s7",n:"七连砸",cd:26,d:"7 个巨大的「7」从天砸下来，每个砸 7 伤"},{id:"s67",n:"六七合唱团",sn:"合唱团",cd:90,d:"叫来 7 个六七小人替你打 12 秒，每一下都是数字"}]}
+  sixseven:{name:"六七小子",tip:"6 和 7 是他的幸运数。<br>喊六、砸七、叫合唱团。",color:0xc0398c,skills:[{id:"s6",n:"喊六",cd:18,d:"吼一嗓子：7 米内屎尸震懵 2.4 秒、掉 10 血，自己回 10 血；死斗里直接吼对手 14 血"},{id:"s7",n:"七连砸",cd:26,d:"7 个巨大的「7」从天砸下来，每个砸 9 伤；死斗里砸到人就 11 血"},{id:"s67",n:"六七合唱团",sn:"合唱团",cd:90,d:"叫来 7 个六七小人替你打 12 秒，每一下都是数字；死斗里他们会追着对手打"}]}
 };
 let myChar="captain";
 try{ const c=localStorage.getItem('poo2_char'); if(c&&CHARS[c]) myChar=c; }catch(e){}
@@ -4144,7 +4329,13 @@ const guardMesh=(()=>{
   g.visible=false; scene.add(g); return g;
 })();let shieldVis=1;                 /* 0=完全挡住 1=完全滑到右边 */
 
-function charSkills(){ return CHARS[myChar].skills; }
+const PVP_BANNED_SKILLS={captain:['aid','waiter']};   /* 死斗里只对队友/丧尸有用，直接收起来 */
+function charSkills(){
+  const arr=CHARS[myChar].skills;
+  if(!pvpMode()) return arr;
+  const ban=PVP_BANNED_SKILLS[myChar];
+  return ban?arr.filter(function(sk){ return ban.indexOf(sk.id)<0; }):arr;
+}
 function sendSkill(o){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify(Object.assign({type:'skill'},o)));
@@ -4286,7 +4477,29 @@ function numRing(x,z,color,radius){
 }
 /* 技能1 喊六：6 米内震懵 2 秒 + 掉 6 血 + 自己回 6 */
 function sixShout(){
-  const R=6;
+  const R=7;
+  /* 死斗：喊六直接冲人 */
+  if(pvpMode()){
+    const fpx=-Math.sin(player.yaw), fpz=-Math.cos(player.yaw);
+    for(let i=0;i<3;i++){
+      setTimeout(function(){
+        popNum(player.pos.x+fpx*3.0+(i-1)*.8,1.9+i*.22,player.pos.z+fpz*3.0,'6',1.7,1.2);
+      },i*110);
+    }
+    numRing(player.pos.x,player.pos.z,0xffd447,7.4);
+    playSound('hit'); shake=Math.max(shake,.5); vibrate([50,40,90]);
+    let pn=0;
+    for(const [rid,r] of remote){
+      if(r.gone||r.dead||r.downed) continue;
+      if(Math.hypot(r.mesh.position.x-player.pos.x,r.mesh.position.z-player.pos.z)>R) continue;
+      popNum(r.mesh.position.x,2.1,r.mesh.position.z,'6',1.5,1.0);
+      sendHurt(rid,14,player.pos.x,player.pos.z,'pvp'); pn++;
+    }
+    player.hp=Math.min(100,player.hp+10); updateHud();
+    sendNumFx({k:'shout',x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2)});
+    message(pn?('喊六！'+pn+' 个对手被吼掉 14 血'):'喊六！附近没人听',true);
+    return;
+  }
   /* 自己的 6 放到眼前，第一人称也看得见 */
   const ffx=-Math.sin(player.yaw), ffz=-Math.cos(player.yaw);
   for(let i=0;i<3;i++){
@@ -4300,11 +4513,11 @@ function sixShout(){
   for(const z of zombies){
     if(z.hp<=0) continue;
     if(Math.hypot(z.x-player.pos.x,z.z-player.pos.z)>R) continue;
-    z.stunT=Math.max(z.stunT||0,2.0);
+    z.stunT=Math.max(z.stunT||0,2.4);
     popNum(z.x,1.9,z.z,'6',1.15,.85);
-    hurtByAlly(z,6); n++;
+    hurtByAlly(z,10); n++;
   }
-  player.hp=Math.min(100,player.hp+6); updateHud();
+  player.hp=Math.min(100,player.hp+10); updateHud();
   if(myRole==='guest') sendSkill({k:'shout',x:player.pos.x,z:player.pos.z,r:R});
   sendNumFx({k:'shout',x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2)});
   message(n?('喊六！'+n+' 只屎尸被吼懵 2 秒'):'喊六！附近没屎尸听',true);
@@ -4343,7 +4556,13 @@ function updateNumBombs(dt){
       popNum(b.x-.55,1.0,b.z+.25,'7',1.15,.9);
       popNum(b.x+.5,1.5,b.z-.25,'6',1.0,.9);
       if(b.hurt!==false){
-        for(const z of zombies){ if(z.hp>0&&Math.hypot(z.x-b.x,z.z-b.z)<2.0) hurtByAlly(z,7); }
+        for(const z of zombies){ if(z.hp>0&&Math.hypot(z.x-b.x,z.z-b.z)<2.0) hurtByAlly(z,9); }
+        if(pvpMode()){
+          for(const [rid,r] of remote){
+            if(r.gone||r.dead||r.downed) continue;
+            if(Math.hypot(r.mesh.position.x-b.x,r.mesh.position.z-b.z)<2.2) sendHurt(rid,11,b.x,b.z,'pvp');
+          }
+        }
       }
       scene.remove(b.s); b.s.material.dispose(); numBombs.splice(i,1);
       shake=Math.max(shake,.22);
@@ -4375,12 +4594,13 @@ function buildChoir(nm,num){
   scene.add(g);
   return {mesh:g,legL:legL,legR:legR,walkT:0,fireCd:.5,ttl:12,name:nm||('小'+num),kind:'choir',num:num};
 }
-function summonChoirAt(x,z){
+function summonChoirAt(x,z,owner){
   if(allies.some(function(a){ return a.kind==='choir'; })){ message('合唱团已经在唱了',false); return; }
   for(let i=0;i<7;i++){
     const num=(i%2===0)?6:7;
     const a=buildChoir(num===6?'小六':'小七',num);
     a.id='c'+Math.random().toString(36).slice(2,7)+i;
+    a.owner=owner||myId||'me';
     a.ttl=12; a.fireCd=.3+Math.random()*.7;
     const ang=Math.PI*2*i/7;
     a.mesh.position.set(x+Math.sin(ang)*2.9,0,z+Math.cos(ang)*2.9);
@@ -4400,7 +4620,7 @@ function summonChoir(){
     message('六七合唱团来了（房主那边在跑）',true);
     return;
   }
-  summonChoirAt(player.pos.x,player.pos.z);
+  summonChoirAt(player.pos.x,player.pos.z,myId||'me');
 }
 const WAITER_LIFE=60;
 let allySyncT=0;
@@ -4521,12 +4741,44 @@ function updateAllies(dt){
       scene.remove(m); allies.splice(i,1); broadcastAllies(true);
       message(a.kind==='choir'?"六七合唱团散场了":"服务员下班了…",false); continue;
     }
+    /* 死斗：合唱团改追对手（谁召唤的不打谁） */
+    if(pvpMode()&&a.kind==='choir'){
+      let tx=0,tz=0,tid=null,td=1e9;
+      for(const r of remote.values()){
+        if(r.gone||r.dead||r.downed) continue;
+        if(r.id===a.owner) continue;
+        const d=Math.hypot(r.mesh.position.x-m.position.x,r.mesh.position.z-m.position.z);
+        if(d<td){ td=d; tid=r.id; tx=r.mesh.position.x; tz=r.mesh.position.z; }
+      }
+      if(a.owner&&a.owner!==(myId||'me')){
+        const dSelf=Math.hypot(player.pos.x-m.position.x,player.pos.z-m.position.z);
+        if(dSelf<td){ td=dSelf; tid='self'; tx=player.pos.x; tz=player.pos.z; }
+      }
+      if(tid&&td<30){
+        const ddx=tx-m.position.x, ddz=tz-m.position.z, dd=Math.max(.01,td);
+        m.rotation.y=Math.atan2(ddx,ddz);
+        if(dd>7){
+          const sp=4.4*dt;
+          if(!collide(m.position.x+ddx/dd*sp,m.position.z+ddz/dd*sp)){ m.position.x+=ddx/dd*sp; m.position.z+=ddz/dd*sp; }
+          a.walkT+=dt*9;
+        }else{
+          a.walkT+=dt*2; a.fireCd-=dt;
+          if(a.fireCd<=0){
+            a.fireCd=1.1;
+            popNum(tx,1.7,tz,(a.num===7?'7':'6'),1.05,.6);
+            if(tid==='self') hurtPlayer(3,'pvp'); else sendHurt(tid,4,m.position.x,m.position.z,'pvp');
+            playSound('shoot');
+          }
+        }
+      }else a.walkT+=dt*2;
+      continue;
+    }
     let best=null,bd=1e9;
     for(const o of zombies){ if(o.hp<=0) continue; const d=Math.hypot(o.x-m.position.x,o.z-m.position.z); if(d<bd){ bd=d; best=o; } }
     if(best&&bd<26){
       const dx=best.x-m.position.x, dz=best.z-m.position.z, d=Math.max(.01,bd);
       m.rotation.y=Math.atan2(dx,dz);
-      const stopD=a.kind==='choir'?9:6.5;
+      const stopD=a.kind==='choir'?7.5:6.5;
       if(d>stopD){
         const sp=3.6*dt;
         if(!collide(m.position.x+dx/d*sp,m.position.z+dz/d*sp)){ m.position.x+=dx/d*sp; m.position.z+=dz/d*sp; }
@@ -4535,9 +4787,9 @@ function updateAllies(dt){
       a.fireCd-=dt;
       if(a.fireCd<=0){
         if(a.kind==='choir'){
-          a.fireCd=1.0;
+          a.fireCd=.85;
           popNum(best.x,1.7,best.z,(a.num===7?'7':'6'),1.05,.6);
-          hurtByAlly(best,3);
+          hurtByAlly(best,5);
           playSound('shoot');
         }else{
           a.fireCd=.42;
@@ -4609,7 +4861,8 @@ function fireHook(){
   if(!tgt){ message("钩子勾空了"); playSound("shoot"); return; }
   playSound("hit"); shake=Math.max(shake,.34); vibrate(70);
   if(useMate){
-    message("把你的队友勾过来了",true);
+    if(pvpMode()){ sendHurt(mate.id,16,player.pos.x,player.pos.z,'pvp'); message("把对手勾过来了，还补了一肘",true); }
+    else message("把你的队友勾过来了",true);
     sendHookMate(mate.id);
   }else if(myRole==='guest'){
     sendSkill({k:'hook',id:best.id});         /* 伤害/拖拽都交给主机结算，避免两边各扣一次 */
@@ -4722,7 +4975,7 @@ function shieldBump(px,pz,yaw){
     if(d>1.7||d<.05) continue;
     if((dx/d)*fx+(dz/d)*fz<0.35) continue;
     sendBump(r.id);
-    message("把队友撞倒了…",true);
+    message(pvpMode()?"把对手撞倒了…":"把队友撞倒了…",true);
     hit=true; break;
   }
   if(hit){ bumpCd=.75; shake=Math.max(shake,.28); vibrate(40); playSound("hit"); }
@@ -5107,10 +5360,25 @@ function siegeTargets(){
       label:'给发电机加油 · '+SIEGE.oil+'/'+SIEGE.need,fn:()=>siegeFuel()});
   for(const r of SIEGE.repair){
     if(r.done) continue;
-    out.push({x:r.x,z:r.z,y:0,r:3.2,prio:1,
+    /* prio 3：故障阶段装件是唯一任务，脚边就算压着油桶也优先装件（以前老被油桶抢走，点了像没点） */
+    out.push({x:r.x,z:r.z,y:0,r:3.2,prio:3,
       label:'装维修件 · '+SIEGE.fixed+'/'+SIEGE.needFix,fn:()=>siegeRepair(r)});
   }
   return out;
+}
+
+/* 找最近的可交互物（分级优先：3 装维修件 > 1 油桶等 > 0 普通，同级比距离） */
+function siegeFindNear(){
+  let best=null,bd=1e9,bp=-1;
+  for(const t of siegeTargets()){
+    if(Math.abs(feetY-t.y)>2.0) continue;
+    const d=Math.hypot(player.pos.x-t.x,player.pos.z-t.z);
+    if(d>=t.r) continue;
+    const lv=t.prio===3?3:(t.prio?1:0);
+    const dd=d-(lv?1.2:0);
+    if(lv>bp||(lv===bp&&dd<bd)){ bd=dd; bp=lv; best=t; }
+  }
+  return best;
 }
 
 /* --- 动作（联机：客人发起 → 房主权威执行并记账 → 快照纠正两端） --- */
@@ -5123,8 +5391,18 @@ function siegePay(n,byId){
   if(player.parts<n){ message('零件不够，需要 '+n+' 件（现在 '+player.parts+'）'); playSound('hit'); return false; }
   player.parts-=n; updateHud(); return true;
 }
-function sendSiegeAct(k,i){
-  if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'siegeact',k:k,i:i}));
+function sendSiegeAct(k,i,x,z){
+  if(coopWs&&coopWs.readyState===WebSocket.OPEN){
+    const o={type:'siegeact',k:k,i:i};
+    if(x!==undefined){ o.x=x; o.z=z; }
+    try{ coopWs.send(JSON.stringify(o)); return true; }catch(e){ return false; }
+  }
+  return false;
+}
+/* 客人装机：弱网/卡顿时单包容易丢，一次点补发三包，房主那边已装好的会跳过，发多次也不会多装 */
+function sendRepBurst(i,x,z){
+  const p=function(){ try{ sendSiegeAct('rep',i,x,z); }catch(e){} };
+  p(); setTimeout(p,170); setTimeout(p,420);
 }
 let siegePayOwner=null;   /* 房主替谁记账（'me' 表示房主自己） */
 function siegOwnerPay(n){ return siegePay(n,siegePayOwner&&siegePayOwner!=='me'?siegePayOwner:null); }
@@ -5272,7 +5550,7 @@ function siegeBreakdown(){
   SIEGE.hudCache='__';
 }
 /* ===== 联机：房主处理客人发来的搜集油动作（记账到发起者身上） ===== */
-function handleSiegeAct(from,k,i){
+function handleSiegeAct(from,k,i,msg){
   if(!SIEGE.on||myRole==='guest') return;
   siegPayOwnerSet(from);
   try{
@@ -5296,7 +5574,20 @@ function handleSiegeAct(from,k,i){
         }
       }
     }
-    else if(k==='rep'){ const r=SIEGE.repair[i]; if(r) siegeRepair(r); }
+    else if(k==='rep'){
+      /* 优先按坐标找（两端列表顺序万一对不上也不会装错/装空） */
+      let r=null;
+      if(msg&&msg.x!==undefined){
+        let bd=2.0;
+        for(const q of SIEGE.repair){
+          if(q.done) continue;
+          const d=Math.hypot(q.x-msg.x,q.z-msg.z);
+          if(d<bd){ bd=d; r=q; }
+        }
+      }
+      if(!r){ r=SIEGE.repair[i]; }
+      if(r&&!r.done) siegeRepair(r);
+    }
   }finally{ siegPayOwnerSet(null); }
 }
 function siegPayOwnerSet(id){ siegePayOwner=id; }
@@ -5342,9 +5633,34 @@ function applySiegeState(g){
 }
 
 function siegeRepair(r){
-  if(myRole==='guest'){ sendSiegeAct('rep',SIEGE.repair.indexOf(r)); return; }
-  if(r.done||!SIEGE.broken) return;
+  if(!r){ return; }
+  if(r.done){ message('这个维修件已经装好了'); return; }
+  if(!SIEGE.broken){ message('飞机已经修好了，不用再装'); return; }
+  if(myRole==='guest'){
+    /* 客人这边先给个回声，免得点了像没点；0.4 秒内重复点直接吞掉 */
+    if(performance.now()-(window.__repClick||0)<400) return;
+    window.__repClick=performance.now();
+    message('正在装维修件…');
+    const idx=SIEGE.repair.indexOf(r);
+    sendRepBurst(idx,r.x,r.z);
+    const wx=r.x, wz=r.z;
+    clearTimeout(window.__repT);
+    window.__repT=setTimeout(function(){
+      try{
+        const still=SIEGE.repair.some(function(q){ return !q.done&&Math.hypot(q.x-wx,q.z-wz)<1.2; });
+        if(still&&SIEGE.broken){
+          sendRepBurst(idx,wx,wz);            /* 没确认就自己再补一轮，别干等 */
+          message('房主还没确认，正在重发…（网络卡就再点一下）',true);
+        }
+      }catch(e){}
+    },1600);
+    return;
+  }
+  /* 卡顿后手指连点：只认当前这个件，别把旁边几米的也顺路装了 */
+  if(window.__repLast&&(performance.now()-(window.__repLastT||0))<420&&
+     Math.hypot(r.x-window.__repLast[0],r.z-window.__repLast[1])>1.5) return;
   r.done=true; r.mesh.visible=false;
+  window.__repLast=[r.x,r.z]; window.__repLastT=performance.now();
   SIEGE.fixed++;
   playSound('pick'); vibrate(70);
   SIEGE.hudCache='__';
@@ -5394,13 +5710,7 @@ function updateSiege(dt){
     }
   }
   /* 找最近可交互物（含高度，二楼的东西得站二楼才够得着） */
-  let best=null,bd=1e9;
-  for(const t of siegeTargets()){
-    if(Math.abs(feetY-t.y)>2.0) continue;
-    const d=Math.hypot(player.pos.x-t.x,player.pos.z-t.z);
-    const dd=d-(t.prio?1.2:0);            /* 油桶优先，站在旁边一定选得到 */
-    if(d<t.r&&dd<bd){ bd=dd; best=t; }
-  }
+  const best=siegeFindNear();
   SIEGE.near=best;
   const txt=best?((isTouch?'点【拾取】  ':'E  ')+best.label):'';
   if(tipEl&&txt!==SIEGE.tipCache){
@@ -5720,7 +6030,35 @@ function doRescue(){
   message("附近没有倒地的队友");
 }
 function interact(){
-  if(SIEGE.on&&SIEGE.near){ SIEGE.near.fn(); return; }
+  if(SIEGE.on){
+    /* 每次点都现算：SIEGE.near 可能是上一帧的旧目标（比如刚装好的维修件），
+       拿它去执行就会"点了没反应"。现算空了才退回缓存。 */
+    let t=null;
+    try{ t=siegeFindNear(); }catch(e){}
+    if(!t) t=SIEGE.near;
+    if(t){
+      SIEGE.near=t;
+      const isRep=(String(t.label||'').indexOf('维修件')>=0);
+      const before=SIEGE.fixed;
+      t.fn();
+      /* 单机/房主：点完没装上也给句话，别静默 */
+      if(isRep&&myRole!=='guest'){
+        setTimeout(function(){
+          try{
+            if(SIEGE.fixed===before&&SIEGE.broken) message('这件没装上，再点一下旁边黄箱子',true);
+          }catch(e){}
+        },380);
+      }
+      return;
+    }
+    /* 一个目标都没够到：说清楚还差几米，别让人以为点了没反应 */
+    if(SIEGE.broken&&SIEGE.repair.length){
+      let d=999;
+      for(const r of SIEGE.repair){ if(!r.done) d=Math.min(d,Math.hypot(player.pos.x-r.x,player.pos.z-r.z)); }
+      if(d<999) message('走到黄箱子旁边再点（还差 '+d.toFixed(1)+' 米）',true);
+      return;
+    }
+  }
   const p=player.pos;
   /* 救援倒地的队友：开始读条，主循环里推进 */
   for(const r of remote.values()){
@@ -5838,10 +6176,8 @@ function buildArena(){
   _arSeed=20251213;   /* 固定种子：房主和客人建出来的废墟一模一样 */
   arenaGroup=new THREE.Group(); scene.add(arenaGroup);
   /* 废墟补光：夜里也能看清掩体轮廓，不然黑成一片没法打 */
-  const fill=new THREE.PointLight(0xffc48a,0.85,90,1.3);
+  const fill=new THREE.PointLight(0xffc48a,1.15,110,1.2);
   fill.position.set(PVP_ARENA.x,15,PVP_ARENA.z); arenaGroup.add(fill);
-  const fill2=new THREE.PointLight(0x8fb7ff,0.35,80,1.4);
-  fill2.position.set(PVP_ARENA.x-18,10,PVP_ARENA.z+16); arenaGroup.add(fill2);
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100), M_GROUND);
   ground.rotation.x=-Math.PI/2; ground.position.set(PVP_ARENA.x,0.02,PVP_ARENA.z);
   ground.receiveShadow=true; arenaGroup.add(ground);
@@ -5929,8 +6265,7 @@ function buildArena(){
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),
       new THREE.MeshBasicMaterial({color:0xffd9a0}));
     lamp.position.set(PVP_ARENA.x+lp[0],5.4,PVP_ARENA.z+lp[1]); arenaGroup.add(lamp);
-    const li=new THREE.PointLight(0xffcf8a,.55,20,2);
-    li.position.copy(lamp.position); arenaGroup.add(li);
+    /* 路灯只发光不投光：点光源太多老手机会爆 */
   }
   /* 地面几摊还在烧的余火：扁圆盘 + 光晕，别做成橙球 */
   for(let i=0;i<5;i++){
@@ -5942,7 +6277,7 @@ function buildArena(){
     const core=new THREE.Mesh(new THREE.CircleGeometry(.55,12),
       new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.75,depthWrite:false}));
     core.rotation.x=-Math.PI/2; core.position.set(px,.07,pz); arenaGroup.add(core);
-    const li=new THREE.PointLight(0xff7a30,.55,10,2); li.position.set(px,1.1,pz); arenaGroup.add(li);
+    if(i<2){ const li=new THREE.PointLight(0xff7a30,.6,12,2); li.position.set(px,1.1,pz); arenaGroup.add(li); }
   }
   /* 歪插在地上的钢筋 / 半截楼板，纯装饰，不挡路 */
   for(let i=0;i<9;i++){
@@ -6052,6 +6387,8 @@ function startPvp(){
     curWpn=gk; player.ammo=WEAPONS[gk].mag; player.reserve=WEAPONS[gk].reserve;
     buildGunModel(gk); fitViewModel(); updateHud();
     message("死斗随机武器：【"+WEAPONS[gk].name+"】"+(wpnTrait(gk)?"（"+wpnTrait(gk)+"）":""),true);
+    { const bn=PVP_BANNED_SKILLS[myChar];
+      if(bn&&bn.length) setTimeout(function(){ message("死斗里只留对人有用的技能，"+bn.length+" 个收起来了",true); },1400); }
   }
   pvpZoneInit();
   for(const r of remote.values()) refreshRemoteTag(r);
@@ -6552,9 +6889,9 @@ function animate(){
       if(!collide3(nx,player.pos.z,feetY))player.pos.x=nx;
       if(!collide3(player.pos.x,nz,feetY))player.pos.z=nz;
     }
-    if(pvpMode()){   /* 死斗在废墟场地里，不夹到机场那圈 */
-      player.pos.x=Math.max(PVP_ARENA.x-45,Math.min(PVP_ARENA.x+45,player.pos.x));
-      player.pos.z=Math.max(PVP_ARENA.z-45,Math.min(PVP_ARENA.z+45,player.pos.z));
+    if(pvpMode()){   /* 死斗：圆形场地边界，不缩圈 */
+      const pdx=player.pos.x-PVP_ARENA.x, pdz=player.pos.z-PVP_ARENA.z, pd=Math.hypot(pdx,pdz), PR=PVP_ARENA.r-2;
+      if(pd>PR&&pd>0.001){ player.pos.x=PVP_ARENA.x+pdx/pd*PR; player.pos.z=PVP_ARENA.z+pdz/pd*PR; }
     }else{
       player.pos.x=Math.max(-WORLD,Math.min(WORLD,player.pos.x));
       player.pos.z=Math.max(-WORLD,Math.min(WORLD,player.pos.z));
@@ -6793,13 +7130,16 @@ function animate(){
               front=((dx/dd)*fx+(dz/dd)*fz)>0.15;      /* 正面约 80° 扇区 */
             }
             if(shF&&front&&!r.gb){
-              /* 观察窗没碎：这一发被盾吃掉，只崩玻璃 */
-              sendShieldHit(rid);
+              /* 盾吃掉这一发。只有打在观察窗那一条才崩玻璃，打盾面不算 */
+              const hy=pr.mesh.position.y;
+              const onWindow=(hy>1.38&&hy<1.86);
+              if(onWindow) sendShieldHit(rid);
               playSound("pick"); hitMarker();
               const sp=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),
-                new THREE.MeshBasicMaterial({color:0xdfe9f5,transparent:true,opacity:.95}));
+                new THREE.MeshBasicMaterial({color:onWindow?0xdfe9f5:0xc9b07a,transparent:true,opacity:.95}));
               sp.position.copy(pr.mesh.position); scene.add(sp);
               setTimeout(()=>scene.remove(sp),110);
+              if(onWindow) message("打在观察窗上",false);
               player.hits++;
               if(pr.hitIds) pr.hitIds.add('p'+rid);
               hit=true; break;
@@ -7320,17 +7660,10 @@ function animate(){
     if(pvpMode()&&gameState==='playing'&&!player.dead&&!player.won){
       pvpTimer=Math.max(0,pvpTimer-tdt);
       pvpFoeSeen=Math.max(pvpFoeSeen,remote.size);
-      /* 安全区收缩：40 → 7 米 */
-      pvpRadius=Math.max(7,40-(1-pvpTimer/PVP_TIME)*33);
-      if(pvpRing){ pvpRing.scale.setScalar(pvpRadius); pvpRing.material.opacity=.35+.2*Math.sin(performance.now()/400); }
-      if(!pvpWarned&&pvpTimer<=30){ pvpWarned=true; message("最后 30 秒！圈要收到最小了",true); }
-      if(!player.downed&&!player.dead){
-        const dz=Math.hypot(player.pos.x-PVP_ARENA.x,player.pos.z-PVP_ARENA.z);
-        if(dz>pvpRadius){
-          pvpZoneT+=dt;
-          if(pvpZoneT>=1){ pvpZoneT=0; hurtPlayer(4,'zone'); message("你在圈外，正在掉血——往红圈里跑",true); }
-        }else pvpZoneT=Math.max(0,pvpZoneT-dt);
-      }
+      /* 单挑不缩圈：场地固定，只倒计时 */
+      pvpRadius=PVP_ARENA.r-2;
+      if(pvpRing){ pvpRing.scale.setScalar(pvpRadius); pvpRing.material.opacity=.26; }
+      if(!pvpWarned&&pvpTimer<=30){ pvpWarned=true; message("最后 30 秒！",true); }
       if(pvpFoeSeen>0&&remote.size>0&&[...remote.values()].every(r=>r.gone||r.dead)){ endGame(true); }
       else if(pvpTimer<=0){
         let best=0;
@@ -7682,13 +8015,320 @@ document.getElementById('coopBtn').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
   coopPane('home');
+  try{
+    const nm=document.getElementById('coopName');
+    if(nm&&!nm.value.trim()) nm.value=localStorage.getItem('poo2_nick')||'';
+    const hEl=document.getElementById('coopHost');
+    if(hEl&&!hEl.value.trim()) hEl.value=localStorage.getItem('poo2_host')||'';
+  }catch(e){}
+  renderRecentRooms();
   renderCoopRoster();
+  try{ ensureAcct(); setTimeout(function(){ acctSend({type:'social'}); },700); }catch(e){}
 };
+/* 好友点邀请链接（?r=房间码）进来：自动开面板、填好房间码，昵称有了就直接进房 */
+(function(){
+  function autoJoin(){
+    var r='';
+    try{ r=(new URLSearchParams(location.search||'').get('r')||'').toUpperCase(); }catch(e){}
+    if(!r) return;
+    try{ var ce=document.getElementById('coopCode'); if(ce) ce.value=r; }catch(e){}
+    var nick='';
+    try{ nick=localStorage.getItem('poo2_nick')||''; }catch(e){}
+    try{ var ne=document.getElementById('coopName'); if(ne&&!ne.value.trim()&&nick) ne.value=nick; }catch(e){}
+    try{
+      var btn=document.getElementById('coopBtn'), cp=document.getElementById('coop');
+      if(btn&&cp&&cp.classList.contains('hide')) btn.click();
+    }catch(e){}
+    var nickNow='';
+    try{ nickNow=document.getElementById('coopName').value.trim(); }catch(e){}
+    if(!nickNow){ setCoopStatus('房间码已填好（'+r+'）——先写个昵称，再点“加入房间”'); return; }
+    setCoopStatus('正在进好友的房间 '+r+' …');
+    setTimeout(function(){ try{ coopConnect('join'); }catch(e){} },350);
+  }
+  setTimeout(autoJoin,900);
+})();
+/* ================= 账号 / 好友（走服务端，持久化） ================= */
+let acctWs=null, myUser='', acctGuest=true, acctFriends=[], acctReqs=[], acctInvites=[], acctQueue=[];
+
+function updateCoopDot(){
+  const n=acctReqs.length+acctInvites.length;
+  const d=document.getElementById('friendDot'); if(d) d.style.display=n?'block':'none';
+  const d2=document.getElementById('coopDot'); if(d2) d2.style.display=n?'block':'none';
+  const bar=document.getElementById('acctBarTxt');
+  if(bar) bar.textContent=myUser?(myUser+(acctGuest?'（游客）':'')):'未登录（点右边登录）';
+}
+function acctLine(t){ const el=document.getElementById('acctLine'); if(el) el.textContent=t; }
+function acctReady(){ return acctWs && acctWs.readyState===1; }
+function acctSend(o){ if(!acctReady()) return false; try{ acctWs.send(JSON.stringify(o)); return true; }catch(e){ return false; } }
+function acctFlush(){
+  if(!acctReady()) return;
+  while(acctQueue.length){ const o=acctQueue.shift(); if(!acctSend(o)){ acctQueue.unshift(o); break; } }
+}
+function acctDo(o){
+  ensureAcct();
+  if(!acctSend(o)){ acctQueue.push(o); setTimeout(acctFlush,900); }
+}
+function ensureAcct(){
+  if(acctWs && (acctWs.readyState===0 || acctWs.readyState===1)) return;
+  let host=''; const hEl=document.getElementById('coopHost');
+  if(hEl) host=hEl.value.trim();
+  if(!host) { try{ host=localStorage.getItem('poo2_host')||''; }catch(e){} }
+  if(!host) host=defaultHost();
+  try{ localStorage.setItem('poo2_host',host); }catch(e){}
+  let ws; try{ ws=new WebSocket(host); }catch(e){ return; }
+  acctWs=ws;
+  ws.onopen=function(){
+    let tk=''; try{ tk=localStorage.getItem('poo2_token')||''; }catch(e){}
+    if(tk) acctSend({type:'resume',token:tk});
+    setTimeout(acctFlush,300);
+  };
+  ws.onmessage=function(ev){
+    let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
+    if(m.type==='authed'){
+      myUser=m.name||''; acctGuest=!!m.guest||!myUser;
+      if(m.token){ try{ localStorage.setItem('poo2_token',m.token); }catch(e){} }
+      if(m.expired){ try{ localStorage.removeItem('poo2_token'); }catch(e){} acctLine('上次的登录过期了，重新登录或当游客玩'); return; }
+      if(myUser){
+        acctLine('已登录：'+myUser+(acctGuest?'（游客，换设备就没了）':''));
+        const nm=document.getElementById('coopName'); if(nm) nm.value=myUser;
+        try{ localStorage.setItem('poo2_nick',myUser); }catch(e){}
+      }
+      const outEl=document.getElementById('acctOut'); if(outEl) outEl.style.display=(myUser&&!acctGuest)?'':'none';
+      document.getElementById('friendWrap').classList.toggle('hide', acctGuest);
+      if(!acctGuest) acctSend({type:'social'});
+    }
+    else if(m.type==='social'){ acctFriends=m.friends||[]; acctReqs=m.requests||[]; acctInvites=m.invites||[]; renderFriends(); renderInvites(); updateCoopDot(); }
+    else if(m.type==='friendAsk'){
+      if(acctReqs.indexOf(m.from)<0) acctReqs.push(m.from);
+      updateCoopDot(); renderFriends();
+      acctLine(m.from+' 想加你好友，下面点同意');
+      acctSend({type:'social'});
+    }
+    else if(m.type==='invite'){
+      const has=acctInvites.some(function(x){ return x.from===m.from && x.code===m.code; });
+      if(!has) acctInvites.push({from:m.from,code:m.code});
+      renderInvites(); updateCoopDot();
+      acctLine(m.from+' 邀你进房 '+m.code+'，上面点进房');
+      acctSend({type:'social'});
+    }
+    else if(m.type==='searchResult'){ renderSearch(m.list||[]); }
+    else if(m.type==='friendAccepted'){ acctLine(m.by+' 同意了你的好友请求，可以去他房间了'); acctSend({type:'social'}); }
+    else if(m.type==='friendRejected'){ acctLine(m.by+' 拒绝了你的好友请求'); }
+    else if(m.type==='socialPing'){ acctSend({type:'social'}); }
+    else if(m.type==='ok'){ acctLine(m.msg||'好了'); acctSend({type:'social'}); }
+    else if(m.type==='friendRoom'){
+      const cEl=document.getElementById('coopCode'); if(cEl) cEl.value=m.code;
+      const nm=document.getElementById('coopName'); if(nm&&myUser) nm.value=myUser;
+      setCoopStatus('进 '+m.name+' 的房间 '+m.code+' …');
+      setTimeout(function(){ try{ coopConnect('join'); }catch(e){} },200);
+    }
+    else if(m.type==='error'){ acctLine(m.msg||'出错了'); }
+  };
+  ws.onclose=function(){
+    if(acctWs!==ws) return;
+    acctWs=null;
+    if(acctQueue.length) acctLine('账号服务连不上，检查上面的服务器地址');
+  };
+}
+function renderInvites(){
+  const box=document.getElementById('inviteWrap'), list=document.getElementById('inviteList');
+  if(!box||!list) return;
+  list.innerHTML='';
+  box.classList.toggle('hide', !acctInvites.length);
+  acctInvites.forEach(function(iv){
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;font-size:13px';
+    const t=document.createElement('span');
+    t.style.cssText='flex:1;color:#7fd1ff'; t.textContent=iv.from+' · 房 '+iv.code;
+    row.appendChild(t);
+    const g=document.createElement('button');
+    g.className='menu-btn'; g.style.cssText='width:auto;padding:6px 14px;margin:0;font-size:12px';
+    g.textContent='进房';
+    g.onclick=function(){
+      const cEl=document.getElementById('coopCode'); if(cEl) cEl.value=iv.code;
+      acctInvites=acctInvites.filter(function(x){ return x!==iv; });
+      acctDo({type:'inviteDel',from:iv.from});
+      renderInvites(); updateCoopDot();
+      closeFriends(); openCoop();
+      setTimeout(function(){ try{ coopConnect('join'); }catch(e){} },260);
+    };
+    row.appendChild(g);
+    const x=document.createElement('button');
+    x.className='menu-btn ghost'; x.style.cssText='width:auto;padding:6px 11px;margin:0;font-size:12px';
+    x.textContent='忽略';
+    x.onclick=function(){
+      acctInvites=acctInvites.filter(function(q){ return q!==iv; });
+      acctDo({type:'inviteDel',from:iv.from});
+      renderInvites(); updateCoopDot();
+    };
+    row.appendChild(x);
+    list.appendChild(row);
+  });
+}
+function renderSearch(list){
+  const box=document.getElementById('searchResult'); if(!box) return;
+  box.innerHTML='';
+  if(!list.length){
+    const d=document.createElement('div');
+    d.style.cssText='font-size:13px;color:#6b7280'; d.textContent='没搜到人，名字要一个字不差';
+    box.appendChild(d); return;
+  }
+  list.forEach(function(u){
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;font-size:13px';
+    const nm=document.createElement('span');
+    nm.style.cssText='flex:1;color:#cfd6de'; nm.textContent=u.name;
+    row.appendChild(nm);
+    const st=document.createElement('span');
+    st.style.cssText='font-size:12px;color:'+(u.online?'#2ecc71':'#6b7280');
+    st.textContent=u.online?(u.room?'在房 '+u.room:'在线'):'离线';
+    row.appendChild(st);
+    const b=document.createElement('button');
+    b.className='menu-btn ghost'; b.style.cssText='width:auto;padding:6px 13px;margin:0;font-size:12px';
+    if(u.isFriend){ b.textContent='已是好友'; b.disabled=true; b.style.opacity='.45'; }
+    else if(u.pending){ b.textContent='等同意'; b.disabled=true; b.style.opacity='.45'; }
+    else { b.textContent='加好友'; b.onclick=function(){ acctDo({type:'friendAdd',name:u.name}); b.textContent='已发送'; b.disabled=true; b.style.opacity='.45'; }; }
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+function renderFriends(){
+  const list=document.getElementById('friendList'); if(!list) return;
+  const rbox=document.getElementById('friendReqBox'), rlist=document.getElementById('friendReqList');
+  if(rbox&&rlist){
+    rlist.innerHTML='';
+    rbox.classList.toggle('hide', !acctReqs.length);
+    acctReqs.forEach(function(nm){
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:8px;font-size:13px';
+      const t=document.createElement('span');
+      t.style.cssText='flex:1;color:#f5d76e'; t.textContent=nm+' 想加你';
+      row.appendChild(t);
+      const y=document.createElement('button');
+      y.className='menu-btn'; y.style.cssText='width:auto;padding:6px 14px;margin:0;font-size:12px';
+      y.textContent='同意';
+      y.onclick=function(){ acctDo({type:'friendAccept',name:nm}); };
+      row.appendChild(y);
+      const n=document.createElement('button');
+      n.className='menu-btn ghost'; n.style.cssText='width:auto;padding:6px 11px;margin:0;font-size:12px';
+      n.textContent='拒绝';
+      n.onclick=function(){ acctDo({type:'friendReject',name:nm}); };
+      row.appendChild(n);
+      rlist.appendChild(row);
+    });
+  }
+  list.innerHTML='';
+  if(!acctFriends.length){
+    const d=document.createElement('div');
+    d.style.cssText='font-size:13px;color:#6b7280';
+    d.textContent='还没有好友，下面输入对方账号名加一下';
+    list.appendChild(d); return;
+  }
+  acctFriends.forEach(function(f){
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;font-size:13px';
+    const nm=document.createElement('span');
+    nm.style.cssText='flex:1;color:#cfd6de'; nm.textContent=f.name;
+    row.appendChild(nm);
+    const st=document.createElement('span');
+    st.style.cssText='font-size:12px;color:'+(f.online?'#2ecc71':'#6b7280');
+    st.textContent=f.online?(f.room?'在房 '+f.room:'在线'):'离线';
+    row.appendChild(st);
+    if(f.online&&f.room){
+      const b=document.createElement('button');
+      b.className='menu-btn'; b.style.cssText='width:auto;padding:6px 14px;margin:0;font-size:12px';
+      b.textContent='进房';
+      b.onclick=function(){ acctDo({type:'friendRoom',name:f.name}); };
+      row.appendChild(b);
+    }
+    const ivb=document.createElement('button');
+    ivb.className='menu-btn alt'; ivb.style.cssText='width:auto;padding:6px 11px;margin:0;font-size:12px';
+    ivb.textContent='邀他';
+    ivb.onclick=function(){ acctDo({type:'invite',name:f.name,code:myRoomCode||''}); };
+    row.appendChild(ivb);
+    const d=document.createElement('button');
+    d.className='menu-btn ghost'; d.style.cssText='width:auto;padding:5px 11px;margin:0;font-size:12px';
+    d.textContent='删';
+    d.onclick=function(){ acctDo({type:'friendDel',name:f.name}); };
+    row.appendChild(d);
+    list.appendChild(row);
+  });
+}
+document.getElementById('acctLogin').onclick=function(){
+  const n=(document.getElementById('acctName').value||'').trim();
+  const p=document.getElementById('acctPass').value||'';
+  if(n.length<2){ acctLine('先写账号名（2-12 个字）'); return; }
+  if(p.length<3){ acctLine('密码至少 3 位'); return; }
+  acctLine('正在登录…');
+  acctDo({type:'login',name:n,pass:p});
+};
+document.getElementById('acctReg').onclick=function(){
+  const n=(document.getElementById('acctName').value||'').trim();
+  const p=document.getElementById('acctPass').value||'';
+  if(n.length<2){ acctLine('先写账号名（2-12 个字）'); return; }
+  if(p.length<3){ acctLine('密码至少 3 位'); return; }
+  acctLine('正在注册…');
+  acctDo({type:'register',name:n,pass:p});
+};
+document.getElementById('acctOut').onclick=function(){
+  acctDo({type:'logout'});
+  try{ localStorage.removeItem('poo2_token'); }catch(e){}
+  myUser=''; acctGuest=true; acctFriends=[];
+  document.getElementById('friendWrap').classList.add('hide');
+  document.getElementById('acctOut').style.display='none';
+  acctLine('已退出，可以换账号登录');
+};
+document.getElementById('friendAddBtn').onclick=function(){
+  const n=(document.getElementById('friendAddName').value||'').trim();
+  if(n.length<2){ acctLine('写对方账号名'); return; }
+  acctDo({type:'friendAdd',name:n});
+  document.getElementById('friendAddName').value='';
+};
+function openFriends(){
+  document.getElementById('menu').classList.add('hide');
+  document.getElementById('coop').classList.add('hide');
+  document.getElementById('friends').classList.remove('hide');
+  ensureAcct();
+  setTimeout(function(){ acctSend({type:'social'}); },600);
+}
+function closeFriends(){
+  document.getElementById('friends').classList.add('hide');
+  document.getElementById('menu').classList.remove('hide');
+}
+function openCoop(){
+  document.getElementById('menu').classList.add('hide');
+  document.getElementById('friends').classList.add('hide');
+  document.getElementById('coop').classList.remove('hide');
+  coopPane('home');
+  renderRecentRooms(); renderCoopRoster();
+}
+document.getElementById('friendsBtn').onclick=openFriends;
+document.getElementById('friendsBack').onclick=closeFriends;
+document.getElementById('goFriends').onclick=function(){ openFriends(); };
+document.getElementById('searchBtn').onclick=function(){
+  const q=(document.getElementById('searchName').value||'').trim();
+  if(q.length<1){ acctLine('写个名字再搜'); return; }
+  acctDo({type:'search',q:q});
+};
+document.getElementById('searchName').onkeydown=function(e){
+  if(e.key==='Enter') document.getElementById('searchBtn').click();
+};
+document.getElementById('friendAddName').onkeydown=function(e){
+  if(e.key==='Enter') document.getElementById('friendAddBtn').click();
+};
+/* 有登录记录就静默连上，别人发好友请求时能收到红点 */
+(function(){
+  var tk=''; try{ tk=localStorage.getItem('poo2_token')||''; }catch(e){}
+  if(!tk) return;
+  setTimeout(function(){
+    try{ ensureAcct(); setTimeout(function(){ acctSend({type:'social'}); },1000); }catch(e){}
+  },1800);
+})();
 document.getElementById('coopCreate').onclick=()=>coopConnect('create');
 document.getElementById('coopJoin').onclick=()=>coopConnect('join');
 document.getElementById('coopLeave').onclick=()=>{
   if(coopWs){ try{coopWs.close();}catch(e){} }
-  coopWs=null; myRole=null; myId=null;
+  coopWs=null; myRole=null; myId=null; myRoomCode='';
   [...remote.keys()].forEach(removeRemote);
   readySet.clear(); myReady=false;
   setCoopStatus('已离开房间');
@@ -7716,7 +8356,7 @@ document.getElementById('coopBack').onclick=()=>{
   document.getElementById('menu').classList.remove('hide');
 };
 document.getElementById('helpBtn').onclick=()=>{
-  toast("电脑：WASD 移动，左键射击，<b>空格 跳</b>（手机左侧【跳】），R 换弹，E 交互，1 打药，Q 手雷，<b>F / G / H 放技能</b>，Shift 冲刺。<br>手机：左摇杆移动，右半屏滑视角，左下两个紫色圆按扭是技能。<br><br>角色（开始界面选）：<br>· 机长 —— 喝迎宾酒（自己回 30 血）+ 强制请客吃意面（8 米内队友一起回 25 血）+ 召唤会员制餐厅服务员（西装不打领带、下面只有一条丁字裤，空手甩肉酱意面，火力很猛，只待 60 秒，冷却 150 秒；联机时它头顶显示你的昵称）<br>· 猪屎盾 —— 举盾（点一下举、长按 0.9 秒卸；举前面正面全免、背后减伤 25%；把盾收到背后掏枪时背部减伤 50%、前面没保护；撞人能撞倒；开盾时间总共只能 120 秒）+ 猪屎钩<br>· 六七小子 —— 六六六（6 秒射速 +67%、跑快 17%）+ 七七七（7 秒内挨打只掉三成血）+ 六七大顺（10 秒全开 + 立刻回 67 血）<br>· 肥企鹅 —— 烟雾弹（里面丧尸变瞎变慢）+ 手炮（三连发，弹丸落地才炸）+ 超载（10 秒：跑得快但照样会挨打，每杀一只回 8 血、回 20 体力、续 0.5 秒；超载没结束前冷却条不走，冷却 75 秒）<br><br>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。<br><br><b>机场搜集油（新模式）</b>：开局能选两档尸潮——<b>轻尸潮</b>（丧尸少三成，第 3 波照出 BOSS）和<b>重尸潮</b>（丧尸多五成，BOSS 也照样出）。北边是开放营区，没有大楼可躲——三间棚屋（配电房 / 油料间 / 军械间）加一个四面敞开的<b>军械棚</b>。<b>总电闸在配电房里</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。<br>· 木箱 45 零件抽一次，能连着抽；约 13% 概率抽出<b>小丑</b>，箱子当场消失、过 3 秒换到别的位置。<br>· 升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。<br>· 油料间 / 军械间 卷帘门 20 零件开，里面各两桶油。<br>· 军械棚背墙上挂着普通枪架，22~26 零件能买（强枪还是只能开箱）。<br>· 目标：16 桶油里 <b>14 桶锁在 7 间锁房里</b>（营区油料间 / 军械间，加上停机坪补给仓、出生点北边工具仓、油罐区泵房、跑道边机务仓、货运区货仓），卷帘门都是 20 零件，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去，扛着油跑得慢。<br>· 加满油也走不了：飞机会<b>紧急故障</b>（液压、起落架全炸），满地图刷出 <b>3 个维修件</b>，装齐 3 个才开撤离圈，进绿圈守满时间起飞。<br><br><b>死斗 PVP（要联机 ≥2 人）</b>：房间里模式选“死斗”再开。没有丧尸，玩家互相打，子弹/近战/手雷都能杀人，被打死直接出局没有倒地。全场 3 分钟，红圈会一直收到最小，圈外每秒掉 4 血（盾挡不住），活到最后的人赢。<br><br><b>血月</b>：第 2 波起随机触发 20 秒，天色变红、屎尸速度 +35%，HUD 上会写着还剩几秒。<br><br><b>理智（紫色那条）</b>：末世待着就会慢慢掉，血月/停电/被尸群围住掉得更快，杀怪 +2、打药 +9。掉到 30 以下四周开始压黑，20 以下会看见“打不到的丧尸”（幻觉，扑上来只扣理智），归零会崩一次：腿软 5 秒、视野全是噪点。撤离圈里回理智最快。<br><br><b>机场随机事件</b>（房主掷骰子，约 105~150 秒一次）：📦 空投（蓝箱子，随机枪 +30 弹药，按 E 捡）、⚡ 停电（25 秒全黑、理智狂掉）、💀 尸潮暴走（12 秒屎尸速度 +45%，还多来 4 只）。");
+  toast("电脑：WASD 移动，左键射击，<b>空格 跳</b>（手机左侧【跳】），R 换弹，E 交互，1 打药，Q 手雷，<b>F / G / H 放技能</b>，Shift 冲刺。<br>手机：左摇杆移动，右半屏滑视角，左下两个紫色圆按扭是技能。<br><br>角色（开始界面选）：<br>· 机长 —— 喝迎宾酒（自己回 30 血）+ 强制请客吃意面（8 米内队友一起回 25 血）+ 召唤会员制餐厅服务员（西装不打领带、下面只有一条丁字裤，空手甩肉酱意面，火力很猛，只待 60 秒，冷却 150 秒；联机时它头顶显示你的昵称）<br>· 猪屎盾 —— 举盾（点一下举、长按 0.9 秒卸；举前面正面全免、背后减伤 25%；把盾收到背后掏枪时背部减伤 50%、前面没保护；撞人能撞倒；开盾时间总共只能 120 秒）+ 猪屎钩<br>· 六七小子 —— 六六六（6 秒射速 +67%、跑快 17%）+ 七七七（7 秒内挨打只掉三成血）+ 六七大顺（10 秒全开 + 立刻回 67 血）<br>· 肥企鹅 —— 烟雾弹（里面丧尸变瞎变慢）+ 手炮（三连发，弹丸落地才炸）+ 超载（10 秒：跑得快但照样会挨打，每杀一只回 8 血、回 20 体力、续 0.5 秒；超载没结束前冷却条不走，冷却 75 秒）<br><br>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。<br><br><b>机场搜集油（新模式）</b>：开局能选两档尸潮——<b>轻尸潮</b>（丧尸少三成，第 3 波照出 BOSS）和<b>重尸潮</b>（丧尸多五成，BOSS 也照样出）。北边是开放营区，没有大楼可躲——三间棚屋（配电房 / 油料间 / 军械间）加一个四面敞开的<b>军械棚</b>。<b>总电闸在配电房里</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。<br>· 木箱 45 零件抽一次，能连着抽；约 13% 概率抽出<b>小丑</b>，箱子当场消失、过 3 秒换到别的位置。<br>· 升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。<br>· 油料间 / 军械间 卷帘门 20 零件开，里面各两桶油。<br>· 军械棚背墙上挂着普通枪架，22~26 零件能买（强枪还是只能开箱）。<br>· 目标：16 桶油里 <b>14 桶锁在 7 间锁房里</b>（营区油料间 / 军械间，加上停机坪补给仓、出生点北边工具仓、油罐区泵房、跑道边机务仓、货运区货仓），卷帘门都是 20 零件，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去，扛着油跑得慢。<br>· 加满油也走不了：飞机会<b>紧急故障</b>（液压、起落架全炸），满地图刷出 <b>3 个维修件</b>，装齐 3 个才开撤离圈，进绿圈守满时间起飞。<br><br><b>死斗 PVP（要联机 ≥2 人）</b>：房间里模式选“死斗”再开。没有丧尸，玩家互相打，子弹/近战/手雷都能杀人，被打死直接出局没有倒地。场地在 300 米外的废墟，残垣断壁多、不缩圈，全场 3 分钟，活到最后的赢；开局随机发枪，打完不再给固定枪。<br><br><b>血月</b>：第 2 波起随机触发 20 秒，天色变红、屎尸速度 +35%，HUD 上会写着还剩几秒。<br><br><b>理智（紫色那条）</b>：末世待着就会慢慢掉，血月/停电/被尸群围住掉得更快，杀怪 +2、打药 +9。掉到 30 以下四周开始压黑，20 以下会看见“打不到的丧尸”（幻觉，扑上来只扣理智），归零会崩一次：腿软 5 秒、视野全是噪点。撤离圈里回理智最快。<br><br><b>机场随机事件</b>（房主掷骰子，约 105~150 秒一次）：📦 空投（蓝箱子，随机枪 +30 弹药，按 E 捡）、⚡ 停电（25 秒全黑、理智狂掉）、💀 尸潮暴走（12 秒屎尸速度 +45%，还多来 4 只）。");
 };
 document.getElementById('restartBtn').onclick=()=>{
   if(inCoop()&&myRole==='guest'){ message("这局由房主开，等他点“再来一局”",true); return; }
@@ -7725,6 +8365,7 @@ document.getElementById('restartBtn').onclick=()=>{
   startGame(gameMode||'standard');
 };
 document.getElementById('backCoopBtn').onclick=()=>{
+  stopFailBgm(); stopWinBgm();
   document.getElementById('end').classList.add('hide');
   showGameUI(false);
   gameState='menu';
@@ -7734,6 +8375,7 @@ document.getElementById('backCoopBtn').onclick=()=>{
   renderCoopRoster();
 };
 document.getElementById('menuBtn').onclick=()=>{
+  stopFailBgm(); stopWinBgm();
   document.getElementById('end').classList.add('hide');
   showGameUI(false);
   gameState='menu';
