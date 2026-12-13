@@ -12,7 +12,7 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
-const SERVER_VERSION = "index78";
+const SERVER_VERSION = "index79";
 
 // 静态资源白名单（音乐 / 图片等），防止目录遍历
 const MIME = {
@@ -82,6 +82,55 @@ const UP_URL = String(process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, 
 const UP_TOKEN = String(process.env.UPSTASH_REDIS_REST_TOKEN || '');
 const USE_KV = !!(UP_URL && UP_TOKEN);
 const KV_KEY = 'poo_accounts';
+/* GitHub Gist 存储：只要一个 GITHUB_TOKEN（gist 读写权限），不用管别的
+ * 第一次启动会自动建一个 secret gist 叫 poo-coop-accounts.json，之后一直用它 */
+const GH_TOKEN = String(process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '');
+const GH_API = String(process.env.GITHUB_API || 'https://api.github.com').replace(/\/+$/, '');
+const USE_GIST = !USE_KV && !!GH_TOKEN;
+const GH_FILE = 'accounts.json';
+const GH_DESC = 'poo-coop-accounts';
+let GH_GIST_ID = String(process.env.GITHUB_GIST_ID || '');
+const GH_HEAD = {
+  Authorization: 'token ' + GH_TOKEN,
+  'User-Agent': 'poo-coop-server',
+  Accept: 'application/vnd.github+json'
+};
+async function gistFindOrCreate() {
+  if (GH_GIST_ID) return GH_GIST_ID;
+  const r = await fetch(GH_API + '/gists?per_page=100', { headers: GH_HEAD });
+  if (r.ok) {
+    const list = await r.json();
+    const hit = (list || []).find(g => g && g.description === GH_DESC);
+    if (hit) { GH_GIST_ID = hit.id; return GH_GIST_ID; }
+  }
+  const c = await fetch(GH_API + '/gists', {
+    method: 'POST',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, GH_HEAD),
+    body: JSON.stringify({ description: GH_DESC, public: false, files: { [GH_FILE]: { content: '{"users":{}}' } } })
+  });
+  if (!c.ok) throw new Error('建 gist 失败 ' + c.status);
+  const j = await c.json();
+  GH_GIST_ID = j.id;
+  console.log('[账号] 已新建 secret gist，id =', GH_GIST_ID, '（想固定可以设 GITHUB_GIST_ID）');
+  return GH_GIST_ID;
+}
+async function gistLoad() {
+  const id = await gistFindOrCreate();
+  const r = await fetch(GH_API + '/gists/' + id, { headers: GH_HEAD });
+  if (!r.ok) throw new Error('读 gist 失败 ' + r.status);
+  const j = await r.json();
+  const f = j.files && j.files[GH_FILE];
+  return f && f.content ? f.content : null;
+}
+async function gistSave(text) {
+  const id = await gistFindOrCreate();
+  const r = await fetch(GH_API + '/gists/' + id, {
+    method: 'PATCH',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, GH_HEAD),
+    body: JSON.stringify({ files: { [GH_FILE]: { content: text } } })
+  });
+  if (!r.ok) throw new Error('写 gist 失败 ' + r.status);
+}
 let DB = { users: {} };
 try {
   if (fs.existsSync(ACC_FILE)) {
@@ -111,6 +160,8 @@ function saveDB() {
     catch (e) { /* Render 上目录可能只读，别影响云端保存 */ }
     if (USE_KV) {
       kvSet(KV_KEY, text).catch(e => console.log('[账号] 云端保存失败:', e.message));
+    } else if (USE_GIST) {
+      gistSave(text).catch(e => console.log('[账号] gist 保存失败:', e.message));
     }
   }, 250);
 }
@@ -477,6 +528,17 @@ function roomBroadcast(roomCode, msg, senderWs) {
 }
 
 (async function boot() {
+  if (USE_GIST) {
+    try {
+      const raw = await gistLoad();
+      if (raw) {
+        const j = JSON.parse(raw);
+        if (j && j.users) { DB = j; console.log('[账号] 已从 GitHub gist 取回', Object.keys(DB.users).length, '个账号'); }
+      }
+    } catch (e) {
+      console.log('[账号] gist 读取失败，先用本地文件:', e.message);
+    }
+  }
   if (USE_KV) {
     try {
       const raw = await kvGet(KV_KEY);
@@ -492,6 +554,6 @@ function roomBroadcast(roomCode, msg, senderWs) {
   }
   server.listen(PORT, () => {
     console.log('联机服务器已启动, 端口:', PORT, '版本:', SERVER_VERSION);
-    console.log('[账号] 存储:', USE_KV ? 'Upstash 云端' : ACC_FILE, '用户数:', Object.keys(DB.users).length);
+    console.log('[账号] 存储:', USE_KV ? 'Upstash 云端' : (USE_GIST ? 'GitHub gist 云端' : ACC_FILE), '用户数:', Object.keys(DB.users).length);
   });
 })();
