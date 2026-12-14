@@ -50,6 +50,17 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ version: SERVER_VERSION, ok: true }));
     return;
   }
+  /* ---------- 留言板 / 公告（全服共用一份，走同一份数据库） ---------- */
+  if (req.url.split('?')[0].indexOf('/api/wall') === 0) {
+    handleWall(req, res);
+    return;
+  }
+  /* ---------- /admin：独立后台网页（输入密钥就能发公告、删留言，完全不用碰文件） ---------- */
+  if (req.url.split('?')[0] === '/admin') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(adminPage());
+    return;
+  }
   if (req.url === '/' || req.url === '/index.html') {
     fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
       if (err) {
@@ -131,7 +142,7 @@ async function gistSave(text) {
   });
   if (!r.ok) throw new Error('写 gist 失败 ' + r.status);
 }
-let DB = { users: {} };
+let DB = { users: {}, wall: { ann: [], msgs: [] } };
 try {
   if (fs.existsSync(ACC_FILE)) {
     const j = JSON.parse(fs.readFileSync(ACC_FILE, 'utf8'));
@@ -165,6 +176,222 @@ function saveDB() {
     }
   }, 250);
 }
+/* ============ 留言板 / 公告（2.89） ============
+ * GET  /api/wall           读公告 + 最近留言
+ * POST /api/wall/post      {nick,text,key,ann} 发留言；key 对得上就是官方身份
+ * POST /api/wall/del       {id,key} 官方删留言
+ * 官方密钥走环境变量 WALL_ADMIN_KEY（不填就用默认值），昵称 WALL_ADMIN_NAME
+ * 留言和账号存同一份数据（本地 accounts.json / Upstash / Gist 都跟着走） */
+const WALL_ADMIN_KEY = String(process.env.WALL_ADMIN_KEY || 'xip-wall-2026');
+const WALL_ADMIN_NAME = String(process.env.WALL_ADMIN_NAME || '官方');
+function ensureWall() {
+  if (!DB.wall || typeof DB.wall !== 'object') DB.wall = { ann: [], msgs: [] };
+  if (!Array.isArray(DB.wall.ann)) DB.wall.ann = [];
+  if (!Array.isArray(DB.wall.msgs)) DB.wall.msgs = [];
+}
+ensureWall();
+const wallIpLast = new Map();
+function wallClean(v, n) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+}
+function wallIsAdmin(k) { return !!WALL_ADMIN_KEY && String(k || '') === WALL_ADMIN_KEY; }
+function sendJson(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(obj));
+}
+function readJsonBody(req, cb) {
+  let buf = '';
+  let over = false;
+  req.on('data', c => {
+    if (over) return;
+    buf += c;
+    if (buf.length > 8000) { over = true; buf = ''; req.destroy(); }
+  });
+  req.on('end', () => {
+    if (over) return cb(null);
+    try { cb(JSON.parse(buf || '{}')); } catch (e) { cb(null); }
+  });
+}
+/* ============ /admin 后台页（2.90） ============
+ * 打开 https://你的域名/admin 输一次密钥，就能在手机上发公告 / 删留言。
+ * 不需要改 index.html、不需要重新部署。密钥就是 WALL_ADMIN_KEY。 */
+function adminPage() {
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POO-COOP 后台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0f;color:#e9e9e9;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding:18px 14px 60px}
+.wrap{max-width:620px;margin:0 auto}
+h1{font-size:22px;letter-spacing:2px;color:#c0392b;margin:0 0 4px}
+.sub{font-size:12px;color:#777;margin-bottom:16px}
+.card{background:#151517;border:1px solid #26262a;border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{font-size:13px;color:#9fe6a0;letter-spacing:1px;margin:0 0 10px;font-weight:600}
+input,textarea{width:100%;background:#0f0f11;border:1px solid #34343a;color:#eee;border-radius:7px;
+  padding:10px;font-size:14px;font-family:inherit;outline:none}
+textarea{min-height:86px;resize:vertical;line-height:1.55}
+button{background:#c0392b;color:#fff;border:none;border-radius:7px;padding:11px 18px;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #555;color:#ddd}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.msg{font-size:12.5px;color:#888;min-height:16px}
+.ann{background:linear-gradient(180deg,#2a2113,#181410);border:1px solid #7a5c1f;border-radius:8px;
+  padding:10px 12px;margin-bottom:8px}
+.ann .t{font-size:11px;color:#e8c46a;letter-spacing:1px;margin-bottom:4px}
+.ann .b{font-size:13px;line-height:1.6;color:#f1e2b6;white-space:pre-wrap;word-break:break-word}
+.item{background:#141416;border:1px solid #232327;border-radius:8px;padding:9px 11px;margin-bottom:7px}
+.item .h{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#7d7d81;margin-bottom:3px}
+.item .n{color:#9fe6a0;font-size:12px}
+.item .b{font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.del{border:1px solid #7a2a24;color:#e06a5e;border-radius:4px;padding:1px 6px;font-size:11px;
+  cursor:pointer;background:none}
+.empty{color:#5d5d61;font-size:12.5px;padding:8px 0}
+.on{color:#9fe6a0}
+</style></head><body><div class="wrap">
+<h1>POO-COOP 后台</h1>
+<div class="sub">输一次官方密钥，就能发公告、删留言 —— 不用改任何文件</div>
+
+<div class="card">
+  <h2>官方密钥</h2>
+  <input id="key" type="password" placeholder="WALL_ADMIN_KEY">
+  <div class="row"><button id="save">保存密钥</button><span class="msg" id="keyMsg"></span></div>
+</div>
+
+<div class="card">
+  <h2>发公告（会顶到游戏留言板最上面）</h2>
+  <textarea id="annText" maxlength="200" placeholder="比如：今晚 8 点开黑，房间码 XXXX"></textarea>
+  <div class="row"><button id="sendAnn">发布公告</button><span class="msg" id="annMsg"></span></div>
+</div>
+
+<div class="card">
+  <h2>当前公告</h2>
+  <div id="annList"><div class="empty">读取中…</div></div>
+</div>
+
+<div class="card">
+  <h2>最新留言</h2>
+  <div id="msgList"><div class="empty">读取中…</div></div>
+  <div class="row"><button class="ghost" id="reload">刷新</button><span class="msg" id="listMsg"></span></div>
+</div>
+</div>
+<script>
+var K = localStorage.getItem('wallAdmin') || '';
+var keyEl = document.getElementById('key');
+if (K) { keyEl.value = K; document.getElementById('keyMsg').textContent = '已保存'; document.getElementById('keyMsg').className = 'msg on'; }
+function key() { return localStorage.getItem('wallAdmin') || ''; }
+function esc(t) { return String(t == null ? '' : t); }
+function tm(ts) { var d = new Date(ts || Date.now()); var p = function (n) { return ('0' + n).slice(-2); }; return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+document.getElementById('save').onclick = function () {
+  var v = keyEl.value.trim();
+  localStorage.setItem('wallAdmin', v);
+  var m = document.getElementById('keyMsg'); m.textContent = v ? '已保存' : '已清空';
+  m.className = 'msg' + (v ? ' on' : '');
+  load();
+};
+function load() {
+  fetch('/api/wall', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    var al = document.getElementById('annList'), ml = document.getElementById('msgList');
+    al.innerHTML = ''; ml.innerHTML = '';
+    if (!j.ann || !j.ann.length) { al.innerHTML = '<div class="empty">还没有公告</div>'; }
+    (j.ann || []).forEach(function (a) {
+      var d = document.createElement('div'); d.className = 'ann';
+      var t = document.createElement('div'); t.className = 't'; t.textContent = '公告 · ' + tm(a.ts);
+      var b = document.createElement('div'); b.className = 'b'; b.textContent = a.text;
+      d.appendChild(t); d.appendChild(b); al.appendChild(d);
+    });
+    if (!j.msgs || !j.msgs.length) { ml.innerHTML = '<div class="empty">还没有留言</div>'; }
+    (j.msgs || []).forEach(function (m) {
+      var d = document.createElement('div'); d.className = 'item';
+      var h = document.createElement('div'); h.className = 'h';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = m.nick + (m.official ? ' [官方]' : '');
+      var right = document.createElement('span');
+      right.appendChild(document.createTextNode(tm(m.ts) + ' '));
+      if (key()) {
+        var del = document.createElement('button'); del.className = 'del'; del.textContent = '删除';
+        del.onclick = function () { if (!confirm('删掉这条？')) return; post('/api/wall/del', { id: m.id, key: key() }, load); };
+        right.appendChild(del);
+      }
+      h.appendChild(n); h.appendChild(right);
+      var b = document.createElement('div'); b.className = 'b'; b.textContent = m.text;
+      d.appendChild(h); d.appendChild(b); ml.appendChild(d);
+    });
+  }).catch(function (e) { document.getElementById('listMsg').textContent = '读取失败：' + e.message; });
+}
+function post(url, body, cb) {
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.err || '失败');
+      if (cb) cb();
+      return j;
+    });
+}
+document.getElementById('sendAnn').onclick = function () {
+  var el = document.getElementById('annText'), out = document.getElementById('annMsg');
+  var text = el.value.trim();
+  if (!key()) { out.textContent = '先在上面保存官方密钥'; return; }
+  if (!text) { out.textContent = '公告内容不能为空'; return; }
+  var btn = this; btn.disabled = true;
+  post('/api/wall/post', { nick: '官方', text: text, key: key(), ann: true })
+    .then(function () { el.value = ''; out.textContent = '已发布，游戏里立刻能看到'; out.className = 'msg on'; load(); })
+    .catch(function (e) { out.textContent = '失败：' + e.message; out.className = 'msg'; })
+    .then(function () { btn.disabled = false; });
+};
+document.getElementById('reload').onclick = load;
+load();
+</script></body></html>`;
+}
+function handleWall(req, res) {
+  const u = req.url.split('?')[0];
+  ensureWall();
+  if (u === '/api/wall' && req.method === 'GET') {
+    sendJson(res, 200, {
+      ok: true, adminName: WALL_ADMIN_NAME,
+      ann: DB.wall.ann.slice(-6),
+      msgs: DB.wall.msgs.slice(-120).reverse()
+    });
+    return;
+  }
+  if (u === '/api/wall/post' && req.method === 'POST') {
+    readJsonBody(req, b => {
+      if (!b) return sendJson(res, 400, { ok: false, err: '数据格式不对' });
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
+      const now = Date.now();
+      if (now - (wallIpLast.get(ip) || 0) < 5000) return sendJson(res, 429, { ok: false, err: '发太快了，歇 5 秒' });
+      const text = wallClean(b.text, 200);
+      if (text.length < 1) return sendJson(res, 400, { ok: false, err: '写点东西再发' });
+      const admin = wallIsAdmin(b.key);
+      const nick = wallClean(b.nick, 12) || (admin ? WALL_ADMIN_NAME : '匿名幸存者');
+      const m = {
+        id: now.toString(36) + Math.random().toString(36).slice(2, 6),
+        nick, text, ts: now, official: admin
+      };
+      DB.wall.msgs.push(m);
+      if (DB.wall.msgs.length > 300) DB.wall.msgs = DB.wall.msgs.slice(-300);
+      if (admin && b.ann) {
+        DB.wall.ann.push({ id: m.id, text, ts: now });
+        if (DB.wall.ann.length > 6) DB.wall.ann = DB.wall.ann.slice(-6);
+      }
+      wallIpLast.set(ip, now);
+      saveDB();
+      sendJson(res, 200, { ok: true, msg: m });
+    });
+    return;
+  }
+  if (u === '/api/wall/del' && req.method === 'POST') {
+    readJsonBody(req, b => {
+      if (!b) return sendJson(res, 400, { ok: false, err: '数据格式不对' });
+      if (!wallIsAdmin(b.key)) return sendJson(res, 403, { ok: false, err: '只有官方能删' });
+      const id = String(b.id || '');
+      DB.wall.msgs = DB.wall.msgs.filter(m => m.id !== id);
+      DB.wall.ann = DB.wall.ann.filter(a => a.id !== id);
+      saveDB();
+      sendJson(res, 200, { ok: true });
+    });
+    return;
+  }
+  sendJson(res, 404, { ok: false, err: '没有这个接口' });
+}
 function hashPass(pass, salt) {
   return crypto.createHash('sha256').update(String(salt) + '|' + String(pass)).digest('hex');
 }
@@ -189,6 +416,16 @@ function friendInfo(key) {
   if (!u) return null;
   const st = onlineRoomOf(key);
   return { name: u.name, online: st.online, room: st.room };
+}
+/* 房间状态变了：通知好友刷新列表，不然对面一直显示“在房 XXX”点不进去 */
+function notifyFriends(key) {
+  if (!key) return;
+  const u = DB.users[key];
+  if (!u || !u.friends) return;
+  for (const f of u.friends) {
+    const socks = userSockets.get(f);
+    if (socks) for (const s of socks) sendWs(s, { type: 'socialPing' });
+  }
 }
 function bindUser(ws, id, key) {
   const p = players.get(id);
@@ -302,7 +539,8 @@ wss.on('connection', (ws) => {
       const list = (u.friends || []).map(friendInfo).filter(Boolean);
       const reqs = (u.reqIn || []).map(k => (DB.users[k] ? DB.users[k].name : null)).filter(Boolean);
       const invs = (u.invites || []).map(x => ({ from: DB.users[x.from] ? DB.users[x.from].name : x.from, code: x.code }));
-      sendWs(ws, { type: 'social', me: u.name, friends: list, requests: reqs, invites: invs });
+      const notices = (u.notices || []).map(x => ({ type: x.type, from: DB.users[x.from] ? DB.users[x.from].name : x.from }));
+      sendWs(ws, { type: 'social', me: u.name, friends: list, requests: reqs, invites: invs, notices });
       return;
     }
 
@@ -351,6 +589,12 @@ wss.on('connection', (ws) => {
       const me = DB.users[me0.user];
       if (!me) return bad('先登录');
       if (me.reqIn) me.reqIn = me.reqIn.filter(k => k !== tk);
+      const other = DB.users[tk];
+      if (other) {
+        if (!other.notices) other.notices = [];
+        other.notices.push({ type: 'reject', from: me0.user, ts: Date.now() });
+        if (other.notices.length > 10) other.notices = other.notices.slice(-10);
+      }
       saveDB();
       sendWs(ws, { type: 'ok', msg: '已拒绝' });
       const socks = userSockets.get(tk);
@@ -419,6 +663,14 @@ wss.on('connection', (ws) => {
       return;
     }
 
+    if (msg.type === 'noticeClear') {
+      if (!me0 || !me0.user) return;
+      const u = DB.users[me0.user];
+      if (u) { u.notices = []; saveDB(); }
+      sendWs(ws, { type: 'social' , me: u ? u.name : '' });
+      return;
+    }
+
     if (msg.type === 'friendDel') {
       if (!me0 || !me0.user) return bad('先登录');
       const tk = lowKey(msg.name);
@@ -460,9 +712,12 @@ wss.on('connection', (ws) => {
       }
       rooms.set(code, new Set([id]));
       players.get(id).room = code;
+      players.get(id).host = true;
+
       if (msg.name) players.get(id).name = msg.name;
       roomOwner.set(code, players.get(id).user || null);
       ws.send(JSON.stringify({ type: 'created', code, id, role: 'host' }));
+      notifyFriends(players.get(id).user);
       return;
     }
 
@@ -483,6 +738,7 @@ wss.on('connection', (ws) => {
         return { id: pid, name: p ? p.name : '玩家' };
       });
       ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest', members }));
+      notifyFriends(players.get(id).user);
       // 房间内其他人知道有新人进来（不发给自己）
       roomBroadcast(code, { type: 'join', id, name: msg.name }, ws);
       return;
@@ -507,13 +763,27 @@ wss.on('connection', (ws) => {
 
   ws.on('close', () => {
     const me = players.get(id);
+
     if (me && me.room) {
-      inRoom(me.room).delete(id);
-      roomBroadcast(me.room, { type: 'leave', id }, me.ws);
-      // 房间空了就把码回收，自定义码下次还能用
-      if (inRoom(me.room).size === 0) { rooms.delete(me.room); roomOwner.delete(me.room); }
+      const code = me.room;
+      inRoom(code).delete(id);
+      if (me.host) {
+        /* 房主走了 = 房间解散。以前房主退了房间还留着，别人还能“加入”一个没主的死房，点了永远没反应 */
+        for (const pid of [...inRoom(code)]) {
+          const p = players.get(pid);
+          if (!p) continue;
+          p.room = null;
+          sendWs(p.ws, { type: 'closed', msg: '房主解散了房间' });
+        }
+        rooms.delete(code); roomOwner.delete(code);
+      } else {
+        roomBroadcast(code, { type: 'leave', id }, me.ws);
+        // 房间空了就把码回收，自定义码下次还能用
+        if (inRoom(code).size === 0) { rooms.delete(code); roomOwner.delete(code); }
+      }
     }
     dropUserSocket(ws);
+    if (me) notifyFriends(me.user);
     players.delete(id);
   });
 });
