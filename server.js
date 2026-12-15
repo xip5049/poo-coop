@@ -45,7 +45,7 @@ function serveStatic(req, res) {
 
 // 打开网址就返回游戏网页 index.html；WebSocket 走升级握手
 const server = http.createServer((req, res) => {
-  if (req.url === '/version') {
+  if (req.url.split('?')[0] === '/version') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ version: SERVER_VERSION, ok: true }));
     return;
@@ -61,7 +61,8 @@ const server = http.createServer((req, res) => {
     res.end(adminPage());
     return;
   }
-  if (req.url === '/' || req.url === '/index.html') {
+  const cleanUrl = req.url.split('?')[0];   /* 带 ?v=xxx 之类参数也照样开游戏（顺便方便破缓存） */
+  if (cleanUrl === '/' || cleanUrl === '/index.html') {
     fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
       if (err) {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<!-- 版本编号：2.90 -->
+<!-- 版本编号：2.98 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [2.90]</title>
+<title>屎命召唤：机长突围 2 [2.98]</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="机长突围">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:"Microsoft YaHei",system-ui,sans-serif;touch-action:none;user-select:none}
@@ -102,6 +110,17 @@
   #scopeMask .scH{position:absolute;top:50%;left:calc(50% - 29vmin);right:calc(50% - 29vmin);height:1px;background:rgba(160,220,255,.55)}
   #scopeMask .scDot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#ff4b3e;box-shadow:0 0 6px rgba(255,75,62,.9)}
   #scopeMask .scTick{position:absolute;left:50%;top:50%;width:1px;height:7px;background:rgba(160,220,255,.8)}
+  /* ===== 2.91 公告弹窗 ===== */
+  #annPop{background:rgba(0,0,0,.76);z-index:34}
+  .annCard{width:100%;max-width:420px;background:#1a1611;border:1px solid #7a5c1f;border-radius:12px;
+    padding:15px 16px 14px;text-align:left;box-shadow:0 12px 44px rgba(0,0,0,.65)}
+  .annHead{display:flex;justify-content:space-between;align-items:center;color:#e8c46a;font-size:13px;
+    letter-spacing:2px;margin-bottom:10px}
+  #annClose{background:none;border:none;color:#9a9a9e;font-size:23px;line-height:1;cursor:pointer;padding:0 4px}
+  #annBody{max-height:44vh;overflow-y:auto}
+  #annBody .a{font-size:14px;line-height:1.72;color:#f4e7c4;white-space:pre-wrap;word-break:break-word;margin:0 0 9px}
+  #annBody .d{font-size:11px;color:#8a8163;margin:-4px 0 12px}
+  #annOk{width:100%;margin-top:6px;padding:11px 0;font-size:15px}
   /* ===== 2.90 死斗倒地黑屏 ===== */
   #deathFade{position:fixed;inset:0;background:#000;opacity:0;z-index:8;pointer-events:none;
     transition:opacity .18s linear}
@@ -114,6 +133,63 @@
   .wall-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .wall-top h1{font-size:23px;letter-spacing:3px;margin:0;color:#c0392b}
   .wall-top .r{display:flex;gap:8px}
+  .wall-tip{font-size:12px;color:#8a8a8e;text-align:left;line-height:1.6;border-left:2px solid #7a5c1f;
+    padding-left:9px;margin:-2px 0 4px}
+  .wall-intro{background:linear-gradient(180deg,#191512,#111214);border:1px solid #3a2f1c;border-radius:10px;
+    padding:11px 13px;text-align:left;flex:0 0 auto}
+  .wall-intro .t{font-size:15px;color:#e8c46a;font-weight:700;letter-spacing:.5px;margin-bottom:5px}
+  .wall-intro .d{font-size:12px;line-height:1.68;color:#9a9791}
+  .set-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px}
+  #installCard{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin:-4px auto 12px;
+    padding:9px 10px 9px 13px;background:linear-gradient(180deg,#1d1810,#121210);border:1px solid #7a5c1f;
+    border-radius:10px;text-align:left}
+  #installCard.hide{display:none}
+  #installCard .ic-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  #installCard .ic-txt b{font-size:13px;color:#e8c46a;font-weight:700}
+  #installCard .ic-txt span{font-size:11px;color:#9a9791;line-height:1.4}
+  #icBtn{flex:0 0 auto;padding:7px 13px;font-size:13px;border:none;border-radius:7px;background:#c0392b;
+    color:#fff;cursor:pointer;font-weight:600}
+  #icBtn:active{transform:scale(.97)}
+  #icClose{flex:0 0 auto;background:none;border:none;color:#7d7a75;font-size:19px;line-height:1;cursor:pointer;padding:0 2px}
+  #iosTip{background:rgba(0,0,0,.82);z-index:36}
+  #iosTip .it-card{width:100%;max-width:400px;background:linear-gradient(180deg,#191512,#111214);
+    border:1px solid #7a5c1f;border-radius:14px;padding:16px 15px;text-align:left;display:flex;
+    flex-direction:column;gap:11px}
+  #iosTip h2{font-size:16px;color:#e8c46a;margin:0;letter-spacing:.5px}
+  #iosTip .it-sub{font-size:12px;color:#9a9791;line-height:1.6}
+  #iosTip ol{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:9px}
+  #iosTip li{font-size:13px;line-height:1.55;color:#d8d6d2}
+  #iosTip li b{color:#e8c46a}
+  #iosTip .it-row{display:flex;gap:8px}
+  #iosTip .it-row button{flex:1 1 0;min-width:0}
+  @media (max-height:560px){
+    #installCard{margin:-2px auto 6px;padding:6px 8px 6px 11px}
+    #installCard .ic-txt b{font-size:12px}
+    #installCard .ic-txt span{font-size:10px}
+  }
+  /* 设置项比屏幕高时从顶部开始（不裁掉标题和快捷按钮） */
+  #settings{justify-content:safe center;padding-top:14px;padding-bottom:14px}
+  /* 手机横屏（高度小）：把介绍、列表、按钮都收紧，保证一屏能用 */
+  @media (max-height:560px){
+    .wall-intro{padding:7px 10px}
+    .wall-intro .t{font-size:12.5px;margin-bottom:2px}
+    .wall-intro .d{font-size:11px;line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;
+      -webkit-box-orient:vertical;overflow:hidden}
+    .wall-list{max-height:none}
+    .wall-top h1{font-size:19px}
+    #helpPanel .help-body{font-size:12.5px;line-height:1.66}
+    .set-tools{margin:2px 0 6px}
+    #settings h1{font-size:26px}
+  }
+  #helpPanel{align-items:stretch;justify-content:flex-start;padding:14px}
+  .help-wrap{width:100%;max-width:640px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+  #helpPanel .help-body{flex:1 1 auto;min-height:0;overflow-y:auto;text-align:left;font-size:13px;line-height:1.78;
+    color:#cfcfd2;padding-right:4px;-webkit-overflow-scrolling:touch}
+  #helpPanel .help-body h3{font-size:13px;color:#e8c46a;letter-spacing:1px;margin:15px 0 5px;border-left:3px solid #7a5c1f;
+    padding-left:8px;font-weight:700}
+  #helpPanel .help-body h3:first-child{margin-top:0}
+  #helpPanel .help-body p{margin:0 0 6px;max-width:none;opacity:1;font-size:13px}
+  #helpPanel .help-body b{color:#fff}
   .wall-ann{background:linear-gradient(180deg,#2a2113,#181410);border:1px solid #7a5c1f;border-radius:8px;
     padding:9px 12px;text-align:left;flex:0 0 auto;max-height:26vh;overflow-y:auto}
   .wall-ann .t{color:#e8c46a;font-size:11px;letter-spacing:2px;margin-bottom:5px}
@@ -500,7 +576,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.90</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">2.98</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -518,13 +594,16 @@
     <button class="menu-btn" id="rejoinBtn">重新加入</button>
     <button class="menu-btn ghost" id="rejoinDrop">不打了</button>
   </div>
+  <div id="installCard" class="hide">
+    <div class="ic-txt"><b id="icTitle">装到桌面，点一下就进游戏</b><span id="icSub">以后不用输网址，也不用翻浏览器</span></div>
+    <button id="icBtn">一键安装</button>
+    <button id="icClose" aria-label="关闭">×</button>
+  </div>
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
   <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
-  <button class="menu-btn ghost" id="wallBtn">留言板</button>
-  <button class="menu-btn ghost" id="fsBtn">全屏</button>
-  <button class="menu-btn ghost" id="helpBtn">操作说明</button>
+  <button class="menu-btn ghost" id="wallBtn">建议</button>
 </div>
 
 <div id="charMenu" class="overlay hide">
@@ -545,27 +624,82 @@
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
-<div id="wallPanel" class="overlay hide">
-  <div class="wall-wrap">
-    <div class="wall-top">
-      <h1>留言板</h1>
-      <div class="r">
-        <button class="mini-btn" id="wallAdminBtn">官方登录</button>
-        <button class="mini-btn" id="wallCloseBtn">关闭</button>
-      </div>
-    </div>
-    <div class="wall-ann"><div class="t">公告</div><div id="wallAnnList"><div class="a" style="color:#8a8163">暂时没有公告</div></div></div>
-    <div class="wall-list" id="wallList"><div class="wall-empty">正在读取…</div></div>
-    <div class="wall-form">
-      <input id="wallNick" maxlength="12" placeholder="昵称">
-      <textarea id="wallText" maxlength="200" placeholder="说点什么…（200 字以内）"></textarea>
-      <button id="wallSend">发布</button>
-      <label id="wallAnnRow" style="display:none"><input type="checkbox" id="wallAsAnn">同时置顶为公告（官方）</label>
+<div id="annPop" class="overlay hide">
+  <div class="annCard">
+    <div class="annHead"><span>公告</span><button id="annClose">×</button></div>
+    <div id="annBody"></div>
+    <button class="menu-btn" id="annOk">知道了</button>
+  </div>
+</div>
+<div id="iosTip" class="overlay hide">
+  <div class="it-card">
+    <h2>装到 iPhone / iPad 桌面</h2>
+    <div class="it-sub">苹果不让网页自己弹安装框，得手动加一次，之后就点图标直进，没有地址栏，全屏玩。</div>
+    <ol>
+      <li>用 <b>Safari</b> 打开这个网址（微信 / 豆包里点进的是内嵌页，没有这功能）</li>
+      <li>点屏幕底部中间的 <b>分享</b>（一个方框、箭头朝上）</li>
+      <li>往下滑，点 <b>添加到主屏幕</b>，再点右上角 <b>添加</b></li>
+    </ol>
+    <div class="it-sub">找不到“分享”？往上滑一下屏幕，工具栏就出来了。</div>
+    <div class="it-row">
+      <button class="mini-btn" id="iosCopy">复制网址</button>
+      <button class="mini-btn" id="iosOk">知道了</button>
     </div>
   </div>
 </div>
+<div id="wallPanel" class="overlay hide">
+  <div class="wall-wrap">
+    <div class="wall-top">
+      <h1>建议</h1>
+      <div class="r"><button class="mini-btn" id="wallCloseBtn">关闭</button></div>
+    </div>
+    <div class="wall-intro">
+      <div class="t">你对我的游戏有什么建议？</div>
+      <div class="d">玩着哪里别扭、哪把枪手感不对、哪个 bug 老出现、想加什么玩法或地图，都可以写在这里。官方会一条条看，采纳的会写进下一次更新公告。<br>提示：写清楚“在哪个模式、什么情况下出的问题”，更容易被修掉。</div>
+    </div>
+    <div class="wall-list" id="wallList"><div class="wall-empty">正在读取…</div></div>
+    <div class="wall-form">
+      <input id="wallNick" maxlength="12" placeholder="昵称">
+      <textarea id="wallText" maxlength="200" placeholder="写下你的建议或遇到的问题…（200 字以内）"></textarea>
+      <button id="wallSend">发送</button>
+    </div>
+  </div>
+</div>
+<div id="helpPanel" class="overlay hide">
+  <div class="help-wrap">
+    <div class="wall-top"><h1>操作说明</h1><div class="r"><button class="mini-btn" id="helpClose">关闭</button></div></div>
+    <div class="help-body">
+      <h3>基本操作</h3>
+      <p><b>电脑</b>：WASD 移动，左键射击，<b>空格跳</b>，R 换弹，E 交互，1 打药，Q 手雷，<b>F / G / H 技能</b>，Shift 冲刺。</p>
+      <p><b>手机</b>：左摇杆移动，右半屏滑动转视角，左下两个紫色圆按钮是技能，右侧按钮开火 / 换弹 / 跳 / 交互。</p>
+      <h3>四个角色</h3>
+      <p><b>机长</b> —— 喝迎宾酒（自己回 30 血）、强制请客吃意面（8 米内队友一起回 25 血）、召唤会员制餐厅服务员（空手甩肉酱意面，火力很猛，只待 60 秒，冷却 150 秒；联机时头顶显示你的昵称）。</p>
+      <p><b>猪屎盾</b> —— 举盾（点一下举、长按 0.9 秒卸；正面全免、背后减伤 25%；收盾掏枪时背部减伤 50%、前面没保护；撞人能撞倒；总共只能开 120 秒）+ 猪屎钩。</p>
+      <p><b>六七小子</b> —— 六六六（6 秒射速 +67%、跑快 17%）、七七七（7 秒内挨打只掉三成血）、六七大顺（10 秒全开 + 立刻回 67 血）。</p>
+      <p><b>肥企鹅</b> —— 烟雾弹（里面丧尸变瞎变慢）、手炮（三连发，弹丸落地才炸）、超载（10 秒跑得快，每杀一只回 8 血、回 20 体力、续 0.5 秒，冷却 75 秒）。</p>
+      <p>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。</p>
+      <h3>机场搜打撤（主要玩法）</h3>
+      <p>开局选尸潮档位：<b>轻尸潮</b>（丧尸少三成，第 3 波照出 BOSS）、<b>重尸潮</b>（丧尸多五成）。北边是开放营区，三间棚屋（配电房 / 油料间 / 军械间）加一个四面敞开的<b>军械棚</b>。</p>
+      <p><b>总电闸在配电房</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。木箱 45 零件抽一次、能连抽，约 13% 出<b>小丑</b>（箱子消失、3 秒后换位置）。升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。</p>
+      <p>油料间 / 军械间卷帘门 20 零件开，各两桶油。军械棚背墙有普通枪架，22~26 零件买（强枪只能开箱）。</p>
+      <p>目标：16 桶油里 <b>14 桶锁在 7 间锁房</b>，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去（扛着油跑得慢）。加满油也走不了：飞机会<b>紧急故障</b>，刷出 <b>3 个维修件</b>，装齐才开撤离圈，进绿圈守满时间起飞。</p>
+      <h3>死斗 PVP（联机 ≥2 人）</h3>
+      <p>房间里模式选“死斗”再开。没有丧尸，玩家互相打，子弹 / 近战 / 手雷都能杀人，死掉直接出局。场地在 300 米外的废墟，残垣断壁高过整个人，不缩圈。轮次制：先赢 <b>4 把</b>获胜，每把 <b>60 秒</b>，时间到算平局，最多 <b>9 把</b>；9 把打完还没分胜负就比总胜场，一样多算平局。</p>
+      <h3>生存压力</h3>
+      <p><b>血月</b>：第 2 波起随机触发 20 秒，天色变红、丧尸速度 +35%，HUD 显示剩余秒数。</p>
+      <p><b>理智（紫色条）</b>：末世待着就慢慢掉，血月 / 停电 / 被围住掉更快，杀怪 +2、打药 +9。低于 30 四周压黑，20 以下会看见“打不到的丧尸”（幻觉，扑上来只扣理智），归零崩一次：腿软 5 秒、视野全是噪点。撤离圈里回得最快。</p>
+      <p><b>随机事件</b>（房主掷骰子，约 105~150 秒一次）：📦 空投（蓝箱子，随机枪 +30 弹药，E 捡）、⚡ 停电（25 秒全黑、理智狂掉）、💀 尸潮暴走（12 秒丧尸速度 +45%，多来 4 只）。</p>
+    </div>
+  </div>
+</div>
+
 <div id="settings" class="overlay hide">
   <h1>设置</h1>
+  <div class="set-tools">
+    <button class="mini-btn" id="setBtnFull">全屏 / 退出全屏</button>
+    <button class="mini-btn" id="setBtnHelp">操作说明</button>
+    <button class="mini-btn" id="setBtnInstall">添加到桌面</button>
+  </div>
   <div class="setting-row"><label>视角灵敏度</label><input type="range" id="setSens" min="0.5" max="6" step="0.1"><span id="setSensVal" style="margin-left:8px;font-size:12px;color:#9fe6a0;min-width:32px;display:inline-block;text-align:right">1.2</span></div>
   <div class="setting-row"><label>反转左右视角</label><div class="switch" id="setInvX"></div></div>
   <div class="setting-row"><label>反转上下视角</label><div class="switch" id="setInvY"></div></div>
@@ -735,7 +869,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="2.90";
+const VERSION="2.98";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1525,7 +1659,12 @@ const grid=new THREE.GridHelper(150,30,0x33383b,0x282c2e); grid.position.y=.012;
 /* ============ 2. 障碍与碰撞 ============ */
 /* 撤离点固定位置，周围留空地，不生成建筑 */
 const evacPos=new THREE.Vector3(-24,0,-20);
-const colliders=[];
+/* ===== 2.96 两张图：普通/无尽跑 2.07 那张老图，机场搜集油跑现在的机场图 ===== */
+const airportCols=[], oldCols=[];      /* 两套碰撞盒，切图时换引用 */
+let colliders=airportCols;
+const airportGroup=new THREE.Group(); scene.add(airportGroup);
+const airportAdd={add:o=>{ airportGroup.add(o); return o; }};
+let oldGroup=null, mapKind='airport';
 /* 楼层高度场：platforms=平台顶面，ramps=斜坡（二楼用，不占碰撞盒） */
 const platforms=[], ramps=[];
 function addPlatform(cx,cz,hw,hd,y){ platforms.push({x:cx,z:cz,hw:hw,hd:hd,y:y}); }
@@ -1581,20 +1720,20 @@ const MAT={
 /* 一个盒子：solid=false 时不挡人（屋顶、雨棚、灯带） */
 function bx(x,z,w,h,d,mat,solid,y0){
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||MAT.wall);
-  m.position.set(x,(y0||0)+h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
+  m.position.set(x,(y0||0)+h/2,z); m.castShadow=m.receiveShadow=true; airportAdd.add(m);
   if(solid!==false) colliders.push({x,z,hw:w/2,hd:d/2,h:(y0||0)+h});
   return m;
 }
 function cy(x,z,r,h,mat,solid,y0){
   const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),mat||MAT.metal);
-  m.position.set(x,(y0||0)+h/2,z); m.castShadow=m.receiveShadow=true; scene.add(m);
+  m.position.set(x,(y0||0)+h/2,z); m.castShadow=m.receiveShadow=true; airportAdd.add(m);
   if(solid!==false) colliders.push({x,z,hw:r*.88,hd:r*.88,h:(y0||0)+h});
   return m;
 }
 function flat(x,z,w,d,color,y,emi){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
     new THREE.MeshStandardMaterial({color,roughness:.97,emissive:emi||0x000000}));
-  m.rotation.x=-Math.PI/2; m.position.set(x,y===undefined?0.02:y,z); m.receiveShadow=true; scene.add(m);
+  m.rotation.x=-Math.PI/2; m.position.set(x,y===undefined?0.02:y,z); m.receiveShadow=true; airportAdd.add(m);
   return m;
 }
 function textTex(txt,px,color,font){
@@ -1614,7 +1753,7 @@ function textTex(txt,px,color,font){
 function sign(txt,w,h,x,y,z,rotY,color){
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     new THREE.MeshBasicMaterial({map:textTex(txt,0,color||'#9fe6ff'),transparent:true,depthWrite:false}));
-  m.position.set(x,y,z); m.rotation.y=rotY||0; scene.add(m); return m;
+  m.position.set(x,y,z); m.rotation.y=rotY||0; airportAdd.add(m); return m;
 }
 
 /* ---------- 地面分区 ---------- */
@@ -1628,23 +1767,23 @@ flat(0,-46,120,10,0x27321f,0.02);
 /* ---------- 跑道标线 ---------- */
 for(let i=0;i<21;i++){
   const seg=new THREE.Mesh(new THREE.BoxGeometry(2.6,.03,.6),MAT.line);
-  seg.position.set(-40+i*4.2,.045,30); scene.add(seg);
+  seg.position.set(-40+i*4.2,.045,30); airportAdd.add(seg);
 }
 for(const zz of [20.4,39.6]){
   const e=new THREE.Mesh(new THREE.BoxGeometry(88,.03,.5),MAT.line);
-  e.position.set(2,.045,zz); scene.add(e);
+  e.position.set(2,.045,zz); airportAdd.add(e);
 }
 /* 接地区标记（五道横条） */
 for(const base of [-39,33]){
   for(let i=0;i<5;i++){
     const t=new THREE.Mesh(new THREE.BoxGeometry(1.0,.03,9),MAT.line);
-    t.position.set(base+i*1.9,.05,30); scene.add(t);
+    t.position.set(base+i*1.9,.05,30); airportAdd.add(t);
   }
 }
 /* 滑行道黄色引导线 */
 for(let i=0;i<14;i++){
   const seg=new THREE.Mesh(new THREE.BoxGeometry(3.2,.03,.26),MAT.glowY);
-  seg.position.set(-40+i*6.4,.045,8); scene.add(seg);
+  seg.position.set(-40+i*6.4,.045,8); airportAdd.add(seg);
 }
 /* 跑道边灯（一次画完，别一个个加） */
 {
@@ -1655,7 +1794,7 @@ for(let i=0;i<14;i++){
   const inst=new THREE.InstancedMesh(geo,mat,pts.length);
   const m4=new THREE.Matrix4();
   pts.forEach((q,i)=>inst.setMatrixAt(i,m4.makeTranslation(q[0],q[1],q[2])));
-  inst.instanceMatrix.needsUpdate=true; scene.add(inst);
+  inst.instanceMatrix.needsUpdate=true; airportAdd.add(inst);
 }
 /* 滑行道蓝色边灯 */
 {
@@ -1665,14 +1804,14 @@ for(let i=0;i<14;i++){
     new THREE.MeshBasicMaterial({color:0x5aa8ff}),pts.length);
   const m4=new THREE.Matrix4();
   pts.forEach((q,i)=>inst.setMatrixAt(i,m4.makeTranslation(q[0],q[1],q[2])));
-  inst.instanceMatrix.needsUpdate=true; scene.add(inst);
+  inst.instanceMatrix.needsUpdate=true; airportAdd.add(inst);
 }
 /* 跑道号 */
 {
   const r1=new THREE.Mesh(new THREE.PlaneGeometry(5,7),
     new THREE.MeshBasicMaterial({map:textTex('27',0,'#d9e2e6','bold 96px sans-serif'),transparent:true}));
-  r1.rotation.x=-Math.PI/2; r1.rotation.z=Math.PI/2; r1.position.set(-30,.05,30); scene.add(r1);
-  const r2=r1.clone(); r2.position.set(28,.05,30); r2.rotation.z=-Math.PI/2; scene.add(r2);
+  r1.rotation.x=-Math.PI/2; r1.rotation.z=Math.PI/2; r1.position.set(-30,.05,30); airportAdd.add(r1);
+  const r2=r1.clone(); r2.position.set(28,.05,30); r2.rotation.z=-Math.PI/2; airportAdd.add(r2);
 }
 
 /* ---------- 后勤营区（原航站楼地块：整栋楼拆掉，改成开放的棚屋区） ---------- */
@@ -1683,12 +1822,12 @@ const MAT_HALL=new THREE.MeshStandardMaterial({color:0x5c646a,roughness:.9,emiss
 flat(0,-34.5,62,15,0x515556,0.032,0x171b1d);
 for(const q of [[-22,-32,9,.16],[-4,-38,7,.14],[14,-31,8,.15],[24,-39,6,.13],[-26,-40,7,.13]]){
   const c=new THREE.Mesh(new THREE.BoxGeometry(q[2],.01,q[3]),MAT.dark);
-  c.position.set(q[0],.045,q[1]); scene.add(c);
+  c.position.set(q[0],.045,q[1]); airportAdd.add(c);
 }
 for(const q of [[-7,-33],[9,-37],[-20,-28],[20,-34]]){
   const p=new THREE.Mesh(new THREE.CircleGeometry(2.0,16),
     new THREE.MeshBasicMaterial({color:0x121618,transparent:true,opacity:.5,depthWrite:false}));
-  p.rotation.x=-Math.PI/2; p.position.set(q[0],.05,q[1]); scene.add(p);
+  p.rotation.x=-Math.PI/2; p.position.set(q[0],.05,q[1]); airportAdd.add(p);
 }
 
 /* 通用小屋：四面墙 + 留一个门洞 + 平顶（门洞 2.9 米高，能直接走进去） */
@@ -1723,16 +1862,16 @@ bx(0,-37.8,3.5,.4,.5,MAT.metal,false,3.0);
 bx(0,-40.4,1.5,.75,1.5,MAT.metal,false,4.3);          /* 屋顶通风口 */
 sign('配电房 POWER',3.2,.8,0,3.55,-37.72,0,'#ffd98a');
 for(const q of [[-2.2,-40.4],[2.2,-40.4]]){
-  const L=new THREE.PointLight(0xffdca8,.85,10,2); L.position.set(q[0],3.5,q[1]); scene.add(L);
+  const L=new THREE.PointLight(0xffdca8,.85,10,2); L.position.set(q[0],3.5,q[1]); airportAdd.add(L);
 }
 /* ===== 油料间（卷帘门 20 零件，里面两桶油） ===== */
 shed(-15.5,-40.4,8.4,5.2,4.0,MAT.wall,'z+',3.9);
 sign('油料间 FUEL',3.0,.76,-15.5,3.35,-37.72,0,'#ffb15c');
-{ const L=new THREE.PointLight(0xffdca8,.8,9,2); L.position.set(-15.5,3.3,-40.4); scene.add(L); }
+{ const L=new THREE.PointLight(0xffdca8,.8,9,2); L.position.set(-15.5,3.3,-40.4); airportAdd.add(L); }
 /* ===== 军械间（卷帘门 20 零件） ===== */
 shed(15.5,-40.4,8.4,5.2,4.0,MAT.wall,'z+',3.9);
 sign('军械间 ARMORY',3.2,.76,15.5,3.35,-37.72,0,'#8fe8c0');
-{ const L=new THREE.PointLight(0xffdca8,.8,9,2); L.position.set(15.5,3.3,-40.4); scene.add(L); }
+{ const L=new THREE.PointLight(0xffdca8,.8,9,2); L.position.set(15.5,3.3,-40.4); airportAdd.add(L); }
 
 /* ===== 军械棚（三面墙 + 顶，南面敞开，买枪 / 升级台都在里面） ===== */
 (function(){
@@ -1748,7 +1887,7 @@ sign('军械间 ARMORY',3.2,.76,15.5,3.35,-37.72,0,'#8fe8c0');
   bx(cx,cz,w-.6,.12,.24,MAT.glow,false,h-.34);       /* 顶下灯带 */
   bx(0,cz-d/2+.24,9.0,1.5,.1,MAT.dark,false,1.9);    /* 背墙内侧的支架板 */
   for(const q of [[-4.4,cz-1.8],[4.4,cz-1.8],[0,cz+2.4]]){
-    const L=new THREE.PointLight(0xffe0b0,.95,15,2); L.position.set(q[0],h-.8,q[1]); scene.add(L);
+    const L=new THREE.PointLight(0xffe0b0,.95,15,2); L.position.set(q[0],h-.8,q[1]); airportAdd.add(L);
   }
   sign('军械棚 ARMORY',4.2,1.05,0,4.05,-35.0,0,'#8fe8c0');
   /* 棚前两个水泥墩，别一脚就冲进去 */
@@ -1787,7 +1926,7 @@ sign('军械间 ARMORY',3.2,.76,15.5,3.35,-37.72,0,'#8fe8c0');
       const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.3,10),MAT.dark);
       w.rotation.x=Math.PI/2; w.position.set(dx,.45,dz); g.add(w);
     }
-    g.position.set(-26,0,-36.5); g.rotation.y=.35; scene.add(g);
+    g.position.set(-26,0,-36.5); g.rotation.y=.35; airportAdd.add(g);
     colliders.push({x:-26,z:-36.5,hw:2.5,hd:1.6,h:2.4});
   }
   /* 铁桶堆（装饰） */
@@ -1800,12 +1939,12 @@ sign('军械间 ARMORY',3.2,.76,15.5,3.35,-37.72,0,'#8fe8c0');
     const [lx,lz]=q;
     cy(lx,lz,.2,9,MAT.metal);
     const head=new THREE.Mesh(new THREE.BoxGeometry(1.8,.26,.8),MAT.metal);
-    head.position.set(lx,9.1,lz); scene.add(head);
+    head.position.set(lx,9.1,lz); airportAdd.add(head);
     const bulb=new THREE.Mesh(new THREE.BoxGeometry(1.5,.2,.55),
       new THREE.MeshBasicMaterial({color:0xfff0c8}));
-    bulb.position.set(lx,8.98,lz); scene.add(bulb);
+    bulb.position.set(lx,8.98,lz); airportAdd.add(bulb);
     colliders.push({x:lx,z:lz,hw:.28,hd:.28,h:9});
-    const pl=new THREE.PointLight(0xffe6bd,.6,22,2); pl.position.set(lx,8.6,lz); scene.add(pl);
+    const pl=new THREE.PointLight(0xffe6bd,.6,22,2); pl.position.set(lx,8.6,lz); airportAdd.add(pl);
   }
 }
 
@@ -1817,7 +1956,7 @@ cy(-38,-34,3.2,.4,MAT.metal,false,24.2);
 cy(-38,-34,.14,5,MAT.metal,false,24.6);
 {
   const b=new THREE.Mesh(new THREE.SphereGeometry(.32,8,7),MAT.red);
-  b.position.set(-38,29.8,-34); scene.add(b);
+  b.position.set(-38,29.8,-34); airportAdd.add(b);
 }
 sign('塔台',3.2,1,-34.2,17.4,-34.6,Math.PI/2,'#ffb3a8');
 
@@ -1833,8 +1972,8 @@ for(let i=0;i<6;i++) bx(30+i*2.2,-28.6,1.6,1+Math.random()*1.2,1.4,MAT.concreteL
 for(const x of [-15,9]){
   bx(x,-24,3.2,3.1,8,MAT.metal);
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(7.6,1.5),MAT.glassD);
-  gl.rotation.y=Math.PI/2; gl.position.set(x+1.62,2.1,-24); scene.add(gl);
-  const gl2=gl.clone(); gl2.position.x=x-1.62; scene.add(gl2);
+  gl.rotation.y=Math.PI/2; gl.position.set(x+1.62,2.1,-24); airportAdd.add(gl);
+  const gl2=gl.clone(); gl2.position.x=x-1.62; airportAdd.add(gl2);
   for(const z of [-27,-21]) cy(x+1.9,z,.22,3.4,MAT.metal,false);
 }
 
@@ -1878,7 +2017,7 @@ function makePlane(x,z,rotY,s){
     wh.rotation.x=Math.PI/2; wh.position.set(gx,.42,0); g.add(wh);
   }
   g.position.set(x,0,z); g.rotation.y=rotY||0; g.scale.setScalar(s);
-  scene.add(g);
+  airportAdd.add(g);
   const swap=Math.abs(Math.sin(rotY||0))>.7;
   colliders.push({x,z,hw:(swap?3.2:9.6)*s,hd:(swap?9.6:3.2)*s,h:5});
 }
@@ -1891,11 +2030,11 @@ bx(38,1,18,8,14,MAT.metal);
   const dm=new THREE.MeshStandardMaterial({color:0x5b6266,roughness:.62,metalness:.3,
     emissive:0x0e1214,side:THREE.DoubleSide});
   const dome=new THREE.Mesh(new THREE.CylinderGeometry(9,9,18,18,1,false,0,Math.PI),dm);
-  dome.rotation.z=Math.PI/2; dome.position.set(38,8,1); scene.add(dome);
+  dome.rotation.z=Math.PI/2; dome.position.set(38,8,1); airportAdd.add(dome);
   /* 拱顶上的骨架 */
   for(let i=0;i<5;i++){
     const rib=new THREE.Mesh(new THREE.TorusGeometry(9.05,.13,5,18,Math.PI),MAT.metal);
-    rib.rotation.y=Math.PI/2; rib.position.set(29.5+i*4.2,8,1); scene.add(rib);
+    rib.rotation.y=Math.PI/2; rib.position.set(29.5+i*4.2,8,1); airportAdd.add(rib);
   }
 }
 bx(38,8.2,12,0.4,0.5,MAT.roof,false,8);
@@ -1916,15 +2055,15 @@ for(const q of [[-31,-16],[-9,-16],[9,-16],[31,-16]]){
   const [lx,lz]=q;
   cy(lx,lz,.22,12,MAT.metal);
   const head=new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,1.0),MAT.metal);
-  head.position.set(lx,12.1,lz); scene.add(head);
+  head.position.set(lx,12.1,lz); airportAdd.add(head);
   const bulb=new THREE.Mesh(new THREE.BoxGeometry(2.0,.22,.7),
     new THREE.MeshBasicMaterial({color:0xfff0c8}));
-  bulb.position.set(lx,11.95,lz); scene.add(bulb);
+  bulb.position.set(lx,11.95,lz); airportAdd.add(bulb);
   colliders.push({x:lx,z:lz,hw:.3,hd:.3,h:12});
 }
 for(const q of [[-9,-16],[9,-16]]){
   const pl=new THREE.PointLight(0xffeccb,0.55,30,2);
-  pl.position.set(q[0],11.4,q[1]); scene.add(pl);
+  pl.position.set(q[0],11.4,q[1]); airportAdd.add(pl);
 }
 
 /* ---------- 停机坪设备 / 掩体 ---------- */
@@ -1938,7 +2077,7 @@ for(const q of [[-10,-8],[11,-7],[-15,-2],[16,-3],[-19,-9],[20,-10]]){
     const w=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.1,8),MAT.dark);
     w.rotation.x=Math.PI/2; w.position.set(dx,.16,dz); g.add(w);
   }
-  g.position.set(q[0],0,q[1]); scene.add(g);
+  g.position.set(q[0],0,q[1]); airportAdd.add(g);
   colliders.push({x:q[0],z:q[1],hw:1.2,hd:.7,h:1});
 }
 /* 集装箱（两层堆叠） */
@@ -1979,14 +2118,14 @@ for(const q of [[-3,-21],[3,-22.5],[-9,-19],[12,-19.5]]){
       new THREE.MeshBasicMaterial({color:0x555a5e,transparent:true,opacity:.18,depthWrite:false}));
     sm.position.set(q[0],4.2,q[1]); wreck.add(sm);
   }
-  wreck.position.set(28,0,27); wreck.rotation.y=-.4; scene.add(wreck);
+  wreck.position.set(28,0,27); wreck.rotation.y=-.4; airportAdd.add(wreck);
   colliders.push({x:28,z:27,hw:6.5,hd:2.6,h:4});
 }
 /* 断掉的机翼斜插在地上 */
 {
   const w=new THREE.Mesh(new THREE.BoxGeometry(9,.25,3.2),
     new THREE.MeshStandardMaterial({color:0x4a4c4b,roughness:.9,emissive:0x0a0b0b}));
-  w.position.set(36.5,1.1,32); w.rotation.set(.1,.5,1.15); scene.add(w);
+  w.position.set(36.5,1.1,32); w.rotation.set(.1,.5,1.15); airportAdd.add(w);
   colliders.push({x:36.5,z:32,hw:2.6,hd:2.6,h:2});
 }
 
@@ -2004,16 +2143,16 @@ for(const q of [[-9,18,0.2],[13,21,-0.35]]){
     const wh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.35,10),MAT.dark);
     wh.rotation.x=Math.PI/2; wh.position.set(dx,.55,dz); bus.add(wh);
   }
-  bus.position.set(vx,0,vz); bus.rotation.y=ry; scene.add(bus);
+  bus.position.set(vx,0,vz); bus.rotation.y=ry; airportAdd.add(bus);
   colliders.push({x:vx,z:vz,hw:3.8,hd:1.5,h:3.2});
 }
 
 /* ---------- 轮胎堆 ---------- */
 for(const q of [[-20,22],[3,36],[-30,30],[22,36]]){
   const t=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.9,12),MAT.dark);
-  t.position.set(q[0],.45,q[1]); scene.add(t);
+  t.position.set(q[0],.45,q[1]); airportAdd.add(t);
   const t2=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,.8,12),MAT.dark);
-  t2.position.set(q[0],1.25,q[1]); scene.add(t2);
+  t2.position.set(q[0],1.25,q[1]); airportAdd.add(t2);
   colliders.push({x:q[0],z:q[1],hw:1.0,hd:1.0,h:1.7});
 }
 
@@ -2027,7 +2166,7 @@ for(const xx of [-45,45]) bx(xx,0,.35,1.3,92,MAT.dark);
   const inst=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.09,2.3,6),MAT.metal,posts.length);
   const m4=new THREE.Matrix4();
   posts.forEach((q,i)=>inst.setMatrixAt(i,m4.makeTranslation(q[0],1.15,q[1])));
-  inst.instanceMatrix.needsUpdate=true; scene.add(inst);
+  inst.instanceMatrix.needsUpdate=true; airportAdd.add(inst);
 }
 /* 围界上的警示牌 */
 sign('禁止进入',3.4,.9,-45,1.9,20,Math.PI/2,'#ff8a7a');
@@ -2044,7 +2183,66 @@ for(let i=0;i<9;i++){
 /* 营区补光（顶棚下已经有两组，这里只给空场地补一点，别过曝） */
 for(const q of [[-18,-31],[18,-31]]){
   const pl=new THREE.PointLight(0xffe3b0,0.22,26,2);
-  pl.position.set(q[0],7.6,q[1]); scene.add(pl);
+  pl.position.set(q[0],7.6,q[1]); airportAdd.add(pl);
+}
+
+/* ===== 2.07 老地图：16 栋楼围一圈 + 22 个散点掩体（普通 / 无尽模式用） ===== */
+function buildOldMap(){
+  if(oldGroup) return;
+  oldGroup=new THREE.Group(); oldGroup.visible=false; scene.add(oldGroup);
+  const addB=(x,z,w,h,d,color)=>{
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+      new THREE.MeshStandardMaterial({color:color||0x4a4f55,roughness:.9}));
+    m.position.set(x,h/2,z); m.castShadow=m.receiveShadow=true; oldGroup.add(m);
+    oldCols.push({x,z,hw:w/2,hd:d/2,h:h}); return m;
+  };
+  const bColors=[0x3d444c,0x46403a,0x3a3f3a,0x4b4448];
+  const nearEv=(x,z)=>Math.hypot(x-evacPos.x,z-evacPos.z)<6;
+  /* 固定种子：所有人端生成的楼位置必须一模一样，不然联机互相看到两套图 */
+  let _s=20251214;
+  const rnd=()=>{ _s=(_s*1664525+1013904223)>>>0; return _s/4294967296; };
+  /* 外圈：16 栋楼贴着边围一圈，把场地关起来 */
+  for(let i=0;i<16;i++){
+    const a=(i/16)*Math.PI*2, r=40+rnd()*6;
+    const px=Math.cos(a)*r, pz=Math.sin(a)*r;
+    if(nearEv(px,pz)) continue;
+    addB(px,pz,7+rnd()*5,6+rnd()*9,7+rnd()*5,bColors[i%4]);
+  }
+  /* 场内散点掩体 */
+  for(let i=0;i<22;i++){
+    const x=(rnd()-.5)*62, z=(rnd()-.5)*62;
+    if(Math.hypot(x,z)<6||nearEv(x,z)) continue;
+    addB(x,z,2+rnd()*2,1.2+rnd()*1.6,2+rnd()*2,0x55504a);
+  }
+  /* 补一点环境光，老图没机场那套灯 */
+  oldGroup.add(new THREE.AmbientLight(0x93a3b5,.42));
+  oldGroup.add(new THREE.HemisphereLight(0x7d8fa3,0x2a2622,.35));
+  /* 四盏破路灯，补一点末世氛围（不挡路） */
+  for(const q of [[-14,18],[16,-16],[26,10],[-24,-6]]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,7.4,6),
+      new THREE.MeshStandardMaterial({color:0x3a3f43,roughness:.85}));
+    pole.position.set(q[0],3.7,q[1]); pole.castShadow=true; oldGroup.add(pole);
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(.9,.14,.2),
+      new THREE.MeshStandardMaterial({color:0x2b2f33,roughness:.7}));
+    arm.position.set(q[0]+.45,7.3,q[1]); oldGroup.add(arm);
+    const lamp=new THREE.Mesh(new THREE.BoxGeometry(.78,.1,.34),
+      new THREE.MeshBasicMaterial({color:0xffe3b0}));
+    lamp.position.set(q[0]+.45,7.16,q[1]); oldGroup.add(lamp);
+    const pl=new THREE.PointLight(0xffe0a8,.6,22,2);
+    pl.position.set(q[0]+.45,6.95,q[1]); oldGroup.add(pl);
+  }
+}
+function useMap(kind){
+  if(kind==='old'){
+    buildOldMap();
+    oldGroup.visible=true; airportGroup.visible=false;
+    colliders=oldCols;
+  }else{
+    if(oldGroup) oldGroup.visible=false;
+    airportGroup.visible=true;
+    colliders=airportCols;
+  }
+  mapKind=kind;
 }
 
 /* 飞行物用的碰撞查询：超过楼高就不算撞墙 */
@@ -2151,49 +2349,49 @@ let extractProg=0, extractTold=false, evacSpawnT=0;
 let joinGuardT=0;   /* 从房间中途拉进局的客人，给 3 秒保护，别一进门就被啃 */
 
 const WEAPONS={
-  pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x7a8b3a,scale:1},
-  shotgun:{name:"粪叉喷子",dmg:1,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,pellets:5},
-  rocket:{name:"猪屎火箭筒",dmg:12,rpm:55,mag:1,reserve:4,spread:.005,auto:false,color:0x5d4037,scale:1.7},
-  crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:44},
-  minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3},
-  flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:34},
-  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:112,scope:4},
+  pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x7a8b3a,scale:1,speed:70},
+  shotgun:{name:"粪叉喷子",dmg:1,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,speed:62,pellets:5},
+  rocket:{name:"猪屎火箭筒",dmg:12,rpm:55,mag:1,reserve:4,spread:.005,auto:false,color:0x5d4037,scale:1.7,speed:46},
+  crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:70},
+  minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3,speed:88},
+  flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
+  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:520,scope:4},
   knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
   hammer:{name:"粪锤大锤",dmg:55,rpm:80,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6e5132,scale:1.2,melee:true},
-  revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:74},
-  grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,rocket:true},
+  revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:92},
+  grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
   mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
   pike:{name:"屎叉长矛",dmg:28,rpm:150,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6b7a3a,scale:1.3,melee:true,thrust:true},
   katana:{name:"屎光太刀",dmg:22,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
   /* ===== 普通档常见枪（2.21 加）：都是常规射击，但定位不重叠 ===== */
-  smg:{name:"屎风冲锋枪",dmg:1,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1},
-  assault:{name:"突击屎步枪",dmg:2,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15},
-  tommy:{name:"坨子冲锋枪",dmg:3,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05},
-  rifle:{name:"半自动屎步枪",dmg:5,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:84,scope:2.2},
-  slug:{name:"铅屎滑膛枪",dmg:9,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:80},
-  dual:{name:"双管粪喷",dmg:1,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,pellets:4},
+  smg:{name:"屎风冲锋枪",dmg:1,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1,speed:84},
+  assault:{name:"突击屎步枪",dmg:2,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15,speed:96},
+  tommy:{name:"坨子冲锋枪",dmg:3,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05,speed:80},
+  rifle:{name:"半自动屎步枪",dmg:5,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:108,scope:2.2},
+  slug:{name:"铅屎滑膛枪",dmg:9,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:94},
+  dual:{name:"双管粪喷",dmg:1,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,speed:58,pellets:4},
   /* ===== 特殊机制武器（不是换皮，命中效果都不同）===== */
-  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,chain:2,stun:.8},
-  cryo:{name:"冻屎喷射枪",dmg:1,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3,speed:34},
-  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:126,scope:3.2},
-  toxin:{name:"毒屎喷枪",dmg:1,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true,speed:34},
-  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,pierce:2,knock:1.1},
-  nailer:{name:"射钉屎枪",dmg:2,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,pierce:2},
+  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,speed:82,chain:2,stun:.8},
+  cryo:{name:"冻屎喷射枪",dmg:1,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3,speed:40},
+  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:220,scope:3.2},
+  toxin:{name:"毒屎喷枪",dmg:1,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true,speed:40},
+  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,speed:80,pierce:2,knock:1.1},
+  nailer:{name:"射钉屎枪",dmg:2,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,speed:96,pierce:2},
   pipe:{name:"工地钢管",dmg:26,rpm:180,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b8b8b,scale:1.1,melee:true,knock:1.0,sweep:2.4},
   /* ===== 新机制武器 ===== */
-  ricochet:{name:"跳弹屎枪",dmg:5,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,ricochet:true},
-  marker:{name:"标记屎枪",dmg:2,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,mark:true},
-  laser:{name:"过热屎激光",dmg:2,rpm:600,mag:Infinity,reserve:Infinity,spread:0,auto:true,color:0x2b3a45,scale:1,laser:true},
+  ricochet:{name:"跳弹屎枪",dmg:5,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,speed:90,ricochet:true},
+  marker:{name:"标记屎枪",dmg:2,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,speed:90,mark:true},
+  laser:{name:"过热屎激光",dmg:2,rpm:600,mag:Infinity,reserve:Infinity,spread:0,auto:true,color:0x2b3a45,scale:1,speed:200,laser:true},
   scythe:{name:"死神屎镰",dmg:34,rpm:120,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2c3e50,scale:1.3,melee:true,lifesteal:.5,sweep:2.7},
   flail:{name:"屎链连枷",dmg:26,rpm:95,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.25,melee:true,knock:1.3,sweep:3.0},
   greatsword:{name:"巨屎大剑",dmg:72,rpm:52,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x455a64,scale:1.5,melee:true,sweep:3.2,knock:.5,lifesteal:.2},
   /* ===== 2.08+：新机制武器，不是换皮 ===== */
-  sticky:{name:"黏屎贴雷枪",dmg:0,rpm:75,mag:4,reserve:12,spread:.02,auto:false,color:0xc8b07a,scale:1.2,sticky:true,blast:26},
-  boomerang:{name:"回旋粪镖",dmg:9,rpm:170,mag:3,reserve:12,spread:.01,auto:false,color:0xb07a3a,scale:1,boomerang:true},
-  bowling:{name:"屎球保龄炮",dmg:6,rpm:52,mag:3,reserve:9,spread:.008,auto:false,color:0x6b4a2a,scale:1.6,bowling:true,speed:15,pierce:9},
-  homing:{name:"追踪屎飞弹",dmg:9,rpm:70,mag:3,reserve:9,spread:.02,auto:false,color:0x8e44ad,scale:1.25,rocket:true,homing:true,speed:22},
-  split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,split:3},
-  vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,vortex:true}
+  sticky:{name:"黏屎贴雷枪",dmg:0,rpm:75,mag:4,reserve:12,spread:.02,auto:false,color:0xc8b07a,scale:1.2,speed:70,sticky:true,blast:26},
+  boomerang:{name:"回旋粪镖",dmg:9,rpm:170,mag:3,reserve:12,spread:.01,auto:false,color:0xb07a3a,scale:1,speed:40,boomerang:true},
+  bowling:{name:"屎球保龄炮",dmg:6,rpm:52,mag:3,reserve:9,spread:.008,auto:false,color:0x6b4a2a,scale:1.6,bowling:true,speed:18,pierce:9},
+  homing:{name:"追踪屎飞弹",dmg:9,rpm:70,mag:3,reserve:9,spread:.02,auto:false,color:0x8e44ad,scale:1.25,rocket:true,homing:true,speed:26},
+  split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:60,split:3},
+  vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
 };
 let curWpn="pistol";
 function wpn(){ return WEAPONS[curWpn]; }
@@ -3629,7 +3827,7 @@ function tryHitscan(origin,dir,wpnKey,pr){
   if(!w.dmg||w.melee||w.rocket||w.sticky||w.bowling||w.boomerang||w.vortex||w.split||w.laser) return false;
   const L=Math.hypot(dir.x,dir.y,dir.z)||1;
   const dx=dir.x/L, dy=dir.y/L, dz=dir.z/L;
-  const maxD=Math.min(180,(w.speed||PROJ_SPEED)*1.25);
+  const maxD=Math.min(240,(w.speed||PROJ_SPEED)*1.25);
   const dxz=dx*dx+dz*dz;
   let best=null,bd=maxD;
   for(const z of zombies){
@@ -3667,7 +3865,7 @@ function spawnProj(origin,dir,wpnKey,fromMate){
   const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:w.color}));
   mesh.position.copy(origin); scene.add(mesh);
   const isBoom=!!w.boomerang;
-  projectiles.push({mesh,dir:dir.clone().normalize(),life:isBoom?3:1.4,dmg:w.dmg,wpn:wpnKey,
+  projectiles.push({mesh,dir:dir.clone().normalize(),life:isBoom?3:Math.min(1.4,260/(w.speed||PROJ_SPEED)),dmg:w.dmg,wpn:wpnKey,
     rocket:!!w.rocket,fromMate:!!fromMate,scale:w.scale,
     speed:w.speed||PROJ_SPEED,
     sticky:!!w.sticky,blast:w.blast||0,bowling:!!w.bowling,boomerang:isBoom,
@@ -4499,7 +4697,7 @@ function triggerEvent(kind){
   }else if(kind==='blackout'){
     blackoutT=25;
     const bo=document.getElementById('blackout'); if(bo) bo.style.opacity=.62;
-    message("⚡ 机场停电了！一片黑，理智掉得飞快",true);
+    message((gameMode==='siege'?"⚡ 机场停电了！":"⚡ 停电了！")+"一片黑，理智掉得飞快",true);
     playSound("hurt");
   }else if(kind==='stampede'){
     stampedeT=12;
@@ -8494,6 +8692,8 @@ function startGame(mode,assign,horde,guns){
   { const pb=document.getElementById('pvpBar'); if(pb&&mode!=='pvp') pb.classList.add('hide'); }   /* 换回普通模式别留着死斗比分条 */
   if(horde==='light'||horde==='heavy'){ hordeMode=horde; try{ localStorage.setItem('poo2_horde',horde); }catch(e){} }
   initAudio(); bgmWarm(); gameState="playing";
+  /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图 */
+  useMap((mode==='siege'||mode==='pvp')?'airport':'old');
   resetWorldForRestart(); resetPlayerForStart();
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless"||mode==="siege");
@@ -8740,17 +8940,7 @@ function wallAdminKey(){ try{ return localStorage.getItem('poo2_admin')||''; }ca
 function wallSetAdminKey(k){
   try{ if(k) localStorage.setItem('poo2_admin',k); else localStorage.removeItem('poo2_admin'); }catch(e){}
 }
-function wallRefreshAdminUI(){
-  const on=!!wallAdminKey();
-  const btn=document.getElementById('wallAdminBtn');
-  if(btn){
-    btn.textContent = on ? '官方 · 已登录' : '官方登录';
-    btn.style.borderColor = on ? '#d9a441' : '#555';
-    btn.style.color = on ? '#e8c46a' : '#ddd';
-  }
-  const row=document.getElementById('wallAnnRow');
-  if(row) row.style.display = on ? 'flex' : 'none';
-}
+function wallRefreshAdminUI(){}   /* 兼容旧调用，界面已不显示官方入口 */
 function wallTime(ts){
   const d=new Date(ts||Date.now()), p=n=>('0'+n).slice(-2);
   return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
@@ -8779,33 +8969,15 @@ async function wallLoad(){
   wallLoading=false;
 }
 function renderWall(j){
-  const ann=document.getElementById('wallAnnList');
-  if(ann){
-    ann.innerHTML=(j.ann&&j.ann.length)
-      ? j.ann.map(a=>'<div class="a">'+escTxt(a.text)+'</div>').join('')
-      : '<div class="a" style="color:#8a8163">暂时没有公告</div>';
-  }
   const list=document.getElementById('wallList');
   if(!list) return;
-  const admin=!!wallAdminKey(), msgs=j.msgs||[];
-  if(!msgs.length){ list.innerHTML='<div class="wall-empty">还没有人留言，来当第一个。</div>'; return; }
+  const msgs=j.msgs||[];
+  if(!msgs.length){ list.innerHTML='<div class="wall-empty">还没有人提建议，来当第一个。</div>'; return; }
   list.innerHTML=msgs.map(m=>{
     const badge=m.official?'<span class="wall-badge">官方</span>':'';
-    const del=admin?'<span class="wall-del" data-id="'+m.id+'">删除</span>':'';
     return '<div class="wall-item"><div class="h"><span class="n">'+escTxt(m.nick)+badge+'</span>'
-      +'<span>'+wallTime(m.ts)+del+'</span></div><div class="b">'+escTxt(m.text)+'</div></div>';
+      +'<span>'+wallTime(m.ts)+'</span></div><div class="b">'+escTxt(m.text)+'</div></div>';
   }).join('');
-  list.querySelectorAll('.wall-del').forEach(el=>{
-    el.onclick=async()=>{
-      const key=wallAdminKey(); if(!key) return;
-      if(!confirm('删掉这条留言？')) return;
-      try{
-        await fetch(wallApiBase()+'/api/wall/del',{method:'POST',
-          headers:{'Content-Type':'application/json'},body:JSON.stringify({id:el.dataset.id,key})});
-      }catch(e){}
-      setTimeout(wallLoad,120);
-    };
-  });
 }
 async function wallSend(){
   const base=wallApiBase();
@@ -8814,22 +8986,20 @@ async function wallSend(){
   const nick=(document.getElementById('wallNick').value||'').trim();
   if(!text){ toast('先写点内容再发'); return; }
   if(base===null){ toast('要先配联机服务器地址'); return; }
-  const cb=document.getElementById('wallAsAnn');
-  const asAnn=!!(cb&&cb.checked);
   const btn=document.getElementById('wallSend'); if(btn) btn.disabled=true;
   try{
     const r=await fetch(base+'/api/wall/post',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({nick,text,key:wallAdminKey(),ann:asAnn})});
+      body:JSON.stringify({nick,text})});
     const j=await r.json();
     if(!j.ok) throw new Error(j.err||'发送失败');
     if(ta) ta.value='';
-    if(cb) cb.checked=false;
     try{ if(nick) localStorage.setItem('poo2_nick',nick); }catch(e){}
     wallLoading=false; wallLoad();
   }catch(e){ toast('发送失败：'+(e.message||e)); }
   if(btn) btn.disabled=false;
 }
 function openWall(){
+  if(annPopVisible()) closeAnnPop();
   document.getElementById('menu').classList.add('hide');
   document.getElementById('wallPanel').classList.remove('hide');
   try{
@@ -8837,28 +9007,171 @@ function openWall(){
     const el=document.getElementById('wallNick');
     if(el&&!el.value&&n) el.value=n;
   }catch(e){}
-  wallRefreshAdminUI(); wallLoading=false; wallLoad();
+  wallLoading=false; wallLoad();
 }
 function closeWall(){
   document.getElementById('wallPanel').classList.add('hide');
   document.getElementById('menu').classList.remove('hide');
 }
+/* ===== 2.91 公告：进游戏自动弹一次，叉掉之后就不再打扰（留言板里始终能看到） ===== */
+const ANN_SEEN_KEY='poo2_annSeen';
+let annShownIds=[];
+function annSeenList(){
+  try{ const a=JSON.parse(localStorage.getItem(ANN_SEEN_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+}
+function annMarkSeen(){
+  try{
+    let a=annSeenList();
+    for(const id of annShownIds) if(a.indexOf(id)<0) a.push(id);
+    a=a.slice(-60);
+    localStorage.setItem(ANN_SEEN_KEY,JSON.stringify(a));
+  }catch(e){}
+}
+function annPopVisible(){
+  const el=document.getElementById('annPop');
+  return !!(el&&!el.classList.contains('hide'));
+}
+function closeAnnPop(){
+  annMarkSeen();
+  const el=document.getElementById('annPop'); if(el) el.classList.add('hide');
+  annShownIds=[];
+}
+async function checkAnnounce(force){
+  const base=wallApiBase();
+  if(base===null) return;
+  if(!force&&gameState!=='menu') return;      /* 只在主菜单弹，别打断对局 */
+  try{
+    const r=await fetch(base+'/api/wall',{cache:'no-store'});
+    const j=await r.json();
+    const seen=annSeenList();
+    const fresh=(j.ann||[]).filter(a=>a&&a.id&&seen.indexOf(a.id)<0);
+    if(!fresh.length) return;
+    annShownIds=fresh.map(a=>a.id);
+    const body=document.getElementById('annBody');
+    if(body){
+      body.innerHTML=fresh.map(a=>'<div class="d">'+wallTime(a.ts)+'</div><div class="a">'+escTxt(a.text)+'</div>').join('');
+    }
+    if(!force&&gameState!=='menu') return;    /* 拉数据这一下可能已经开局了，别再盖上来 */
+    const el=document.getElementById('annPop'); if(el) el.classList.remove('hide');
+  }catch(e){}
+}
+document.getElementById('annClose').onclick=closeAnnPop;
+document.getElementById('annOk').onclick=closeAnnPop;
+/* 页面进来先看一眼有没有新公告 */
+setTimeout(()=>{ try{ checkAnnounce(false); }catch(e){} },1600);
 document.getElementById('wallBtn').onclick=openWall;
 document.getElementById('wallCloseBtn').onclick=closeWall;
 document.getElementById('wallSend').onclick=wallSend;
-document.getElementById('wallAdminBtn').onclick=()=>{
-  const cur=wallAdminKey();
-  const k=prompt('输入官方密钥（官方身份才能发公告、删留言）', cur||'');
-  if(k===null) return;
-  wallSetAdminKey(k.trim());
-  wallRefreshAdminUI();
-  wallLoading=false; wallLoad();
-};
-document.getElementById('fsBtn').onclick=()=>{
+/* 官方登录已经挪到独立后台 /admin，游戏里只留发建议 */
+function toggleFull(){
   const el=document.documentElement;
   if(!document.fullscreenElement&&el.requestFullscreen){ el.requestFullscreen().catch(()=>{}); }
   else if(document.exitFullscreen){ document.exitFullscreen().catch(()=>{}); }
+}
+document.getElementById('setBtnFull').onclick=toggleFull;
+document.getElementById('setBtnHelp').onclick=()=>{
+  document.getElementById('settings').classList.add('hide');
+  document.getElementById('helpPanel').classList.remove('hide');
 };
+document.getElementById('helpClose').onclick=()=>{
+  document.getElementById('helpPanel').classList.add('hide');
+  document.getElementById('settings').classList.remove('hide');
+};
+/* ===== 装成 App：能装的直接一键装，装不了的说清楚怎么装 ===== */
+let _installEvt=null, _instClosed=false;
+try{ _instClosed=localStorage.getItem('poo2_instClosed')==='1'; }catch(e){}
+function isStandalone(){
+  try{
+    return (matchMedia('(display-mode: standalone)').matches)
+      || (matchMedia('(display-mode: fullscreen)').matches)
+      || (navigator.standalone===true);
+  }catch(e){ return false; }
+}
+function inAppWebview(){
+  const ua=navigator.userAgent||'';
+  return /MicroMessenger|QQ\/|doubao|Bytedance|aweme|baiduboxapp|AlipayClient/i.test(ua);
+}
+function showInstallCard(title,sub,btnText){
+  const c=document.getElementById('installCard');
+  if(!c||_instClosed||isStandalone()) return;
+  document.getElementById('icTitle').textContent=title||'装到桌面，点一下就进游戏';
+  document.getElementById('icSub').textContent=sub||'以后不用输网址，也不用翻浏览器';
+  document.getElementById('icBtn').textContent=btnText||'一键安装';
+  c.classList.remove('hide');
+}
+function hideInstallCard(){
+  const c=document.getElementById('installCard');
+  if(c) c.classList.add('hide');
+}
+function showIosTip(){
+  const p=document.getElementById('iosTip');
+  if(p) p.classList.remove('hide');
+}
+(function bindIosTip(){
+  const ok=document.getElementById('iosOk'), cp=document.getElementById('iosCopy');
+  if(ok) ok.onclick=()=>document.getElementById('iosTip').classList.add('hide');
+  if(cp) cp.onclick=async()=>{
+    const u=location.origin+'/';
+    let done=false;
+    try{ await navigator.clipboard.writeText(u); done=true; }catch(e){}
+    toast(done?'网址已复制，粘贴到 Safari 打开':('网址：'+u));
+  };
+})();
+async function doInstall(){
+  if(isStandalone()){ toast('已经是 App 模式了，桌面点图标就能进'); return; }
+  if(_installEvt){
+    try{ _installEvt.prompt(); }
+    catch(e){
+      toast('这个浏览器不让网页自己装，去浏览器菜单里选“安装应用 / 添加到主屏幕”');
+      return;
+    }
+    const r=await _installEvt.userChoice.catch(()=>null);
+    _installEvt=null;
+    if(r&&r.outcome==='accepted'){ hideInstallCard(); toast('装好了，桌面会出现「机长突围」，点一下直接进游戏'); }
+    else toast('没装成，也可以以后在设置里再点一次');
+    return;
+  }
+  const ua=navigator.userAgent||'';
+  if(inAppWebview()){
+    let copied=false;
+    try{ await navigator.clipboard.writeText(location.origin+'/'); copied=true; }catch(e){}
+    toast(copied?'网址已复制，去系统浏览器（Chrome / Safari）粘贴打开，就能一键装到桌面'
+                :'在系统浏览器（Chrome / Safari）里打开这个网址，就能一键装到桌面');
+    return;
+  }
+  if(/iPhone|iPad|iPod/i.test(ua)){ showIosTip(); return; }
+  else if(/Android/i.test(ua)) toast('安卓：右上角“⋮”菜单 → <b>添加到主屏幕</b> / 安装应用');
+  else toast('电脑：地址栏右侧的<b>安装</b>图标，点一下就装好');
+}
+document.getElementById('setBtnInstall').onclick=doInstall;
+document.getElementById('icBtn').onclick=doInstall;
+document.getElementById('icClose').onclick=()=>{
+  _instClosed=true;
+  try{ localStorage.setItem('poo2_instClosed','1'); }catch(e){}
+  hideInstallCard();
+};
+addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); _installEvt=e;
+  showInstallCard('装到桌面，点一下就进游戏','点下面按钮，系统装好就完事，以后不用输网址');
+});
+addEventListener('appinstalled',()=>{ hideInstallCard(); toast('装好了，桌面会出现「机长突围」'); });
+/* 已经是从桌面图标打开的：把设置里的按钮改成状态提示 */
+if(isStandalone()){
+  const _b=document.getElementById('setBtnInstall');
+  if(_b) _b.textContent='已在桌面（App 模式）';
+}
+/* 装不了的设备（iPhone / 内嵌浏览器）也给一条，别让人自己找 */
+setTimeout(()=>{
+  if(_installEvt||isStandalone()||_instClosed) return;
+  const ua=navigator.userAgent||'';
+  if(inAppWebview()) showInstallCard('用浏览器打开就能装成 App','现在这个内嵌页面装不了，点右边复制网址，去 Chrome / Safari 打开', '复制网址');
+  else if(/iPhone|iPad|iPod/i.test(ua)) showInstallCard('iPhone 也能装到桌面','用 Safari 打开，点底部“分享”→ 添加到主屏幕，三步搞定', '怎么做');
+  else if(/Android/i.test(ua)) showInstallCard('装到桌面，点一下就进游戏','点右边，或者浏览器菜单里选“添加到主屏幕”', '怎么装');
+},4500);
+/* PWA 可安装资格：空 SW，不缓存，更新照旧立刻生效 */
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
+}
 document.getElementById('coopBtn').onclick=()=>{
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
@@ -9243,9 +9556,7 @@ document.getElementById('coopBack').onclick=()=>{
   document.getElementById('coop').classList.add('hide');
   document.getElementById('menu').classList.remove('hide');
 };
-document.getElementById('helpBtn').onclick=()=>{
-  toast("电脑：WASD 移动，左键射击，<b>空格 跳</b>（手机左侧【跳】），R 换弹，E 交互，1 打药，Q 手雷，<b>F / G / H 放技能</b>，Shift 冲刺。<br>手机：左摇杆移动，右半屏滑视角，左下两个紫色圆按扭是技能。<br><br>角色（开始界面选）：<br>· 机长 —— 喝迎宾酒（自己回 30 血）+ 强制请客吃意面（8 米内队友一起回 25 血）+ 召唤会员制餐厅服务员（西装不打领带、下面只有一条丁字裤，空手甩肉酱意面，火力很猛，只待 60 秒，冷却 150 秒；联机时它头顶显示你的昵称）<br>· 猪屎盾 —— 举盾（点一下举、长按 0.9 秒卸；举前面正面全免、背后减伤 25%；把盾收到背后掏枪时背部减伤 50%、前面没保护；撞人能撞倒；开盾时间总共只能 120 秒）+ 猪屎钩<br>· 六七小子 —— 六六六（6 秒射速 +67%、跑快 17%）+ 七七七（7 秒内挨打只掉三成血）+ 六七大顺（10 秒全开 + 立刻回 67 血）<br>· 肥企鹅 —— 烟雾弹（里面丧尸变瞎变慢）+ 手炮（三连发，弹丸落地才炸）+ 超载（10 秒：跑得快但照样会挨打，每杀一只回 8 血、回 20 体力、续 0.5 秒；超载没结束前冷却条不走，冷却 75 秒）<br><br>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。<br><br><b>机场搜集油（新模式）</b>：开局能选两档尸潮——<b>轻尸潮</b>（丧尸少三成，第 3 波照出 BOSS）和<b>重尸潮</b>（丧尸多五成，BOSS 也照样出）。北边是开放营区，没有大楼可躲——三间棚屋（配电房 / 油料间 / 军械间）加一个四面敞开的<b>军械棚</b>。<b>总电闸在配电房里</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。<br>· 木箱 45 零件抽一次，能连着抽；约 13% 概率抽出<b>小丑</b>，箱子当场消失、过 3 秒换到别的位置。<br>· 升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。<br>· 油料间 / 军械间 卷帘门 20 零件开，里面各两桶油。<br>· 军械棚背墙上挂着普通枪架，22~26 零件能买（强枪还是只能开箱）。<br>· 目标：16 桶油里 <b>14 桶锁在 7 间锁房里</b>（营区油料间 / 军械间，加上停机坪补给仓、出生点北边工具仓、油罐区泵房、跑道边机务仓、货运区货仓），卷帘门都是 20 零件，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去，扛着油跑得慢。<br>· 加满油也走不了：飞机会<b>紧急故障</b>（液压、起落架全炸），满地图刷出 <b>3 个维修件</b>，装齐 3 个才开撤离圈，进绿圈守满时间起飞。<br><br><b>死斗 PVP（要联机 ≥2 人）</b>：房间里模式选“死斗”再开。没有丧尸，玩家互相打，子弹/近战/手雷都能杀人，被打死直接出局没有倒地。场地在 300 米外的废墟，残垣断壁多、不缩圈，全场 3 分钟，活到最后的赢；开局随机发枪，打完不再给固定枪。<br><br><b>血月</b>：第 2 波起随机触发 20 秒，天色变红、屎尸速度 +35%，HUD 上会写着还剩几秒。<br><br><b>理智（紫色那条）</b>：末世待着就会慢慢掉，血月/停电/被尸群围住掉得更快，杀怪 +2、打药 +9。掉到 30 以下四周开始压黑，20 以下会看见“打不到的丧尸”（幻觉，扑上来只扣理智），归零会崩一次：腿软 5 秒、视野全是噪点。撤离圈里回理智最快。<br><br><b>机场随机事件</b>（房主掷骰子，约 105~150 秒一次）：📦 空投（蓝箱子，随机枪 +30 弹药，按 E 捡）、⚡ 停电（25 秒全黑、理智狂掉）、💀 尸潮暴走（12 秒屎尸速度 +45%，还多来 4 只）。");
-};
+/* 操作说明已改为独立面板 #helpPanel */
 document.getElementById('restartBtn').onclick=()=>{
   if(inCoop()&&myRole==='guest'){ message("这局由房主开，等他点“再来一局”",true); return; }
   document.getElementById('end').classList.add('hide');
