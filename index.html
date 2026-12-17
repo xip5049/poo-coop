@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.46 -->
+<!-- 版本编号：3.47 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.46]</title>
+<title>屎命召唤：机长突围 2 [3.47]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -652,7 +652,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.46</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.47</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -930,7 +930,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.46";
+const VERSION="3.47";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1001,7 +1001,7 @@ const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,200);
 /* 竖屏时把纵向视角放大，免得左右只剩一条缝 */
 function baseFovVal(){
   const a=innerWidth/Math.max(1,innerHeight);
-  return Math.min(96,Math.max(68,75*Math.pow(1.78/Math.max(a,.45),.32)));
+  return Math.min(96,Math.max(78,75*Math.pow(1.78/Math.max(a,.45),.32)));
 }
 function applyAspectFov(){
   camera.aspect=innerWidth/Math.max(1,innerHeight);
@@ -1106,15 +1106,9 @@ function normGunDist(){
 /* 按当前屏幕比例把整把武器（枪或刀）塞进画面：竖屏窄，就缩小 + 往中间挪 */
 function fitViewModel(){
   if(!viewModel||!viewModel.children.length) return;
-  /* 横屏：屏幕矮，按竖屏那套包围盒会把枪缩成一小坨还挪到正中（手反而看不见）；
-     这里固定大小，往右下角放，手臂自然从右下角伸进来，手和枪都能看到 */
-  if(camera.aspect>=1.02){
-    vmBaseX=.26; vmBaseY=-.24;
-    viewModel.scale.setScalar(curWpn==='hammer'?.84:1.42);   /* 大锤太长，横屏单独小一号，别糊住准星 */
-    normGunDist();
-    return;
-  }
-  const wide=false;
+  /* 横屏竖屏走同一套包围盒适配：横屏只是水平更宽（wide=true），大小/位置按真实比例算，不再写死，手和枪都能看见 */
+  const _asp=(window.innerWidth&&window.innerHeight)?(window.innerWidth/window.innerHeight):camera.aspect;
+  const wide=_asp>=1.02;
   camera.updateMatrixWorld(true); viewModel.updateMatrixWorld(true);
   const inv=new THREE.Matrix4().copy(gunRoot.matrixWorld).invert();
   const m4=new THREE.Matrix4(), v=new THREE.Vector3(), box=new THREE.Box3();
@@ -1137,7 +1131,7 @@ function fitViewModel(){
   let pickS=1.5, pickX=vmBaseX, found=false;
   const xs=wide?[.34,.30,.26,.22,.18,.14,.10,.06,.02,-.04,-.10]:[.28,.24,.20,.16,.12,.08,.04,0,-.05,-.10,-.15];
   /* 先保大小、往中间挪；挪到最中间还放不下才缩小（尽量别把枪缩成一小坨） */
-  for(let k=1.0;k>=0.5&&!found;k-=0.05){
+  for(let k=1.0;k>=0.28&&!found;k-=0.04){
     const S=1.5*k;
     for(const bx of xs){
       let fits=true;
@@ -1145,18 +1139,20 @@ function fitViewModel(){
         const wx=bx+S*p.x, wy=vmBaseY+S*p.y, wz=vmBaseZ+S*p.z;
         if(wz>-0.05) continue;          /* 相机后面的部分本来就不显示，不算越界 */
         if(Math.abs((wx/(-wz))/ta)>1.0){ fits=false; break; }
-        if(Math.abs((wy/(-wz))/tf)>1.0){ fits=false; break; }
+        const ny=(wy/(-wz))/tf;
+        /* 横屏：枪下半截/手可以从屏幕底边伸出画面（手臂本来就是从右下角伸进来的），只要求上沿别顶出屏幕 */
+        if(ny>1.0||ny<(wide?-1.02:-1.0)){ fits=false; break; }
       }
       if(fits){ pickS=S; pickX=bx; found=true; break; }
     }
   }
-  if(!found){ pickS=1.5*.5; pickX=-.02; }
+  if(!found){ pickS=1.5*.28; pickX=-.02; }
   /* 短枪（手枪之类）在竖屏里别塞满屏幕，不然就是一整块砖糊在手上 */
   if((box.max.z-box.min.z)<.38&&!wide) pickS*=.74;
   pickS*=1.02;                    /* 已经贴脸了，再乘 1.38 会糊满屏 */
   viewModel.scale.setScalar(pickS);
   vmBaseX=wide?(pickX*.9+.02):(pickX*.82+.10);   /* 横屏别太靠右，手要留在画面里 */
-  vmBaseY=wide?-.21:-.19;
+  vmBaseY=wide?-.06:-.19;   /* 横屏：整把枪往上抬一点，手才不会被屏幕底边切掉 */
   viewModel.position.set(vmBaseX,vmBaseY,vmBaseZ);
   normGunDist();
 }
@@ -4054,6 +4050,8 @@ function coopConnect(action){
           if(r) pushZombiesNear(r.mesh.position.x,r.mesh.position.z,3.4);
         }
       }else if(msg.k==='shout'){
+        /* 宗主技能音效全房间都能听见（不用离得近） */
+        if(!playFileSfx('kao')) playSound('boom');
         if(myRole!=='guest'){
           for(const z of zombies){
             if(z.hp<=0) continue;
@@ -4071,11 +4069,16 @@ function coopConnect(action){
           z.chargeT=0;
         }
         numRing(msg.x,msg.z,0x7ee0ff,Math.min(msg.r||14,80));
+        /* 太美：全图都听得见 ikun.mp3，跳完（10 秒）停 */
+        if(settings.sound){
+          if(!playFileSfx('ikun',true)){ try{ playIkunMelody(); }catch(e){} }
+          setTimeout(function(){ stopFileSfx('ikun'); },((msg.t||10)*1000)+150);
+        }
         if(Math.hypot(player.pos.x-msg.x,player.pos.z-msg.z)<26){
-          playSound('ikun');
           message((remote.get(msg._from)?remote.get(msg._from).name:'队友')+' 在跳只因你太美',false);
         }
       }else if(msg.k==='ball'){
+        if(!playFileSfx('kao')) playSound('boom');   /* 篮球音效全房间都能听见 */
         if(myRole!=='guest') spawnBall(msg.x+(msg.dx||0)*1.3, msg.z+(msg.dz||0)*1.3, msg.dx||0, msg.dz||1);
         else spawnBall(msg.x+(msg.dx||0)*1.3, msg.z+(msg.dz||0)*1.3, msg.dx||0, msg.dz||1);
       }else if(msg.k==='choir'){
