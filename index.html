@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.47 -->
+<!-- 版本编号：3.58 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.47]</title>
+<title>屎命召唤：机长突围 2 [3.58]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -313,6 +313,26 @@
     background:radial-gradient(ellipse at center,rgba(245,207,74,.18) 30%,rgba(245,166,35,.34) 100%)}
   #stimFx.pulse{animation:stimFxPulse .6s ease-in-out infinite}
   @keyframes stimFxPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5)}}
+  /* 超载：蚀金玫瑰风——黑金压边 + 金边流光 + 呼吸闪 */
+  #rageFx{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;transition:opacity .25s;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 52%,rgba(20,15,5,0) 46%,rgba(0,0,0,.5) 88%,rgba(0,0,0,.8) 100%);}
+  #rageFx::before{content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 50% 50%,rgba(255,210,90,0) 56%,rgba(214,166,52,.22) 88%,rgba(255,206,88,.5) 100%),
+      linear-gradient(118deg,transparent 35%,rgba(255,220,120,.14) 46%,rgba(255,235,170,.04) 51%,transparent 58%);
+    background-size:100% 100%,320% 100%;mix-blend-mode:screen;}
+  #rageFx.on::before{animation:rageSheen 2.4s linear infinite,rageBreath 1.6s ease-in-out infinite;}
+  #rageFx::after{content:'';position:absolute;inset:0;
+    box-shadow:inset 0 0 46px 2px rgba(201,152,48,.5),inset 0 0 14px 2px rgba(0,0,0,.6);
+    background:
+      radial-gradient(circle at 2% 4%,rgba(255,214,102,.42) 0,transparent 12%),
+      radial-gradient(circle at 98% 96%,rgba(255,214,102,.4) 0,transparent 13%),
+      radial-gradient(circle at 97% 5%,rgba(15,10,4,.5) 0,transparent 15%),
+      radial-gradient(circle at 3% 95%,rgba(15,10,4,.5) 0,transparent 15%);}
+  @keyframes rageSheen{0%{background-position:0 0,140% 0}100%{background-position:0 0,-45% 0}}
+  @keyframes rageBreath{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25)}}
+  #cannonFlash{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;
+    background:radial-gradient(ellipse at 50% 62%,rgba(255,224,130,.75) 0,rgba(255,190,60,.28) 34%,rgba(20,12,2,.35) 100%);}
 
   .setting-row{display:flex;align-items:center;justify-content:space-between;width:320px;margin:14px 0;font-size:15px}
   .coop-two{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
@@ -582,6 +602,8 @@
 <div id="damage"></div>
 <div id="lowHp"></div>
 <div id="stimFx"></div>
+<div id="rageFx"></div>
+<div id="cannonFlash"></div>
 <div id="sanFx"></div>
 <div id="blackout"></div>
 <div id="errTip"></div>
@@ -652,7 +674,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.47</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.58</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -930,7 +952,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.47";
+const VERSION="3.58";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1380,6 +1402,12 @@ function makeHand(side){          /* side: 1 右手，-1 左手：一整根方�
   const sl=new THREE.Mesh(new THREE.BoxGeometry(LA*.56,W+.004,D+.004),sleeve);
   sl.position.set(LA*.72,0,0);
   g.add(arm,band,sl);
+  /* 肥企鹅专属：鳍背一块白肚皮 + 白边，看起来像企鹅的鳍而不是人手 */
+  const pw1=new THREE.Mesh(new THREE.BoxGeometry(LA*.66,.014,D*.66),new THREE.MeshBasicMaterial({color:0xf1efe6}));
+  pw1.position.set(LA*.33,W/2+.004,0); pw1.visible=false; g.add(pw1);
+  const pw2=new THREE.Mesh(new THREE.BoxGeometry(LA*.66,W*.52,.014),new THREE.MeshBasicMaterial({color:0xf1efe6}));
+  pw2.position.set(LA*.33,-W*.12,D/2+.004); pw2.visible=false; g.add(pw2);
+  g.userData.pengParts=[pw1,pw2];
   g.userData.skins={skin,skinD,cuff,sleeve};
   g.userData.setCurl=function(){};
   return g;
@@ -1391,14 +1419,18 @@ function refreshHandLook(){
     if(!h||!h.userData.skins) continue;
     const s=h.userData.skins;
     if(peng){
-      s.skin.color.setHex(0x59616e);
-      s.cuff.color.setHex(0xefeee6);
-      s.sleeve.color.setHex(0x232833);
+      /* 企鹅鳍：纯黑背 + 白肚皮贴片 + 白袖口 */
+      s.skin.color.setHex(0x101418);
+      s.skinD.color.setHex(0x0b0e11);
+      s.cuff.color.setHex(0xf1efe6);
+      s.sleeve.color.setHex(0x0c0f13);
     }else{
       s.skin.color.setHex(0xc79a72);
+      s.skinD.color.setHex(0xb1865f);
       s.cuff.color.setHex(0x3c4c5b);
       s.sleeve.color.setHex(0x2b3540);
     }
+    if(h.userData.pengParts) for(const pp of h.userData.pengParts) pp.visible=peng;
   }
 }
 /* 每把枪的握法：r=右手，l=左手，two=要不要双手，pose=换弹/上膛手法 */
@@ -1508,6 +1540,7 @@ function applyGrip(key){
   handR.quaternion.setFromUnitVectors(_armX,_armDir);
   handR.userData.base={p:handR.position.clone(), q:handR.quaternion.clone()};
   if(g.kind!=='melee'){
+    gunRoot.userData.meleeAim=false;
     bindGunToHand(rp, (g.pose==='pistol')?QL_PISTOL:QL_GUN, _gunOff);
     aimAtCrosshair(g.pose==='pistol'?.30:.22, .03, .03);   /* 枪口对准准星；绕枪管滚一点，才看得见枪的侧面而不是只有枪屁股 */
     shiftViewLocal(.062,-.070);   /* 把握把压回手心，手才包得住枪 */
@@ -1524,6 +1557,7 @@ function applyGrip(key){
     handL.visible=false;
   }
   if(g.kind==='melee'){
+    gunRoot.userData.meleeAim=true;
     handR.scale.setScalar(hs);
     _armDir.set(.78,-.62,.04).normalize();
     const _ms=.090;                    /* 手端越过握柄，柄落在掌中 */
@@ -1738,6 +1772,8 @@ function aimAtCrosshair(roll,tx,ty){
   const camQ=camera.getWorldQuaternion(new THREE.Quaternion());
   const camP=camera.getWorldPosition(new THREE.Vector3());
   const lp=wp.clone().sub(camP).applyQuaternion(camQ.clone().invert());   /* 换成相机空间 */
+  /* 近战武器：朝向用固定参考点，不随屏幕比例/摆放位置变（不然横屏和竖屏握法会不一样，长矛会对不上手） */
+  if(gunRoot.userData.meleeAim) lp.set(0,0,0);
   /* 瞄准点 = 相机正前方的准星射线上的点（深度 3 米）。tx/ty 是屏幕上的微调（米），不是角度 */
   const dir=new THREE.Vector3(tx*0.35,ty*0.35,-3).sub(lp).normalize();
   const qW=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,-1),dir);
@@ -2041,13 +2077,38 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.06,.1,.09),dark,0,-.1,.2);
       break;
     }
-    case 'dual': { // 双管粪喷：两根粗管并排
-      const steel=new THREE.MeshStandardMaterial({color:0x7a7f84,metalness:.5,roughness:.42});
-      add(new THREE.CylinderGeometry(.045,.045,.4,12),steel,-.05,.02,-.16).rotation.x=Math.PI/2;
-      add(new THREE.CylinderGeometry(.045,.045,.4,12),steel,.05,.02,-.16).rotation.x=Math.PI/2;
-      add(new THREE.BoxGeometry(.15,.12,.2),mat,0,0,.06);
-      add(new THREE.BoxGeometry(.05,.06,.16),dark,0,.075,-.1);
-      add(new THREE.BoxGeometry(.06,.13,.09),dark,0,-.11,.16);
+    case 'dual': { // 双管粪喷：两根粗管并排 + 木护木 + 双击锤 + 枪托（经典双管猎）
+      const steel=new THREE.MeshStandardMaterial({color:0x878d93,metalness:.55,roughness:.38});
+      const steelD=new THREE.MeshStandardMaterial({color:0x5a6066,metalness:.5,roughness:.45});
+      const wood=new THREE.MeshStandardMaterial({color:0x7a4f2a,roughness:.72});
+      const woodD=new THREE.MeshStandardMaterial({color:0x5c3a1e,roughness:.78});
+      const bore=new THREE.MeshBasicMaterial({color:0x050505});
+      /* 两根粗管，管口各套一个枪口环 + 黑洞洞的膛口 */
+      for(const sx of [-.058,.058]){
+        add(new THREE.CylinderGeometry(.05,.05,.52,12),steel,sx,.02,-.23).rotation.x=Math.PI/2;
+        add(new THREE.TorusGeometry(.052,.012,6,14),steelD,sx,.02,-.485);
+        add(new THREE.CylinderGeometry(.038,.038,.012,12),bore,sx,.02,-.492).rotation.x=Math.PI/2;
+      }
+      /* 两管之间的上肋条 + 前准星 */
+      add(new THREE.BoxGeometry(.016,.022,.5),steelD,0,.07,-.23);
+      add(new THREE.BoxGeometry(.022,.03,.02),steel,0,.095,-.46);
+      /* 木护木（托在管下）+ 两道铁箍 */
+      add(new THREE.BoxGeometry(.135,.05,.27),wood,0,-.035,-.2);
+      add(new THREE.BoxGeometry(.15,.06,.025),steelD,0,-.033,-.12);
+      add(new THREE.BoxGeometry(.15,.06,.025),steelD,0,-.033,-.29);
+      /* 钢机匣 + 顶部双击锤 + 两个扳机 */
+      add(new THREE.BoxGeometry(.175,.14,.24),mat,0,-.01,.11);
+      add(new THREE.BoxGeometry(.18,.03,.16),steelD,0,.07,.08);
+      for(const sx of [-.045,.045]){
+        add(new THREE.BoxGeometry(.03,.06,.035),steelD,sx,.11,.17);
+      }
+      add(new THREE.BoxGeometry(.13,.012,.06),steelD,0,-.085,.09);
+      for(const sx of [-.025,.025]) add(new THREE.BoxGeometry(.012,.03,.03),dark,sx,-.1,.09);
+      /* 木枪托 + 托底铁片 */
+      add(new THREE.BoxGeometry(.12,.125,.26),wood,0,-.035,.32);
+      add(new THREE.BoxGeometry(.135,.14,.025),dark,0,-.04,.455);
+      /* 握把 */
+      add(new THREE.BoxGeometry(.07,.13,.085),woodD,0,-.115,.16);
       break;
     }
     case 'burst': { // 三连屎步枪：短机匣 + 三道散热片 + 发光导气
@@ -2265,7 +2326,7 @@ function buildGunModel(key){
   const bb=new THREE.Box3().setFromObject(wrap);
   const sz=new THREE.Vector3(); bb.getSize(sz);
   const LEN0={pistol:.34,revolver:.34,marker:.32,taser:.33,smg:.38,tommy:.4,uzi:.36,
-    assault:.44,rifle:.46,sniper:.52,slug:.47,shotgun:.43,dual:.43,minigun:.42,
+    assault:.44,rifle:.46,sniper:.52,slug:.47,shotgun:.43,dual:.52,minigun:.42,
     railgun:.5,laser:.38,nailer:.4,ricochet:.36,crossbow:.4,rocket:.44,grenade:.42,
     homing:.4,split:.42,vortex:.4,sticky:.4,bowling:.38,sonic:.4,flame:.4,cryo:.4,
     toxin:.4,boomerang:.36};
@@ -3146,10 +3207,10 @@ let zombieSeq=0, zSpark=null;
 const SKIN={normal:0x6b8e4e,runner:0x8e6e4e,brute:0x4e5e3e,spitter:0x7a4e6e,boss:0x8e1f1f,exploder:0xd35400,crawler:0x9aa86a,screamer:0xe0d04a};
 /* 四种精英：颜色、血量、打法都不一样，别再每波都是同一只红屎王 */
 const BOSS_KINDS=[
-  {key:'king',  name:'精英屎王', color:0x8e1f1f, eye:0xff2b2b, dark:0x5c1515, hp:420, speed:0.95, dmg:34, tip:'三段弹幕 + 冲撞 + 震地'},
-  {key:'toxic', name:'毒脓王',   color:0x2f7d4f, eye:0x8bffb0, dark:0x14361f, hp:380, speed:1.02, dmg:28, tip:'成片毒弹 + 毒爆圈'},
-  {key:'ram',   name:'钢头冲王', color:0x5b2f9e, eye:0xc98bff, dark:0x2a1450, hp:330, speed:1.18, dmg:31, tip:'不停冲撞，撞完还震一下'},
-  {key:'hive',  name:'孵尸女王', color:0x8a6b12, eye:0xffe066, dark:0x463606, hp:400, speed:0.9,  dmg:26, tip:'不跟你打，一直叫小怪'}
+  {key:'king',  name:'精英屎王', color:0x8e1f1f, eye:0xff2b2b, dark:0x5c1515, hp:660, speed:1.06, dmg:46, tip:'三段弹幕 + 冲撞 + 震地'},
+  {key:'toxic', name:'毒脓王',   color:0x2f7d4f, eye:0x8bffb0, dark:0x14361f, hp:620, speed:1.14, dmg:40, tip:'成片毒弹 + 毒爆圈'},
+  {key:'ram',   name:'钢头冲王', color:0x5b2f9e, eye:0xc98bff, dark:0x2a1450, hp:600, speed:1.34, dmg:46, tip:'不停冲撞，撞完还震一下'},
+  {key:'hive',  name:'孵尸女王', color:0x8a6b12, eye:0xffe066, dark:0x463606, hp:640, speed:1.0,  dmg:38, tip:'不跟你打，一直叫小怪'}
 ];
 function makeZombie(x,z,type,id,bossKind){
   type=type||"normal";
@@ -4064,9 +4125,10 @@ function coopConnect(action){
         /* 全图定身：不按距离筛，所有丧尸（含 BOSS）一起停 */
         for(const z of zombies){
           if(z.hp<=0||z.dying) continue;
-          if(z.type==='boss'&&(z.emergeT||0)>0) continue;
+          if(z.type==='boss'&&((z.emergeT||0)>0||(z.em||0)>0||z.mesh.position.y<-0.05)) continue;
           z.stunT=Math.max(z.stunT||0,msg.t||10);
           z.chargeT=0;
+          if(z.type==='boss'){ z.bossCast=0; z.tumbleT=0; }
         }
         numRing(msg.x,msg.z,0x7ee0ff,Math.min(msg.r||14,80));
         /* 太美：全图都听得见 ikun.mp3，跳完（10 秒）停 */
@@ -4089,6 +4151,15 @@ function coopConnect(action){
           if(r&&z){ z.hp-=1; floatDamage(1,z); pullZombie(z,r.mesh.position.x,r.mesh.position.z); }
         }
       }
+    }
+    else if(msg.type==='fatvoice'){
+      if(msg._from!==myId){
+        const v=spatialVol(msg.x,msg.z);            /* 附近才听得见，越远越小 */
+        if(v>0.03) fatVoiceLocal(msg.k,msg.n,.95*v);
+      }
+    }
+    else if(msg.type==='spatsnd'){
+      if(msg._from!==myId){ const v=spatialVol(msg.x,msg.z); if(v>0.03) playToneAt(msg.k,v); }
     }
     else if(msg.type==='die'){
       /* 死亡即消失：客人端收到就立刻删，和房主画面一模一样 */
@@ -4167,7 +4238,7 @@ function coopConnect(action){
       }
     }
     else if(msg.type==='expl'){
-      visualBoom(msg.x,msg.z,msg.r||3.5);   /* 对面的爆炸，本地只出特效 */
+      visualBoom(msg.x,msg.z,msg.r||3.5,!!msg.g);   /* 对面的爆炸，本地只出特效 */
     }
     else if(msg.type==='boom'){
       let near=null,nd=1.2;
@@ -4509,6 +4580,7 @@ function spawnBossBolt(x,z,dx,dz,dmg,host){
   bossBolts.push({mesh:m,glow:gl,x,z,vx:dx*BOLT_SPEED,vz:dz*BOLT_SPEED,dmg:dmg||10,life:3.2,host:!!host});
 }
 function bossFan(z,tx,tz,n,spread,dmg){
+  dmg=Math.round((dmg||10)*1.35);   /*  bosses 弹幕伤害加强 */
   const base=Math.atan2(tx-z.x,tz-z.z), arr=[];
   for(let i=0;i<n;i++){
     const a=base+(n===1?0:(i/(n-1)-.5)*spread);
@@ -4590,7 +4662,7 @@ function tryHitscan(origin,dir,wpnKey,pr){
   player.hits++;
   if(myRole==='guest'){
     z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-    if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); }
+    if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
   }else{
     z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker();
   }
@@ -4842,34 +4914,54 @@ function explodeAt(x,z,opts){
       if(rd<radius){ const rdmg=Math.max(6,Math.round(selfDmg*(1-(rd/radius)*0.5))); sendHurt(r.id,rdmg,x,z,'explode'); }
     }
   }
-  /* 爆炸闪光 + 冲击波球 */
-  const flash=new THREE.Mesh(new THREE.SphereGeometry(radius*.35,12,12),
-    new THREE.MeshBasicMaterial({color:0xffaa33,transparent:true,opacity:.8}));
+  /* 爆炸闪光 + 冲击波球（gold=手炮：蚀金玫瑰黑金配色） */
+  const gold=!!opts.gold;
+  const flash=new THREE.Mesh(new THREE.SphereGeometry(radius*(gold?.52:.35),12,12),
+    new THREE.MeshBasicMaterial({color:gold?0xffd45a:0xffaa33,transparent:true,opacity:gold?1:.8}));
   flash.position.set(x,1,z); scene.add(flash);
-  const ring=new THREE.Mesh(new THREE.SphereGeometry(radius,12,12),
-    new THREE.MeshBasicMaterial({color:0xff6622,transparent:true,opacity:.25}));
+  const ring=new THREE.Mesh(new THREE.SphereGeometry(radius*(gold?1.35:1),12,12),
+    new THREE.MeshBasicMaterial({color:gold?0xffc94a:0xff6622,transparent:true,opacity:gold?.34:.25}));
   ring.position.set(x,0.6,z); scene.add(ring);
+  if(gold){
+    /* 金色冲击环：又大又粗，向外扩散 */
+    const gr=new THREE.Mesh(new THREE.TorusGeometry(1.0,.14,8,28),
+      new THREE.MeshBasicMaterial({color:0xffd45a,transparent:true,opacity:1}));
+    gr.rotation.x=Math.PI/2; gr.position.set(x,.3,z); scene.add(gr);
+    let gt=0; const r0=radius*.85, step=radius*.22;
+    const grow=setInterval(()=>{ gt++; const rr=r0+gt*step; gr.scale.set(rr,rr,rr); gr.material.opacity=Math.max(0,1-gt/12); if(gt>=12){ clearInterval(grow); scene.remove(gr); gr.geometry.dispose(); gr.material.dispose(); } },26);
+    for(let i=0;i<16;i++){
+      const sp=new THREE.Mesh(new THREE.SphereGeometry(.11+Math.random()*.08,6,6),
+        new THREE.MeshBasicMaterial({color:i%2?0x000000:0xffd45a,transparent:true,opacity:.9}));
+      const a=Math.random()*Math.PI*2, rr=radius*(.3+Math.random()*.7);
+      sp.position.set(x+Math.cos(a)*rr,.4+Math.random()*1.8,z+Math.sin(a)*rr); scene.add(sp);
+      setTimeout(()=>scene.remove(sp),380);
+    }
+  }
   setTimeout(()=>{scene.remove(flash);scene.remove(ring);},220);
   /* 让对方也看到同一个爆炸（自己不重复收） */
   if(!opts.remote&&coopWs&&coopWs.readyState===WebSocket.OPEN){
-    coopWs.send(JSON.stringify({type:'expl',x:+x.toFixed(2),z:+z.toFixed(2),r:+radius.toFixed(2)}));
+    coopWs.send(JSON.stringify({type:'expl',x:+x.toFixed(2),z:+z.toFixed(2),r:+radius.toFixed(2),g:gold?1:0}));
   }
   /* 按离玩家距离分级：近大震动，远小震动 */
   const d=dSelf;
   let vib, sh;
-  if(d<4){ vib=[160,80,160]; sh=1.6; }
+  if(gold){
+    if(d<4){ vib=[240,90,240]; sh=2.3; }
+    else if(d<8){ vib=[140,60,140]; sh=1.1; }
+    else { vib=45; sh=.45; }
+  }else if(d<4){ vib=[160,80,160]; sh=1.6; }
   else if(d<8){ vib=90; sh=.7; }
   else { vib=30; sh=.3; }
   vibrate(vib); shake=Math.max(shake,sh);
 }
 function explodeGrenade(gx,gz){ explodeAt(gx,gz,{radius:4.5,dmg:25,selfDmg:100}); }
 /* 纯视觉爆炸：远端队友的火箭弹在本地只出特效，不伤人不扣血 */
-function visualBoom(x,z,radius){
+function visualBoom(x,z,radius,gold){
   const flash=new THREE.Mesh(new THREE.SphereGeometry(radius*.35,12,12),
-    new THREE.MeshBasicMaterial({color:0xffaa33,transparent:true,opacity:.8}));
+    new THREE.MeshBasicMaterial({color:gold?0xffd45a:0xffaa33,transparent:true,opacity:gold?.95:.8}));
   flash.position.set(x,1,z); scene.add(flash);
   const ring=new THREE.Mesh(new THREE.SphereGeometry(radius,12,12),
-    new THREE.MeshBasicMaterial({color:0xff6622,transparent:true,opacity:.25}));
+    new THREE.MeshBasicMaterial({color:gold?0x1a140a:0xff6622,transparent:true,opacity:gold?.5:.25}));
   ring.position.set(x,0.6,z); scene.add(ring);
   setTimeout(()=>{scene.remove(flash);scene.remove(ring);},220);
   shake=Math.max(shake,.3);
@@ -5178,6 +5270,85 @@ function stopFileSfx(id){
   const a=sfxCache[id]; if(!a) return;
   try{ a.loop=false; a.pause(); a.currentTime=0; }catch(e){}
 }
+/* ===== 3.52 肥企鹅（reddog）专属语音包：全部放在 voice/ 文件夹，自己替换同名 mp3 就行 ===== */
+const VOICE_DIR='肥企鹅/';   /* 文件夹就叫“肥企鹅”，里面的 mp3 用你自己的中文文件名 */
+const FAT_VOICE={
+  enter :['入场.mp3','入场2.mp3'],                              /* 入局：2 条随机 */
+  cannon:['手炮.mp3','手炮2.mp3'],                              /* 开手炮：2 条随机（有概率说） */
+  rage  :['开大.mp3','开大2.mp3','开大3.mp3'],                  /* 超载（开大）：随机一条（有哪几条用哪几条） */
+  idle  :['语音.mp3','语音2.mp3','语音3.mp3']                   /* 自主发语音：3 条随机（附近的人也能听到，越远越小） */
+};
+const voiceState={};      /* url -> true 有这个文件 / false 没有 / undefined 还没探测 */
+const voiceCache={};
+function primeVoices(){
+  for(const k in FAT_VOICE) for(const f of FAT_VOICE[k]){
+    const url=VOICE_DIR+f;
+    if(voiceState[url]!==undefined) continue;
+    try{
+      fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
+        const ct=(r.headers.get('content-type')||'').toLowerCase();
+        voiceState[url]=!!(r.ok&&ct.indexOf('text/html')<0);
+        if(voiceState[url]){ const a=new Audio(url); a.preload='auto'; try{ a.load(); }catch(e){} voiceCache[url]=a; }
+      }).catch(function(){ voiceState[url]=false; });
+    }catch(e){ voiceState[url]=false; }
+  }
+}
+setTimeout(primeVoices,900);
+function playFatVoiceUrl(url,vol){
+  if(!url||!settings||!settings.sound) return false;
+  if(voiceState[url]!==true) return false;
+  try{
+    let a=voiceCache[url];
+    if(!a){ a=new Audio(url); a.preload='auto'; voiceCache[url]=a; }
+    a.volume=Math.max(.03,Math.min(1,vol==null?.95:vol));
+    try{ a.currentTime=0; }catch(e){}
+    const p=a.play(); if(p&&p.catch) p.catch(function(){});
+    return true;
+  }catch(e){ return false; }
+}
+function fatVoiceLocal(kind,idx,vol){
+  const arr=FAT_VOICE[kind]; if(!arr) return false;
+  /* 只从“确实存在”的文件里挑；都没探测完就随机（探测完不存在的自动跳过） */
+  let pool=arr.filter(function(f){ return voiceState[VOICE_DIR+f]!==false; });
+  if(!pool.length) return false;
+  let i=(idx!=null)?((idx%arr.length)+arr.length)%arr.length:Math.floor(Math.random()*arr.length);
+  let f=arr[i];
+  if(voiceState[VOICE_DIR+f]===false) f=pool[Math.floor(Math.random()*pool.length)];
+  return playFatVoiceUrl(VOICE_DIR+f,vol);
+}
+function fatVoiceBroadcast(kind,idx){
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+  coopWs.send(JSON.stringify({type:'fatvoice',k:kind,n:idx,x:+player.pos.x.toFixed(1),z:+player.pos.z.toFixed(1)}));
+}
+/* 肥企鹅自己说一句：chance 是概率，不传=必定说 */
+function fatVoiceSay(kind,chance){
+  if(myChar!=='reddog') return;
+  if(chance!=null&&Math.random()>chance) return;
+  const arr=FAT_VOICE[kind]; if(!arr) return;
+  const idx=Math.floor(Math.random()*arr.length);
+  fatVoiceLocal(kind,idx,.95);
+  fatVoiceBroadcast(kind,idx);
+}
+/* 距离衰减：越远声音越小，40 米外基本听不见 */
+function spatialVol(x,z){
+  const d=Math.hypot(player.pos.x-x,player.pos.z-z);
+  return Math.pow(Math.max(0,1-d/40),1.6);
+}
+function sendSpatSnd(kind){
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+  coopWs.send(JSON.stringify({type:'spatsnd',k:kind,x:+player.pos.x.toFixed(1),z:+player.pos.z.toFixed(1)}));
+}
+/* 附近人才听得见的技能音（按距离衰减音量）：cannon=手炮 / rage=超载 / smoke=扔烟 */
+function playToneAt(kind,vol){
+  if(!settings.sound||!audioCtx||vol<=0.02) return;
+  const t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  if(kind==='cannon'){ o.type='sawtooth'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(45,t+.16); g.gain.setValueAtTime(.22*vol,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.start(t); o.stop(t+.2); }
+  else if(kind==='rage'){ o.type='sawtooth'; o.frequency.setValueAtTime(70,t); o.frequency.exponentialRampToValueAtTime(170,t+.26); g.gain.setValueAtTime(.17*vol,t); g.gain.exponentialRampToValueAtTime(.001,t+.36); o.start(t); o.stop(t+.4); }
+  else if(kind==='smoke'){ o.type='triangle'; o.frequency.setValueAtTime(260,t); o.frequency.exponentialRampToValueAtTime(80,t+.25); g.gain.setValueAtTime(.12*vol,t); g.gain.exponentialRampToValueAtTime(.001,t+.28); o.start(t); o.stop(t+.3); }
+  else { o.stop(t); return; }
+}
+let fatIdleT=16;   /* 肥企鹅自主说话倒计时 */
 function playIkunMelody(){
   if(!settings.sound||!audioCtx) return;
   const t0=audioCtx.currentTime;
@@ -5837,13 +6008,15 @@ function pullZombie(z,px,pz){
 function spawnSmoke(x,z){
   const g=new THREE.Group(); g.position.set(x,0,z);
   const puffs=[];
-  for(let i=0;i<16;i++){
-    const r=.55+Math.random()*.95;
+  /* 3.58：灰烟再缩水，紧凑一团（半径约 2.8 米） */
+  for(let i=0;i<18;i++){
+    const r=.85+Math.random()*1.1;
+    const col=[0xa9adb2,0x9ba0a5,0xb4b8bc,0x8f9499][i%4];
     const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),
-      new THREE.MeshBasicMaterial({color:0xcfd8dc,transparent:true,opacity:0,depthWrite:false}));
-    const a=Math.random()*Math.PI*2, rad=Math.random()*2.4;
-    m.position.set(Math.cos(a)*rad, .4+Math.random()*2.0, Math.sin(a)*rad);
-    g.add(m); puffs.push({m,vy:.2+Math.random()*.4,grow:.25+Math.random()*.4});
+      new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false}));
+    const a=Math.random()*Math.PI*2, rad=Math.pow(Math.random(),.7)*2.8;
+    m.position.set(Math.cos(a)*rad, .6+Math.random()*2.2, Math.sin(a)*rad);
+    g.add(m); puffs.push({m,vy:.12+Math.random()*.3,grow:.3+Math.random()*.35});
   }
   scene.add(g);
   smokes.push({mesh:g,puffs,x,z,t:6});
@@ -5853,10 +6026,10 @@ const smokeBombs=[];
 function throwSmoke(){
   const dir=lookDir(), o=camera.position.clone().addScaledVector(dir,.5);
   const m=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),
-    new THREE.MeshStandardMaterial({color:0x3f4a51,roughness:.55,metalness:.3}));
+    new THREE.MeshStandardMaterial({color:0x15171a,roughness:.55,metalness:.3}));
   m.position.copy(o); scene.add(m);
   smokeBombs.push({mesh:m,v:new THREE.Vector3(dir.x*12.5,3.4,dir.z*12.5),spin:8});
-  playSound("shoot");
+  playSound("shoot"); sendSpatSnd('smoke');
   message("烟雾弹扔出去…",false);
 }
 function landSmoke(x,z){
@@ -5884,10 +6057,90 @@ function updateSmokeBombs(dt){
   }
 }
 function applySmoke(x,z){
-  for(const o of zombies){ if(o.hp>0&&Math.hypot(o.x-x,o.z-z)<3.4) o.confuseT=5; }
+  for(const o of zombies){ if(o.hp>0&&Math.hypot(o.x-x,o.z-z)<3.6) o.confuseT=5.5; }
 }
 /* ============ 会员制餐厅服务员（机长召唤物：帮忙打 60 秒） ============ */
 const allies=[], allyViews=new Map(), pastas=[];
+const zTrack={x:null,z:null,t:0,vx:0,vz:0};   /* 玩家速度估计（丧尸预判用） */
+
+/* ===== 3.50 丧尸寻路：全图流场（BFS 距离场），会绕整栋楼/围墙走到你身边，不再贴墙发呆 ===== */
+const ZFLOW={cell:1.15,minX:0,minZ:0,w:0,h:0,dist:null,queue:null,sig:'',age:0,timer:0,busy:false,ox:0,oz:0};
+function zflowRebuild(tx,tz){
+  const cell=ZFLOW.cell;
+  let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
+  for(const c of colliders){
+    if((c.y0||0)>0.7) continue;                        /* 二楼的东西不挡地面 */
+    minX=Math.min(minX,c.x-c.hw); maxX=Math.max(maxX,c.x+c.hw);
+    minZ=Math.min(minZ,c.z-c.hd); maxZ=Math.max(maxZ,c.z+c.hd);
+  }
+  if(!(maxX>minX)){ minX=-40; maxX=40; minZ=-40; maxZ=40; }
+  minX-=6; minZ-=6; maxX+=6; maxZ+=6;
+  /* 以玩家为中心扩一圈，免得整张超大地图白算 */
+  minX=Math.max(minX,tx-46); maxX=Math.min(maxX,tx+46);
+  minZ=Math.max(minZ,tz-46); maxZ=Math.min(maxZ,tz+46);
+  const w=Math.max(8,Math.min(96,Math.ceil((maxX-minX)/cell)+1));
+  const h=Math.max(8,Math.min(96,Math.ceil((maxZ-minZ)/cell)+1));
+  const N=w*h;
+  const dist=new Int16Array(N); dist.fill(32767);
+  const blk=new Uint8Array(N);
+  const pad=0.55;                                       /* 丧尸身体半径，太窄的缝它们钻不过去 */
+  for(const c of colliders){
+    if((c.y0||0)>0.7) continue;
+    if((c.h||6)<0.35) continue;
+    const x0=Math.floor((c.x-c.hw-pad-minX)/cell), x1=Math.floor((c.x+c.hw+pad-minX)/cell);
+    const z0=Math.floor((c.z-c.hd-pad-minZ)/cell), z1=Math.floor((c.z+c.hd+pad-minZ)/cell);
+    for(let i=Math.max(0,x0);i<=Math.min(w-1,x1);i++) for(let j=Math.max(0,z0);j<=Math.min(h-1,z1);j++) blk[j*w+i]=1;
+  }
+  let sx=Math.round((tx-minX)/cell), sz=Math.round((tz-minZ)/cell);
+  sx=Math.max(0,Math.min(w-1,sx)); sz=Math.max(0,Math.min(h-1,sz));
+  if(blk[sz*w+sx]){
+    /* 玩家站在被标成障碍的格子里（贴墙/箱子上）：就近找一个空格当起点 */
+    let ok=false;
+    for(let rr=1;rr<5&&!ok;rr++) for(let dj=-rr;dj<=rr&&!ok;dj++) for(let di=-rr;di<=rr&&!ok;di++){
+      const i=sx+di,j=sz+dj; if(i<0||j<0||i>=w||j>=h||blk[j*w+i]) continue; sx=i; sz=j; ok=true;
+    }
+  }
+  const q=new Int32Array(N); let qh=0,qt=0;
+  const s0=sz*w+sx; dist[s0]=0; q[qt++]=s0;
+  while(qh<qt){
+    const cur=q[qh++]; const d=dist[cur]+1;
+    const i=cur%w, j=(cur-i)/w;
+    for(let dj=-1;dj<=1;dj++) for(let di=-1;di<=1;di++){
+      if(!di&&!dj) continue;
+      const ni=i+di, nj=j+dj; if(ni<0||nj<0||ni>=w||nj>=h) continue;
+      const ni2=nj*w+ni; if(blk[ni2]||dist[ni2]<=d) continue;
+      if(di&&dj&&(blk[j*w+ni]||blk[nj*w+i])) continue;   /* 斜着不穿墙角 */
+      dist[ni2]=d; q[qt++]=ni2;
+    }
+  }
+  ZFLOW.minX=minX; ZFLOW.minZ=minZ; ZFLOW.w=w; ZFLOW.h=h; ZFLOW.dist=dist; ZFLOW.sig=colliders.length+':'+Math.round(tx)+':'+Math.round(tz); ZFLOW.age=0;
+}
+function zflowDir(x,z){
+  const F=ZFLOW; if(!F.dist) return null;
+  const i=Math.floor((x-F.minX)/F.cell), j=Math.floor((z-F.minZ)/F.cell);
+  if(i<1||j<1||i>=F.w-1||j>=F.h-1) return null;
+  const cur=F.dist[j*F.w+i];
+  if(cur>=32767) return null;
+  /* 8 格里挑距离最小的走（越大越靠近玩家）；再往前看一格让路线更顺滑 */
+  let bi=-1,bj=-1,bv=cur;
+  for(let dj=-1;dj<=1;dj++) for(let di=-1;di<=1;di++){
+    if(!di&&!dj) continue;
+    const v=F.dist[(j+dj)*F.w+(i+di)];
+    if(v<bv){ bv=v; bi=i+di; bj=j+dj; }
+  }
+  if(bi<0) return null;
+  let tx=bi, tz=bj;
+  let v2=bv;
+  for(let dj=-1;dj<=1;dj++) for(let di=-1;di<=1;di++){
+    if(!di&&!dj) continue;
+    const v=F.dist[(bj+dj)*F.w+(bi+di)];
+    if(v<v2){ v2=v; tx=bi+di; tz=bj+dj; }
+  }
+  const gx=F.minX+(tx+0.5)*F.cell, gz=F.minZ+(tz+0.5)*F.cell;
+  const dx=gx-x, dz=gz-z, d=Math.hypot(dx,dz)||1;
+  return {x:dx/d, z:dz/d, dist:cur};
+}
+
 /* ============ 夯爆了：夯 / 爆 实体玩法 ============ */
 function numCanvasTex(ch,col){
   const c=document.createElement('canvas'); c.width=128; c.height=128;
@@ -5976,6 +6229,7 @@ function updateBalls(dt){
     if(myRole!=='guest'){
       for(const z of zombies){
         if(z.hp<=0||z.dying||b.hitIds.has(z.id)) continue;
+        if(z.type==='boss'&&((z.emergeT||0)>0||z.mesh.position.y<-0.05)) continue;
         if(Math.hypot(z.x-bx,z.z-bz)<1.6){
           b.hitIds.add(z.id);
           z.hp-=40; markHit(z,myId||'me'); floatDamage(40,z,false);
@@ -6046,6 +6300,7 @@ function tieShanKao(){
   let n=0;
   for(const z of zombies){
     if(z.hp<=0||z.dying) continue;
+    if(z.type==='boss'&&((z.emergeT||0)>0||z.mesh.position.y<-0.05)) continue;   /* 破土中的 BOSS 不吃技能，别把它按在地下 */
     const dx=z.x-player.pos.x, dz=z.z-player.pos.z, d=Math.hypot(dx,dz)||.001;
     if(d>4.2) continue;
     const dot=d>1.2?(dx*fx+dz*fz)/d:1;
@@ -6077,9 +6332,10 @@ function taiMeiDance(){
     /* 全图所有丧尸（BOSS 也一样）：站死 10 秒，动不了、技能也放不出来 */
     for(const z of zombies){
       if(z.hp<=0||z.dying) continue;
-      if(z.type==='boss'&&(z.emergeT||0)>0) continue;   /* 还在破土的 BOSS 别冻住：冻了会卡在地下=原地消失 */
+      if(z.type==='boss'&&((z.emergeT||0)>0||(z.em||0)>0||z.mesh.position.y<-0.05)) continue;   /* 还在破土的 BOSS 别冻住：冻了会卡在地下=原地消失 */
       z.stunT=Math.max(z.stunT||0,T);
       z.chargeT=0;              /* BOSS 正在冲撞的直接掐断 */
+      if(z.type==='boss'){ z.bossCast=0; z.bossCd=Math.max(z.bossCd||0,1.2); z.tumbleT=0; z.mesh.rotation.x=0; }   /* 蓄力/冲撞/翻滚残留全清，醒来重新出招 */
     }
   }
   sendSkill({k:'taimei',x:player.pos.x,z:player.pos.z,r:9999,t:T});
@@ -6122,6 +6378,7 @@ function sixShout(){
   let n=0;
   for(const z of zombies){
     if(z.hp<=0) continue;
+    if(z.type==='boss'&&((z.emergeT||0)>0||z.mesh.position.y<-0.05)) continue;
     if(Math.hypot(z.x-player.pos.x,z.z-player.pos.z)>R) continue;
     z.stunT=Math.max(z.stunT||0,2.4);
     popNum(z.x,1.9,z.z,'6',.8,.85);
@@ -6516,28 +6773,56 @@ function hookPullMe(hx,hz){
   message("被猪屎钩勾过去了！",true);
 }
 function cannonFx(o,dir){
+  /* 蚀金玫瑰风手炮：金线 + 金芯黑边爆闪 + 金色扩散环 */
   const end=o.clone().addScaledVector(dir,26);
-  hookLine(o,end);
-  const fl=new THREE.Mesh(new THREE.SphereGeometry(.5,10,8),
-    new THREE.MeshBasicMaterial({color:0xffcc66,transparent:true,opacity:.85}));
-  fl.position.copy(o).addScaledVector(dir,1.2); scene.add(fl);
-  setTimeout(()=>scene.remove(fl),120);
+  const g1=new THREE.Line(new THREE.BufferGeometry().setFromPoints([o,end]),
+    new THREE.LineBasicMaterial({color:0xe6b54a,transparent:true,opacity:.9}));
+  const g2=new THREE.Mesh(new THREE.CylinderGeometry(.035,.012,26,6,1,true),
+    new THREE.MeshBasicMaterial({color:0x1a1408,transparent:true,opacity:.55}));
+  g2.position.copy(o).addScaledVector(dir,13); g2.lookAt(end); g2.rotateX(Math.PI/2);
+  scene.add(g1); scene.add(g2);
+  const fl=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8),
+    new THREE.MeshBasicMaterial({color:0xffd45a,transparent:true,opacity:1}));
+  fl.position.copy(o).addScaledVector(dir,1.15); scene.add(fl);
+  const fl2=new THREE.Mesh(new THREE.SphereGeometry(.95,10,8),
+    new THREE.MeshBasicMaterial({color:0x0a0806,transparent:true,opacity:.75}));
+  fl2.position.copy(o).addScaledVector(dir,1.5); scene.add(fl2);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,6,18),
+    new THREE.MeshBasicMaterial({color:0xffd45a,transparent:true,opacity:1}));
+  ring.position.copy(o).addScaledVector(dir,.85); ring.lookAt(end); scene.add(ring);
+  const sparks=[];
+  for(let i=0;i<7;i++){
+    const sp=new THREE.Mesh(new THREE.SphereGeometry(.045,6,6),
+      new THREE.MeshBasicMaterial({color:i%2?0x120e08:0xffd45a,transparent:true,opacity:.9}));
+    sp.position.copy(o).addScaledVector(dir,.9);
+    sp.userData.v=new THREE.Vector3((Math.random()-.5)*1.6+dir.x*1.2,(Math.random()-.3)*1.4,(Math.random()-.5)*1.6+dir.z*1.2);
+    scene.add(sp); sparks.push(sp);
+  }
+  setTimeout(()=>{ scene.remove(g1); scene.remove(g2); scene.remove(fl); scene.remove(fl2); scene.remove(ring); sparks.forEach(sp=>scene.remove(sp)); },150);
 }
 const cannonBalls=[];
 function fireCannon(){
   cannonFx(camera.position.clone(),lookDir());
   playSound("shot");
+  playToneAt('cannon',1.8);       /* 低音炮口重击，补回压迫感 */
+  shake=Math.max(shake,.55); vibrate([60,30,70]);
+  { const cf=document.getElementById('cannonFlash'); if(cf){ cf.style.transition='none'; cf.style.opacity='.5'; requestAnimationFrame(function(){ cf.style.transition='opacity .16s'; cf.style.opacity='0'; }); } }
+  fatVoiceSay('cannon',.55);      /* 肥企鹅：开手炮有概率飙一句（2 选 1） */
+  sendSpatSnd('cannon');
   /* 三连发：每发 0.14 秒间隔，弹丸飞到目标/落地才炸 */
   for(let i=0;i<3;i++){
     setTimeout(()=>{
       if(gameState!=="playing"||player.dead||player.won) return;
       const dir=lookDir();
       dir.x+=(Math.random()-.5)*.03; dir.z+=(Math.random()-.5)*.03; dir.normalize();
-      const mesh=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),
-        new THREE.MeshBasicMaterial({color:0xffa64d}));
+      const mesh=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),
+        new THREE.MeshBasicMaterial({color:0xffd45a}));
+      const dark=new THREE.Mesh(new THREE.SphereGeometry(.32,8,8),
+        new THREE.MeshBasicMaterial({color:0x0b0906,transparent:true,opacity:.72}));
+      mesh.add(dark);
       mesh.position.copy(camera.position).addScaledVector(dir,.7);
       scene.add(mesh);
-      cannonBalls.push({mesh,dir,life:.9,hits:new Set()});
+      cannonBalls.push({mesh,dir,life:.9,hits:new Set(),tt:0,n:0});
       vibrate(28);
     }, i*140);
   }
@@ -6550,6 +6835,9 @@ function updateCannonBalls(dt){
     b.mesh.position.addScaledVector(b.dir,44*dt);
     b.life-=dt;
     const bp=b.mesh.position;
+    /* 黑金尾迹：金点 + 黑烟点交替 */
+    b.tt=(b.tt||0)+dt;
+    if(b.tt>=.022){ b.tt=0; b.n=(b.n||0)+1; trailDot(bp.x,bp.y,bp.z, b.n%3===0?0x000000:0xffd45a); }
     let boom=false;
     for(const z of zombies){
       if(z.hp<=0||b.hits.has(z.id)) continue;
@@ -6559,7 +6847,7 @@ function updateCannonBalls(dt){
     if(b.life<=0) boom=true;
     if(boom){
       scene.remove(b.mesh); cannonBalls.splice(i,1);
-      explodeAt(bp.x,bp.z,{radius:2.5,dmg:34,selfDmg:10});
+      explodeAt(bp.x,bp.z,{radius:3.0,dmg:34,selfDmg:10,gold:true});
     }
   }
 }
@@ -6657,6 +6945,8 @@ function useSkill(i){
   }else if(sk.id==='rage'){
     player.rage=Math.max(player.rage,15);
     playSound("heal"); vibrate([40,30,120]);
+    fatVoiceSay('rage',.65); sendSpatSnd('rage');   /* 超载有概率飚一句（3 选 1），附近的人也听得见 */
+    fatIdleT=Math.max(fatIdleT,8);
     message("超载启动：15 秒跑得快（不免伤），杀一只 +8 血 +1 秒；超载结束前冷却不走",true);
   }else if(sk.id==='s6'){
     tieShanKao();
@@ -7527,7 +7817,7 @@ function meleeStrike(w){
     if(dot>dotMin){
       const dmg=w.dmg*(z.markT>0?1.6:1);
       if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-        if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
+        if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } } }
       else{ z.hp-=dmg; markHit(z,myId||'me'); }
       applyWeaponFx(z,w,dmg);
       floatDamage(dmg,z);
@@ -8548,6 +8838,7 @@ function endGame(won){
   player.dead=!won; player.won=won;
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
+  const rf=document.getElementById('rageFx'); if(rf){ rf.classList.remove('on'); rf.style.opacity=0; }
   shieldOn=false; shieldSide=false; shieldStow=0; guardMesh.visible=false;
   worldClearPending=true;              /* 延到帧末再清：此刻可能正在 for 循环里遍历这些数组，原地清空会让循环拿到 undefined */
   if(document.exitPointerLock) document.exitPointerLock();
@@ -8751,7 +9042,7 @@ function animate(){
   for(let si=smokes.length-1;si>=0;si--){
     const sm=smokes[si]; sm.t-=dt;
     const age=6-sm.t;
-    const a=Math.min(.55,age*1.1)*Math.min(1,Math.max(0,sm.t/1.2));
+    const a=Math.min(.5,age*2.0)*Math.min(1,Math.max(0,sm.t/1.2));
     for(const p of sm.puffs){
       p.m.material.opacity=a;
       p.m.position.y+=p.vy*dt;
@@ -8769,6 +9060,11 @@ function animate(){
     }
   }
   skT+=dt; if(skT>=.12){ skT=0; updateSkillUI(); }
+  /* 肥企鹅自主发语音：隔一阵自己嘟囔一句，附近的人按距离听到 */
+  if(gameState==='playing'&&!player.dead&&!player.won&&myChar==='reddog'){
+    fatIdleT-=dt;
+    if(fatIdleT<=0){ fatIdleT=20+Math.random()*16; if(!player.downed) fatVoiceSay('idle'); }
+  }
   if(gameState==="playing"&&!player.dead&&!player.won&&!orientHold){
     checkTeamDown();
     /* 移动 */
@@ -8909,15 +9205,19 @@ function animate(){
       lowHpEl.classList.remove('pulse'); lowHpEl.style.opacity=0;
     }
 
-    /* 兴奋剂：青色脉冲；超载才是橙红，别再混成同一个红 */
+    /* 兴奋剂：青色脉冲；超载：蚀金玫瑰黑金屏效（#rageFx） */
     const stimFxEl=document.getElementById('stimFx');
-    if(stimOn||rageOn){
+    if(stimOn){
       stimFxEl.classList.add('pulse');
-      stimFxEl.style.opacity=stimOn?1:.7;
-      stimFxEl.style.background=stimOn?'radial-gradient(circle at 50% 50%,rgba(53,224,255,0) 45%,rgba(53,224,255,.42) 100%)'
-                                     :'radial-gradient(circle at 50% 50%,rgba(255,150,40,0) 48%,rgba(255,140,30,.38) 100%)';
+      stimFxEl.style.opacity=1;
+      stimFxEl.style.background='radial-gradient(circle at 50% 50%,rgba(53,224,255,0) 45%,rgba(53,224,255,.42) 100%)';
     }
     else{ stimFxEl.classList.remove('pulse'); stimFxEl.style.opacity=0; }
+    const rageFxEl=document.getElementById('rageFx');
+    if(rageFxEl){
+      if(rageOn){ rageFxEl.classList.add('on'); rageFxEl.style.opacity=1; }
+      else{ rageFxEl.classList.remove('on'); rageFxEl.style.opacity=0; }
+    }
 
     /* 屏幕比例变了就重新适配武器大小（竖屏窄、横屏宽都跟着变） */
     if(Math.abs(camera.aspect-(window.__lastFitA||0))>0.04){ window.__lastFitA=camera.aspect; fitViewModel(); }
@@ -9089,7 +9389,7 @@ function animate(){
             const dmg=(head?pr.dmg*2:pr.dmg)*(z.markT>0?1.6:1);
             const w=WEAPONS[pr.wpn];
             if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-              if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); }   /* 本地先判死，不等主机回包 */ }
+              if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }   /* 本地先判死，不等主机回包；BOSS 交给房主判死，客人端别自己把它弄没 */ }
             else{ z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker(); }
             if(pr.wpn==='flame'){ z.burnT=2.5; z.burnDps=2; }
             applyWeaponFx(z,w,dmg);
@@ -9270,6 +9570,7 @@ function animate(){
     if(myRole!=='guest'){
       for(const z of zombies){
         if(z.hp<=0&&!z.dying){
+          if(z.type==='boss'&&(z.emergeT||0)>0){ z.hp=z.maxHp; continue; }   /* 破土中的 BOSS 不掉血不死 */
           /* 爆炸丧尸：子弹打死就是普通死，不会炸；只有贴脸自爆才炸 */
           /* 倒地方向：朝最后打它的人（含队友）那边面过去，然后往自己背后倒 */
           let kx=player.pos.x, kz=player.pos.z;
@@ -9309,6 +9610,13 @@ function animate(){
     /* 丧尸 AI（主机权威；追击最近的活人：自己 + 远端未倒地队友） */
     if(myRole!=='guest'){
       /* 自己倒地后也别再被追着咬（已经打不动，纯浪费），队友倒地同理 */
+      /* 跟踪玩家移动速度，丧尸会预判走位（提前量） */
+      if(zTrack.x===null){ zTrack.x=player.pos.x; zTrack.z=player.pos.z; zTrack.t=0; }
+      zTrack.t+=dt;
+      if(zTrack.t>=0.05){ zTrack.vx=(player.pos.x-zTrack.x)/zTrack.t; zTrack.vz=(player.pos.z-zTrack.z)/zTrack.t; zTrack.x=player.pos.x; zTrack.z=player.pos.z; zTrack.t=0; }
+      /* 流场：跟着玩家位置/障碍变化定期重算（便宜，一帧内就完） */
+      ZFLOW.age+=dt; ZFLOW.timer-=dt;
+      if(!ZFLOW.dist || ZFLOW.timer<=0){ ZFLOW.timer=0.45; ZFLOW.busy=false; zflowRebuild(player.pos.x,player.pos.z); }
       const targets=[];
       if(!(player.downed&&inCoop())) targets.push({id:myId||'me',x:player.pos.x,z:player.pos.z,self:true});
       for(const r of remote.values()){ if(!r.downed&&!r.dead) targets.push({id:r.id,x:r.mesh.position.x,z:r.mesh.position.z,self:false}); }
@@ -9316,15 +9624,22 @@ function animate(){
         if(z.hp<=0)continue;
         /* Boss 破土：一边升出地面一边震，期间打不动 */
         if(z.type==="boss"&&z.emergeT>0){
-          z.stunT=0; z.chargeT=0; z.tumbleT=0;
+          z.stunT=0; z.chargeT=0; z.tumbleT=0; z.pull=null; z.windup=0; z.bossCast=0;
+          z.hp=z.maxHp;
           z.emergeT-=dt;
           const k=Math.max(0,Math.min(1,1-z.emergeT/1.6));
           z.mesh.position.set(z.x,-3.2*(1-k),z.z);
           z.hp=z.maxHp;
           z.mesh.rotation.x=0; z.mesh.rotation.z=0;
           if(Math.random()<.4){ shake=Math.max(shake,.35); }
-          if(z.emergeT<=0){ z.emergeT=0; z.mesh.position.y=0; shake=Math.max(shake,.8); }
+          if(z.emergeT<=0){ z.emergeT=0; z.mesh.position.y=0; z.mesh.rotation.y=Math.atan2(player.pos.x-z.x,player.pos.z-z.z); shake=Math.max(shake,.8); }
           continue;
+        }
+        /* 兜底：BOSS 不在破土却陷在地面以下（被技能/状态卡住）= 立刻拔回地面，绝不再原地消失 */
+        if(z.type==="boss"&&z.emergeT<=0&&z.mesh.position.y<-0.05){
+          z.mesh.position.y=(z.feet||0); z.mesh.rotation.x=0; z.stunT=0; z.tumbleT=0; z.pull=null;
+          if(!z.mesh.parent) scene.add(z.mesh);
+          z.mesh.visible=true;
         }
         if(z.burnT>0){
           z.burnT-=dt; z.burnTick+=dt;
@@ -9364,7 +9679,7 @@ function animate(){
                               : el<.85 ? -1.45
                               : -1.45*(1-(el-.85)/.35);
           }else z.mesh.rotation.x=0;
-          z.mesh.position.set(z.x,0,z.z);
+          z.mesh.position.set(z.x,z.feet||0,z.z);
           continue;
         }
         /* 喷吐者锁定僵直：站定不动、蓄力发光，蓄满才吐（落点锁在锁定那一刻） */
@@ -9427,7 +9742,14 @@ function animate(){
           }
         }
         const trapF=z.trapSlowT>0?.62:1;
-        const zspd=z.speed*(z.slowT>0?.35:1)*trapF*(z.confuseT>0?.45:1)*(bloodMoonT>0?1.35:1)*(stampedeT>0?1.45:1);
+        /* 被打过/着火的丧尸更凶：短时提速；冲刺型偶尔猛扑一下 */
+        if(z.markT>0||z.burnT>0) z.alertT=Math.max(z.alertT||0,1.6); else if(z.alertT>0) z.alertT-=dt;
+        if(z.type==='runner'||z.type==='crawler'||z.type==='normal'){
+          z.lungeCd=(z.lungeCd==null?(1+Math.random()*2):z.lungeCd)-dt;
+          if(z.lungeCd<=0&&z.lungeT==null&&z.stunT<=0&&z.slowT<=0){ z.lungeT=.45; z.lungeCd=2.6+Math.random()*2.2; }
+          if(z.lungeT>0) z.lungeT-=dt;
+        }
+        const zspd=z.speed*(z.slowT>0?.35:1)*trapF*(z.confuseT>0?.45:1)*(bloodMoonT>0?1.35:1)*(stampedeT>0?1.45:1)*(z.alertT>0?1.18:1);
         if(!targets.length) continue;
         let best=targets[0],bd=Math.hypot(targets[0].x-z.x,targets[0].z-z.z);
         for(const t of targets){ const d=Math.hypot(t.x-z.x,t.z-z.z); if(d<bd){bd=d;best=t;} }
@@ -9435,16 +9757,16 @@ function animate(){
           const dx=best.x-z.x,dz=best.z-z.z;
           /* 精英 Boss：三段弹幕 + 冲撞 + 震地，撞不动也肘不倒；残血狂暴 */
           if(z.type==="boss"){
-            const rage=z.hp<=z.maxHp*.35;
+            const rage=z.hp<=z.maxHp*.45;
             const bk=z.bossKind|0;
             /* 孵尸女王：自己不太动手，隔一会儿就从身上孵一窝小怪 */
             if(bk===3&&z.summonT>0&&!z.dying){
               z.summonT-=dt;
               if(z.summonT<=0){
-                z.summonT=rage?5.4:7.2;
+                z.summonT=rage?4.0:5.4;
                 const aliveSmall=zombies.filter(o=>o.hp>0&&o.type!=='boss').length;
-                if(aliveSmall<10){
-                  const cnt=rage?3:2;
+                if(aliveSmall<13){
+                  const cnt=rage?4:3;
                   for(let i=0;i<cnt;i++){
                     const aa=Math.random()*Math.PI*2, rr=2.2+i*.9;
                     let nx2=z.x+Math.cos(aa)*rr, nz2=z.z+Math.sin(aa)*rr;
@@ -9459,21 +9781,21 @@ function animate(){
             /* 冲撞中 */
             if(z.chargeT>0){
               z.chargeT-=dt;
-              const cs=rage?21:18;
+              const cs=rage?25:21;
               const nx=z.x+z.cx*cs*dt, nz=z.z+z.cz*cs*dt;
               if(!collide(nx,z.z)) z.x=nx; else z.chargeT=0;
               if(!collide(z.x,nz)) z.z=nz; else z.chargeT=0;
               z.mesh.rotation.y=Math.atan2(z.cx,z.cz);
               z.mesh.position.set(z.x,0,z.z);
-              if(!player.dead&&!player.won&&!player.downed&&Math.hypot(player.pos.x-z.x,player.pos.z-z.z)<2.1){
+              if(!player.dead&&!player.won&&!player.downed&&Math.hypot(player.pos.x-z.x,player.pos.z-z.z)<2.6){
                 hurtPlayer(z.dmg+(bk===2?20:12),"zombie",z.x,z.z); z.chargeT=0;
                 if(bk===2){ shake=Math.max(shake,1); vibrate([70,50,70]); }
               }
               for(const rr of remote.values()){
                 if(rr.downed||rr.dead) continue;
-                if(Math.hypot(rr.mesh.position.x-z.x,rr.mesh.position.z-z.z)<2.0){ sendHurt(rr.id,z.dmg+(bk===2?20:12),z.x,z.z); z.chargeT=0; break; }
+                if(Math.hypot(rr.mesh.position.x-z.x,rr.mesh.position.z-z.z)<2.5){ sendHurt(rr.id,z.dmg+(bk===2?20:12),z.x,z.z); z.chargeT=0; break; }
               }
-              if(z.chargeT<=0){ z.bossCd=rage?2.0:3.0; shake=Math.max(shake,.7); vibrate(60); }
+              if(z.chargeT<=0){ z.bossCd=rage?1.3:2.0; shake=Math.max(shake,.7); vibrate(60); }
               continue;
             }
             /* 蓄力中 */
@@ -9500,43 +9822,43 @@ function animate(){
               /* 钢头冲王：不吐弹幕，只会一头顶过来，冷却还短 */
               if(bk===2){
                 if(bd>4.6&&bd<36&&(hasLine(z.x,z.z,best.x,best.z)||bd<15)){
-                  z.bossMode="charge"; z.bossCast=rage?.42:.62; z.bossCd=rage?1.9:2.8;
+                  z.bossMode="charge"; z.bossCast=rage?.30:.48; z.bossCd=rage?1.3:2.1;
                   if(best.self) message("钢头冲王盯上你了，横向跑！",true);
                   continue;
                 }
-                if(bd<=4.2){ bossSlam(z,4.4,1.1); z.bossCd=rage?2.4:3.4; continue; }
+                if(bd<=4.6){ bossSlam(z,4.9,1.2); z.bossCd=rage?1.7:2.5; continue; }
                 z.bossCd=.5; continue;
               }
               /* 毒脓王：成片毒弹，近距离放一圈更大的毒爆 */
               if(bk===1){
                 if(bd>z.range+.4&&bd<30){
-                  z.bossMode="fan"; z.bossCast=rage?.62:.9; z.bossCd=rage?2.8:4.6;
+                  z.bossMode="fan"; z.bossCast=rage?.44:.66; z.bossCd=rage?1.9:3.0;
                   if(best.self) message("毒脓王要喷一大片，别站原地！",true);
                   continue;
                 }
-                if(bd<=5.8){ bossSlam(z,6.0,.45); z.bossCd=rage?2.6:4.0; continue; }
+                if(bd<=6.0){ bossSlam(z,6.2,.55); z.bossCd=rage?1.8:2.8; continue; }
               }
               /* 孵尸女王：离得远才吐几发，近了拍一下，主要靠小怪 */
               if(bk===3){
                 if(bd>6&&bd<28){
-                  z.bossMode="fan"; z.bossCast=rage?.7:1.0; z.bossCd=rage?3.6:5.6;
+                  z.bossMode="fan"; z.bossCast=rage?.5:.72; z.bossCd=rage?2.4:3.6;
                   continue;
                 }
-                if(bd<=4.4){ bossSlam(z,4.0,.8); z.bossCd=rage?3.2:4.8; continue; }
+                if(bd<=4.8){ bossSlam(z,4.4,.95); z.bossCd=rage?2.0:3.0; continue; }
                 z.bossCd=.7; continue;
               }
               /* 精英屎王：原版三段弹幕 + 冲撞 + 震地 */
               if(bd>8&&bd<30&&Math.random()<.6&&hasLine(z.x,z.z,best.x,best.z)){
-                z.bossMode="charge"; z.bossCast=rage?.55:.85; z.bossCd=rage?3.4:5.4;
+                z.bossMode="charge"; z.bossCast=rage?.38:.6; z.bossCd=rage?2.2:3.4;
                 if(best.self) message("Boss 要冲过来了，往侧边躲！",true);
                 continue;
               }
               if(bd>z.range+.4&&bd<30){
-                z.bossMode="fan"; z.bossCast=rage?.7:1.0; z.bossCd=rage?3.2:5.2;
+                z.bossMode="fan"; z.bossCast=rage?.5:.72; z.bossCd=rage?2.1:3.2;
                 if(best.self) message("Boss 蓄力三段弹幕，快找掩体！",true);
                 continue;
               }
-              if(bd<=4.4){ bossSlam(z,4.4,1); z.bossCd=rage?2.8:4.6; continue; }
+              if(bd<=4.8){ bossSlam(z,4.8,1.15); z.bossCd=rage?1.8:2.9; continue; }
             }
           }
           /* 自爆丧尸：冲到贴身距离就引爆，范围伤人 */
@@ -9548,32 +9870,81 @@ function animate(){
           let mdx=0,mdz=0;
           if(bd>z.range){
             /* 朝锁定的最近玩家迈一步（带墙体碰撞）
-               2.60：加了个体侧偏（不再排成一条线）+ 卡墙自动绕行 */
+               3.48：更聪明的走位 —— 扇形探测绕障 + 互相让位不叠罗汉 + 个体包围角度 */
             const px=z.x, pz=z.z;
             let tx=dx/bd, tz=dz/bd;
+            /* 预判：朝着“你将要到的地方”截过去（跑动中拐弯也甩不掉） */
+            if(best.self&&bd>2.2){
+              const lead=Math.min(1.15, bd/Math.max(.8,zspd)*.58);
+              const lxp=best.x+zTrack.vx*lead-z.x, lzp=best.z+zTrack.vz*lead-z.z;
+              const ll=Math.hypot(lxp,lzp)||1;
+              tx=tx*.25+(lxp/ll)*.75; tz=tz*.25+(lzp/ll)*.75;
+              const nn=Math.hypot(tx,tz)||1; tx/=nn; tz/=nn;
+            }
+            /* 看不到你就走流场：沿着 BFS 距离场绕楼、绕墙、绕箱子找你，不再贴墙打转 */
+            if(best.self&&bd>2.0&&!hasLine(z.x,z.z,best.x,best.z)){
+              const fd=zflowDir(z.x,z.z);
+              if(fd){
+                tx=fd.x*.88+tx*.12; tz=fd.z*.88+tz*.12;
+                const fn=Math.hypot(tx,tz)||1; tx/=fn; tz/=fn;
+              }
+            }
+            /* 喷吐者会放风筝：太近就边退边吐 */
+            if(z.type==='spitter'&&bd<4.6){ tx=-tx; tz=-tz; }
+            /* 个体侧偏：每只丧尸走不同弧线包过来，不再排成一条线 */
+            if(bd>2.2&&z.spreadA){
+              const k=Math.min(1,(bd-2.2)/7);
+              const ca=Math.cos(z.spreadA*k), sa=Math.sin(z.spreadA*k);
+              const rx=tx*ca-tz*sa, rz=tx*sa+tz*ca; tx=rx; tz=rz;
+            }
+            /* 前面挡墙/挡箱子？左右扇形探路，选“能走得更远 + 最接近目标方向”的角度，并记住偏好方向防抖 */
+            if((best.self?hasLine(z.x,z.z,best.x,best.z):true)&&(collide(z.x+tx*.95, z.z+tz*.95) || collide(z.x+tx*zspd*dt*3.6, z.z+tz*zspd*dt*3.6))){
+              const base=Math.atan2(tx,tz);
+              let bestOff=0, bestScore=-1e9;
+              const pref=z.avoidDir||0;
+              for(const o of [0,.28,-.28,.56,-.56,.85,-.85,1.15,-1.15,1.5,-1.5,1.9,-1.9,2.4,-2.4,2.9,-2.9]){
+                const a=base+o, cx=Math.sin(a), cz=Math.cos(a);
+                let free=0;
+                for(let st=.35;st<=2.9;st+=.28){ if(collide(z.x+cx*st, z.z+cz*st)) break; free=st; }
+                if(free<.32) continue;
+                let score=free*1.35 - Math.abs(o)*1.25 + (pref&&Math.sign(o)===pref?.75:0);
+                if(score>bestScore){ bestScore=score; bestOff=o; }
+              }
+              if(bestScore>-1e8){
+                const a=base+bestOff; tx=Math.sin(a); tz=Math.cos(a);
+                z.avoidDir=bestOff>.12?1:(bestOff<-.12?-1:z.avoidDir||0);
+              }
+            }else if(z.avoidDir&&bd<3.0){ z.avoidDir=0; }   /* 不挡了就清掉偏好，别一直歪着走 */
+            /* 互相让位：贴太近就互相推开一点，避免全挤成一坨卡住 */
+            let sx=0,sz=0;
+            for(const o of zombies){
+              if(o===z||o.hp<=0) continue;
+              const ddx=z.x-o.x, ddz=z.z-o.z, d2=ddx*ddx+ddz*ddz;
+              if(d2<1.15&&d2>1e-4){ const d=Math.sqrt(d2), w=(1.07-d)/1.07; sx+=ddx/d*w; sz+=ddz/d*w; }
+            }
+            let mx=tx+sx*.85, mz=tz+sz*.85;
+            const mn=Math.hypot(mx,mz)||1; mx/=mn; mz/=mn;
+            const _lunge=(z.lungeT>0&&z.stunT<=0&&z.slowT<=0)?((z.type==='runner'||z.type==='crawler')?1.5:1.3):1;
+            const nx=z.x+mx*zspd*_lunge*dt, nz=z.z+mz*zspd*_lunge*dt;
+            if(!collide(nx,z.z)) z.x=nx;
+            if(!collide(z.x,nz)) z.z=nz;
+            mdx=z.x-px; mdz=z.z-pz;
+            /* 卡住检测：半秒没挪动就强制往另一边绕，多试几次 */
+            z.stuckT=(z.stuckT||0)+dt;
+            if(z.stuckT>0.5){
+              if(Math.hypot(z.x-(z.lastX==null?z.x:z.lastX),z.z-(z.lastZ==null?z.z:z.lastZ))<0.22){
+                z.avoidT=0.7+Math.random()*0.5;
+                z.avoidDir=(z.avoidDir||(Math.random()<.5?-1:1))*-1;
+              }
+              z.stuckT=0; z.lastX=z.x; z.lastZ=z.z;
+            }
             if(z.avoidT>0){
               z.avoidT-=dt;
               const sgn=z.avoidDir||1;
               const axx=-tz*sgn, azz=tx*sgn;
-              tx=tx*.35+axx*.95; tz=tz*.35+azz*.95;
-              const nn=Math.hypot(tx,tz)||1; tx/=nn; tz/=nn;
-            }else if(bd>2.8&&z.spreadA){
-              const k=Math.min(1,(bd-2.8)/9);
-              const ca=Math.cos(z.spreadA*k), sa=Math.sin(z.spreadA*k);
-              const rx=tx*ca-tz*sa, rz=tx*sa+tz*ca; tx=rx; tz=rz;
-            }
-            const nx=z.x+tx*zspd*dt, nz=z.z+tz*zspd*dt;
-            if(!collide(nx,z.z)) z.x=nx;
-            if(!collide(z.x,nz)) z.z=nz;
-            mdx=z.x-px; mdz=z.z-pz;
-            /* 卡住检测：半秒没挪动就换一边贴着墙摸过去 */
-            z.stuckT=(z.stuckT||0)+dt;
-            if(z.stuckT>0.55){
-              if(Math.hypot(z.x-(z.lastX==null?z.x:z.lastX),z.z-(z.lastZ==null?z.z:z.lastZ))<0.24){
-                z.avoidT=0.9+Math.random()*0.6;
-                z.avoidDir=Math.random()<.5?-1:1;
-              }
-              z.stuckT=0; z.lastX=z.x; z.lastZ=z.z;
+              const nx2=z.x+axx*zspd*dt, nz2=z.z+azz*zspd*dt;
+              if(!collide(nx2,z.z)) z.x=nx2;
+              if(!collide(z.x,nz2)) z.z=nz2;
             }
             z.walk+=dt*6*(z.slowT>0?.4:1); z.armL.rotation.x=-.5+Math.sin(z.walk)*.6; z.armR.rotation.x=-.5-Math.sin(z.walk)*.6;
           }else{
@@ -9598,7 +9969,7 @@ function animate(){
           let ydiff=wantYaw-z.mesh.rotation.y;
           while(ydiff>Math.PI) ydiff-=Math.PI*2;
           while(ydiff<-Math.PI) ydiff+=Math.PI*2;
-          z.mesh.rotation.y+=ydiff*Math.min(1,dt*8);
+          z.mesh.rotation.y+=ydiff*Math.min(1,dt*14);
           const zgh=groundH(z.x,z.z,z.feet==null?0:z.feet);
           z.feet=(z.feet==null?0:z.feet)+(zgh-(z.feet==null?0:z.feet))*Math.min(1,dt*7);
           z.mesh.position.set(z.x,z.feet,z.z);
@@ -9983,6 +10354,8 @@ function startGame(mode,assign,horde,guns){
   /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图 */
   useMap((mode==='siege'||mode==='pvp')?'airport':'old');
   resetWorldForRestart(); resetPlayerForStart();
+  fatIdleT=12+Math.random()*10;
+  if(myChar==='reddog'){ setTimeout(function(){ if(gameState==='playing'&&!player.dead&&!player.won) fatVoiceSay('enter'); }, 1300); }   /* 入局语音：3 选 1 */
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless"||mode==="siege");
   siegeReset(mode==="siege");
