@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.58 -->
+<!-- 版本编号：3.59 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.58]</title>
+<title>屎命召唤：机长突围 2 [3.59]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -674,7 +674,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.58</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.59</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -952,7 +952,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.58";
+const VERSION="3.59";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -5271,7 +5271,7 @@ function stopFileSfx(id){
   try{ a.loop=false; a.pause(); a.currentTime=0; }catch(e){}
 }
 /* ===== 3.52 肥企鹅（reddog）专属语音包：全部放在 voice/ 文件夹，自己替换同名 mp3 就行 ===== */
-const VOICE_DIR='肥企鹅/';   /* 文件夹就叫“肥企鹅”，里面的 mp3 用你自己的中文文件名 */
+const VOICE_DIR='';   /* 3.59：不用建文件夹了，语音 mp3 直接放仓库根目录（和 index.html 同级）就行 */
 const FAT_VOICE={
   enter :['入场.mp3','入场2.mp3'],                              /* 入局：2 条随机 */
   cannon:['手炮.mp3','手炮2.mp3'],                              /* 开手炮：2 条随机（有概率说） */
