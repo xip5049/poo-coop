@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.59 -->
+<!-- 版本编号：3.60 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.59]</title>
+<title>屎命召唤：机长突围 2 [3.60]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -333,6 +333,14 @@
   @keyframes rageBreath{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25)}}
   #cannonFlash{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;
     background:radial-gradient(ellipse at 50% 62%,rgba(255,224,130,.75) 0,rgba(255,190,60,.28) 34%,rgba(20,12,2,.35) 100%);}
+  #btnVoice{position:fixed;left:10px;top:152px;width:54px;height:54px;border-radius:50%;z-index:12;display:none;align-items:center;justify-content:center;
+    background:rgba(32,120,96,.72);border:2px solid rgba(255,255,255,.4);color:#fff;font-size:13px;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none;}
+  #voicePanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;width:190px;padding:14px;border-radius:14px;
+    background:rgba(18,20,24,.95);border:1px solid rgba(255,255,255,.28);display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 24px rgba(0,0,0,.6);}
+  #voicePanel.hide{display:none}
+  #voicePanel .vpTitle{color:#fff;font-size:13px;text-align:center;opacity:.85}
+  #voicePanel button{font-size:15px;padding:10px;border-radius:10px;border:1px solid #666;background:#2c3138;color:#fff;}
+  #voicePanel button.vpClose{background:#5a2a2a;}
 
   .setting-row{display:flex;align-items:center;justify-content:space-between;width:320px;margin:14px 0;font-size:15px}
   .coop-two{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
@@ -604,6 +612,14 @@
 <div id="stimFx"></div>
 <div id="rageFx"></div>
 <div id="cannonFlash"></div>
+<div id="btnVoice" onclick="toggleVoicePanel(event)">语音</div>
+<div id="voicePanel" class="hide">
+  <div class="vpTitle">选一条语音发出去</div>
+  <button onclick="sayIdleVoice(0)">语音 1</button>
+  <button onclick="sayIdleVoice(1)">语音 2</button>
+  <button onclick="sayIdleVoice(2)">语音 3</button>
+  <button class="vpClose" onclick="toggleVoicePanel(event)">关闭</button>
+</div>
 <div id="sanFx"></div>
 <div id="blackout"></div>
 <div id="errTip"></div>
@@ -674,7 +690,7 @@
 
 <div id="menu" class="overlay">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.59</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.60</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -952,7 +968,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.59";
+const VERSION="3.60";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1418,19 +1434,12 @@ function refreshHandLook(){
   for(const h of [handR,handL]){
     if(!h||!h.userData.skins) continue;
     const s=h.userData.skins;
-    if(peng){
-      /* 企鹅鳍：纯黑背 + 白肚皮贴片 + 白袖口 */
-      s.skin.color.setHex(0x101418);
-      s.skinD.color.setHex(0x0b0e11);
-      s.cuff.color.setHex(0xf1efe6);
-      s.sleeve.color.setHex(0x0c0f13);
-    }else{
-      s.skin.color.setHex(0xc79a72);
-      s.skinD.color.setHex(0xb1865f);
-      s.cuff.color.setHex(0x3c4c5b);
-      s.sleeve.color.setHex(0x2b3540);
-    }
-    if(h.userData.pengParts) for(const pp of h.userData.pengParts) pp.visible=peng;
+    /* 3.60：肥企鹅也改回正常的肉色方块手（企鹅鳍会挡住长矛，不好看） */
+    s.skin.color.setHex(0xc79a72);
+    s.skinD.color.setHex(0xb1865f);
+    s.cuff.color.setHex(0x3c4c5b);
+    s.sleeve.color.setHex(0x2b3540);
+    if(h.userData.pengParts) for(const pp of h.userData.pengParts) pp.visible=false;
   }
 }
 /* 每把枪的握法：r=右手，l=左手，two=要不要双手，pose=换弹/上膛手法 */
@@ -5294,17 +5303,19 @@ function primeVoices(){
   }
 }
 setTimeout(primeVoices,900);
-function playFatVoiceUrl(url,vol){
-  if(!url||!settings||!settings.sound) return false;
-  if(voiceState[url]!==true) return false;
+function playFatVoiceUrl(url,vol,cb){
+  if(!url||!settings||!settings.sound){ if(cb) cb(false); return false; }
+  if(voiceState[url]!==true){ if(cb) cb(false); return false; }
   try{
     let a=voiceCache[url];
     if(!a){ a=new Audio(url); a.preload='auto'; voiceCache[url]=a; }
     a.volume=Math.max(.03,Math.min(1,vol==null?.95:vol));
     try{ a.currentTime=0; }catch(e){}
-    const p=a.play(); if(p&&p.catch) p.catch(function(){});
+    const p=a.play();
+    if(p&&p.then) p.then(function(){ if(cb) cb(true); }).catch(function(){ if(cb) cb(false); });
+    else if(cb) cb(true);
     return true;
-  }catch(e){ return false; }
+  }catch(e){ if(cb) cb(false); return false; }
 }
 function fatVoiceLocal(kind,idx,vol){
   const arr=FAT_VOICE[kind]; if(!arr) return false;
@@ -5328,6 +5339,36 @@ function fatVoiceSay(kind,chance){
   const idx=Math.floor(Math.random()*arr.length);
   fatVoiceLocal(kind,idx,.95);
   fatVoiceBroadcast(kind,idx);
+}
+/* 指定说某一条（手动选语音用） */
+function fatVoiceSayIdx(kind,idx){
+  if(myChar!=='reddog') return;
+  fatVoiceLocal(kind,idx,.95);
+  fatVoiceBroadcast(kind,idx);
+}
+/* 入局语音：手机上直接 play 可能被拦（不是点击同帧），失败就等玩家下一次点屏幕再补播 */
+let enterVoiceDone=false, enterVoicePending=false;
+function enterVoiceTry(){
+  if(myChar!=='reddog'||gameState!=='playing'||player.dead) return;
+  const arr=FAT_VOICE.enter; if(!arr) return;
+  const idx=Math.floor(Math.random()*arr.length);
+  playFatVoiceUrl(VOICE_DIR+arr[idx],.95,function(ok){
+    if(ok&&!enterVoiceDone){ enterVoiceDone=true; fatVoiceBroadcast('enter',idx); }
+    else if(!ok&&!enterVoiceDone){ enterVoicePending=true; }
+  });
+}
+document.addEventListener('pointerdown',function(){ if(enterVoicePending){ enterVoicePending=false; enterVoiceTry(); } },true);
+
+/* 手动语音面板（肥企鹅专属按钮） */
+function toggleVoicePanel(e){
+  if(e){ try{ e.stopPropagation(); e.preventDefault(); }catch(_){} }
+  const p=document.getElementById('voicePanel'); if(!p) return;
+  p.classList.toggle('hide');
+}
+function hideVoicePanel(){ const p=document.getElementById('voicePanel'); if(p) p.classList.add('hide'); }
+function sayIdleVoice(i){
+  hideVoicePanel();
+  fatVoiceSayIdx('idle', i);
 }
 /* 距离衰减：越远声音越小，40 米外基本听不见 */
 function spatialVol(x,z){
@@ -9060,11 +9101,8 @@ function animate(){
     }
   }
   skT+=dt; if(skT>=.12){ skT=0; updateSkillUI(); }
-  /* 肥企鹅自主发语音：隔一阵自己嘟囔一句，附近的人按距离听到 */
-  if(gameState==='playing'&&!player.dead&&!player.won&&myChar==='reddog'){
-    fatIdleT-=dt;
-    if(fatIdleT<=0){ fatIdleT=20+Math.random()*16; if(!player.downed) fatVoiceSay('idle'); }
-  }
+  /* 肥企鹅手动语音按钮：仅在局内且选了肥企鹅时显示 */
+  { const vb=document.getElementById('btnVoice'); if(vb){ const show=(gameState==='playing'&&myChar==='reddog'&&!player.dead&&!player.won); vb.style.display=show?'flex':'none'; if(!show) hideVoicePanel(); } }
   if(gameState==="playing"&&!player.dead&&!player.won&&!orientHold){
     checkTeamDown();
     /* 移动 */
@@ -10354,8 +10392,9 @@ function startGame(mode,assign,horde,guns){
   /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图 */
   useMap((mode==='siege'||mode==='pvp')?'airport':'old');
   resetWorldForRestart(); resetPlayerForStart();
-  fatIdleT=12+Math.random()*10;
-  if(myChar==='reddog'){ setTimeout(function(){ if(gameState==='playing'&&!player.dead&&!player.won) fatVoiceSay('enter'); }, 1300); }   /* 入局语音：3 选 1 */
+  hideVoicePanel();
+  enterVoiceDone=false; enterVoicePending=false;
+  if(myChar==='reddog'){ enterVoiceTry(); setTimeout(function(){ if(!enterVoiceDone&&!enterVoicePending&&gameState==='playing'&&myChar==='reddog') enterVoicePending=true; },900); }   /* 入局语音：点击开局同帧直接播，手机不拦 */
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless"||mode==="siege");
   siegeReset(mode==="siege");
