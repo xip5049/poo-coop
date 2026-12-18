@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.72 -->
+<!-- 版本编号：3.73 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.72]</title>
+<title>屎命召唤：机长突围 2 [3.73]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -756,7 +756,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.72</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.73</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -797,7 +797,7 @@
   <button class="menu-btn alt" id="btnSiege" style="border-color:#e67e22;color:#ffcf8a;line-height:1.25">机场搜集油 · 轻尸潮<span style="display:block;font-size:11px;opacity:.85">有 BOSS · 丧尸少三成</span></button>
   <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
   <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
-  <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 39 把枪随便换着试</span></button>
+  <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 38 把枪随便换着试</span></button>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
@@ -1045,7 +1045,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.72";
+const VERSION="3.73";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3214,37 +3214,37 @@ let extractProg=0, extractTold=false, evacSpawnT=0;
 let joinGuardT=0;   /* 从房间中途拉进局的客人，给 3 秒保护，别一进门就被啃 */
 
 const WEAPONS={
-  pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x4e5a26,scale:1,speed:70},
-  shotgun:{name:"粪叉喷子",dmg:1,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,speed:62,pellets:5},
+  pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x4e5a26,scale:1,speed:125},
+  shotgun:{name:"粪叉喷子",dmg:1,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,speed:105,pellets:5},
   rocket:{name:"猪屎火箭筒",dmg:12,rpm:55,mag:1,reserve:4,spread:.005,auto:false,color:0x5d4037,scale:1.7,speed:46},
-  crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:70},
-  minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3,speed:88},
+  crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:130},
+  minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3,speed:145},
   flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
-  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:520,scope:4},
+  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:620,scope:4},
   knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
-  revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:92},
+  revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:155},
   grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
   mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
   pike:{name:"屎叉长矛",dmg:28,rpm:150,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6b7a3a,scale:1.3,melee:true,thrust:true},
   katana:{name:"屎光太刀",dmg:22,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
   /* ===== 普通档常见枪（2.21 加）：都是常规射击，但定位不重叠 ===== */
-  smg:{name:"屎风冲锋枪",dmg:1,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1,speed:84},
-  assault:{name:"突击屎步枪",dmg:2,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15,speed:96},
-  tommy:{name:"坨子冲锋枪",dmg:3,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05,speed:80},
-  rifle:{name:"半自动屎步枪",dmg:5,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:108,scope:2.2},
-  slug:{name:"铅屎滑膛枪",dmg:9,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:94},
-  dual:{name:"双管粪喷",dmg:1,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,speed:58,pellets:4},
+  smg:{name:"屎风冲锋枪",dmg:1,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1,speed:135},
+  assault:{name:"突击屎步枪",dmg:2,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15,speed:155},
+  tommy:{name:"坨子冲锋枪",dmg:3,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05,speed:130},
+  rifle:{name:"半自动屎步枪",dmg:5,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:175,scope:2.2},
+  slug:{name:"铅屎滑膛枪",dmg:9,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:145},
+  dual:{name:"双管粪喷",dmg:1,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,speed:105,pellets:4},
   /* ===== 特殊机制武器（不是换皮，命中效果都不同）===== */
-  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,speed:82,chain:2,stun:.8},
+  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,speed:135,chain:2,stun:.8},
   cryo:{name:"冻屎喷射枪",dmg:1,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3,speed:40},
-  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:220,scope:3.2},
+  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:320,scope:3.2},
   toxin:{name:"毒屎喷枪",dmg:1,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true,speed:40},
-  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,speed:80,pierce:2,knock:1.1},
-  nailer:{name:"射钉屎枪",dmg:2,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,speed:96,pierce:2},
+  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,speed:135,pierce:2,knock:1.1},
+  nailer:{name:"射钉屎枪",dmg:2,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,speed:155,pierce:2},
   pipe:{name:"工地钢管",dmg:26,rpm:180,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b8b8b,scale:1.1,melee:true,knock:1.0,sweep:2.4},
   /* ===== 新机制武器 ===== */
-  ricochet:{name:"跳弹屎枪",dmg:5,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,speed:90,ricochet:true},
-  marker:{name:"标记屎枪",dmg:2,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,speed:90,mark:true},
+  ricochet:{name:"跳弹屎枪",dmg:5,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,speed:145,ricochet:true},
+  marker:{name:"标记屎枪",dmg:2,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,speed:145,mark:true},
   laser:{name:"过热屎激光",dmg:2,rpm:600,mag:Infinity,reserve:Infinity,spread:0,auto:true,color:0x2b3a45,scale:1,speed:200,laser:true},
   scythe:{name:"死神屎镰",dmg:34,rpm:120,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2c3e50,scale:1.3,melee:true,lifesteal:.5,sweep:2.7},
   flail:{name:"屎链连枷",dmg:26,rpm:95,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.25,melee:true,knock:1.3,sweep:3.0},
@@ -3254,7 +3254,7 @@ const WEAPONS={
   boomerang:{name:"回旋粪镖",dmg:9,rpm:170,mag:3,reserve:12,spread:.01,auto:false,color:0xb07a3a,scale:1,speed:40,boomerang:true},
   bowling:{name:"屎球保龄炮",dmg:6,rpm:52,mag:3,reserve:9,spread:.008,auto:false,color:0x6b4a2a,scale:1.6,bowling:true,speed:18,pierce:9},
   homing:{name:"追踪屎飞弹",dmg:9,rpm:70,mag:3,reserve:9,spread:.02,auto:false,color:0x8e44ad,scale:1.25,rocket:true,homing:true,speed:26},
-  split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:60,split:3},
+  split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:95,split:3},
   vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
 };
 let curWpn="pistol";
@@ -4875,48 +4875,7 @@ function updateBossBolts(dt){
     if(gone){ scene.remove(b.mesh); scene.remove(b.glow); bossBolts.splice(i,1); }
   }
 }
-const PROJ_SPEED=56;   /* 2.86：枪口初速整体拉快，狙击类单独更快 */
-/* 2.89：高速弹补一刀"射线判定"。
- * 弹道是按帧推进的，远处一帧能飞好几米，加上帧率抖动就很容易从丧尸身上穿过去，
- * 表现出来就是"远了打不到"。这里开枪瞬间沿准星射线精确判一次，命中就直接结算，
- * 飞行中的光弹只当视觉（同一只已经记进 hitIds，不会再打第二次）。 */
-function tryHitscan(origin,dir,wpnKey,pr){
-  const w=WEAPONS[wpnKey]||{};
-  if(!w.dmg||w.melee||w.rocket||w.sticky||w.bowling||w.boomerang||w.vortex||w.split||w.laser) return false;
-  const L=Math.hypot(dir.x,dir.y,dir.z)||1;
-  const dx=dir.x/L, dy=dir.y/L, dz=dir.z/L;
-  const maxD=Math.min(240,(w.speed||PROJ_SPEED)*1.25);
-  const dxz=dx*dx+dz*dz;
-  let best=null,bd=maxD;
-  for(const z of zombies){
-    if(z.hp<=0||z.dying||(z.emergeT||0)>0) continue;
-    const sc=z.scale||1;
-    const s=dxz>1e-5?(((z.x-origin.x)*dx)+((z.z-origin.z)*dz))/dxz:-1;
-    if(s<1||s>maxD) continue;
-    const py=origin.y+dy*s;
-    if(py<0.05||py>2.2*sc) continue;
-    if(Math.hypot(origin.x+dx*s-z.x, origin.z+dz*s-z.z)>0.85*sc) continue;
-    if(s<bd){ bd=s; best={z,head:py>1.4*sc}; }
-  }
-  if(!best) return false;
-  /* 中间隔着墙/楼就不算命中，别隔着建筑爆头 */
-  for(let d=1.2;d<bd;d+=1.2){
-    if(blocksShot(origin.x+dx*d, origin.z+dz*d, origin.y+dy*d)) return false;
-  }
-  const z=best.z, head=best.head;
-  const dmg=(head?w.dmg*2:w.dmg)*(z.markT>0?1.6:1);
-  if(pr&&pr.hitIds) pr.hitIds.add(z.id);
-  player.hits++;
-  if(myRole==='guest'){
-    z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-    if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
-  }else{
-    z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker();
-  }
-  if(wpnKey==='flame'){ z.burnT=2.5; z.burnDps=2; }
-  applyWeaponFx(z,w,dmg); floatDamage(dmg,z,head);
-  return true;
-}
+const PROJ_SPEED=120;   /* 2.86：枪口初速整体拉快，狙击类单独更快 */
 function spawnProj(origin,dir,wpnKey,fromMate){
   const w=WEAPONS[wpnKey];
   const geo=w.scale>1.2?new THREE.SphereGeometry(.3,8,8):new THREE.SphereGeometry(.14,7,7);
@@ -4930,7 +4889,6 @@ function spawnProj(origin,dir,wpnKey,fromMate){
     homing:!!w.homing,split:w.split||0,vortex:!!w.vortex,frag:false,
     ret:isBoom?.55:0,returning:false,
     pierce:w.pierce||0,hitIds:new Set()});
-  if(!fromMate) tryHitscan(origin,dir,wpnKey,projectiles[projectiles.length-1]);
 }
 /* 分裂屎弹：打中后炸成几块小粪片四处飞 */
 function spawnShards(x,y,z,n,baseDmg){
@@ -8793,7 +8751,7 @@ function startRange(){
   player.reserve=9999; player.ammo=WEAPONS[curWpn]?WEAPONS[curWpn].mag:12;
   spawnRangeDummies();
   buildRangeGunList();
-  message("训练场：左边「换枪」39 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
+  message("训练场：左边「换枪」"+Object.keys(WEAPONS).length+" 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -9691,27 +9649,42 @@ function animate(){
         }
       }
       if(pr.bowling) pr.mesh.position.y=Math.max(.5,pr.mesh.position.y-7*dt);
-      const pv0x=pr.mesh.position.x, pv0z=pr.mesh.position.z;   /* 上一帧位置：低帧率下子弹一帧能飞好几米，得按线段判命中 */
+      const pv0x=pr.mesh.position.x, pv0z=pr.mesh.position.z, pv0y=pr.mesh.position.y;   /* 上一帧位置：低帧率下子弹一帧能飞好几米，得按线段判命中 */
       pr.mesh.position.addScaledVector(pr.dir,(pr.speed||PROJ_SPEED)*dt);
       pr.mesh.rotation.x+=dt*8; pr.mesh.rotation.y+=dt*6;
       pr.life-=dt;
       let hit=false;
-      /* 打到墙/楼：火箭原地炸，普通子弹直接吃掉 */
-      const solidHit = (pr.rocket||pr.sticky||pr.vortex)
-        ? collideY(pr.mesh.position.x,pr.mesh.position.z,pr.mesh.position.y)
-        : blocksShot(pr.mesh.position.x,pr.mesh.position.z,pr.mesh.position.y);
-      if(solidHit){
-        if(pr.rocket) explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
-        else if(pr.sticky) explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:3.6,dmg:16,selfDmg:18});
-        else if(pr.vortex) createVortex(pr.mesh.position.x,pr.mesh.position.z);
-        scene.remove(pr.mesh); scene.remove(pr.glow); projectiles.splice(i,1);
-        continue;
+      /* 打到墙/楼：火箭原地炸，普通子弹直接吃掉；子弹要按整段路径查墙（速度太快时一帧会跨过薄墙）
+         子弹撞墙时把这一帧的终点截到墙前面：墙前面的目标照样能打中（不然超快子弹一帧同时跨过靶子和墙，靶子会被墙挡掉） */
+      let solidHit=false;
+      if(pr.rocket||pr.sticky||pr.vortex){
+        solidHit=collideY(pr.mesh.position.x,pr.mesh.position.z,pr.mesh.position.y);
+        if(solidHit){
+          if(pr.rocket) explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
+          else if(pr.sticky) explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:3.6,dmg:16,selfDmg:18});
+          else if(pr.vortex) createVortex(pr.mesh.position.x,pr.mesh.position.z);
+          scene.remove(pr.mesh); scene.remove(pr.glow); projectiles.splice(i,1);
+          continue;
+        }
+      }else{
+        const sdx=pr.mesh.position.x-pv0x, sdz=pr.mesh.position.z-pv0z, sdy=pr.mesh.position.y-pv0y;
+        const sst=Math.max(1,Math.ceil(Math.hypot(sdx,sdz,sdy)/0.35));
+        for(let si=1;si<=sst;si++){
+          const tt=si/sst;
+          if(blocksShot(pv0x+sdx*tt, pv0z+sdz*tt, pv0y+sdy*tt)){
+            solidHit=true;
+            const ct=Math.max(0,(si-1)/sst);
+            pr.mesh.position.set(pv0x+sdx*ct, pv0y+sdy*ct, pv0z+sdz*ct);
+            break;
+          }
+        }
       }
       /* 远端队友的弹道只显示，不参与本地命中判定 */
       if(!pr.fromMate){
       /* 这帧走过的线段：初速 80+ 时一帧能飞 4 米，必须按线段判，不然直接穿过去 */
-      const svx0=pr.mesh.position.x-pv0x, svz0=pr.mesh.position.z-pv0z, sL0=svx0*svx0+svz0*svz0;
-      const segDist=(tx,tz)=>{ let t=sL0>0?((tx-pv0x)*svx0+(tz-pv0z)*svz0)/sL0:0; t=Math.max(0,Math.min(1,t));
+      const svx0=pr.mesh.position.x-pv0x, svz0=pr.mesh.position.z-pv0z, svy0=pr.mesh.position.y-pv0y, sL0=svx0*svx0+svz0*svz0;
+      let segT0=0;
+      const segDist=(tx,tz)=>{ let t=sL0>0?((tx-pv0x)*svx0+(tz-pv0z)*svz0)/sL0:0; t=Math.max(0,Math.min(1,t)); segT0=t;
         return Math.hypot(tx-(pv0x+svx0*t),tz-(pv0z+svz0*t)); };
       /* 先判油桶 */
       for(const b of barrels){
@@ -9720,8 +9693,10 @@ function animate(){
       if(!hit) for(const z of zombies){
         if(z.hp<=0)continue;
         if(pr.hitIds&&pr.hitIds.has(z.id)) continue;
-        if(segDist(z.x,z.z)<.9*z.scale&&
-           Math.abs(pr.mesh.position.y-1.2*z.scale)<1.4*z.scale){
+        const sd0=segDist(z.x,z.z);
+        const yAt=pv0y+svy0*segT0;           /* 子弹经过目标那一刻的高度（不能用终点高度：高初速/带仰角时一帧飞出很远，终点早就飘头上了） */
+        if(sd0<.9*z.scale&&
+           Math.abs(yAt-1.2*z.scale)<1.4*z.scale){
           player.hits++;
           if(pr.sticky){ stickBomb(z,pr.blast||22); hit=true; break; }
           if(pr.split&&!pr.frag){
@@ -9734,7 +9709,7 @@ function animate(){
             explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:5,dmg:pr.dmg,selfDmg:70});
             pr.boomed=true;
           }else{
-            const head=pr.mesh.position.y>1.3*z.scale;
+            const head=yAt>1.3*z.scale;
             const dmg=(head?pr.dmg*2:pr.dmg)*(z.markT>0?1.6:1);
             const w=WEAPONS[pr.wpn];
             if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
@@ -9872,7 +9847,7 @@ function animate(){
       if(pr.sticky&&!pr.fromMate&&pr.life<=0){
         explodeAt(pr.mesh.position.x,pr.mesh.position.z,{radius:3.6,dmg:16,selfDmg:18});
       }
-      if(hit||pr.life<=0){ scene.remove(pr.mesh); projectiles.splice(i,1); }
+      if(hit||solidHit||pr.life<=0){ scene.remove(pr.mesh); projectiles.splice(i,1); }
     }
 
     /* 手雷：抛物线飞行 + 落地弹跳 + 延时爆炸 */
