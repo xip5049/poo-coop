@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.60 -->
+<!-- 版本编号：3.71 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.60]</title>
+<title>屎命召唤：机长突围 2 [3.71]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,6 +269,9 @@
   body.touch-mode #hint{display:none}
 
   .overlay{position:fixed;inset:0;background:#0a0a0b;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px;overflow:auto}
+  #xipFooter{margin-top:auto;padding-top:16px;text-align:center;font-size:12px;letter-spacing:.5px;color:#8b8b92}
+  #xipFooter a{color:#ffd54a;font-weight:700;text-decoration:none;pointer-events:auto;border-bottom:1px dashed rgba(255,213,74,.55);padding-bottom:1px}
+  #xipFooter a:active{color:#fff2b0}
   .overlay h1{font-size:36px;letter-spacing:4px;color:#c0392b;margin-bottom:8px}
   .overlay .sub{font-size:14px;color:#999;margin-bottom:20px;letter-spacing:1px}
   .overlay p{font-size:14px;line-height:2;opacity:.9;max-width:430px}
@@ -341,6 +344,50 @@
   #voicePanel .vpTitle{color:#fff;font-size:13px;text-align:center;opacity:.85}
   #voicePanel button{font-size:15px;padding:10px;border-radius:10px;border:1px solid #666;background:#2c3138;color:#fff;}
   #voicePanel button.vpClose{background:#5a2a2a;}
+  #btnRangeGun{position:fixed;left:10px;top:212px;width:54px;height:54px;border-radius:50%;z-index:12;display:none;align-items:center;justify-content:center;
+    background:rgba(46,204,113,.68);border:2px solid rgba(255,255,255,.45);color:#fff;font-size:13px;font-weight:700;user-select:none;-webkit-user-select:none;touch-action:none;text-align:center;line-height:1.1;}
+  #rangeGunPanel{position:fixed;inset:0;z-index:29;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);}
+  #rangeGunPanel.on{display:flex;}
+  #rangeGunPanel .rgCard{width:min(94vw,560px);max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(20,22,27,.97);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.65);}
+  #rangeGunPanel .rgHead{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;font-weight:700;margin-bottom:8px;}
+  #rangeGunPanel .rgHead button{font-size:13px;padding:5px 12px;border-radius:8px;border:1px solid #666;background:#5a2a2a;color:#fff;}
+  #rangeGunPanel .rgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px;}
+  #rangeGunPanel .rgItem{padding:9px 6px;border-radius:9px;border:1px solid #555;background:#2b3038;color:#fff;font-size:13px;text-align:center;line-height:1.25;}
+  #rangeGunPanel .rgItem small{display:block;font-size:10px;opacity:.75;margin-top:2px;}
+  #rangeGunPanel .rgItem.t-common{border-color:#5d6b73;}
+  #rangeGunPanel .rgItem.t-rare{border-color:#3d7dd8;color:#a9d0ff;}
+  #rangeGunPanel .rgItem.t-epic{border-color:#9b59b6;color:#dcb4f0;}
+  #rangeGunPanel .rgItem.t-legend{border-color:#e6a817;color:#ffe08a;}
+  #rangeGunPanel .rgItem.cur{outline:2px solid #2ecc71;background:#223c2c;}
+  #btnRangeCfg{position:fixed;left:10px;top:274px;width:54px;height:54px;border-radius:50%;z-index:12;display:none;align-items:center;justify-content:center;
+    background:rgba(46,92,150,.88);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none;}
+  #btnRangeCfg:active{filter:brightness(1.3);}
+  #rangeCfgPanel{position:fixed;inset:0;z-index:29;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);}
+  #rangeCfgPanel.on{display:flex;}
+  #rangeCfgPanel .rcCard{width:min(94vw,440px);max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(20,22,27,.97);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 14px 14px;box-shadow:0 8px 30px rgba(0,0,0,.65);color:#fff;}
+  #rangeCfgPanel .rcHead{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:8px;}
+  #rangeCfgPanel .rcHead button{font-size:13px;padding:5px 12px;border-radius:8px;border:1px solid #666;background:#5a2a2a;color:#fff;}
+  #rangeCfgPanel .rcRow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;}
+  #rangeCfgPanel .rcRow b{width:44px;color:#ffd166;}
+  #rangeCfgPanel .rcRow label{display:flex;align-items:center;gap:4px;flex:1;white-space:nowrap;font-size:12px;opacity:.92;}
+  #rangeCfgPanel .rcRow input{width:64px;padding:6px 4px;border-radius:7px;border:1px solid #5b6470;background:#2b3038;color:#fff;font-size:14px;text-align:center;}
+  #rangeCfgPanel .rcFoot{display:flex;gap:8px;margin-top:10px;}
+  #rangeCfgPanel .rcFoot button{flex:1;padding:10px 0;border-radius:10px;border:1px solid #555;font-size:14px;font-weight:700;color:#fff;background:#333a44;}
+  #rangeCfgPanel .rcFoot .rcSave{background:#1f7a4d;border-color:#2ecc71;}
+  #rangeCfgPanel .rcTip{font-size:11px;opacity:.65;margin-top:8px;line-height:1.5;}
+  /* 3.69 手机横屏（高度小）：靶子设置整张表压进一屏，不裁不滚动 */
+  @media (max-height:560px){
+    #rangeCfgPanel .rcCard{padding:8px 12px 9px;max-height:96vh;width:min(94vw,470px);}
+    #rangeCfgPanel .rcHead{font-size:13px;margin-bottom:3px;}
+    #rangeCfgPanel .rcHead button{font-size:12px;padding:3px 10px;}
+    #rangeCfgPanel .rcRow{padding:3px 0;font-size:12px;}
+    #rangeCfgPanel .rcRow b{width:38px;}
+    #rangeCfgPanel .rcRow label{font-size:12px;}
+    #rangeCfgPanel .rcRow input{width:58px;padding:3px 4px;font-size:13px;}
+    #rangeCfgPanel .rcFoot{margin-top:6px;}
+    #rangeCfgPanel .rcFoot button{padding:6px 0;font-size:13px;}
+    #rangeCfgPanel .rcTip{font-size:10px;margin-top:4px;line-height:1.35;}
+  }
 
   .setting-row{display:flex;align-items:center;justify-content:space-between;width:320px;margin:14px 0;font-size:15px}
   .coop-two{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
@@ -620,6 +667,25 @@
   <button onclick="sayIdleVoice(2)">语音 3</button>
   <button class="vpClose" onclick="toggleVoicePanel(event)">关闭</button>
 </div>
+<div id="btnRangeGun" onclick="toggleRangeGunPanel(event)">换枪</div>
+<div id="btnRangeCfg" onclick="toggleRangeCfgPanel(event)">靶子</div>
+<div id="rangeGunPanel" onclick="if(event.target===this)hideRangeGunPanel()">
+  <div class="rgCard">
+    <div class="rgHead"><span>靶场军火库 · 点一把直接拿</span><button onclick="toggleRangeGunPanel(event)">关闭</button></div>
+    <div class="rgGrid" id="rangeGunGrid"></div>
+  </div>
+</div>
+<div id="rangeCfgPanel" onclick="if(event.target===this)hideRangeCfgPanel()">
+  <div class="rcCard">
+    <div class="rcHead"><span>靶子设置 · 每个靶的距离和血量</span><button onclick="hideRangeCfgPanel()">关闭</button></div>
+    <div id="rangeCfgRows"></div>
+    <div class="rcFoot">
+      <button onclick="resetRangeCfg()">恢复默认</button>
+      <button class="rcSave" onclick="applyRangeCfgFromUI()">保存并重摆</button>
+    </div>
+    <div class="rcTip">距离 3～44 米（从你出生点往前算），血量 10～9999。保存后会立刻按新设置重摆人偶，打空了照样倒、过两秒自己起来满血。</div>
+  </div>
+</div>
 <div id="sanFx"></div>
 <div id="blackout"></div>
 <div id="errTip"></div>
@@ -688,9 +754,9 @@
 <div id="btnSkill2" class="touch">技能</div>
 <div id="btnSkill3" class="touch">技能</div>
 
-<div id="menu" class="overlay">
+<div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.60</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.71</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -713,6 +779,7 @@
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
   <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
   <button class="menu-btn ghost" id="wallBtn">建议</button>
+  <div id="xipFooter">本网页由 <a href="https://xip5049.github.io" target="_blank" rel="noopener">XIP 集团</a> 出品</div>
 </div>
 
 <div id="charMenu" class="overlay hide">
@@ -730,6 +797,7 @@
   <button class="menu-btn alt" id="btnSiege" style="border-color:#e67e22;color:#ffcf8a;line-height:1.25">机场搜集油 · 轻尸潮<span style="display:block;font-size:11px;opacity:.85">有 BOSS · 丧尸少三成</span></button>
   <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
   <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
+  <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 39 把枪随便换着试</span></button>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
@@ -918,6 +986,15 @@
       </select>
       <div id="coopModeRO" style="display:none;font-size:13px;color:#f5d76e;line-height:1.5"></div>
     </div>
+    <div id="coopCfgHost">
+      <div class="setting-row"><label>波数</label>
+        <select id="cfgWaves"><option value="3">3 波</option><option value="5" selected>5 波</option><option value="7">7 波</option><option value="10">10 波</option></select></div>
+      <div class="setting-row"><label>难度</label>
+        <select id="cfgDiff"><option value="0.7">简单 · 丧尸血少伤害低</option><option value="1" selected>普通</option><option value="1.4">困难 · 血厚伤害高</option><option value="1.9">地狱 · 很肉很疼</option></select></div>
+      <div class="setting-row"><label>丧尸数量</label>
+        <select id="cfgCnt"><option value="0.7">少 · 七成</option><option value="1" selected>正常</option><option value="1.5">多 · 1.5 倍</option><option value="2">海量 · 2 倍</option></select></div>
+    </div>
+    <div id="coopCfgRO" style="display:none;font-size:13px;color:#f5d76e;line-height:1.5;margin:6px 0 2px"></div>
     <button class="menu-btn alt" id="coopReady" style="display:none">我准备好了</button>
     <button class="menu-btn" id="coopStart" style="display:none">开始游戏</button>
     <button class="menu-btn ghost back" id="coopLeave">离开房间</button>
@@ -968,7 +1045,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.60";
+const VERSION="3.71";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1579,26 +1656,62 @@ function applyGrip(key){
        这样不管手被缩放到多大，刀柄中点都正好落在手掌中间，跟枪的握把一样 */
     _meleeOff.copy(_armDir).multiplyScalar(0.15);
     bindGunToHand([0,0,0], QL_MELEE, _meleeOff);
-    if(key==='pike'){ aimAtCrosshair(.20,.02,.02); shiftViewLocal(-.030,-.060); }
+    if(key==='pike'){ aimAtCrosshair(.20,.02,.02); shiftViewLocal(-.030,-.060); }   /* 3.66 长矛：整套照搬 3.60（用户指定：这个版本的样子） */
     else { aimAtCrosshair(.34, 2.10, -.35);     /* 刀立在准星右侧，不挡准星 */
     shiftViewLocal(-.060,-.026); }
     if(g.two){
-      /* 双手：左手必须压在握柄的轴线上（按武器自己的柄方向往下量一段），不能写死偏移，否则细柄武器会悬空 */
-      gunRoot.updateWorldMatrix(true,false); holdPivot.updateWorldMatrix(true,false);
-      const _hq=new THREE.Quaternion(); holdPivot.getWorldQuaternion(_hq);
-      const _hd=new THREE.Vector3(0,0,1).transformDirection(gunRoot.matrixWorld).applyQuaternion(_hq.invert()).normalize();
-      const _dd=key==='pike'?-0.165:((key==='hammer'||key==='greatsword'||key==='scythe'||key==='flail'||key==='pipe')?0.115:0.092);
-      const hp=handR.position;
-      const _lpv=hp.clone().addScaledVector(_hd,_dd);
-      const lx=_lpv.x, ly=_lpv.y, lz=_lpv.z;
-      curGrip.l=[lx,ly,lz]; curGrip.two=true;
+      if(key==='pike'){
+        /* 3.71 长矛：先把杆轴平移进右手掌心，再把左手掌心压到杆轴上（右手前方 0.165） */
+        gunRoot.updateWorldMatrix(true,true); handR.updateWorldMatrix(true,true);
+        { const palm=new THREE.Vector3(.148,0,0); handR.localToWorld(palm);
+          const gp=new THREE.Vector3(), gq=new THREE.Quaternion();
+          gunRoot.getWorldPosition(gp); gunRoot.getWorldQuaternion(gq);
+          const ax0=new THREE.Vector3(0,0,1).applyQuaternion(gq).normalize();
+          const dv=palm.clone().sub(gp);
+          const perp=dv.clone().addScaledVector(ax0,-dv.dot(ax0));
+          gunRoot.position.copy(handR.worldToLocal(gp.clone().add(perp)));
+          gunRoot.updateWorldMatrix(true,true);
+        }
+        /* 3.71：左手挂到 holdPivot 上（跟右手/枪一起呼吸晃动），坐标直接用枪自身的杆轴算，确保掌心压在杆上 */
+        if(handL.parent!==holdPivot) holdPivot.add(handL);
+        const _axR=new THREE.Vector3(0,0,1).applyQuaternion(gunRoot.quaternion).normalize();   /* 杆轴方向（右手局部） */
+        handR.updateMatrix();
+        const _ptH=gunRoot.position.clone().addScaledVector(_axR,-0.165).applyMatrix4(handR.matrix);   /* 杆轴上右手前方 0.165 处 → holdPivot 坐标 */
+        curGrip.l=[_ptH.x,_ptH.y,_ptH.z]; curGrip.two=true;
+        handL.visible=true;
+        handL.scale.setScalar(hs*.92);
+        const _ld=new THREE.Vector3(-.78,-.62,.04).normalize();
+        aimInParent(_ld,handL);
+        handL.quaternion.setFromUnitVectors(_armX,_ld);
+        const _palmOff=new THREE.Vector3(.148,0,0).applyQuaternion(handL.quaternion).multiplyScalar(hs*.92);
+        handL.position.copy(_ptH.sub(_palmOff));
+        handL.userData.base={p:handL.position.clone(), q:handL.quaternion.clone()};
+      } else {
+      /* 3.62 长柄近战（大锤等）：杆轴必须穿过右手掌心。
+         之前武器是"贴在手的末端"绑上去的，细长杆会从手掌边上擦过去，看着就是手没握住。
+         这里沿垂直杆的方向把武器整体平移一点，让杆轴精确穿过掌心。 */
+      /* 3.61：左手必须结结实实压在武器的轴线上。
+         之前是拿右手位置加一个手部局部偏移凑的（方向和单位都不对），细长杆会从掌心旁边飘过去。
+         现在直接取武器模型自身 +Z 轴（握柄方向）上的点，换算到视图坐标里摆左手，绝对在同一条杆上。 */
+      gunRoot.updateWorldMatrix(true,false); viewModel.updateWorldMatrix(true,false);
+      const _axW=new THREE.Vector3(); gunRoot.getWorldPosition(_axW);
+      const _axisW=new THREE.Vector3(0,0,1).transformDirection(gunRoot.matrixWorld).normalize();   /* 沿杆朝后 */
+      /* 左手离右手沿杆往前多远（视图坐标单位）：长矛要分开握，大锤/长柄次之，其余沿用旧手感 */
+      const _oldD=(key==='pike')?0.19:((key==='greatsword'||key==='scythe'||key==='flail'||key==='pipe')?0.115:0.092);
+      const _S=viewModel.scale.x||1;
+      const _wp=_axW.clone().addScaledVector(_axisW,-_oldD*_S);      /* 沿杆向矛头/锤头方向走一段 */
+      const _lpv=viewModel.worldToLocal(_wp);
+      curGrip.l=[_lpv.x,_lpv.y,_lpv.z]; curGrip.two=true;
       handL.visible=true;
       handL.scale.setScalar(hs*.92);
-      handL.position.set(lx,ly,lz);
       const _ld=new THREE.Vector3(-.78,-.62,.04).normalize();
       aimInParent(_ld,handL);
       handL.quaternion.setFromUnitVectors(_armX,_ld);
+      /* 3.63：让左手方块的正中（掌心）压在杆轴上，而不是把手腕原点放上去 */
+      const _palmOff=new THREE.Vector3(.148,0,0).applyQuaternion(handL.quaternion).multiplyScalar(hs*.92);
+      handL.position.copy(_lpv.sub(_palmOff));
       handL.userData.base={p:handL.position.clone(), q:handL.quaternion.clone()};
+      }
     }
   }
 }
@@ -1618,14 +1731,14 @@ function buildMeleeModel(key){
   /* 握持：刀身斜向前上方（约 35°），护手落在掌心，刀柄顺着小臂往后走 */
   root.rotation.set(1.24,-.22,.10);   /* 竖着拿：刀身立起来指向上方，护手在拳头上方 */
   root.position.set(0,0,-.12);        /* 刀柄中点压在掌心 */
-  const sc={knife:.92,hammer:.84,mace:.74,pike:.72,katana:.95,scythe:.78,flail:.82,greatsword:.66,pipe:.95,pike:.95}[key]||1;
+  const sc={knife:.92,mace:.74,pike:.72,katana:.95,scythe:.78,flail:.82,greatsword:.66,pipe:.95,pike:.95}[key]||1;
   root.scale.setScalar(sc*.60);
-  if(key==='hammer'){ root.rotation.set(1.16,-0.10,0.10); root.scale.setScalar(sc*.55); }
+  /* 3.63：大锤/长矛按真实比例放大，之前小得跟玩具一样，抡起来只有一拃长 */
   if(key==='pike'){ root.rotation.set(0.09,0.02,0.0); root.scale.setScalar(sc*.62); }   /* 长矛：横着端平，矛尖朝前 */
   {
     /* 握把中点算出来：模型绕原点立起来之后，握柄会甩到下面去（刀就“浮”在手下面了）。
        把“握把中点”换算到旋转后的位置，再把根节点所以平移回去，握柄中点就落在掌心（gunRoot 原点） */
-    const GRIP_Z={knife:.208,katana:.17,hammer:.42,pipe:.215,mace:.13,pike:.235,scythe:.13}[key]||.13;
+    let GRIP_Z={knife:.208,katana:.17,pipe:.215,mace:.13,pike:.235,scythe:.13}[key]||.13;
     const gv=new THREE.Vector3(0,0,GRIP_Z*root.scale.x).applyEuler(root.rotation);
     root.position.copy(gv).multiplyScalar(-1);
   }
@@ -1650,21 +1763,6 @@ function buildMeleeModel(key){
     const tip=M(new THREE.ConeGeometry(.070,.16,4),steel,0,.012,-.53);
     tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.24,1,1);
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
-  }
-  else if(key==='hammer'){                  /* 传统长柄大锤：长木柄 + 横置圆柱锤头 + 两端钢面 */
-    const h=M(cyl(.030,.037,1.16,12),wood,0,0,.36); h.rotation.x=Math.PI/2;      /* 长木柄：z -0.22 ~ 0.94 */
-    M(cyl(.040,.040,.26,12),wrap,0,0,.74).rotation.x=Math.PI/2;      /* 握把缠绳 */
-    M(cyl(.040,.040,.16,12),wrap,0,0,.40).rotation.x=Math.PI/2;
-    M(cyl(.043,.043,.035,12),steelD,0,0,.94).rotation.x=Math.PI/2;   /* 柄尾铁箍 */
-    M(cyl(.050,.044,.14,12),steelD,0,0,-.09).rotation.x=Math.PI/2;   /* 锤颈套筒 */
-    M(new THREE.BoxGeometry(.10,.11,.10),steelD,0,0,-.16);           /* 颈部楔块 */
-    const iron=new THREE.MeshStandardMaterial({color:0x4e555e,metalness:.35,roughness:.5,emissive:0x0a0c0e});
-    const hd=M(cyl(.100,.100,.42,16),iron,0,0,-.26); hd.rotation.z=Math.PI/2;      /* 锤头主体（横向圆柱） */
-    const f1=M(cyl(.112,.112,.055,16),steel,-.232,0,-.26); f1.rotation.z=Math.PI/2; /* 钢面 */
-    const f2=M(cyl(.112,.112,.055,16),steel,.232,0,-.26); f2.rotation.z=Math.PI/2;
-    const b1=M(cyl(.115,.115,.016,16),accent,-.262,0,-.26); b1.rotation.z=Math.PI/2;
-    const b2=M(cyl(.115,.115,.016,16),accent,.262,0,-.26); b2.rotation.z=Math.PI/2;
-    M(cyl(.104,.104,.05,16),wrap,0,0,-.26);                          /* 合模箍 */
   }
   else if(key==='mace'){                    /* 钉锤：短柄 + 带刺铁球 */
     const h=M(cyl(.022,.025,.30,10),wood,0,0,.11); h.rotation.x=Math.PI/2;
@@ -1952,23 +2050,6 @@ function buildGunModel(key){
       /* 斜刀尖：收窄的三角刀头 */
       const tip=add(new THREE.ConeGeometry(.055,.12,4),steel,.02,.005,-.245);
       tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.45,1,1);
-      break;
-    }
-    case 'hammer': { // 大锤：粗长柄 + 横置方形锤头 + 金属锤面
-      const steel=new THREE.MeshStandardMaterial({color:0x8a8f94,metalness:.55,roughness:.4});
-      const wood=new THREE.MeshStandardMaterial({color:0x6e5132,roughness:.72});
-      /* 长柄（向后延伸到玩家手边）+ 柄尾 */
-      add(new THREE.CylinderGeometry(.026,.03,.44,10),wood,0,-.02,.16).rotation.x=Math.PI/2;
-      add(new THREE.BoxGeometry(.05,.055,.04),dark,0,-.02,.36);
-      /* 柄头金属箍 */
-      add(new THREE.BoxGeometry(.055,.06,.05),steel,0,-.02,-.02);
-      /* 锤头：横跨左右的方块 */
-      add(new THREE.BoxGeometry(.2,.13,.14),mat,0,.01,-.13);
-      /* 两侧锤面（打亮，看着像钢） */
-      add(new THREE.BoxGeometry(.026,.135,.145),steel,-.1,.01,-.13);
-      add(new THREE.BoxGeometry(.026,.135,.145),steel,.1,.01,-.13);
-      /* 顶部楔块 */
-      add(new THREE.BoxGeometry(.06,.03,.1),dark,0,.075,-.13);
       break;
     }
     case 'repeater': // 连发弩：弩臂 + 上机匣 + 箭槽
@@ -2943,13 +3024,67 @@ function buildOldMap(){
     pl.position.set(q[0]+.45,6.95,q[1]); oldGroup.add(pl);
   }
 }
+/* 3.62 靶场专用地图：一条 14m 宽、55m 长的室内射击走廊，地面和两侧墙都有距离标线 */
+let rangeGroup=null; const rangeCols=[]; let rangeFogSaved=null;
+function buildRangeMap(){
+  if(rangeGroup) return;
+  rangeGroup=new THREE.Group(); rangeGroup.visible=false; scene.add(rangeGroup);
+  const W=14, Z0=5, Z1=-50, len=Z0-Z1, ZC=(Z0+Z1)/2;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,len),new THREE.MeshStandardMaterial({color:0x353b41,roughness:.95}));
+  floor.rotation.x=-Math.PI/2; floor.position.set(0,.005,ZC); floor.receiveShadow=true; rangeGroup.add(floor);
+  const wallM=new THREE.MeshStandardMaterial({color:0x4a5158,roughness:.9});
+  const darkM=new THREE.MeshStandardMaterial({color:0x2c3238,roughness:.95});
+  const addBox=(x,y,z,w,h,d,mat)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.receiveShadow=true; rangeGroup.add(m); return m; };
+  addBox(-W/2-.3,3.5,ZC,.6,7,len+1.2,wallM); addBox(W/2+.3,3.5,ZC,.6,7,len+1.2,wallM);
+  addBox(0,3.5,Z1-.3,W+1.2,7,.6,wallM); addBox(0,3.5,Z0+.3,W+1.2,7,.6,wallM);
+  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W+1.2,len+1.2),darkM); ceil.rotation.x=Math.PI/2; ceil.position.set(0,7,ZC); rangeGroup.add(ceil);
+  for(let z=Z0;z>=Z1;z-=10){
+    addBox(-W/2+.17,3.5,z,.34,7,.34,darkM); addBox(W/2-.17,3.5,z,.34,7,.34,darkM);
+    addBox(0,6.72,z,W+1,.34,.34,darkM);
+  }
+  /* 每 5 米一条地面标线 + 两侧墙上的距离牌（10 的倍数亮黄） */
+  for(let d=5;d<=45;d+=5){
+    const ln=new THREE.Mesh(new THREE.PlaneGeometry(W-.2,.12),new THREE.MeshBasicMaterial({color:d%10===0?0xffd166:0x7f929e}));
+    ln.rotation.x=-Math.PI/2; ln.position.set(0,.03,-d); rangeGroup.add(ln);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.0),new THREE.MeshBasicMaterial({map:textTex(d+'m',0,'#ffe9a8','bold 76px sans-serif'),transparent:true}));
+    lb.position.set(-W/2+.04,2.7,-d); lb.rotation.y=Math.PI/2; rangeGroup.add(lb);
+    const rb2=lb.clone(); rb2.position.x=W/2-.04; rb2.rotation.y=-Math.PI/2; rangeGroup.add(rb2);
+    /* 地面数字（人站在后面低头能直接读） */
+    const tex=textTex(d+'m',0,d%10===0?'#ffe9a8':'#cfe3ee','bold 84px sans-serif');
+    for(const sx of [-4.7,4.7]){
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+      fl.rotation.x=-Math.PI/2; fl.position.set(sx,.04,-d+.7); rangeGroup.add(fl);
+    }
+  }
+  /* 顶部灯带 + 点光，越往远处越暗，拉出纵深 */
+  for(let z=0;z>=-45;z-=9){
+    const lamp=new THREE.Mesh(new THREE.BoxGeometry(3.2,.12,.5),new THREE.MeshBasicMaterial({color:0xfff1c9}));
+    lamp.position.set(0,6.45,z); rangeGroup.add(lamp);
+    const pl=new THREE.PointLight(0xfff0cf,.5,26,1.6); pl.position.set(0,6.05,z); rangeGroup.add(pl);
+  }
+  rangeGroup.add(new THREE.AmbientLight(0xa9b8c7,.55));
+  rangeGroup.add(new THREE.HemisphereLight(0xbfd0e2,0x2a2622,.45));
+  rangeCols.push(
+    {x:-W/2-.3,z:ZC,hw:.3,hd:len/2+.6,h:7},
+    {x: W/2+.3,z:ZC,hw:.3,hd:len/2+.6,h:7},
+    {x:0,z:Z1-.3,hw:W/2+.6,hd:.3,h:7},
+    {x:0,z:Z0+.3,hw:W/2+.6,hd:.3,h:7});
+}
 function useMap(kind){
-  if(kind==='old'){
+  if(kind==='range'){
+    buildRangeMap();
+    if(oldGroup) oldGroup.visible=false;
+    airportGroup.visible=false; airportProps.visible=false;
+    rangeGroup.visible=true;
+    colliders=rangeCols;
+  }else if(kind==='old'){
+    if(rangeGroup) rangeGroup.visible=false;
     buildOldMap();
     oldGroup.visible=true; airportGroup.visible=false;
     airportProps.visible=false;
     colliders=oldCols;
   }else{
+    if(rangeGroup) rangeGroup.visible=false;
     if(oldGroup) oldGroup.visible=false;
     airportGroup.visible=true;
     airportProps.visible=true;
@@ -3048,6 +3183,19 @@ function resolveTeammateCollision(){
 
 /* ============ 3. 玩家 / 武器 ============ */
 const TOTAL_WAVES=5;
+/* 3.61：自定义房间参数（房主在房间里选；单机/默认房间=5 波·普通·正常数量） */
+const DEFAULT_ROOM_CFG={waves:5,diff:1,cnt:1};
+const ROOM_CFG={waves:5,diff:1,cnt:1};
+function applyRoomCfg(cfg){
+  cfg=cfg||{};
+  const w=Math.max(1,Math.min(20,Math.round(Number(cfg.waves)||5)));
+  const d=Math.max(0.3,Math.min(3,Number(cfg.diff)||1));
+  const c=Math.max(0.3,Math.min(3,Number(cfg.cnt)||1));
+  ROOM_CFG.waves=w; ROOM_CFG.diff=d; ROOM_CFG.cnt=c;
+}
+function roomCfgLabel(){
+  return '波数 '+ROOM_CFG.waves+' 波 · 难度 '+({0.7:'简单',1:'普通',1.4:'困难',1.9:'地狱'}[ROOM_CFG.diff]||('×'+ROOM_CFG.diff))+' · 丧尸数量 ×'+ROOM_CFG.cnt;
+}
 const player={
   pos:new THREE.Vector3(0,1.7,0),
   hp:100,stamina:100,danceT:0,knockT:0,yaw:0,pitch:0,
@@ -3071,7 +3219,6 @@ const WEAPONS={
   flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
   sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:520,scope:4},
   knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
-  hammer:{name:"粪锤大锤",dmg:55,rpm:80,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6e5132,scale:1.2,melee:true},
   revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:92},
   grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
   mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
@@ -3221,8 +3368,72 @@ const BOSS_KINDS=[
   {key:'ram',   name:'钢头冲王', color:0x5b2f9e, eye:0xc98bff, dark:0x2a1450, hp:600, speed:1.34, dmg:46, tip:'不停冲撞，撞完还震一下'},
   {key:'hive',  name:'孵尸女王', color:0x8a6b12, eye:0xffe066, dark:0x463606, hp:640, speed:1.0,  dmg:38, tip:'不跟你打，一直叫小怪'}
 ];
+/* 3.61 靶场人偶：木桩靶子，不会动不会打人；打空血就当胸往后倒，躺一会儿自动弹起来满血 */
+const DUMMY_HP=120;
+/* 3.62 每个靶可单独设距离(米)和血量；存本地，下次进靶场还在 */
+const RANGE_DEF=[{d:6,hp:120},{d:10,hp:120},{d:15,hp:120},{d:21,hp:200},{d:32,hp:500}];
+const RANGE_LANE=[0,2.6,-2.6,3.8,-3.8];
+let rangeCfg=RANGE_DEF.map(o=>({d:o.d,hp:o.hp}));
+function clampRangeCfg(o,i){
+  const df=RANGE_DEF[i]||RANGE_DEF[0];
+  const d=Math.max(3,Math.min(44,Math.round(Number(o&&o.d)||df.d)));
+  const hp=Math.max(10,Math.min(9999,Math.round(Number(o&&o.hp)||df.hp)));
+  return {d:d,hp:hp};
+}
+function loadRangeCfg(){
+  try{
+    const j=JSON.parse(localStorage.getItem('poo2_range_cfg')||'null');
+    rangeCfg=RANGE_DEF.map((o,i)=>clampRangeCfg(Array.isArray(j)?j[i]:null,i));
+  }catch(e){ rangeCfg=RANGE_DEF.map(o=>({d:o.d,hp:o.hp})); }
+}
+function saveRangeCfg(){ try{ localStorage.setItem('poo2_range_cfg',JSON.stringify(rangeCfg)); }catch(e){} }
+loadRangeCfg();
+function makeDummy(x,z,id,maxHp){
+  const HP=maxHp||DUMMY_HP;
+  const g=new THREE.Group();
+  const woodM=new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.85});
+  const clothM=new THREE.MeshStandardMaterial({color:0xd8cba8,roughness:.9});
+  const redM=new THREE.MeshStandardMaterial({color:0xc0392b,roughness:.7});
+  const whiteM=new THREE.MeshStandardMaterial({color:0xf2efe6,roughness:.8});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.48,.6,.14,14),woodM); base.position.y=.07; g.add(base);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,1.15,10),woodM); pole.position.y=.68; g.add(pole);
+  const torso=new THREE.Mesh(new THREE.BoxGeometry(.78,1.0,.16),clothM); torso.position.y=1.25; g.add(torso);
+  const head=new THREE.Mesh(new THREE.BoxGeometry(.44,.44,.16),clothM); head.position.y=2.0; g.add(head);
+  const armL=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.14),clothM); armL.position.set(-.50,1.30,0); armL.rotation.z=.22; g.add(armL);
+  const armR=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.14),clothM); armR.position.set(.50,1.30,0); armR.rotation.z=-.22; g.add(armR);
+  const bull=(y,r,zz,mat)=>{ const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),mat); m.position.set(0,y,zz); g.add(m); return m; };
+  bull(1.25,.23,.084,redM); bull(1.25,.14,.087,whiteM); bull(1.25,.065,.090,redM);
+  bull(2.0,.15,.084,redM); bull(2.0,.085,.087,whiteM); bull(2.0,.038,.090,redM);
+  g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
+  g.position.set(x,0,z);
+  g.rotation.y=Math.atan2(-x,-z);   /* 正面(+Z)朝着出生点，也就是玩家方向 */
+  scene.add(g);
+  const zb={id:id!==undefined?id:(++zombieSeq),mesh:g,x,z,tx:x,tz:z,type:'dummy',dummy:true,hp:HP,maxHp:HP,speed:0,dmg:0,
+    spreadA:0,feet:0,avoidT:0,avoidDir:1,stuckT:0,range:0,attackCd:0,armL,armR,walk:0,scale:1,tag:null,burnT:0,burnDps:0,burnTick:0,slowT:0,stunT:0,markT:0,
+    windup:0,aimX:x,aimZ:z,aimSelf:true,aimId:null,aimGlow:null,wind:0,confuseT:0,tumbleT:0,tbT:0,bossCd:99,bossCast:0,bossMode:'fan',emergeT:0,chargeT:0,cx:0,cz:1,hitBy:new Set(),
+    bossKind:0,bossName:'',summonT:0,downT:0};
+  zombies.push(zb);
+  return zb;
+}
+/* 靶场摆放：出生点(0,0)面朝 -Z，每个靶按设置的距离摆在自己的道上，撞墙就左右挪 */
+function spawnRangeDummies(){
+  for(let i=zombies.length-1;i>=0;i--){
+    if(zombies[i].type==='dummy'){ if(zombies[i].mesh) scene.remove(zombies[i].mesh); zombies.splice(i,1); }
+  }
+  for(let i=0;i<rangeCfg.length;i++){
+    const c=rangeCfg[i], px=RANGE_LANE[i]||0, pz=-c.d;
+    let fx=px,fz=pz,ok=false;
+    for(let t=0;t<24;t++){
+      if(!collide(fx,fz)&&!collide(fx,fz-1.2)&&!collide(fx,fz+1.2)){ ok=true; break; }
+      const sx=(t%2?1:-1)*Math.ceil((t+1)/2)*1.4;
+      fx=Math.max(-5.8,Math.min(5.8,px+sx)); fz=pz;
+    }
+    if(ok) makeDummy(fx,fz,undefined,c.hp);
+  }
+}
 function makeZombie(x,z,type,id,bossKind){
   type=type||"normal";
+  if(type==='dummy') return makeDummy(x,z,id);
   const BK=BOSS_KINDS[((bossKind|0)%BOSS_KINDS.length+BOSS_KINDS.length)%BOSS_KINDS.length];
   const g=new THREE.Group();
   const skin=new THREE.MeshStandardMaterial({color:SKIN[type],roughness:.8});
@@ -3282,6 +3493,11 @@ function makeZombie(x,z,type,id,bossKind){
     screamer:{hp:9,speed:1.05,dmg:7,range:1.3},
     boss:{hp:BK.hp,speed:BK.speed,dmg:BK.dmg,range:2.0}
   }[type];
+  /* 3.61 自定义房间难度：丧尸血量/伤害按倍率缩放 */
+  if(type!=='dummy'){
+    stats.hp=Math.max(1,Math.round(stats.hp*ROOM_CFG.diff));
+    stats.dmg=Math.round(stats.dmg*ROOM_CFG.diff);
+  }
   let tag=null;
   if(type==="boss"){
     /* 头顶名牌交给屏幕上方的血条，模型上不再挂牌子，避免糊在一起 */
@@ -3338,11 +3554,13 @@ function setAimGlow(z,on){
   }
 }
 function spawnWave(n){
-  const final=n===TOTAL_WAVES&&gameMode==="standard";
-  const endless=gameMode==="endless"||n>TOTAL_WAVES;
+  const TW=ROOM_CFG.waves;
+  const final=n===TW&&gameMode==="standard";
+  const endless=gameMode==="endless"||n>TW;
   let count=6+n*3;
   if(final) count=Math.round(count*1.5);
   if(endless) count+=(n-1)*2;
+  count=Math.max(1,Math.round(count*ROOM_CFG.cnt));   /* 3.61 自定义丧尸数量倍率 */
   /* 尸潮两档（机场搜集油）：轻档丧尸少三成，重档丧尸多五成（两档都出 BOSS） */
   if(gameMode==='siege'){
     if(hordeMode==='heavy') count=Math.round(count*1.5);
@@ -3373,9 +3591,10 @@ function spawnWave(n){
 /* 每波的精英种类：普通模式三只都不一样，无尽模式四种轮回，不会一直同一个 */
 function bossKindForWave(w){
   if(!endless){
+    if(w===ROOM_CFG.waves) return 1;   /* 最后一波：毒脓王收尾（自定义波数也一样） */
     if(w<=3) return 0;      /* 精英屎王 */
     if(w===4) return 2;     /* 钢头冲王 */
-    return 1;               /* 毒脓王收尾 */
+    return ((w-4)%2===0)?2:0;   /* 自定义更多波：钢头/屎王轮着来 */
   }
   return ((w-3)%BOSS_KINDS.length+BOSS_KINDS.length)%BOSS_KINDS.length;
 }
@@ -3619,6 +3838,13 @@ function renderCoopRoster(){
     ro.style.display=isG?'block':'none';
     if(isG) ro.innerHTML='房主选的模式：<b>'+modeLabel(hostModeVal)+'</b><br><span style="color:#999;font-size:12px">模式由房主定，你跟着打</span>';
   }
+  { const ch=document.getElementById('coopCfgHost'), cr=document.getElementById('coopCfgRO');
+    if(ch&&cr){
+      const isG=(myRole==='guest');
+      ch.style.display=isG?'none':'';
+      cr.style.display=isG?'block':'none';
+      if(isG) cr.innerHTML='房主设的局：<b>'+roomCfgLabel()+'</b>';
+    } }
   start.style.display=(open&&myRole==='host')?'block':'none';
   if(rdy){
     rdy.style.display=(open&&myRole==='guest')?'block':'none';
@@ -4082,10 +4308,15 @@ function coopConnect(action){
     else if(msg.type==='mode'){
       hostModeVal=msg.mode||'standard'; renderCoopRoster();
     }
+    else if(msg.type==='roomcfg'){
+      if(myRole==='guest') applyRoomCfg(msg.cfg||null);
+      renderCoopRoster();
+    }
     else if(msg.type==='askmode'){
       if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
         const v=document.getElementById('coopMode')?document.getElementById('coopMode').value:'standard';
         coopWs.send(JSON.stringify({type:'mode',mode:v}));
+        coopWs.send(JSON.stringify({type:'roomcfg',cfg:readRoomCfgUI()}));
       }
     }
     else if(msg.type==='sync'){ if(msg.id!==myId) upsertRemote(msg.id,msg); }
@@ -4100,7 +4331,7 @@ function coopConnect(action){
         document.getElementById('coop').classList.add('hide');
         document.getElementById('menu').classList.add('hide');
         if(endEl) endEl.classList.add('hide');
-        startGame(msg.mode||'standard',msg.assign||null,msg.horde||null,msg.guns||null);
+        startGame(msg.mode||'standard',msg.assign||null,msg.horde||null,msg.guns||null, msg.cfg||null);
         joinGuardT=pvpMode()?0:5;      /* 死斗不给保护，其余给 5 秒，够客人看清场面 */
         if(joinGuardT>0) message('刚进战场，5 秒保护',true);
       }
@@ -4354,7 +4585,7 @@ function broadcastZstate(){
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
   coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1),
     endless, mode:gameMode, horde:hordeMode, kills:Object.fromEntries(killsBy), parts:Object.fromEntries(partsBy),
-    zombies: zombies.filter(z=>z.hp>0&&!z.dying).map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:Math.max(0,z.hp),wind:z.windup>0?1:0,fz:z._frozen?1:0,tb:z.tumbleT>0?1:0,em:+(z.emergeT||0).toFixed(2),bk:z.bossKind||0})),
+    zombies: zombies.filter(z=>(z.hp>0&&!z.dying)||z.type==='dummy').map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:Math.max(0,z.hp),wind:z.windup>0?1:0,fz:z._frozen?1:0,tb:z.tumbleT>0?1:0,em:+(z.emergeT||0).toFixed(2),bk:z.bossKind||0,dd:z.type==='dummy'?+(z.downT||0).toFixed(2):0})),
     allies: allies.map(a=>({id:a.id,n:a.name,k:a.kind||'',num:a.num||0,x:+a.mesh.position.x.toFixed(2),z:+a.mesh.position.z.toFixed(2),yaw:+a.mesh.rotation.y.toFixed(2)})),
     sg: SIEGE.on?{pw:SIEGE.power?1:0,oil:SIEGE.oil,
       dr:SIEGE.doors.map(d=>d.open?1:0), by:SIEGE.buys.map(b=>b.done?1:0),
@@ -4465,11 +4696,15 @@ function applyZstate(msg){
     if(!z){ z=makeZombie(s.x,s.z,s.type,s.id,s.bk); byId.set(s.id,z); }
     /* 本地打出的伤害主机还没确认时，血条别往回弹（1.2 秒内以本地更低的血为准） */
     if(myRole==='guest'){
-      if(z.hp!==undefined&&z.hp<s.hp){
-        if(!z._lhT) z._lhT=nowZ;
-        if(nowZ-z._lhT>1200){ z.hp=s.hp; z._lhT=0; }
-      }else{ z._lhT=0; z.hp=s.hp; }
-      if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(s.id,nowZ); }
+      if(z.type==='dummy'){
+        z.hp=s.hp; z.downT=s.dd||0; z._lhT=0;   /* 人偶：血量和倒下进度都以房主为准，不判死 */
+      }else{
+        if(z.hp!==undefined&&z.hp<s.hp){
+          if(!z._lhT) z._lhT=nowZ;
+          if(nowZ-z._lhT>1200){ z.hp=s.hp; z._lhT=0; }
+        }else{ z._lhT=0; z.hp=s.hp; }
+        if(z.hp<=0){ z.dying=true; z.hp=0; guestLocalDead.set(s.id,nowZ); }
+      }
     }else{
       z.hp=s.hp;
     }
@@ -4485,7 +4720,7 @@ function applyZstate(msg){
     else if(!s.fz&&z._frozen){ z._frozen=false; untintZombie(z); }
     z.slowT=s.fz?.3:0;
     z.em=s.em||0;   /* Boss 破土进度，客人端跟着做升起动画 */
-    if(s.dy){ /* 老版本兼容：主机发来已死亡的，立刻删 */ z.dying=true; z.hp=0; }
+    if(s.dy&&z.type!=='dummy'){ /* 老版本兼容：主机发来已死亡的，立刻删 */ z.dying=true; z.hp=0; }
     /* 朝向用主机权威 yaw（主机知道它在追谁），客人端只做平滑，保证两边看到的朝向一致 */
     if(s.yaw!==undefined) z.nyaw=s.yaw;
     if(isNew){
@@ -4671,7 +4906,7 @@ function tryHitscan(origin,dir,wpnKey,pr){
   player.hits++;
   if(myRole==='guest'){
     z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-    if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
+    if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }
   }else{
     z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker();
   }
@@ -5413,6 +5648,8 @@ function playSound(kind){
   const vibMap={shoot:10,hit:15,hurt:[60,40,60],boom:90,pick:20,heal:20,wave:20};
   if(vibMap[kind]) vibrate(vibMap[kind]);
   if(playFileSfx(kind)) return;            /* 有音频文件就放文件 */
+  /* 3.69 去掉所有「滴」声：滑铲/切枪/开盾/拾取/回血/开场提示都不再响合成提示音 */
+  if(kind==='pick'||kind==='reload'||kind==='heal'||kind==='wave'||kind==='shot') return;
   if(kind==='ikun'){ playIkunMelody(); return; }
   if(!settings.sound||!audioCtx) return;
   const t=audioCtx.currentTime;
@@ -5805,7 +6042,7 @@ function updateEvents(dt){
   }
   if(stampedeT>0) stampedeT-=dt;
   /* 房主定时摇事件 */
-  if(myRole!=='guest'&&!pvpMode()&&gameState==='playing'&&!player.dead){
+  if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameState==='playing'&&!player.dead){
     eventTimer-=dt;
     if(eventTimer<=0){
       eventTimer=105+Math.random()*45;   /* 别太密：一分半到两分半一次 */
@@ -6767,7 +7004,7 @@ function fireHook(){
   const dir=lookDir(), o=camera.position.clone();
   let best=null,bd=30,mate=null,bm=30;
   for(const z of zombies){
-    if(z.hp<=0) continue;
+    if(z.hp<=0||z.type==='dummy') continue;
     const dx=z.x-o.x, dz=z.z-o.z, d=Math.hypot(dx,dz);
     if(d>30||d<.6) continue;
     if((dx*dir.x+dz*dir.z)/d<0.82) continue;
@@ -7843,7 +8080,7 @@ function hurtPlayer(dmg,cause,ax,az){
   updateHud();
 }
 /* 近战攻击距离：整体加长，单锤/长矛/大剑各自特殊 */
-const MELEE_REACH={knife:2.8,hammer:3.6,mace:2.9,pike:4.5,katana:3.2,pipe:3.1,scythe:3.7,flail:3.1,greatsword:4.1};
+const MELEE_REACH={knife:2.8,mace:2.9,pike:4.5,katana:3.2,pipe:3.1,scythe:3.7,flail:3.1,greatsword:4.1};
 function meleeReach(w){ const k=curWpn; return MELEE_REACH[k]||(w&&w.sweep?w.sweep*1.15:3.0); }
 /* 近战结算：挥到砍下去那一下才调用 */
 function meleeStrike(w){
@@ -7858,7 +8095,7 @@ function meleeStrike(w){
     if(dot>dotMin){
       const dmg=w.dmg*(z.markT>0?1.6:1);
       if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-        if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } } }
+        if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } } }
       else{ z.hp-=dmg; markHit(z,myId||'me'); }
       applyWeaponFx(z,w,dmg);
       floatDamage(dmg,z);
@@ -7878,7 +8115,7 @@ function meleeStrike(w){
     }
   }
   if(hitAny){
-    const heavy=(curWpn==='hammer'||curWpn==='greatsword'||curWpn==='scythe'||curWpn==='flail');
+    const heavy=(curWpn==='greatsword'||curWpn==='scythe'||curWpn==='flail');
     setTimeout(()=>{ if(downedAmt>0.5) return; shake=Math.max(shake,heavy?0.95:0.6); vibrate(heavy?[55,30,85]:[40,20,60]); }, 40);
   }
   playSound(hitAny?"hit":"shoot");
@@ -7897,7 +8134,7 @@ function shoot(){
     recoil=w.sweep>2.5?.8:.55; recoilKick=w.sweep>2.5?.9:.65;
     /* 判定不立刻出：等刀挥到“砍下去”那一下才结算 */
     const tok=(player._mtok=(player._mtok||0)+1); const ww=w;
-    const delay=ww.thrust?150:(curWpn==='hammer'?255:175);
+    const delay=ww.thrust?150:175;
     setTimeout(()=>{ if(player._mtok===tok&&gameState==='playing'&&!player.dead) meleeStrike(ww); }, delay);
     return;
   }
@@ -7973,7 +8210,7 @@ function useMed(){
 }
 /* 武器分三档：普通最常出，高级枪稀有。同类机制不重复（锤/太刀/钢管那几把换皮的已下架） */
 const WPN_TIERS={
-  common:[["pistol",14],["knife",11],["smg",10],["assault",9],["revolver",9],["shotgun",9],["crossbow",8],["nailer",8],["pike",8],["hammer",8],["katana",7],["pipe",7],["mace",6],["tommy",7],["rifle",6],["dual",6],["slug",5]],
+  common:[["pistol",14],["knife",11],["smg",10],["assault",9],["revolver",9],["shotgun",9],["crossbow",8],["nailer",8],["pike",8],["katana",7],["pipe",7],["mace",6],["tommy",7],["rifle",6],["dual",6],["slug",5]],
   rare:[["flame",10],["minigun",9],["grenade",9],["taser",8],["marker",7],["cryo",7],["ricochet",6],["toxin",6]],
   epic:[["sniper",5],["rocket",4],["railgun",3],["sonic",3],["laser",3],["flail",3],["sticky",2],["boomerang",2]],
   legend:[["scythe",3],["greatsword",3],["bowling",2],["homing",2],["split",2],["vortex",1]]
@@ -7995,6 +8232,7 @@ function rollWeapon(tierHint){
 }
 function grantWeapon(key){
   scopeOff(); curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
+  if(gameMode==='range') player.reserve=9999;   /* 靶场无限备弹 */
   buildGunModel(key); fitViewModel(); sendWeapon(key);
   playSound("pick"); message("开出【"+WEAPONS[key].name+"】"+(wpnTrait(key)?"（"+wpnTrait(key)+"）":""),true); updateHud();
 }
@@ -8477,8 +8715,8 @@ function startWave(n){
   if(myRole!=='guest') spawnWave(n);
   playSound("wave");
   const msg=gameMode==="endless"?("无尽 · 第 "+n+" 波屎尸来袭！")
-    :n===TOTAL_WAVES?"最终尸潮！撑住，清完就能撤！"
-    :("第 "+n+" / "+TOTAL_WAVES+" 波屎尸来袭！");
+    :n===ROOM_CFG.waves?"最终尸潮！撑住，清完就能撤！"
+    :("第 "+n+" / "+ROOM_CFG.waves+" 波屎尸来袭！");
   message(msg,true);
   /* 血月：第 2 波起每波 45% 概率，主机开，客人跟着红 */
   if(n>=2&&bloodMoonT<=0&&Math.random()<0.45&&myRole!=='guest'){
@@ -8491,6 +8729,37 @@ function startWave(n){
     if(n===3) setTimeout(()=>message("⚠ 尖啸者出现：会不停叫丧尸，优先点掉",true),1400);
   }
   updateWaveUI();
+}
+/* 3.62 靶场里把老图/机场的补给、油桶、撤离点先藏起来（退出靶场恢复） */
+function setRangeClutter(on){
+  const getters=[()=>supplyBoxes,()=>meds,()=>airdrops,()=>ammoDrops,()=>armors,()=>stims,()=>barrels,()=>drops];
+  for(const fn of getters){
+    let arr; try{ arr=fn(); }catch(e){ continue; }
+    if(!arr) continue;
+    for(const o of arr){
+      if(!o||!o.mesh) continue;
+      if(on){
+        if(o._rShow===undefined){ o._rShow=o.mesh.visible; o._rTake=('taken' in o)?o.taken:undefined; }
+        o.mesh.visible=false; if('taken' in o) o.taken=true;
+      }else if(o._rShow!==undefined){
+        o.mesh.visible=true; if('taken' in o&&o._rTake!==undefined) o.taken=o._rTake;
+        o._rShow=undefined; o._rTake=undefined;
+      }
+    }
+  }
+  try{ if(typeof evac!=='undefined'&&evac){ evac.visible=!on; evacLight.visible=!on; } }catch(e){}
+}
+/* 3.61 训练场靶场：没有人潮没有伤害来源，摆一排木桩人偶，全枪随便换着打 */
+function startRange(){
+  { const wt0=document.getElementById('waveTag'), ws0=document.getElementById('waveSub'); if(wt0) wt0.classList.remove('hide'); if(ws0) ws0.classList.remove('hide'); }
+  wave=0; breakState=false; bossPending=false; bossRef=null; endlessWait=10;
+  evacOpen=false; extractProg=0;
+  const ex=document.getElementById('extract'); if(ex){ ex.textContent=''; ex.classList.add('hide'); }
+  player.reserve=9999; player.ammo=WEAPONS[curWpn]?WEAPONS[curWpn].mag:12;
+  spawnRangeDummies();
+  buildRangeGunList();
+  message("训练场：左边「换枪」39 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
+  updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
 const PVP_TIME=180;
@@ -8640,7 +8909,12 @@ function updateWaveUI(){
     updatePvpBar();
     return;
   }
-  document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波"):("第 "+wave+" / "+TOTAL_WAVES+" 波")));
+  if(gameMode==="range"){
+    document.getElementById('waveTag').textContent="训练场 · 靶场";
+    document.getElementById('waveSub').textContent="「换枪」随便试 · 人偶打不倒";
+    return;
+  }
+  document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波"):("第 "+wave+" / "+ROOM_CFG.waves+" 波")));
   document.getElementById('waveSub').textContent="剩余屎尸："+remainingZombies()+(bloodMoonT>0?(" · 血月 "+Math.ceil(bloodMoonT)+"s"):"");
 }
 let msgTimer;
@@ -9103,6 +9377,9 @@ function animate(){
   skT+=dt; if(skT>=.12){ skT=0; updateSkillUI(); }
   /* 肥企鹅手动语音按钮：仅在局内且选了肥企鹅时显示 */
   { const vb=document.getElementById('btnVoice'); if(vb){ const show=(gameState==='playing'&&myChar==='reddog'&&!player.dead&&!player.won); vb.style.display=show?'flex':'none'; if(!show) hideVoicePanel(); } }
+  { const rshow=(gameState==='playing'&&gameMode==='range'&&!player.dead&&!player.won);
+    const rb=document.getElementById('btnRangeGun'); if(rb){ rb.style.display=rshow?'flex':'none'; if(!rshow) hideRangeGunPanel(); }
+    const rc=document.getElementById('btnRangeCfg'); if(rc){ rc.style.display=rshow?'flex':'none'; if(!rshow) hideRangeCfgPanel(); } }
   if(gameState==="playing"&&!player.dead&&!player.won&&!orientHold){
     checkTeamDown();
     /* 移动 */
@@ -9287,16 +9564,7 @@ function animate(){
         mvz=-0.30*k; mvx=0.045*k; mrx=0.12*k; mrz=-0.05*k;
       }else{
         /* 大幅挥砍（MC/罗布乐思味）：右上角举起来蓄力 → 斜劈到左下角 → 撇出画面 → 在画面外归位 */
-        const K=(curWpn==='hammer')?[
-          [0.00,  0.00, 0.00, 0.00,  0.00, 0.00, 0.00],
-          [0.16,  0.02, 0.15, 0.02, -0.55, 0.00, 0.06],
-          [0.30,  0.02, 0.21, 0.03, -0.72, 0.00, 0.08],
-          [0.40,  0.00, 0.04, 0.00,  0.08, 0.00, 0.02],
-          [0.50, -0.02,-0.24,-0.10,  0.88, 0.00,-0.04],
-          [0.62, -0.02,-0.33,-0.08,  1.12, 0.00,-0.05],
-          [0.76, -0.02,-0.33,-0.08,  1.12, 0.00,-0.05],
-          [1.00,  0.00, 0.00, 0.00,  0.00, 0.00, 0.00]
-        ]:[
+        const K=[
           [0.00,  0.00, 0.00, 0.00,  0.00, 0.00, 0.00],
           [0.14,  0.105,0.095,0.02, -0.07,-0.36, 0.46],
           [0.28,  0.135,0.125,0.03, -0.07,-0.40, 0.52],
@@ -9305,13 +9573,12 @@ function animate(){
           [0.56, -0.300,-0.340,-0.04, 0.38, 0.78,-0.78],
           [0.70, -0.300,-0.340,-0.04, 0.38, 0.78,-0.78],
           [1.00,  0.00, 0.00, 0.00,  0.00, 0.00, 0.00]];
-        const big=1;      /* 除锤子/长矛外，全部统一套用钢管那套挥法 */
         let u=1, i=0;
         if(mt>=1) i=K.length-1;
         else { while(i<K.length-2&&mt>=K[i+1][0]) i++; u=vmSmooth((mt-K[i][0])/Math.max(1e-4,K[i+1][0]-K[i][0])); }
         const A=K[i], B=K[Math.min(i+1,K.length-1)];
         const L=k=>A[k]+(B[k]-A[k])*u;
-        mvx=L(1)*big; mvy=L(2)*big; mvz=L(3)*big; mrx=L(4)*big; mry=L(5)*big; mrz=L(6)*big;
+        mvx=L(1); mvy=L(2); mvz=L(3); mrx=L(4); mry=L(5); mrz=L(6);
       }
     }
     /* 冲刺：整把枪往怀里收一点、枪口朝下，跑起来才有重量感 */
@@ -9322,7 +9589,6 @@ function animate(){
     viewModel.rotation.x=recoil*0.12+mrx+0.10*vmRunK-0.02*vmAimK;
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
-
     /* 自动开火 */
     /* 弹匣空自动换弹 */
     if(player.ammo===0&&player.reserve>0&&!player.reloading) reload();
@@ -9427,7 +9693,7 @@ function animate(){
             const dmg=(head?pr.dmg*2:pr.dmg)*(z.markT>0?1.6:1);
             const w=WEAPONS[pr.wpn];
             if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
-              if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }   /* 本地先判死，不等主机回包；BOSS 交给房主判死，客人端别自己把它弄没 */ }
+              if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } }   /* 本地先判死，不等主机回包；BOSS 交给房主判死，客人端别自己把它弄没 */ }
             else{ z.hp-=dmg; markHit(z,myId||'me'); playSound("hit"); hitMarker(); }
             if(pr.wpn==='flame'){ z.burnT=2.5; z.burnDps=2; }
             applyWeaponFx(z,w,dmg);
@@ -9608,6 +9874,7 @@ function animate(){
     if(myRole!=='guest'){
       for(const z of zombies){
         if(z.hp<=0&&!z.dying){
+          if(z.type==='dummy'){ z.hp=0; continue; }   /* 靶场人偶不走死亡流程：AI 循环里自己倒下再弹起 */
           if(z.type==='boss'&&(z.emergeT||0)>0){ z.hp=z.maxHp; continue; }   /* 破土中的 BOSS 不掉血不死 */
           /* 爆炸丧尸：子弹打死就是普通死，不会炸；只有贴脸自爆才炸 */
           /* 倒地方向：朝最后打它的人（含队友）那边面过去，然后往自己背后倒 */
@@ -9659,6 +9926,24 @@ function animate(){
       if(!(player.downed&&inCoop())) targets.push({id:myId||'me',x:player.pos.x,z:player.pos.z,self:true});
       for(const r of remote.values()){ if(!r.downed&&!r.dead) targets.push({id:r.id,x:r.mesh.position.x,z:r.mesh.position.z,self:false}); }
       for(const z of zombies){
+        if(z.type==='dummy'){
+          if(z.downT>0){
+            z.downT+=dt;
+            const k=z.downT;
+            if(k<0.35) z.mesh.rotation.x=-1.5*(k/0.35);
+            else if(k<2.1) z.mesh.rotation.x=-1.5;
+            else if(k<2.55) z.mesh.rotation.x=-1.5*(1-(k-2.1)/0.45);
+            else{
+              z.downT=0; z.hp=z.maxHp; z.mesh.rotation.x=0; z.markT=0; z.burnT=0; z.burnDps=0; z.slowT=0; z.stunT=0; z.tumbleT=0;
+              if(z._frozen){ z._frozen=false; }
+              untintZombie(z);
+            }
+            z.mesh.position.set(z.x,z.feet||0,z.z);
+          }else if(z.hp<=0){
+            z.hp=0; z.downT=0.001; z.mesh.rotation.x=0;
+          }
+          continue;
+        }
         if(z.hp<=0)continue;
         /* Boss 破土：一边升出地面一边震，期间打不动 */
         if(z.type==="boss"&&z.emergeT>0){
@@ -10033,6 +10318,12 @@ function animate(){
     if(myRole==='guest'){
       const nowT=performance.now(), renderT=nowT-GUEST_DELAY;
       for(const z of zombies){
+        if(z.type==='dummy'){
+          if(!z.mesh.visible) z.mesh.visible=true;
+          const k=z.downT||0;
+          z.mesh.rotation.x = k<=0?0 : k<0.35? -1.5*(k/0.35) : k<2.1? -1.5 : k<2.55? -1.5*(1-(k-2.1)/0.45) : 0;
+          continue;   /* 靶场人偶是静止的，不需要插值和摆臂 */
+        }
         if(z.hp<=0){ if(z.mesh.visible) z.mesh.visible=false; continue; }   /* 本地血空了立刻消失，不等回包 */
         if(!z.mesh.visible) z.mesh.visible=true;
         const buf=z.buf||[];
@@ -10160,7 +10451,7 @@ function animate(){
     }
 
     /* 波次推进（主机权威；客人跟随主机 zstate 的波次）；死斗没有尸潮 */
-    if(myRole!=='guest'&&!pvpMode()){
+    if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'){
       if(!breakState&&remainingZombies()===0&&bossPending){
         bossPending=false;
         spawnBossEmerge(bossKindForWave(wave));
@@ -10170,7 +10461,7 @@ function animate(){
           breakState=true; breakTimer=5;
           player.hp=Math.min(100,player.hp+20); player.reserve+=15;
           message("无尽 · 下一波马上到…");
-        }else if(wave>=TOTAL_WAVES){
+        }else if(wave>=ROOM_CFG.waves){
           if(!evacOpen){
             openEvacVisual(false);
             spawnEvacHorde(true);
@@ -10380,18 +10671,36 @@ function resetPlayerForStart(){
   downedGrace=0; downedGraceKills=0; downedGraceCd=0;
   const be=document.getElementById('bleedTip'); if(be) be.style.display='none';
 }
-function startGame(mode,assign,horde,guns){
+function startGame(mode,assign,horde,guns,cfg){
   if(mode==='pvp'&&(!inCoop()||remote.size===0)){
     toast("死斗至少要 2 个人：先建房等队友进来，再选“死斗”开始");
     return;
   }
+  if(mode==='range'&&myRole==='guest') return;   /* 训练场只能单人 */
+  if(mode==='range'&&inCoop()){
+    toast("训练场是单人靶场，联机房间里不支持（退出房间再进）");
+    return;
+  }
+  /* 3.61 房间参数：显式传了就应用；单机开局一律回默认（别把上一次联机的自定义带进单机） */
+  if(cfg) applyRoomCfg(cfg);
+  else if(myRole!=='guest'&&!inCoop()) applyRoomCfg(DEFAULT_ROOM_CFG);
+  if(mode==='range') applyRoomCfg(DEFAULT_ROOM_CFG);
   { const rb=document.getElementById('rejoinBar'); if(rb) rb.classList.add('hide'); }
   { const pb=document.getElementById('pvpBar'); if(pb&&mode!=='pvp') pb.classList.add('hide'); }   /* 换回普通模式别留着死斗比分条 */
   if(horde==='light'||horde==='heavy'){ hordeMode=horde; try{ localStorage.setItem('poo2_horde',horde); }catch(e){} }
   initAudio(); bgmWarm(); gameState="playing";
-  /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图 */
-  useMap((mode==='siege'||mode==='pvp')?'airport':'old');
+  /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图，训练场用专用靶场走廊 */
+  useMap((mode==='siege'||mode==='pvp')?'airport':(mode==='range'?'range':'old'));
   resetWorldForRestart(); resetPlayerForStart();
+  /* 3.62 靶场：雾拉远才看得到 40 米外的靶；老图/机场地上的补给、油桶、撤离圈先收起来，别在走廊里穿帮 */
+  if(mode==='range'){
+    if(!rangeFogSaved) rangeFogSaved={n:scene.fog.near,f:scene.fog.far};
+    scene.fog.near=6; scene.fog.far=120;
+    setRangeClutter(true);
+  }else{
+    if(rangeFogSaved){ scene.fog.near=rangeFogSaved.n; scene.fog.far=rangeFogSaved.f; rangeFogSaved=null; }
+    setRangeClutter(false);
+  }
   hideVoicePanel();
   enterVoiceDone=false; enterVoicePending=false;
   if(myChar==='reddog'){ enterVoiceTry(); setTimeout(function(){ if(!enterVoiceDone&&!enterVoicePending&&gameState==='playing'&&myChar==='reddog') enterVoicePending=true; },900); }   /* 入局语音：点击开局同帧直接播，手机不拦 */
@@ -10462,7 +10771,7 @@ function startGame(mode,assign,horde,guns){
   showGameUI(true);
   /* 竖屏开局时如果没触发 resize，横屏提示层根本不会出来，界面直接被挤成一条 */
   setTimeout(()=>{ checkOrient(); fitViewModel(); }, 150);
-  if(mode==='pvp'){ startPvp(); } else { startWave(1); }
+  if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else { startWave(1); }
   updateHud();
   if(!isTouch){
     try{
@@ -10473,7 +10782,7 @@ function startGame(mode,assign,horde,guns){
   }
   /* 房主开局：直接把队友也拉进游戏，不用各自手点 */
   if(myRole==='host'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
-    const stMsg={type:'start',mode:mode||'standard',horde:hordeMode};
+    const stMsg={type:'start',mode:mode||'standard',horde:hordeMode,cfg:{waves:ROOM_CFG.waves,diff:ROOM_CFG.diff,cnt:ROOM_CFG.cnt}};
     if((mode||'standard')==='pvp'){ if(pvpAssign) stMsg.assign=pvpAssign; if(pvpGuns) stMsg.guns=pvpGuns; }
     coopWs.send(JSON.stringify(stMsg));
     readySet.clear(); myReady=false; renderCoopRoster();
@@ -10507,7 +10816,76 @@ document.getElementById('btnSiegeHeavy').onclick=()=>startGame('siege',null,'hea
 document.getElementById('btnPvp').onclick=()=>{
   toast("死斗是玩家互杀，得先<b>创建/加入房间</b>，人齐了在房间里选“死斗”再开始");
 };
+document.getElementById('btnRange').onclick=()=>startGame('range');
 
+/* 3.61 靶场军火库面板：列出所有武器，点一把直接换 */
+function buildRangeGunList(){
+  const grid=document.getElementById('rangeGunGrid'); if(!grid) return;
+  const tierOf={};
+  for(const t in WPN_TIERS){ for(const pair of WPN_TIERS[t]) tierOf[pair[0]]=t; }
+  const tName={common:'普通',rare:'稀有',epic:'史诗',legend:'传说'};
+  let html='';
+  for(const k of Object.keys(WEAPONS)){
+    const w=WEAPONS[k], t=tierOf[k]||'common';
+    html+='<button class="rgItem t-'+t+(k===curWpn?' cur':'')+'" onclick="pickRangeGun(\''+k+'\')">'+w.name+'<small>'+tName[t]+'</small></button>';
+  }
+  grid.innerHTML=html;
+}
+function pickRangeGun(key){
+  if(!WEAPONS[key]) return;
+  grantWeapon(key);
+  buildRangeGunList();
+  hideRangeGunPanel();
+}
+function hideRangeGunPanel(){ const p=document.getElementById('rangeGunPanel'); if(p) p.classList.remove('on'); }
+function toggleRangeGunPanel(e){
+  if(e&&e.stopPropagation) e.stopPropagation();
+  const p=document.getElementById('rangeGunPanel'); if(!p) return;
+  if(p.classList.contains('on')){ p.classList.remove('on'); return; }
+  if(gameState!=='playing'||gameMode!=='range') return;
+  hideVoicePanel(); hideRangeCfgPanel();
+  buildRangeGunList();
+  p.classList.add('on');
+}
+/* 3.62 靶子设置面板：每个靶一行，改距离和血量 */
+function buildRangeCfgRows(){
+  const box=document.getElementById('rangeCfgRows'); if(!box) return;
+  let html='';
+  for(let i=0;i<RANGE_DEF.length;i++){
+    const c=rangeCfg[i]||RANGE_DEF[i];
+    html+='<div class="rcRow"><b>靶 '+(i+1)+'</b>'
+      +'<label>距离 <input id="rcD'+i+'" type="number" inputmode="numeric" min="3" max="44" value="'+c.d+'"> m</label>'
+      +'<label>血量 <input id="rcH'+i+'" type="number" inputmode="numeric" min="10" max="9999" value="'+c.hp+'"></label></div>';
+  }
+  box.innerHTML=html;
+}
+function hideRangeCfgPanel(){ const p=document.getElementById('rangeCfgPanel'); if(p) p.classList.remove('on'); }
+function toggleRangeCfgPanel(e){
+  if(e&&e.stopPropagation) e.stopPropagation();
+  const p=document.getElementById('rangeCfgPanel'); if(!p) return;
+  if(p.classList.contains('on')){ p.classList.remove('on'); return; }
+  if(gameState!=='playing'||gameMode!=='range') return;
+  hideVoicePanel(); hideRangeGunPanel();
+  buildRangeCfgRows();
+  p.classList.add('on');
+}
+function applyRangeCfgFromUI(){
+  const next=[];
+  for(let i=0;i<RANGE_DEF.length;i++){
+    const di=document.getElementById('rcD'+i), hi=document.getElementById('rcH'+i);
+    next.push(clampRangeCfg({d:di?di.value:rangeCfg[i].d,hp:hi?hi.value:rangeCfg[i].hp},i));
+  }
+  rangeCfg=next; saveRangeCfg();
+  if(gameMode==='range'&&gameState==='playing') spawnRangeDummies();
+  hideRangeCfgPanel();
+  message("靶子设置已保存：" + rangeCfg.map((c,i)=>'靶'+(i+1)+' '+c.d+'m/'+c.hp+'血').join('  '),true);
+}
+function resetRangeCfg(){
+  rangeCfg=RANGE_DEF.map(o=>({d:o.d,hp:o.hp})); saveRangeCfg();
+  buildRangeCfgRows();
+  if(gameMode==='range'&&gameState==='playing') spawnRangeDummies();
+  message("靶子已恢复默认设置",true);
+}
 function syncSettingsUI(){
   document.getElementById('setSens').value=settings.sens;
   const sv=document.getElementById('setSensVal'); if(sv) sv.textContent=settings.sens.toFixed(1);
@@ -11332,6 +11710,22 @@ document.getElementById('coopLeave').onclick=()=>{
   coopPane('home'); renderCoopRoster();
 };
 document.getElementById('coopName').oninput=renderCoopRoster;
+function readRoomCfgUI(){
+  const gv=(id,dv)=>{ const el=document.getElementById(id); const v=el?parseFloat(el.value):NaN; return isFinite(v)?v:dv; };
+  return {waves:gv('cfgWaves',5), diff:gv('cfgDiff',1), cnt:gv('cfgCnt',1)};
+}
+function onCfgChange(){
+  if(myRole==='guest') return;
+  const cfg=readRoomCfgUI();
+  applyRoomCfg(cfg);
+  if(coopWs&&coopWs.readyState===WebSocket.OPEN){
+    try{ coopWs.send(JSON.stringify({type:'roomcfg',cfg:cfg})); }catch(e){}
+  }
+  renderCoopRoster();
+}
+for(const cid of ['cfgWaves','cfgDiff','cfgCnt']){
+  const el=document.getElementById(cid); if(el) el.onchange=onCfgChange;
+}
 document.getElementById('coopMode').onchange=function(){
   if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
     try{ coopWs.send(JSON.stringify({type:'mode',mode:this.value})); }catch(e){}
@@ -11346,7 +11740,8 @@ document.getElementById('coopStart').onclick=()=>{
   let mode=rawMode, horde=null;
   if(rawMode==='siege_light'){ mode='siege'; horde='light'; }
   else if(rawMode==='siege_heavy'){ mode='siege'; horde='heavy'; }
-  startGame(mode,null,horde);
+  const cfg=readRoomCfgUI(); applyRoomCfg(cfg);
+  startGame(mode,null,horde,undefined,cfg);
 };
 document.getElementById('coopBack').onclick=()=>{
   document.getElementById('coop').classList.add('hide');
@@ -11414,6 +11809,7 @@ document.getElementById('rotateGo').onclick=()=>{
     }
   },1200);
 };
+
 syncSettingsUI(); updateHud();
 </script>
 </body>
