@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.71 -->
+<!-- 版本编号：3.72 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.71]</title>
+<title>屎命召唤：机长突围 2 [3.72]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -756,7 +756,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.71</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.72</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -1045,7 +1045,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.71";
+const VERSION="3.72";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -1663,7 +1663,10 @@ function applyGrip(key){
       if(key==='pike'){
         /* 3.71 长矛：先把杆轴平移进右手掌心，再把左手掌心压到杆轴上（右手前方 0.165） */
         gunRoot.updateWorldMatrix(true,true); handR.updateWorldMatrix(true,true);
-        { const palm=new THREE.Vector3(.148,0,0); handR.localToWorld(palm);
+        /* 3.72 握点放在“拳头尖”附近（x≈0.05，原来 0.148 正好是袖口/小臂中间，杆子穿在小臂里所以像融合）；
+           y 往上抬一点，让杆子压在拳头上沿而不是从方块正中间穿过 */
+        const PX=0.052, PY=0.034;
+        { const palm=new THREE.Vector3(PX,PY,0); handR.localToWorld(palm);
           const gp=new THREE.Vector3(), gq=new THREE.Quaternion();
           gunRoot.getWorldPosition(gp); gunRoot.getWorldQuaternion(gq);
           const ax0=new THREE.Vector3(0,0,1).applyQuaternion(gq).normalize();
@@ -1683,7 +1686,7 @@ function applyGrip(key){
         const _ld=new THREE.Vector3(-.78,-.62,.04).normalize();
         aimInParent(_ld,handL);
         handL.quaternion.setFromUnitVectors(_armX,_ld);
-        const _palmOff=new THREE.Vector3(.148,0,0).applyQuaternion(handL.quaternion).multiplyScalar(hs*.92);
+        const _palmOff=new THREE.Vector3(PX,PY,0).applyQuaternion(handL.quaternion).multiplyScalar(hs*.92);
         handL.position.copy(_ptH.sub(_palmOff));
         handL.userData.base={p:handL.position.clone(), q:handL.quaternion.clone()};
       } else {
@@ -5514,52 +5517,80 @@ function stopFileSfx(id){
   const a=sfxCache[id]; if(!a) return;
   try{ a.loop=false; a.pause(); a.currentTime=0; }catch(e){}
 }
-/* ===== 3.52 肥企鹅（reddog）专属语音包：全部放在 voice/ 文件夹，自己替换同名 mp3 就行 ===== */
-const VOICE_DIR='';   /* 3.59：不用建文件夹了，语音 mp3 直接放仓库根目录（和 index.html 同级）就行 */
+/* ===== 3.72 肥企鹅（reddog）专属语音包：mp3 直接放仓库根目录（和 index.html 同级） =====
+   3.72 改成：网页一开就把语音下载并用 WebAudio 解码好，进局/放技能时直接出声（不等、不被手机拦截、不叠音） */
+const VOICE_DIR='';
 const FAT_VOICE={
   enter :['入场.mp3','入场2.mp3'],                              /* 入局：2 条随机 */
   cannon:['手炮.mp3','手炮2.mp3'],                              /* 开手炮：2 条随机（有概率说） */
-  rage  :['开大.mp3','开大2.mp3','开大3.mp3'],                  /* 超载（开大）：随机一条（有哪几条用哪几条） */
-  idle  :['语音.mp3','语音2.mp3','语音3.mp3']                   /* 自主发语音：3 条随机（附近的人也能听到，越远越小） */
+  rage  :['开大.mp3','开大2.mp3','开大3.mp3'],                  /* 超载（开大）：随机一条 */
+  idle  :['语音.mp3','语音2.mp3','语音3.mp3']                   /* 自主/手动语音：3 条随机 */
 };
-const voiceState={};      /* url -> true 有这个文件 / false 没有 / undefined 还没探测 */
-const voiceCache={};
+const voiceState={};      /* url -> true 已解码可用 / false 没有或坏了 / undefined 还没好 */
+const voiceBuf={};        /* url -> AudioBuffer */
+let voiceDecCtx=null;
+function voiceCtx(){
+  if(typeof audioCtx!=='undefined'&&audioCtx) return audioCtx;
+  if(!voiceDecCtx){ try{ voiceDecCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  return voiceDecCtx;
+}
 function primeVoices(){
   for(const k in FAT_VOICE) for(const f of FAT_VOICE[k]){
     const url=VOICE_DIR+f;
     if(voiceState[url]!==undefined) continue;
-    try{
-      fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
-        const ct=(r.headers.get('content-type')||'').toLowerCase();
-        voiceState[url]=!!(r.ok&&ct.indexOf('text/html')<0);
-        if(voiceState[url]){ const a=new Audio(url); a.preload='auto'; try{ a.load(); }catch(e){} voiceCache[url]=a; }
-      }).catch(function(){ voiceState[url]=false; });
-    }catch(e){ voiceState[url]=false; }
+    const ctx=voiceCtx();
+    if(!ctx){ voiceState[url]=false; continue; }
+    voiceState[url]=undefined;
+    fetch(url).then(function(r){
+      if(!r.ok) throw 0;
+      const ct=(r.headers.get('content-type')||'').toLowerCase();
+      if(ct.indexOf('text/html')>=0) throw 0;
+      return r.arrayBuffer();
+    }).then(function(ab){
+      return new Promise(function(res,rej){
+        let done=false;
+        const ok=function(buf){ if(done)return; done=true; res(buf); };
+        const bad=function(){ if(done)return; done=true; rej(0); };
+        try{
+          const p=ctx.decodeAudioData(ab,ok,bad);
+          if(p&&p.then) p.then(ok).catch(bad);
+        }catch(e){ bad(); }
+      });
+    }).then(function(buf){ voiceBuf[url]=buf; voiceState[url]=true; })
+      .catch(function(){ voiceState[url]=false; });
   }
 }
-setTimeout(primeVoices,900);
+setTimeout(primeVoices,300);
+/* 同一时间只放一条语音：新的一条直接顶掉旧的，绝不叠成一团乱七八糟 */
+let fatVSrc=null;
+function fatVoiceStop(){
+  if(fatVSrc){ try{ fatVSrc.onended=null; fatVSrc.stop(); }catch(e){} try{ fatVSrc.disconnect(); }catch(e){} fatVSrc=null; }
+}
 function playFatVoiceUrl(url,vol,cb){
   if(!url||!settings||!settings.sound){ if(cb) cb(false); return false; }
-  if(voiceState[url]!==true){ if(cb) cb(false); return false; }
+  const buf=voiceBuf[url];
+  const ctx=(typeof audioCtx!=='undefined'&&audioCtx)||voiceCtx();
+  if(!buf||!ctx){ if(cb) cb(false); return false; }
+  if(ctx.state==='suspended'){ try{ ctx.resume(); }catch(e){} }
+  fatVoiceStop();
   try{
-    let a=voiceCache[url];
-    if(!a){ a=new Audio(url); a.preload='auto'; voiceCache[url]=a; }
-    a.volume=Math.max(.03,Math.min(1,vol==null?.95:vol));
-    try{ a.currentTime=0; }catch(e){}
-    const p=a.play();
-    if(p&&p.then) p.then(function(){ if(cb) cb(true); }).catch(function(){ if(cb) cb(false); });
-    else if(cb) cb(true);
+    const s=ctx.createBufferSource(); s.buffer=buf;
+    const g=ctx.createGain(); g.gain.value=Math.max(.03,Math.min(1,vol==null?.95:vol));
+    s.connect(g); g.connect(ctx.destination);
+    s.onended=function(){ if(fatVSrc===s) fatVSrc=null; };
+    s.start(0);
+    fatVSrc=s;
+    if(cb) cb(true);
     return true;
   }catch(e){ if(cb) cb(false); return false; }
 }
 function fatVoiceLocal(kind,idx,vol){
   const arr=FAT_VOICE[kind]; if(!arr) return false;
-  /* 只从“确实存在”的文件里挑；都没探测完就随机（探测完不存在的自动跳过） */
-  let pool=arr.filter(function(f){ return voiceState[VOICE_DIR+f]!==false; });
+  let pool=arr.filter(function(f){ return voiceBuf[VOICE_DIR+f]; });
   if(!pool.length) return false;
   let i=(idx!=null)?((idx%arr.length)+arr.length)%arr.length:Math.floor(Math.random()*arr.length);
   let f=arr[i];
-  if(voiceState[VOICE_DIR+f]===false) f=pool[Math.floor(Math.random()*pool.length)];
+  if(!voiceBuf[VOICE_DIR+f]) f=pool[Math.floor(Math.random()*pool.length)];
   return playFatVoiceUrl(VOICE_DIR+f,vol);
 }
 function fatVoiceBroadcast(kind,idx){
@@ -5581,18 +5612,22 @@ function fatVoiceSayIdx(kind,idx){
   fatVoiceLocal(kind,idx,.95);
   fatVoiceBroadcast(kind,idx);
 }
-/* 入局语音：手机上直接 play 可能被拦（不是点击同帧），失败就等玩家下一次点屏幕再补播 */
+/* 入局语音：进局那一刻直接播；万一那一刻语音还没解码好，就等下一次点屏幕补播一次 */
 let enterVoiceDone=false, enterVoicePending=false;
 function enterVoiceTry(){
-  if(myChar!=='reddog'||gameState!=='playing'||player.dead) return;
+  if(myChar!=='reddog'||gameState!=='playing'||player.dead){ return; }
   const arr=FAT_VOICE.enter; if(!arr) return;
   const idx=Math.floor(Math.random()*arr.length);
-  playFatVoiceUrl(VOICE_DIR+arr[idx],.95,function(ok){
-    if(ok&&!enterVoiceDone){ enterVoiceDone=true; fatVoiceBroadcast('enter',idx); }
+  const r=playFatVoiceUrl(VOICE_DIR+arr[idx],.95,function(ok){
+    if(ok&&!enterVoiceDone){ enterVoiceDone=true; enterVoicePending=false; fatVoiceBroadcast('enter',idx); }
     else if(!ok&&!enterVoiceDone){ enterVoicePending=true; }
   });
+  if(r===false&&!voiceBuf[VOICE_DIR+arr[idx]]){ enterVoicePending=true; }
 }
-document.addEventListener('pointerdown',function(){ if(enterVoicePending){ enterVoicePending=false; enterVoiceTry(); } },true);
+document.addEventListener('pointerdown',function(){
+  if(typeof audioCtx!=='undefined'&&audioCtx&&audioCtx.state==='suspended'){ try{ audioCtx.resume(); }catch(e){} }
+  if(enterVoicePending){ enterVoicePending=false; enterVoiceTry(); }
+},true);
 
 /* 手动语音面板（肥企鹅专属按钮） */
 function toggleVoicePanel(e){
@@ -9589,6 +9624,16 @@ function animate(){
     viewModel.rotation.x=recoil*0.12+mrx+0.10*vmRunK-0.02*vmAimK;
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
+    /* 3.72 长矛突刺：捅到最前面时，矛尖必须正好落在屏幕正中央的准星上（平移整个视图模型把矛尖对到准心） */
+    if(meleeT>0&&meleeKind==='thrust'&&curWpn==='pike'&&gunRoot.children[0]){
+      const kw=Math.max(0,Math.min(1,-mvz/0.36));
+      if(kw>0.001){
+        viewModel.updateWorldMatrix(true,true);
+        const tv=new THREE.Vector3(0,0,-0.62).applyMatrix4(gunRoot.children[0].matrixWorld);
+        camera.worldToLocal(tv);
+        viewModel.position.x-=tv.x*kw; viewModel.position.y-=tv.y*kw;
+      }
+    }
     /* 自动开火 */
     /* 弹匣空自动换弹 */
     if(player.ammo===0&&player.reserve>0&&!player.reloading) reload();
