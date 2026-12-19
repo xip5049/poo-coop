@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.73 -->
+<!-- 版本编号：3.75 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.73]</title>
+<title>屎命召唤：机长突围 2 [3.75]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -50,6 +50,9 @@
 
   #weapon{right:12px;bottom:16px;text-align:right;font-size:15px;background:rgba(0,0,0,.5);padding:10px 12px;border-radius:8px}
   #btnPause{position:fixed;left:12px;top:12px;z-index:30;background:rgba(0,0,0,.5);border:1px solid #444;color:#eee;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  #btnMic{position:fixed;right:12px;top:170px;z-index:30;background:rgba(0,0,0,.5);border:1px solid #444;color:#eee;border-radius:8px;padding:8px 10px;font-size:14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  #btnMic.on{background:rgba(46,204,113,.28);border-color:#2ecc71;color:#b8ffd8;box-shadow:0 0 10px rgba(46,204,113,.5)}
+  @media (max-width:900px),(max-height:480px){ #btnMic{right:8px;top:100px;padding:5px 8px;font-size:12px;border-radius:6px} }
   #ammoText{font-size:22px;color:#f5d76e}
   #weapon b{color:#f5d76e}
   #weapon .ln{font-size:13px;opacity:.95;line-height:1.4;white-space:nowrap}
@@ -737,6 +740,7 @@
 <div id="useTip" style="display:none"></div>
 <div id="siegeHud" style="display:none"></div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
+<button id="btnMic" class="hud hide">🎤 开麦</button>
 
 <div id="joyMove" class="touch"><div id="joyKnob"></div></div>
 <div id="btnFire" class="touch">开火</div>
@@ -756,7 +760,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.73</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.75</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -938,6 +942,17 @@
   <!-- 一进来只有两个按钮，点进去再填东西 -->
   <div id="coopHome">
     <div id="acctBar" style="font-size:13px;color:#8a929b;margin:0 0 10px">账号：<span id="acctBarTxt">未登录（点右边登录）</span> · <button class="menu-btn ghost" id="goFriends" style="width:auto;padding:6px 13px;margin:0 0 0 6px;font-size:12px">账号 / 好友</button></div>
+    <div id="coopLineWrap" style="max-width:560px;width:100%;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#9aa3ad">
+      <span>联机线路</span>
+      <select id="coopLine" style="background:#15181c;color:#e6e6e6;border:1px solid #2c3238;border-radius:8px;padding:6px 10px;font-size:13px">
+        <option value="auto">自动（选延迟低的）</option>
+        <option value="cf">Cloudflare ⚡ 低延迟</option>
+        <option value="sg">Render 新加坡 🚀 低延迟</option>
+        <option value="render">Render 原线路（弗吉尼亚）</option>
+        <option value="custom">自定义地址</option>
+      </select>
+      <span id="coopLineHint" style="font-size:11px;color:#6f7883"></span>
+    </div>
     <button class="menu-btn big" id="goCreate">创建房间</button>
     <button class="menu-btn alt big" id="goJoin">加入房间</button>
     <div id="coopRecent" class="hide" style="max-width:560px;width:100%;margin-top:18px">
@@ -1045,7 +1060,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.73";
+const VERSION="3.75";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3672,6 +3687,10 @@ const teammates=[];
 
 /* ============ 联机客户端（房间码） ============ */
 let coopWs=null, pendingAction=null, myId=null, myRole='solo', myRoomCode='';
+/* 3.74 联机开麦的状态（提前声明：名单等启动时就可能读到） */
+let voiceOn=false, voiceStream=null, voiceBusy=false;
+const voicePcs=new Map();   /* peerId -> {pc, src, gain, cands:[], myMic, peerMic} */
+const voiceMic={};          /* peerId -> 对方开没开麦（名单里显示 🎤） */
 const RESCUE_TIME=1.5;
 let rescueTarget=null, rescueProg=0;
 const remote=new Map();
@@ -3820,13 +3839,13 @@ function renderCoopRoster(){
   const el=document.getElementById('roster'); if(!el) return;
   const me=document.getElementById('coopName').value.trim()||'机长';
   const roleTag=myRole==='host'?'（房主）':myRole==='guest'?(pvpMode()?'（对手）':'（队友）'):'（单机）';
-  let html='<div class="roster-me">你：'+esc(me)+roleTag+'</div>';
+  let html='<div class="roster-me">你：'+esc(me)+roleTag+(voiceOn?' 🎤麦已开':'')+'</div>';
   if(remote.size===0){ html+='<div class="roster-empty">还没人加入，把房间码发给朋友</div>'; }
   else{
     for(const r of remote.values()){
       const chn=CHARS[r.ch]?CHARS[r.ch].name:'';
       const rd=readySet.has(r.id)?' ✅已准备':' ⏳等待准备';
-      html+='<div class="roster-item">· '+esc(r.name||r.id)+(chn?'（'+chn+'）':'')+rd+'</div>';
+      html+='<div class="roster-item">· '+esc(r.name||r.id)+(chn?'（'+chn+'）':'')+(voiceMic[r.id]?' 🎤':'')+rd+'</div>';
     }
   }
   html+='<div class="roster-me" style="margin-top:8px;color:#f5d76e">'+(allReady()?'全员已准备，房主可以开局':'等人点“我准备好了”')+'</div>';
@@ -4199,6 +4218,7 @@ function upsertRemote(id,data){
   if(isNew||nameChanged) renderCoopRoster();
 }
 function removeRemote(id){
+  try{ voiceClose(id); delete voiceMic[id]; }catch(e){}
   readySet.delete(id);   /* 掉线/离开的人别留着"已准备"，否则房主永远开不了局 */
   const r=remote.get(id);
   if(r){ scene.remove(r.mesh); remote.delete(id); renderCoopRoster(); }
@@ -4207,6 +4227,84 @@ function defaultHost(){
   if(location.protocol==='https:') return 'wss://'+location.host;
   if(location.protocol==='http:') return 'ws://'+location.host;
   return 'ws://127.0.0.1:8080';
+}
+/* ===== 3.75 三线路：Cloudflare + Render 新加坡 + Render 原线路（并存，自动测速选最快） ===== */
+const CF_HOST='wss://poo-coop.xip5049.workers.dev';
+const SG_HOST='wss://poo-coop-sg.onrender.com';
+const RENDER_HOST='wss://poo-coop.onrender.com';
+let autoHost='', autoHostAt=0, autoProbeTask=null;
+function coopLinePref(){ try{ return localStorage.getItem('poo2_line')||'auto'; }catch(e){ return 'auto'; } }
+function probeHost(wsHost){
+  /* 用 WebSocket 握手测速（不受跨域 CORS 影响，测的就是联机实际要用的那条连接） */
+  return new Promise(function(res){
+    const t0=(performance&&performance.now)?performance.now():Date.now();
+    let done=false, timer=null, ws=null;
+    const fin=function(v){ if(done) return; done=true; if(timer) clearTimeout(timer); try{ ws&&ws.close(); }catch(e){} res(v); };
+    timer=setTimeout(function(){ fin(null); },3500);
+    try{
+      ws=new WebSocket(wsHost);
+      ws.onopen=function(){ const t1=(performance&&performance.now)?performance.now():Date.now(); fin({ms:Math.round(t1-t0), host:wsHost}); };
+      ws.onerror=function(){ fin(null); };
+      ws.onclose=function(){ if(!done) fin(null); };
+    }catch(e){ fin(null); }
+  });
+}
+function updateLineHint(){
+  const el=document.getElementById('coopLineHint'); if(!el) return;
+  const line=coopLinePref();
+  if(line==='cf'){ el.textContent='⚡ Cloudflare'; return; }
+  if(line==='sg'){ el.textContent='🚀 Render 新加坡'; return; }
+  if(line==='render'){ el.textContent='Render 原线路'; return; }
+  if(line==='custom'){ let h=''; try{h=localStorage.getItem('poo2_host')||'';}catch(e){} el.textContent=h?'自定义：'+h:''; return; }
+  try{
+    const m=window.__lineMs;
+    if(m){ const parts=[]; if(m.cf!=null) parts.push('CF '+m.cf+'ms'); if(m.sg!=null) parts.push('SG '+m.sg+'ms'); if(m.render!=null) parts.push('原线路 '+m.render+'ms'); const win=autoHost===CF_HOST?'→ CF':(autoHost===SG_HOST?'→ 新加坡':(autoHost===RENDER_HOST?'→ 原线路':'')); el.textContent=(parts.join(' / ')||'')+(win?' '+win:''); return; }
+  }catch(e){}
+  el.textContent=autoProbeTask?'测速中…':'';
+}
+function autoPickHost(force){
+  if(!force && autoHost && Date.now()-autoHostAt<120000) return Promise.resolve(autoHost);
+  if(autoProbeTask) return autoProbeTask;
+  updateLineHint();
+  const cands=[CF_HOST,SG_HOST,RENDER_HOST];
+  let selfH='';
+  try{ if(location.protocol==='https:' && /(workers\.dev|onrender\.com)$/.test(location.hostname)){ selfH='wss://'+location.host; if(cands.indexOf(selfH)<0) cands.push(selfH); } }catch(e){}
+  autoProbeTask=Promise.all(cands.map(probeHost)).then(function(arr){
+    autoProbeTask=null; autoHostAt=Date.now();
+    const ok=arr.filter(function(x){ return !!x; });
+    const by={}; cands.forEach(function(h,i){ const x=arr[i]; if(h===CF_HOST) by.cf=x?x.ms:null; else if(h===SG_HOST) by.sg=x?x.ms:null; else if(h===RENDER_HOST) by.render=x?x.ms:null; });
+    window.__lineMs=by;
+    if(selfH && arr.some(function(x){ return x && x.host===selfH; })) autoHost=selfH;   /* 当前页面自己所在的线路能用就优先它 */
+    else if(ok.length){ ok.sort(function(p,q){ return p.ms-q.ms; }); autoHost=ok[0].host; }
+    else autoHost=SG_HOST;   /* 全部超时（可能休眠冷启动）时兜底新加坡，国内可直连 */
+    updateLineHint();
+    return autoHost;
+  });
+  return autoProbeTask;
+}
+/* 取当前该用的服务器地址（自定义地址优先） */
+function resolveLineHost(){
+  let custom=''; try{ custom=localStorage.getItem('poo2_host')||''; }catch(e){}
+  const line=coopLinePref();
+  if(custom.trim()) return custom.trim();
+  if(line==='cf') return CF_HOST;
+  if(line==='sg') return SG_HOST;
+  if(line==='render') return RENDER_HOST;
+  if(location.protocol==='https:' && /(workers\.dev|onrender\.com)$/.test(location.hostname)) return 'wss://'+location.host;
+  if(autoHost) return autoHost;
+  return SG_HOST;
+}
+/* 异步版：自动模式还没测速就先测一下（最多等 3.5 秒） */
+function resolveLineHostAsync(){
+  let custom=''; try{ custom=localStorage.getItem('poo2_host')||''; }catch(e){}
+  if(custom.trim()) return Promise.resolve(custom.trim());
+  const line=coopLinePref();
+  if(line==='cf') return Promise.resolve(CF_HOST);
+  if(line==='sg') return Promise.resolve(SG_HOST);
+  if(line==='render') return Promise.resolve(RENDER_HOST);
+  /* 当前页面本身就是挂在 Render/Cloudflare 上时，自动模式直接用本站同源线路，不用等测速 */
+  if(location.protocol==='https:' && /(workers\.dev|onrender\.com)$/.test(location.hostname)) return Promise.resolve('wss://'+location.host);
+  return autoPickHost(false).catch(function(){ return resolveLineHost(); });
 }
 function coopPane(show){
   /* show: 'home' | 'create' | 'join' | 'room' */
@@ -4229,12 +4327,12 @@ function coopPane(show){
     if(ch) ch.value=hv; if(jh) jh.value=hv;
   }
 }
-function coopConnect(action){
+async function coopConnect(action){
   pendingAction=action;
   let host=document.getElementById('coopHost').value.trim();
-  if(!host){ try{ host=localStorage.getItem('poo2_host')||''; }catch(e){} }
+  if(!host) host=await resolveLineHostAsync();
   if(!host) host=defaultHost();
-  try{ localStorage.setItem('poo2_host',host); }catch(e){}
+  window.__lastCoopHost=host;
   const name=document.getElementById('coopName').value.trim()||'机长';
   try{ localStorage.setItem('poo2_nick',name); }catch(e){}
   const codeEl=document.getElementById(action==='join'?'coopCode':'coopCreateCode');
@@ -4244,6 +4342,7 @@ function coopConnect(action){
   if(coopWs){ try{coopWs.close();}catch(e){} coopWs=null; }
   /* 换房间/重连：先把上一局名单清干净，不然旧队友会变幽灵占位 */
   for(const id of [...remote.keys()]) removeRemote(id);
+  try{ voiceStopLocal(); }catch(e){}
   coopBgm.mode=''; coopBgm.idx=0;
   setCoopStatus('正在连接 '+host+' …');
   let ws;
@@ -4257,6 +4356,7 @@ function coopConnect(action){
   };
   ws.onopen=()=>{
     setCoopStatus('已连接');
+    try{ voiceRefreshBtn(); }catch(e){}
     /* 已登录账号：先把这条连接绑到账号上，好友才看得到你在这房里 */
     let tk=''; try{ tk=localStorage.getItem('poo2_token')||''; }catch(e){}
     if(tk){
@@ -4279,6 +4379,7 @@ function coopConnect(action){
       setTimeout(function(){ try{ if(myRole==='guest'&&!myReady&&coopWs&&coopWs.readyState===WebSocket.OPEN) setReady(true); }catch(e){} },500);
       { let hostName=''; (msg.members||[]).forEach(function(m){ if(!hostName&&m.id!==msg.id) hostName=m.name; }); rememberRoom(msg.code,hostName||'朋友'); }
       (msg.members||[]).forEach(m=>upsertRemote(m.id,{id:m.id,name:m.name})); renderCoopRoster();
+      try{ voiceSync(); }catch(e){}
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); ws.send(JSON.stringify({type:'askmode'})); }catch(e){}
       clearTimeout(window.__hostWait);
       window.__hostWait=setTimeout(function(){
@@ -4290,6 +4391,7 @@ function coopConnect(action){
       const m=msg.msg||'房主解散了房间';
       dropRecentRoom(myRoomCode);          /* 这房已经没了，别留在最近列表里让人再点 */
       for(const rid of [...remote.keys()]) removeRemote(rid);
+      try{ voiceStopLocal(); }catch(e){}
       const wasGuest=myRole==='guest';
       myRole='solo'; myRoomCode=''; readySet.clear(); myReady=false;
       setCoopStatus(m); message(m,true);
@@ -4550,8 +4652,12 @@ function coopConnect(action){
       if(msg.id===myId&&msg.wpn&&WEAPONS[msg.wpn]) grantWeapon(msg.wpn);
     }
     else if(msg.type==='leave'){ removeRemote(msg.id); }
+    else if(msg.type==='vsig'){ if(msg.to===myId&&msg._from&&msg._from!==myId) voiceOnSig(msg._from,msg.d); }
+    else if(msg.type==='vstate'){ if(msg._from&&msg._from!==myId){ voiceMic[msg._from]=!!msg.on; renderCoopRoster(); try{ voiceSync(); }catch(e){} } }
     else if(msg.type==='join'){
       upsertRemote(msg.id,{id:msg.id,name:msg.name}); renderCoopRoster();
+      if(voiceOn) voiceSend({type:'vstate',on:true});   /* 新人进房：告诉他自己开着麦 */
+      try{ voiceSync(); }catch(e){}
       /* 房主已经在打了：新进来的人直接拉进对局，别让他卡在菜单里 */
       if(myRole==='host'&&gameState==='playing'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
         coopWs.send(JSON.stringify({type:'start',mode:gameMode||'standard',horde:hordeMode}));
@@ -4566,6 +4672,7 @@ function coopConnect(action){
     for(const id of [...remote.keys()]) removeRemote(id);   /* 断线不留幽灵队友 */
     if(hadMates&&myRole==='guest') message('和房主断开连接，已切回单机',true);
     myRole='solo'; renderCoopRoster();
+    try{ voiceStopLocal(); }catch(e){}
   };
   ws.onerror=()=>{ setCoopStatus('连接出错：检查服务器地址/防火墙'); };
 }
@@ -4575,6 +4682,164 @@ function sendCoopState(){
     x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,dead:player.dead?1:0,wpn:curWpn,ch:myChar,sh:shieldOn?1:(shieldBack?2:0),sg:(shieldOn&&shieldSide)?1:0,
     gb:(shieldGlassHits>=GLASS_HITS)?1:0}));
 }
+
+/* ===== 3.74 联机开麦：WebRTC 点对点语音 =====
+   服务器只转发握手消息（vsig / vstate），语音音频走玩家之间的点对点直连，不占服务器带宽。
+   规则：两人之间 id 小的那一方当发起方；两人里只要有一个开了麦就直连，都关麦就断开。
+   不开麦的人也能听见开麦的队友（只收不发）。 */
+const VOICE_ICE={iceServers:[
+  {urls:'stun:stun.l.google.com:19302'},
+  {urls:'stun:stun1.l.google.com:19302'},
+  /* 免费公共 TURN 兜底：双方都在严格 NAT 后面时也能通（连不上会自动忽略） */
+  {urls:'turn:openrelay.metered.ca:80', username:'openrelayproject', credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp', username:'openrelayproject', credential:'openrelayproject'}
+]};
+function voiceSend(o){ try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify(o)); }catch(e){} }
+function voiceRefreshBtn(){
+  const b=document.getElementById('btnMic'); if(!b) return;
+  const can=(typeof gameState!=='undefined'&&gameState==='playing')&&!!(coopWs&&coopWs.readyState===WebSocket.OPEN);
+  b.classList.toggle('hide',!can);
+  b.textContent=voiceOn?'🎤 麦已开':'🎤 开麦';
+  b.classList.toggle('on',voiceOn);
+}
+function voiceClose(id){
+  const p=voicePcs.get(id); if(!p) return;
+  try{ p.pc.onicecandidate=null; p.pc.ontrack=null; p.pc.onconnectionstatechange=null; p.pc.close(); }catch(e){}
+  try{ if(p.src) p.src.disconnect(); }catch(e){}
+  try{ if(p.gain) p.gain.disconnect(); }catch(e){}
+  voicePcs.delete(id);
+}
+function voiceCloseAll(){ for(const id of [...voicePcs.keys()]) voiceClose(id); }
+function voiceStopLocal(){
+  voiceCloseAll();
+  for(const k in voiceMic) delete voiceMic[k];
+  voiceOn=false;
+  if(voiceStream){ try{ for(const t of voiceStream.getTracks()){ t.enabled=false; t.stop(); } }catch(e){} voiceStream=null; }
+  voiceRefreshBtn();
+}
+function voiceMakePc(id, mode){
+  voiceClose(id);
+  const pc=new RTCPeerConnection(VOICE_ICE);
+  const ent={pc, src:null, gain:null, cands:[], myMic:!!voiceOn, peerMic:!!voiceMic[id]};
+  voicePcs.set(id, ent);
+  if(mode==='send'&&voiceStream){
+    for(const t of voiceStream.getTracks()) pc.addTrack(t, voiceStream);
+  }else if(mode==='recv'){
+    /* 发起方没开麦：要先挂一个收的 transceiver，offer 里才有音频 m 行，对方才能把声音发过来 */
+    try{ pc.addTransceiver('audio',{direction:'recvonly'}); }catch(e){}
+  }
+  /* mode==='answer'：什么都不加，等 setRemoteDescription(offer) 自动建 transceiver */
+  pc.onicecandidate=e=>{ if(e.candidate) voiceSend({type:'vsig', to:id, d:{cand:e.candidate}}); };
+  pc.ontrack=e=>{
+    try{
+      const st=(e.streams&&e.streams[0])||new MediaStream([e.track]);
+      if(!audioCtx&&typeof initAudio==='function') initAudio();
+      if(!audioCtx) return;
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const src=audioCtx.createMediaStreamSource(st);
+      const g=audioCtx.createGain(); g.gain.value=1.5;
+      src.connect(g); g.connect(audioCtx.destination);
+      ent.src=src; ent.gain=g;
+    }catch(err){}
+  };
+  pc.onconnectionstatechange=()=>{
+    const cs=pc.connectionState||pc.iceConnectionState;
+    if((cs==='failed'||cs==='disconnected')&&voicePcs.get(id)===ent&&myId&&myId<id){
+      setTimeout(()=>{ if(voicePcs.get(id)===ent){ try{ voiceSync(); }catch(e){} } },1500);
+    }
+  };
+  return ent;
+}
+async function voiceOffer(id){
+  if(!myId||!id||!(myId<id)) return;
+  const ent=voiceMakePc(id, voiceOn?'send':'recv');
+  try{
+    const off=await ent.pc.createOffer();
+    await ent.pc.setLocalDescription(off);
+    voiceSend({type:'vsig', to:id, d:{sdp:ent.pc.localDescription}});
+  }catch(e){}
+}
+function voiceSync(){
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN){ voiceCloseAll(); return; }
+  if(!myId) return;
+  const ids=new Set(remote.keys());
+  for(const id of [...voicePcs.keys()]) if(!ids.has(id)) voiceClose(id);
+  for(const id of ids){
+    if(myId<id){
+      /* 我是发起方：两人里只要有一个开麦就直连；开麦状态变了才重建 */
+      const want=voiceOn||!!voiceMic[id];
+      const ent=voicePcs.get(id);
+      if(!want){ if(ent) voiceClose(id); continue; }
+      const cs=ent?(ent.pc.connectionState||ent.pc.iceConnectionState):'';
+      if(ent&&ent.myMic===!!voiceOn&&ent.peerMic===!!voiceMic[id]&&cs!=='failed'&&cs!=='disconnected'&&cs!=='closed') continue;
+      voiceOffer(id);
+    }else{
+      /* 我是应答方：都关麦了就断开 */
+      if(!voiceOn&&!voiceMic[id]) voiceClose(id);
+    }
+  }
+  voiceRefreshBtn();
+}
+async function voiceOnSig(from, d){
+  if(!from||!d||from===myId||!myId) return;
+  try{
+    if(d.sdp&&d.sdp.type==='offer'){
+      const ent=voiceMakePc(from, 'answer');
+      await ent.pc.setRemoteDescription(d.sdp);
+      if(voiceOn&&voiceStream){
+        const tk=voiceStream.getAudioTracks()[0];
+        const trs=ent.pc.getTransceivers();
+        const tr=trs.find(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='audio')||trs[0];
+        if(tr&&tk){ try{ tr.direction='sendrecv'; await tr.sender.replaceTrack(tk); }catch(e){} }
+        else if(tk){ ent.pc.addTrack(tk, voiceStream); }
+      }
+      const ans=await ent.pc.createAnswer();
+      await ent.pc.setLocalDescription(ans);
+      voiceSend({type:'vsig', to:from, d:{sdp:ent.pc.localDescription}});
+      for(const c of ent.cands.splice(0)){ try{ await ent.pc.addIceCandidate(c); }catch(e){} }
+    }else if(d.sdp&&d.sdp.type==='answer'){
+      const ent=voicePcs.get(from); if(!ent) return;
+      await ent.pc.setRemoteDescription(d.sdp);
+      for(const c of ent.cands.splice(0)){ try{ await ent.pc.addIceCandidate(c); }catch(e){} }
+    }else if(d.cand){
+      const ent=voicePcs.get(from); if(!ent) return;
+      try{ await ent.pc.addIceCandidate(d.cand); }catch(e){ ent.cands.push(d.cand); }
+    }
+  }catch(e){}
+}
+async function toggleVoice(silent){
+  if(voiceBusy) return;
+  if(voiceOn){
+    voiceOn=false;
+    if(voiceStream) for(const t of voiceStream.getTracks()) t.enabled=false;
+    voiceSend({type:'vstate', on:false});
+    voiceSync(); try{ renderCoopRoster(); }catch(e){}
+    if(!silent) toast('已闭麦');
+    return;
+  }
+  if(!coopWs||coopWs.readyState!==WebSocket.OPEN){ if(!silent) toast('联机进房后才能开麦',true); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ if(!silent) toast('这个浏览器不支持麦克风',true); return; }
+  voiceBusy=true;
+  try{
+    if(!voiceStream||!voiceStream.getAudioTracks().some(t=>t.readyState==='live')){
+      voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+    }
+    for(const t of voiceStream.getTracks()) t.enabled=true;
+    voiceOn=true;
+    if(typeof initAudio==='function') initAudio();
+    voiceSend({type:'vstate', on:true});
+    voiceSync(); try{ renderCoopRoster(); }catch(e){}
+    if(!silent) toast('麦已开，队友能听见你');
+  }catch(e){
+    if(!silent) toast('开麦失败：'+((e&&e.name==='NotAllowedError')?'麦克风权限被拒':'没有可用麦克风'),true);
+  }
+  voiceBusy=false;
+  voiceRefreshBtn();
+}
+document.getElementById('btnMic').onclick=function(e){ e.stopPropagation(); toggleVoice(); };
+document.getElementById('btnMic').addEventListener('pointerdown',function(e){ e.stopPropagation(); if(typeof initAudio==='function') initAudio(); });
+addEventListener('beforeunload',function(){ try{ if(voiceStream) for(const t of voiceStream.getTracks()) t.stop(); }catch(e){} });
+setInterval(voiceRefreshBtn, 700);
 
 /* ===== 丧尸状态同步（主机权威） ===== */
 let zstateTimer=0, stateTimer=0;
@@ -5733,6 +5998,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyG'&&!e.repeat) useSkill(1);
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
   if(e.code==='Escape'){ if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
+  if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
 addEventListener('keyup',e=>keys[e.code]=false);
 
@@ -10643,6 +10909,8 @@ animate();
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
   ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
+  if(!on&&voiceOn) try{ toggleVoice(true); }catch(e){}
+  try{ voiceRefreshBtn(); }catch(e){}
   /* 撤离条不跟大开关走：只有真在撤离时才由撤离逻辑显示，否则开局会留一个空框 */
   const ex=document.getElementById('extract');
   if(ex){ ex.classList.add('hide'); if(!on) ex.textContent=''; }
@@ -11120,7 +11388,7 @@ document.getElementById('btnPause').onclick=pauseGame;
 function wallApiBase(){
   try{ const o=localStorage.getItem('poo2_api'); if(o) return String(o).replace(/\/+$/,''); }catch(e){}
   try{ if(/^https?:$/.test(location.protocol)) return ''; }catch(e){}
-  let h=''; try{ h=localStorage.getItem('poo2_host')||''; }catch(e){}
+  let h=resolveLineHost();
   if(!h) return null;
   return h.replace(/^ws/,'http').replace(/\/+$/,'');
 }
@@ -11378,6 +11646,7 @@ document.getElementById('coopBtn').onclick=()=>{
   }catch(e){}
   renderRecentRooms();
   renderCoopRoster();
+  if(coopLinePref()==='auto'){ try{ autoPickHost(false); }catch(e){} }
   try{ ensureAcct(); setTimeout(function(){ acctSend({type:'social'}); },700); }catch(e){}
 };
 /* 好友点邀请链接（?r=房间码）进来：自动开面板、填好房间码，昵称有了就直接进房 */
@@ -11430,9 +11699,8 @@ function ensureAcct(){
   if(acctWs && (acctWs.readyState===0 || acctWs.readyState===1)) return;
   let host=''; const hEl=document.getElementById('coopHost');
   if(hEl) host=hEl.value.trim();
-  if(!host) { try{ host=localStorage.getItem('poo2_host')||''; }catch(e){} }
+  if(!host) host=resolveLineHost();
   if(!host) host=defaultHost();
-  try{ localStorage.setItem('poo2_host',host); }catch(e){}
   let ws; try{ ws=new WebSocket(host); }catch(e){ return; }
   acctWs=ws;
   ws.onopen=function(){
@@ -11714,6 +11982,31 @@ if(_fn) _fn.onkeydown=function(e){
   bind('coopNameJ','coopName','poo2_nick');
   bind('coopHostC','coopHost','poo2_host');
   bind('coopHostJ','coopHost','poo2_host');
+  ['coopHostC','coopHostJ'].forEach(function(id){
+    const el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input',function(){
+      const v=el.value.trim();
+      try{ localStorage.setItem('poo2_line', v?'custom':'auto'); }catch(e){}
+      const sel=document.getElementById('coopLine'); if(sel) sel.value=v?'custom':'auto';
+      const other=document.getElementById(id==='coopHostC'?'coopHostJ':'coopHostC'); if(other) other.value=el.value;
+      updateLineHint();
+    });
+  });
+  const sel=document.getElementById('coopLine');
+  if(sel){
+    try{ sel.value=coopLinePref(); }catch(e){}
+    sel.addEventListener('change',function(){
+      const v=sel.value;
+      if(v==='custom'){
+        let h=''; try{h=localStorage.getItem('poo2_host')||'';}catch(e){}
+        if(!h){ const a=prompt('输入自定义服务器地址（如 wss://xxx）'); if(a&&a.trim()){ h=a.trim(); try{ localStorage.setItem('poo2_host',h); }catch(e){} const t=document.getElementById('coopHost'); if(t) t.value=h; ['coopHostC','coopHostJ'].forEach(function(id){ const el=document.getElementById(id); if(el) el.value=h; }); } else { sel.value='auto'; } }
+      }
+      try{ localStorage.setItem('poo2_line', sel.value); }catch(e){}
+      updateLineHint();
+      if(sel.value==='auto') autoPickHost(true);
+    });
+  }
+  updateLineHint();
 })();
 document.getElementById('goCreate').onclick=()=>coopPane('create');
 document.getElementById('goJoin').onclick=()=>coopPane('join');
@@ -11724,6 +12017,7 @@ document.getElementById('coopJoin').onclick=()=>coopConnect('join');
 document.getElementById('coopLeave').onclick=()=>{
   if(coopWs){ try{coopWs.close();}catch(e){} }
   coopWs=null; myRole=null; myId=null; myRoomCode='';
+  try{ voiceStopLocal(); }catch(e){}
   [...remote.keys()].forEach(removeRemote);
   readySet.clear(); myReady=false;
   setCoopStatus('已离开房间');
