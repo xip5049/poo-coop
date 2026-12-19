@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.75 -->
+<!-- 版本编号：3.82 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.75]</title>
+<title>屎命召唤：机长突围 2 [3.82]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -760,7 +760,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.75</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.84</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -1060,7 +1060,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.75";
+const VERSION="3.84";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3042,51 +3042,180 @@ function buildOldMap(){
     pl.position.set(q[0]+.45,6.95,q[1]); oldGroup.add(pl);
   }
 }
-/* 3.62 靶场专用地图：一条 14m 宽、55m 长的室内射击走廊，地面和两侧墙都有距离标线 */
+/* 3.76 靶场专用地图：26m 宽 × 103m 长的室内射击馆 —— 7 条标准靶道、射击位隔间、射击桌、顶棚吊靶轨、
+ * 距离标线（5~90m）、吸音墙板、防跳弹斜板、通风管、沙袋挡弹坡、止弹墙、军械架、弹药箱、安全员桌和警示灯 */
 let rangeGroup=null; const rangeCols=[]; let rangeFogSaved=null;
+const RANGE_W=26, RANGE_H=8, RANGE_Z0=8, RANGE_Z1=-95;
 function buildRangeMap(){
   if(rangeGroup) return;
   rangeGroup=new THREE.Group(); rangeGroup.visible=false; scene.add(rangeGroup);
-  const W=14, Z0=5, Z1=-50, len=Z0-Z1, ZC=(Z0+Z1)/2;
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,len),new THREE.MeshStandardMaterial({color:0x353b41,roughness:.95}));
+  const W=RANGE_W, H=RANGE_H, Z0=RANGE_Z0, Z1=RANGE_Z1, len=Z0-Z1, ZC=(Z0+Z1)/2;
+  const wallM=new THREE.MeshStandardMaterial({color:0x50565d,roughness:.92});
+  const darkM=new THREE.MeshStandardMaterial({color:0x272c31,roughness:.9});
+  const steelM=new THREE.MeshStandardMaterial({color:0x5b646c,roughness:.45,metalness:.65});
+  const rubM=new THREE.MeshStandardMaterial({color:0x23282d,roughness:1});
+  const yelM=new THREE.MeshStandardMaterial({color:0xe0b52a,roughness:.6});
+  const redM=new THREE.MeshStandardMaterial({color:0xb5372c,roughness:.6});
+  const woodM=new THREE.MeshStandardMaterial({color:0x7a5a36,roughness:.85});
+  const boxM=new THREE.MeshStandardMaterial({color:0x3d4a3a,roughness:.8});
+  const greenM=new THREE.MeshStandardMaterial({color:0x2e3b33,roughness:.95});
+  const mat=(c,r)=>{ const m=new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.85:r}); return m; };
+  const addMesh=(geo,x,y,z,m,ry,rx)=>{ const o=new THREE.Mesh(geo,m); o.position.set(x,y,z); if(ry) o.rotation.y=ry; if(rx) o.rotation.x=rx; o.receiveShadow=true; rangeGroup.add(o); return o; };
+  const addBox=(x,y,z,w,h,d,m)=>{ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); o.position.set(x,y,z); o.receiveShadow=true; rangeGroup.add(o); return o; };
+  const addSign=(txt,w,h,x,y,z,ry,color)=>{
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:textTex(txt,0,color||'#ffe9a8','bold 72px sans-serif'),transparent:true}));
+    pl.position.set(x,y,z); if(ry) pl.rotation.y=ry; rangeGroup.add(pl); return pl;
+  };
+  /* —— 地面：混凝土 + 射击位后方绿色环氧地坪 + 每条靶道深色橡胶垫 —— */
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,len),new THREE.MeshStandardMaterial({color:0x373d43,roughness:.96}));
   floor.rotation.x=-Math.PI/2; floor.position.set(0,.005,ZC); floor.receiveShadow=true; rangeGroup.add(floor);
-  const wallM=new THREE.MeshStandardMaterial({color:0x4a5158,roughness:.9});
-  const darkM=new THREE.MeshStandardMaterial({color:0x2c3238,roughness:.95});
-  const addBox=(x,y,z,w,h,d,mat)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.receiveShadow=true; rangeGroup.add(m); return m; };
-  addBox(-W/2-.3,3.5,ZC,.6,7,len+1.2,wallM); addBox(W/2+.3,3.5,ZC,.6,7,len+1.2,wallM);
-  addBox(0,3.5,Z1-.3,W+1.2,7,.6,wallM); addBox(0,3.5,Z0+.3,W+1.2,7,.6,wallM);
-  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W+1.2,len+1.2),darkM); ceil.rotation.x=Math.PI/2; ceil.position.set(0,7,ZC); rangeGroup.add(ceil);
-  for(let z=Z0;z>=Z1;z-=10){
-    addBox(-W/2+.17,3.5,z,.34,7,.34,darkM); addBox(W/2-.17,3.5,z,.34,7,.34,darkM);
-    addBox(0,6.72,z,W+1,.34,.34,darkM);
-  }
-  /* 每 5 米一条地面标线 + 两侧墙上的距离牌（10 的倍数亮黄） */
-  for(let d=5;d<=45;d+=5){
-    const ln=new THREE.Mesh(new THREE.PlaneGeometry(W-.2,.12),new THREE.MeshBasicMaterial({color:d%10===0?0xffd166:0x7f929e}));
-    ln.rotation.x=-Math.PI/2; ln.position.set(0,.03,-d); rangeGroup.add(ln);
-    const lb=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.0),new THREE.MeshBasicMaterial({map:textTex(d+'m',0,'#ffe9a8','bold 76px sans-serif'),transparent:true}));
-    lb.position.set(-W/2+.04,2.7,-d); lb.rotation.y=Math.PI/2; rangeGroup.add(lb);
-    const rb2=lb.clone(); rb2.position.x=W/2-.04; rb2.rotation.y=-Math.PI/2; rangeGroup.add(rb2);
-    /* 地面数字（人站在后面低头能直接读） */
-    const tex=textTex(d+'m',0,d%10===0?'#ffe9a8':'#cfe3ee','bold 84px sans-serif');
-    for(const sx of [-4.7,4.7]){
-      const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
-      fl.rotation.x=-Math.PI/2; fl.position.set(sx,.04,-d+.7); rangeGroup.add(fl);
+  const readyFloor=new THREE.Mesh(new THREE.PlaneGeometry(W-1.2,5.2),greenM);
+  readyFloor.rotation.x=-Math.PI/2; readyFloor.position.set(0,.012,3.0); readyFloor.receiveShadow=true; rangeGroup.add(readyFloor);
+  for(let i=0;i<7;i++){
+    const lx=-9+i*3;
+    const strip=new THREE.Mesh(new THREE.PlaneGeometry(2.6,90),rubM);
+    strip.rotation.x=-Math.PI/2; strip.position.set(lx,.018,-45.4); strip.receiveShadow=true; rangeGroup.add(strip);
+    /* 靶道两侧细白线 */
+    for(const sgn of [-1,1]){
+      const ln=new THREE.Mesh(new THREE.PlaneGeometry(.07,90),new THREE.MeshBasicMaterial({color:0x8fa3b2}));
+      ln.rotation.x=-Math.PI/2; ln.position.set(lx+sgn*1.38,.026,-45.4); rangeGroup.add(ln);
     }
   }
-  /* 顶部灯带 + 点光，越往远处越暗，拉出纵深 */
-  for(let z=0;z>=-45;z-=9){
-    const lamp=new THREE.Mesh(new THREE.BoxGeometry(3.2,.12,.5),new THREE.MeshBasicMaterial({color:0xfff1c9}));
-    lamp.position.set(0,6.45,z); rangeGroup.add(lamp);
-    const pl=new THREE.PointLight(0xfff0cf,.5,26,1.6); pl.position.set(0,6.05,z); rangeGroup.add(pl);
+  /* —— 墙 / 顶 / 柱 —— */
+  addBox(-W/2-.3,H/2,ZC,.6,H,len+1.2,wallM); addBox(W/2+.3,H/2,ZC,.6,H,len+1.2,wallM);
+  addBox(0,H/2,Z1-.3,W+1.2,H,.6,wallM); addBox(0,H/2,Z0+.3,W+1.2,H,.6,wallM);
+  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W+1.2,len+1.2),darkM); ceil.rotation.x=Math.PI/2; ceil.position.set(0,H,ZC); rangeGroup.add(ceil);
+  for(let z=Z0-4;z>=Z1+4;z-=11){
+    addBox(-W/2+.17,H/2,z,.34,H,.34,darkM); addBox(W/2-.17,H/2,z,.34,H,.34,darkM);
+    addBox(0,H-.22,z,W+1,.32,.32,darkM);
   }
+  /* —— 两侧墙面：吸音板 + 安全警示牌 + 红色警示灯 —— */
+  const panA=mat(0x34424e,.95), panB=mat(0x3d4a3f,.95);
+  for(let z=-5;z>=-88;z-=6){
+    for(const sgn of [-1,1]){
+      addBox(sgn*(W/2-.05),2.1,z,.09,1.9,3.4,((Math.round(-z/6))%2)?panA:panB);
+      addBox(sgn*(W/2-.05),3.12,z,.11,.08,3.5,darkM);
+    }
+  }
+  for(const sgn of [-1,1]){
+    const rx=sgn*(W/2-.32);
+    addSign('射击区 · 严禁越线',5.6,1.3,rx*.985,4.6,-1.6,sgn<0?Math.PI/2:-Math.PI/2,'#ffd166');
+    addSign('RANGE SAFETY  ·  听从安全员指挥',5.6,.9,rx*.985,4.6,-46,sgn<0?Math.PI/2:-Math.PI/2,'#cfe3ee');
+    for(const z of [-1.2,-25,-52,-78]){
+      const lamp=new THREE.Mesh(new THREE.BoxGeometry(.16,.34,.5),new THREE.MeshBasicMaterial({color:0xff3b30}));
+      lamp.position.set(sgn*(W/2-.42),2.85,z); rangeGroup.add(lamp);
+    }
+  }
+  /* —— 每 5 米距离标线 + 墙面距离牌（10 的倍数亮黄）+ 地面数字 —— */
+  for(let d=5;d<=90;d+=5){
+    const big=d%10===0;
+    const ln=new THREE.Mesh(new THREE.PlaneGeometry(W-1.4,.1),new THREE.MeshBasicMaterial({color:big?0xffd166:0x7f929e}));
+    ln.rotation.x=-Math.PI/2; ln.position.set(0,.034,-d); rangeGroup.add(ln);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.05),new THREE.MeshBasicMaterial({map:textTex(d+'m',0,big?'#ffe9a8':'#cfe3ee','bold 76px sans-serif'),transparent:true}));
+    lb.position.set(-W/2+.06,4.0,-d); lb.rotation.y=Math.PI/2; rangeGroup.add(lb);
+    const rb2=lb.clone(); rb2.position.x=W/2-.06; rb2.rotation.y=-Math.PI/2; rangeGroup.add(rb2);
+    const tex=textTex(d+'m',0,big?'#ffe9a8':'#cfe3ee','bold 84px sans-serif');
+    for(const sx of [-11.55,11.55]){
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.52),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+      fl.rotation.x=-Math.PI/2; fl.position.set(sx,.04,-d+.75); rangeGroup.add(fl);
+    }
+  }
+  /* —— 射击位：7 条靶道隔间（隔板 + 射击桌 + 弹药盒 + 观靶镜）+ 头顶靶道号 —— */
+  const stallM=mat(0x2c333b,.8);
+  for(let bx=-10.5;bx<=10.51;bx+=3){
+    addBox(bx,1.15,0.45,.08,2.3,1.9,stallM);
+    addBox(bx,2.33,0.45,.13,.07,2.0,yelM);
+    addBox(bx,.16,0.45,.14,.32,1.9,darkM);
+  }
+  for(let i=0;i<7;i++){
+    const lx=-9+i*3;
+    /* 射击桌 */
+    addBox(lx,1.0,0.72,2.55,.08,.66,mat(0x343c44,.8));
+    addBox(lx,.96,0.40,2.55,.05,.06,steelM);
+    for(const sx of [-1.05,1.05]) addBox(lx+sx,.5,0.72,.1,1.0,.56,darkM);
+    /* 桌面弹药盒 */
+    addBox(lx+.78,1.15,0.78,.36,.22,.26,boxM);
+    addBox(lx+.42,1.12,0.82,.24,.16,.2,mat(0x5b4a2a,.8));
+    /* 观靶镜（隔一条道摆一台） */
+    if(i%2===0){
+      const sc=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.5,10),darkM); sc.rotation.x=Math.PI/2; sc.position.set(lx-.78,1.19,0.66); rangeGroup.add(sc);
+      addBox(lx-.78,1.07,0.66,.05,.18,.05,steelM);
+    }
+    /* 靶道号吊牌（朝向射手） */
+    const plate=addBox(lx,3.02,1.18,2.3,.72,.08,darkM);
+    addSign((i+1)+' 号靶道',2.1,.56,lx,3.02,1.235,0,'#ffe9a8');
+    /* 顶部吊靶轨道（靶子挂在上面） */
+    addBox(lx,3.62,-44.5,.11,.11,89,steelM);
+    for(const zz of [-8,-30,-56,-82]) addBox(lx,3.86,zz,.05,.42,.05,darkM);
+  }
+  /* —— 主标语龙门架 —— */
+  addBox(0,4.35,.02,11,1.15,.12,darkM);
+  addSign('一号室内射击训练馆',10.4,1.0,0,4.35,.1,0,'#ffe9a8');
+  addBox(-5.5,4.35,.02,.1,2.2,.1,darkM); addBox(5.5,4.35,.02,.1,2.2,.1,darkM);
+  /* —— 顶棚：防跳弹斜板 + 灯带 + 通风管 —— */
+  for(let z=-4;z>=-88;z-=11){
+    const baf=new THREE.Mesh(new THREE.BoxGeometry(W-1,.14,2.6),mat(0x3b4046,.75));
+    baf.position.set(0,6.35,z); baf.rotation.x=0.42; baf.receiveShadow=true; rangeGroup.add(baf);
+  }
+  for(let z=-1;z>=-91;z-=10){
+    const lamp=new THREE.Mesh(new THREE.BoxGeometry(3.8,.12,.42),new THREE.MeshBasicMaterial({color:0xfff1c9}));
+    lamp.position.set(0,7.42,z); rangeGroup.add(lamp);
+    const pl=new THREE.PointLight(0xfff0cf,.55,42,1.5); pl.position.set(0,7.0,z); rangeGroup.add(pl);
+  }
+  for(const sgn of [-1,1]){
+    const duct=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,len-4,10),mat(0x4b545c,.5));
+    duct.rotation.x=Math.PI/2; duct.position.set(sgn*10.6,7.25,ZC); rangeGroup.add(duct);
+  }
+  /* —— 尽头：沙袋 + 挡弹坡（沙土）+ 钢制止弹板 + 警示条 —— */
+  for(let z=-89.2;z>=-91.4;z-=1.1){
+    for(let x=-12;x<=12;x+=1.15){
+      const sb=new THREE.Mesh(new THREE.SphereGeometry(.55,10,8),mat(0x8b7a58,.98));
+      sb.scale.set(1,.48,.66); sb.position.set(x+(Math.round(-z)%2?.5:0),.22,z); sb.receiveShadow=true; rangeGroup.add(sb);
+    }
+  }
+  const berm=new THREE.Mesh(new THREE.BoxGeometry(W-.8,1.0,11),new THREE.MeshStandardMaterial({color:0x4a3f31,roughness:1}));
+  berm.position.set(0,1.55,Z1+4.4); berm.rotation.x=0.45; berm.receiveShadow=true; rangeGroup.add(berm);
+  const deflect=new THREE.Mesh(new THREE.BoxGeometry(W-2,.22,4.2),steelM);
+  deflect.position.set(0,5.45,Z1+1.9); deflect.rotation.x=-0.95; rangeGroup.add(deflect);
+  addBox(0,6.35,Z1+.05,W-1.2,.9,.08,redM);
+  addSign('止弹区 · STOP · 严禁越线',9.5,1.25,0,6.35,Z1+.1,0,'#fff4d6');
+  addSign('枪口永远指向靶区',6.6,.95,0,5.05,Z1+.1,0,'#ffd166');
+  /* —— 射击位后方：安全员桌 / 军械架 / 弹药木箱 —— */
+  addBox(-10.4,.95,5.0,2.6,.09,1.0,mat(0x3f474f,.6));
+  for(const sx of [-1.1,1.1]) addBox(-10.4+sx,.47,5.0,.08,.94,.86,darkM);
+  addBox(-10.7,1.26,4.85,.56,.36,.06,darkM); addBox(-10.7,1.26,4.89,.5,.3,.02,new THREE.MeshBasicMaterial({color:0x2a6f8f}));
+  addBox(-10.7,1.09,4.9,.16,.06,.14,darkM);
+  addBox(-9.9,1.06,5.05,.36,.05,.26,mat(0xd9d2c0,.9));
+  addBox(-10.4,.25,5.9,.5,.5,.5,mat(0x2b3036,.7)); addBox(-10.4,.72,5.9,.12,.55,.5,mat(0x2b3036,.7));
+  /* 军械架（后墙两侧） */
+  for(const sgn of [-1,1]){
+    const gx=sgn*6.2, gz=Z0-.22;
+    addBox(gx,1.65,gz,4.4,2.5,.12,mat(0x30373d,.8));
+    addBox(gx,.45,gz+.12,4.4,.12,.3,darkM); addBox(gx,2.45,gz+.12,4.4,.1,.3,darkM);
+    for(let k=0;k<7;k++){
+      const rx=gx-1.8+k*.6;
+      addBox(rx,1.55,gz+.16,.09,1.5,.08,mat(0x1e2226,.6));
+      addBox(rx+.05,2.08,gz+.16,.28,.1,.1,mat(0x1e2226,.6));
+      addBox(rx+.02,1.05,gz+.16,.2,.34,.1,woodM);
+    }
+    addSign('军械库',3.2,.8,gx,3.35,gz+.02,0,'#cfe3ee');
+  }
+  /* 弹药木箱堆 */
+  const crate=(x,z,s,rot)=>{ const g1=addBox(x,.03+s*.5,z,s,s,s,woodM); if(rot) g1.rotation.y=rot; addBox(x,.03+s+.05,z,s*.9,.08,s*.9,mat(0x5e4527,.85)); };
+  crate(11.3,3.6,.9,.15); crate(11.35,4.7,.7,-.1); crate(11.3,4.25,1.35,-.05); crate(11.3,4.3,.62,.3);
+  crate(-11.3,3.8,.85,.2); crate(-11.2,4.8,.65,-.15); crate(-11.3,4.3,.58,-.25);
+  /* 后墙大标语 */
+  addSign('实战射击训练场 · 安全第一',11,1.65,0,5.6,Z0-.04,Math.PI,'#cfe3ee');
+  addSign('入场须知：戴护目镜与耳罩 · 禁止枪口对人 · 射击完毕验枪',13,.95,0,4.1,Z0-.04,Math.PI,'#9fb4c4');
+  /* 灯光环境 */
   rangeGroup.add(new THREE.AmbientLight(0xa9b8c7,.55));
   rangeGroup.add(new THREE.HemisphereLight(0xbfd0e2,0x2a2622,.45));
   rangeCols.push(
-    {x:-W/2-.3,z:ZC,hw:.3,hd:len/2+.6,h:7},
-    {x: W/2+.3,z:ZC,hw:.3,hd:len/2+.6,h:7},
-    {x:0,z:Z1-.3,hw:W/2+.6,hd:.3,h:7},
-    {x:0,z:Z0+.3,hw:W/2+.6,hd:.3,h:7});
+    {x:-W/2-.3,z:ZC,hw:.3,hd:len/2+.6,h:H},
+    {x: W/2+.3,z:ZC,hw:.3,hd:len/2+.6,h:H},
+    {x:0,z:Z1-.3,hw:W/2+.6,hd:.3,h:H},
+    {x:0,z:Z0+.3,hw:W/2+.6,hd:.3,h:H},
+    {x:0,z:Z1+1.0,hw:W/2-.4,hd:3.6,h:6});
 }
 function useMap(kind){
   if(kind==='range'){
@@ -3389,12 +3518,13 @@ const BOSS_KINDS=[
 /* 3.61 靶场人偶：木桩靶子，不会动不会打人；打空血就当胸往后倒，躺一会儿自动弹起来满血 */
 const DUMMY_HP=120;
 /* 3.62 每个靶可单独设距离(米)和血量；存本地，下次进靶场还在 */
-const RANGE_DEF=[{d:6,hp:120},{d:10,hp:120},{d:15,hp:120},{d:21,hp:200},{d:32,hp:500}];
-const RANGE_LANE=[0,2.6,-2.6,3.8,-3.8];
+const RANGE_DEF=[{d:5,hp:120},{d:10,hp:120},{d:15,hp:150},{d:25,hp:200},{d:40,hp:300},{d:55,hp:400},{d:75,hp:500}];
+const RANGE_LANE=[-9,-6,-3,0,3,6,9];   /* 7 条标准靶道，从左到右 1~7 号 */
+const RANGE_MAX_D=88;
 let rangeCfg=RANGE_DEF.map(o=>({d:o.d,hp:o.hp}));
 function clampRangeCfg(o,i){
   const df=RANGE_DEF[i]||RANGE_DEF[0];
-  const d=Math.max(3,Math.min(44,Math.round(Number(o&&o.d)||df.d)));
+  const d=Math.max(3,Math.min(RANGE_MAX_D,Math.round(Number(o&&o.d)||df.d)));
   const hp=Math.max(10,Math.min(9999,Math.round(Number(o&&o.hp)||df.hp)));
   return {d:d,hp:hp};
 }
@@ -3413,8 +3543,14 @@ function makeDummy(x,z,id,maxHp){
   const clothM=new THREE.MeshStandardMaterial({color:0xd8cba8,roughness:.9});
   const redM=new THREE.MeshStandardMaterial({color:0xc0392b,roughness:.7});
   const whiteM=new THREE.MeshStandardMaterial({color:0xf2efe6,roughness:.8});
+  /* 吊靶：顶部挂杆 + 滑车（挂在靶道顶部轨道上） */
+  const hangerM=new THREE.MeshStandardMaterial({color:0x4d565e,roughness:.5,metalness:.6});
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,1.2,8),hangerM); rod.position.y=2.82; g.add(rod);
+  const trolley=new THREE.Mesh(new THREE.BoxGeometry(.24,.14,.36),hangerM); trolley.position.y=3.5; g.add(trolley);
   const base=new THREE.Mesh(new THREE.CylinderGeometry(.48,.6,.14,14),woodM); base.position.y=.07; g.add(base);
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,1.15,10),woodM); pole.position.y=.68; g.add(pole);
+  /* 肩部加宽，整体更像标准半身人形靶 */
+  const sh=new THREE.Mesh(new THREE.BoxGeometry(1.02,.26,.16),clothM); sh.position.y=1.66; g.add(sh);
   const torso=new THREE.Mesh(new THREE.BoxGeometry(.78,1.0,.16),clothM); torso.position.y=1.25; g.add(torso);
   const head=new THREE.Mesh(new THREE.BoxGeometry(.44,.44,.16),clothM); head.position.y=2.0; g.add(head);
   const armL=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.14),clothM); armL.position.set(-.50,1.30,0); armL.rotation.z=.22; g.add(armL);
@@ -3444,7 +3580,7 @@ function spawnRangeDummies(){
     for(let t=0;t<24;t++){
       if(!collide(fx,fz)&&!collide(fx,fz-1.2)&&!collide(fx,fz+1.2)){ ok=true; break; }
       const sx=(t%2?1:-1)*Math.ceil((t+1)/2)*1.4;
-      fx=Math.max(-5.8,Math.min(5.8,px+sx)); fz=pz;
+      fx=Math.max(-11.2,Math.min(11.2,px+sx)); fz=pz;
     }
     if(ok) makeDummy(fx,fz,undefined,c.hp);
   }
@@ -4229,6 +4365,7 @@ function defaultHost(){
   return 'ws://127.0.0.1:8080';
 }
 /* ===== 3.75 三线路：Cloudflare + Render 新加坡 + Render 原线路（并存，自动测速选最快） ===== */
+/* ===== 3.76 训练场重做：26×103m 室内射击馆，7 条靶道 / 射击位 / 吊靶轨 / 止弹坡，最远 88m ===== */
 const CF_HOST='wss://poo-coop.xip5049.workers.dev';
 const SG_HOST='wss://poo-coop-sg.onrender.com';
 const RENDER_HOST='wss://poo-coop.onrender.com';
@@ -4614,6 +4751,7 @@ async function coopConnect(action){
         if(msg.stun&&hz.type!=="boss"){ hz.stunT=Math.max(hz.stunT||0,msg.stun); }
         if(msg.poison){ hz.burnT=Math.max(hz.burnT,3.5); hz.burnDps=Math.max(hz.burnDps,2); }
         if(msg.rocket){ for(const z2 of zombies){ if(z2.hp>0&&Math.hypot(z2.x-hz.x,z2.z-hz.z)<3.2) z2.hp-=msg.dmg; } }
+        if(hz.type==="exploder"){ detonateExploder(hz); }
       }
     }
     else if(msg.type==='kill'){
@@ -5423,6 +5561,14 @@ function explodeAt(x,z,opts){
   else if(d<8){ vib=90; sh=.7; }
   else { vib=30; sh=.3; }
   vibrate(vib); shake=Math.max(shake,sh);
+}
+/* 自爆尸：被打中或贴身就立刻引爆（爆炸会伤到周围丧尸和玩家） */
+function detonateExploder(z){
+  if(!z||z.type!=="exploder"||z.hp<=0||z.dying) return false;
+  explodeAt(z.x,z.z,{radius:2.6,dmg:z.dmg,selfDmg:z.dmg,allySafe:true});
+  z.hp=0; z.dying=true; z.mesh.visible=false;
+  try{ scene.remove(z.mesh); }catch(e){}
+  return true;
 }
 function explodeGrenade(gx,gz){ explodeAt(gx,gz,{radius:4.5,dmg:25,selfDmg:100}); }
 /* 纯视觉爆炸：远端队友的火箭弹在本地只出特效，不伤人不扣血 */
@@ -8353,6 +8499,7 @@ function meleeStrike(w){
     const dot=(dx*fx+dz*fz)/d;
     if(dot>dotMin){
       const dmg=w.dmg*(z.markT>0?1.6:1);
+      if(z.type==="exploder"){ if(myRole==="guest") sendHit(z.id,dmg,false); detonateExploder(z); hitAny=true; continue; }
       if(myRole==='guest'){ z.hp-=dmg; sendHit(z.id,dmg,false,fxExtra(w));
         if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } } }
       else{ z.hp-=dmg; markHit(z,myId||'me'); }
@@ -9015,9 +9162,11 @@ function startRange(){
   evacOpen=false; extractProg=0;
   const ex=document.getElementById('extract'); if(ex){ ex.textContent=''; ex.classList.add('hide'); }
   player.reserve=9999; player.ammo=WEAPONS[curWpn]?WEAPONS[curWpn].mag:12;
+  /* 3.76 站到射击线后面的射击位里，面朝 -Z 的 7 条靶道 */
+  player.pos.set(0,1.7,2.25); player.yaw=0; player.pitch=0; camera.position.copy(player.pos); camera.rotation.set(0,0,0);
   spawnRangeDummies();
   buildRangeGunList();
-  message("训练场：左边「换枪」"+Object.keys(WEAPONS).length+" 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
+  message("训练场：7 条靶道 · 最远 88 米。左边「换枪」"+Object.keys(WEAPONS).length+" 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -9964,6 +10113,7 @@ function animate(){
         if(sd0<.9*z.scale&&
            Math.abs(yAt-1.2*z.scale)<1.4*z.scale){
           player.hits++;
+          if(z.type==="exploder"){ if(myRole==="guest") sendHit(z.id,pr.dmg||1,false); detonateExploder(z); hit=true; break; }
           if(pr.sticky){ stickBomb(z,pr.blast||22); hit=true; break; }
           if(pr.split&&!pr.frag){
             spawnShards(pr.mesh.position.x,pr.mesh.position.y,pr.mesh.position.z,pr.split,pr.dmg);
@@ -10983,7 +11133,7 @@ function startGame(mode,assign,horde,guns,cfg){
   /* 3.62 靶场：雾拉远才看得到 40 米外的靶；老图/机场地上的补给、油桶、撤离圈先收起来，别在走廊里穿帮 */
   if(mode==='range'){
     if(!rangeFogSaved) rangeFogSaved={n:scene.fog.near,f:scene.fog.far};
-    scene.fog.near=6; scene.fog.far=120;
+    scene.fog.near=10; scene.fog.far=260;
     setRangeClutter(true);
   }else{
     if(rangeFogSaved){ scene.fog.near=rangeFogSaved.n; scene.fog.far=rangeFogSaved.f; rangeFogSaved=null; }
@@ -11142,7 +11292,7 @@ function buildRangeCfgRows(){
   for(let i=0;i<RANGE_DEF.length;i++){
     const c=rangeCfg[i]||RANGE_DEF[i];
     html+='<div class="rcRow"><b>靶 '+(i+1)+'</b>'
-      +'<label>距离 <input id="rcD'+i+'" type="number" inputmode="numeric" min="3" max="44" value="'+c.d+'"> m</label>'
+      +'<label>距离 <input id="rcD'+i+'" type="number" inputmode="numeric" min="3" max="'+RANGE_MAX_D+'" value="'+c.d+'"> m</label>'
       +'<label>血量 <input id="rcH'+i+'" type="number" inputmode="numeric" min="10" max="9999" value="'+c.hp+'"></label></div>';
   }
   box.innerHTML=html;
