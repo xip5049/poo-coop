@@ -760,7 +760,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · 恶搞版 · <span id="versionTag">3.84</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.85 · <span id="versionTag">3.85</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -1060,7 +1060,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.84";
+const VERSION="3.85";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -4790,7 +4790,8 @@ async function coopConnect(action){
       if(msg.id===myId&&msg.wpn&&WEAPONS[msg.wpn]) grantWeapon(msg.wpn);
     }
     else if(msg.type==='leave'){ removeRemote(msg.id); }
-    else if(msg.type==='vsig'){ if(msg.to===myId&&msg._from&&msg._from!==myId) voiceOnSig(msg._from,msg.d); }
+    else if(msg.type==='vsig'){ /* 3.85 旧 WebRTC 握手，已废弃 */ }
+    else if(msg.type==='vaudio'){ if(msg._from&&msg._from!==myId&&msg.d){ try{ voicePlayPcm(msg._from,voiceU8FromB64(msg.d)); }catch(e){} } }
     else if(msg.type==='vstate'){ if(msg._from&&msg._from!==myId){ voiceMic[msg._from]=!!msg.on; renderCoopRoster(); try{ voiceSync(); }catch(e){} } }
     else if(msg.type==='join'){
       upsertRemote(msg.id,{id:msg.id,name:msg.name}); renderCoopRoster();
@@ -4821,17 +4822,13 @@ function sendCoopState(){
     gb:(shieldGlassHits>=GLASS_HITS)?1:0}));
 }
 
-/* ===== 3.74 联机开麦：WebRTC 点对点语音 =====
-   服务器只转发握手消息（vsig / vstate），语音音频走玩家之间的点对点直连，不占服务器带宽。
-   规则：两人之间 id 小的那一方当发起方；两人里只要有一个开了麦就直连，都关麦就断开。
-   不开麦的人也能听见开麦的队友（只收不发）。 */
-const VOICE_ICE={iceServers:[
-  {urls:'stun:stun.l.google.com:19302'},
-  {urls:'stun:stun1.l.google.com:19302'},
-  /* 免费公共 TURN 兜底：双方都在严格 NAT 后面时也能通（连不上会自动忽略） */
-  {urls:'turn:openrelay.metered.ca:80', username:'openrelayproject', credential:'openrelayproject'},
-  {urls:'turn:openrelay.metered.ca:443?transport=tcp', username:'openrelayproject', credential:'openrelayproject'}
-]};
+/* ===== 3.85 联机开麦：走房间 WebSocket 转发语音（PCM 16kHz 单声道） =====
+   以前用 WebRTC 直连，国内手机网络连不上谷歌 STUN / 国外 TURN，经常连了个寂寞。
+   现在直接用已经连上的房间 WebSocket 把麦克风声音发给同房间的人，服务器只转发不存。
+   vstate 消息照旧：告诉别人自己开没开麦（名单显示 🎤）。 */
+const VOICE_SR=16000;
+let voiceCapNode=null, voiceCapSrc=null, voiceCapSink=null;   /* 采集节点 */
+const voicePlayAt={};   /* 每个说话人下一段该排在什么时间播（抖动缓冲） */
 function voiceSend(o){ try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify(o)); }catch(e){} }
 function voiceRefreshBtn(){
   const b=document.getElementById('btnMic'); if(!b) return;
@@ -4841,117 +4838,94 @@ function voiceRefreshBtn(){
   b.classList.toggle('on',voiceOn);
 }
 function voiceClose(id){
-  const p=voicePcs.get(id); if(!p) return;
-  try{ p.pc.onicecandidate=null; p.pc.ontrack=null; p.pc.onconnectionstatechange=null; p.pc.close(); }catch(e){}
-  try{ if(p.src) p.src.disconnect(); }catch(e){}
-  try{ if(p.gain) p.gain.disconnect(); }catch(e){}
-  voicePcs.delete(id);
+  delete voicePlayAt[id];
+  delete voiceMic[id];
 }
-function voiceCloseAll(){ for(const id of [...voicePcs.keys()]) voiceClose(id); }
+function voiceCloseAll(){ for(const k in voicePlayAt) delete voicePlayAt[k]; }
+function voiceStopCap(){
+  try{ if(voiceCapNode){ voiceCapNode.onaudioprocess=null; voiceCapNode.disconnect(); } }catch(e){}
+  try{ if(voiceCapSrc) voiceCapSrc.disconnect(); }catch(e){}
+  try{ if(voiceCapSink) voiceCapSink.disconnect(); }catch(e){}
+  voiceCapNode=null; voiceCapSrc=null; voiceCapSink=null;
+}
 function voiceStopLocal(){
-  voiceCloseAll();
-  for(const k in voiceMic) delete voiceMic[k];
+  voiceStopCap(); voiceCloseAll();
   voiceOn=false;
   if(voiceStream){ try{ for(const t of voiceStream.getTracks()){ t.enabled=false; t.stop(); } }catch(e){} voiceStream=null; }
   voiceRefreshBtn();
 }
-function voiceMakePc(id, mode){
-  voiceClose(id);
-  const pc=new RTCPeerConnection(VOICE_ICE);
-  const ent={pc, src:null, gain:null, cands:[], myMic:!!voiceOn, peerMic:!!voiceMic[id]};
-  voicePcs.set(id, ent);
-  if(mode==='send'&&voiceStream){
-    for(const t of voiceStream.getTracks()) pc.addTrack(t, voiceStream);
-  }else if(mode==='recv'){
-    /* 发起方没开麦：要先挂一个收的 transceiver，offer 里才有音频 m 行，对方才能把声音发过来 */
-    try{ pc.addTransceiver('audio',{direction:'recvonly'}); }catch(e){}
-  }
-  /* mode==='answer'：什么都不加，等 setRemoteDescription(offer) 自动建 transceiver */
-  pc.onicecandidate=e=>{ if(e.candidate) voiceSend({type:'vsig', to:id, d:{cand:e.candidate}}); };
-  pc.ontrack=e=>{
-    try{
-      const st=(e.streams&&e.streams[0])||new MediaStream([e.track]);
-      if(!audioCtx&&typeof initAudio==='function') initAudio();
-      if(!audioCtx) return;
-      if(audioCtx.state==='suspended') audioCtx.resume();
-      const src=audioCtx.createMediaStreamSource(st);
-      const g=audioCtx.createGain(); g.gain.value=1.5;
-      src.connect(g); g.connect(audioCtx.destination);
-      ent.src=src; ent.gain=g;
-    }catch(err){}
-  };
-  pc.onconnectionstatechange=()=>{
-    const cs=pc.connectionState||pc.iceConnectionState;
-    if((cs==='failed'||cs==='disconnected')&&voicePcs.get(id)===ent&&myId&&myId<id){
-      setTimeout(()=>{ if(voicePcs.get(id)===ent){ try{ voiceSync(); }catch(e){} } },1500);
-    }
-  };
-  return ent;
+function voiceOnSig(){ /* 3.85：旧版 WebRTC 握手消息，已不用，忽略 */ }
+function voiceSync(){ voiceRefreshBtn(); }   /* 兼容旧调用：现在不需要建 P2P 连接 */
+/* 16 位 PCM → base64（分块转，别一次 apply 太多参数爆栈） */
+function voiceB64FromU8(u8){
+  let s=''; const CH=0x8000;
+  for(let i=0;i<u8.length;i+=CH) s+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));
+  return btoa(s);
 }
-async function voiceOffer(id){
-  if(!myId||!id||!(myId<id)) return;
-  const ent=voiceMakePc(id, voiceOn?'send':'recv');
+function voiceU8FromB64(b64){
+  const bin=atob(b64); const u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  return u8;
+}
+/* 把浏览器采样率（通常 44.1k/48k）降到 16k */
+function voiceDown16k(buf,inRate){
+  if(inRate===VOICE_SR) return buf;
+  const ratio=inRate/VOICE_SR, outLen=Math.max(1,Math.floor(buf.length/ratio)), out=new Float32Array(outLen);
+  for(let i=0;i<outLen;i++){
+    const p=i*ratio, i0=Math.floor(p), i1=Math.min(buf.length-1,i0+1), f=p-i0;
+    out[i]=buf[i0]*(1-f)+buf[i1]*f;
+  }
+  return out;
+}
+function voiceStartCap(){
+  voiceStopCap();
+  if(!audioCtx&&typeof initAudio==='function') initAudio();
+  if(!audioCtx||!voiceStream) return;
+  if(audioCtx.state==='suspended') audioCtx.resume();
   try{
-    const off=await ent.pc.createOffer();
-    await ent.pc.setLocalDescription(off);
-    voiceSend({type:'vsig', to:id, d:{sdp:ent.pc.localDescription}});
+    const src=audioCtx.createMediaStreamSource(voiceStream);
+    const node=audioCtx.createScriptProcessor(2048,1,1);
+    const sink=audioCtx.createGain(); sink.gain.value=0;   /* 静音接到输出，只为让节点持续跑（不让自己听到自己） */
+    node.onaudioprocess=function(e){
+      if(!voiceOn||!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
+      const inp=e.inputBuffer.getChannelData(0);
+      const d=voiceDown16k(inp,audioCtx.sampleRate);
+      const i16=new Int16Array(d.length); let peak=0;
+      for(let k=0;k<d.length;k++){ let v=d[k]; if(v>1)v=1; else if(v<-1)v=-1; const a=v<0?-v:v; if(a>peak)peak=a; i16[k]=v*32767; }
+      if(peak<0.004) return;   /* 静音/底噪不发，省流量 */
+      try{ voiceSend({type:'vaudio',d:voiceB64FromU8(new Uint8Array(i16.buffer))}); }catch(err){}
+    };
+    src.connect(node); node.connect(sink); sink.connect(audioCtx.destination);
+    voiceCapSrc=src; voiceCapNode=node; voiceCapSink=sink;
   }catch(e){}
 }
-function voiceSync(){
-  if(!coopWs||coopWs.readyState!==WebSocket.OPEN){ voiceCloseAll(); return; }
-  if(!myId) return;
-  const ids=new Set(remote.keys());
-  for(const id of [...voicePcs.keys()]) if(!ids.has(id)) voiceClose(id);
-  for(const id of ids){
-    if(myId<id){
-      /* 我是发起方：两人里只要有一个开麦就直连；开麦状态变了才重建 */
-      const want=voiceOn||!!voiceMic[id];
-      const ent=voicePcs.get(id);
-      if(!want){ if(ent) voiceClose(id); continue; }
-      const cs=ent?(ent.pc.connectionState||ent.pc.iceConnectionState):'';
-      if(ent&&ent.myMic===!!voiceOn&&ent.peerMic===!!voiceMic[id]&&cs!=='failed'&&cs!=='disconnected'&&cs!=='closed') continue;
-      voiceOffer(id);
-    }else{
-      /* 我是应答方：都关麦了就断开 */
-      if(!voiceOn&&!voiceMic[id]) voiceClose(id);
-    }
-  }
-  voiceRefreshBtn();
-}
-async function voiceOnSig(from, d){
-  if(!from||!d||from===myId||!myId) return;
-  try{
-    if(d.sdp&&d.sdp.type==='offer'){
-      const ent=voiceMakePc(from, 'answer');
-      await ent.pc.setRemoteDescription(d.sdp);
-      if(voiceOn&&voiceStream){
-        const tk=voiceStream.getAudioTracks()[0];
-        const trs=ent.pc.getTransceivers();
-        const tr=trs.find(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='audio')||trs[0];
-        if(tr&&tk){ try{ tr.direction='sendrecv'; await tr.sender.replaceTrack(tk); }catch(e){} }
-        else if(tk){ ent.pc.addTrack(tk, voiceStream); }
-      }
-      const ans=await ent.pc.createAnswer();
-      await ent.pc.setLocalDescription(ans);
-      voiceSend({type:'vsig', to:from, d:{sdp:ent.pc.localDescription}});
-      for(const c of ent.cands.splice(0)){ try{ await ent.pc.addIceCandidate(c); }catch(e){} }
-    }else if(d.sdp&&d.sdp.type==='answer'){
-      const ent=voicePcs.get(from); if(!ent) return;
-      await ent.pc.setRemoteDescription(d.sdp);
-      for(const c of ent.cands.splice(0)){ try{ await ent.pc.addIceCandidate(c); }catch(e){} }
-    }else if(d.cand){
-      const ent=voicePcs.get(from); if(!ent) return;
-      try{ await ent.pc.addIceCandidate(d.cand); }catch(e){ ent.cands.push(d.cand); }
-    }
-  }catch(e){}
+function voicePlayPcm(from,u8){
+  if(!audioCtx) return;
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  const n=Math.floor(u8.length/2); if(n<16) return;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.length);
+  const f=new Float32Array(n);
+  for(let i=0;i<n;i++) f[i]=dv.getInt16(i*2,true)/32768;
+  let ab=null;
+  try{ ab=audioCtx.createBuffer(1,n,VOICE_SR); ab.copyToChannel(f,0); }catch(e){ return; }
+  const src=audioCtx.createBufferSource(); src.buffer=ab;
+  const g=audioCtx.createGain(); g.gain.value=1.6;
+  src.connect(g); g.connect(audioCtx.destination);
+  const now=audioCtx.currentTime;
+  let t=voicePlayAt[from]||0;
+  if(t<now+0.03) t=now+0.08;                 /* 来晚了/第一包：留一点缓冲 */
+  if(t>now+0.65) t=now+0.12;                 /* 积压太多就丢掉重排，别越拖越久 */
+  voicePlayAt[from]=t+n/VOICE_SR;
+  try{ src.start(t); }catch(e){}
 }
 async function toggleVoice(silent){
   if(voiceBusy) return;
   if(voiceOn){
     voiceOn=false;
+    voiceStopCap();
     if(voiceStream) for(const t of voiceStream.getTracks()) t.enabled=false;
     voiceSend({type:'vstate', on:false});
-    voiceSync(); try{ renderCoopRoster(); }catch(e){}
+    try{ renderCoopRoster(); }catch(e){}
     if(!silent) toast('已闭麦');
     return;
   }
@@ -4963,12 +4937,14 @@ async function toggleVoice(silent){
       voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
     }
     for(const t of voiceStream.getTracks()) t.enabled=true;
-    voiceOn=true;
     if(typeof initAudio==='function') initAudio();
+    voiceOn=true;
+    voiceStartCap();
     voiceSend({type:'vstate', on:true});
-    voiceSync(); try{ renderCoopRoster(); }catch(e){}
-    if(!silent) toast('麦已开，队友能听见你');
+    try{ renderCoopRoster(); }catch(e){}
+    if(!silent) toast('麦已开，房间里的队友能听见你');
   }catch(e){
+    voiceOn=false;
     if(!silent) toast('开麦失败：'+((e&&e.name==='NotAllowedError')?'麦克风权限被拒':'没有可用麦克风'),true);
   }
   voiceBusy=false;
@@ -4976,6 +4952,7 @@ async function toggleVoice(silent){
 }
 document.getElementById('btnMic').onclick=function(e){ e.stopPropagation(); toggleVoice(); };
 document.getElementById('btnMic').addEventListener('pointerdown',function(e){ e.stopPropagation(); if(typeof initAudio==='function') initAudio(); });
+document.addEventListener('visibilitychange',function(){ try{ if(!document.hidden&&voiceOn&&audioCtx&&audioCtx.state==='suspended') audioCtx.resume(); }catch(e){} });
 addEventListener('beforeunload',function(){ try{ if(voiceStream) for(const t of voiceStream.getTracks()) t.stop(); }catch(e){} });
 setInterval(voiceRefreshBtn, 700);
 
@@ -9044,12 +9021,15 @@ function pvpHostBeginRound(){
   pvpAssign=spots; pvpGuns=guns;
   pvpPhase='count'; pvpCountT=PVP_COUNTDOWN; pvpTimer=PVP_ROUND_TIME;
   pvpResetSelf(spots[myId||'me'],guns[myId||'me']);
+  /* 3.85：新一轮开始先把对手的“上轮已死”标记清掉，不然开打瞬间会被判成对面已死、白送一轮 */
+  for(const r of remote.values()){ r.dead=false; r.downed=false; }
   pvpBroadcast({round:pvpRound,me:pvpWinMe,foe:pvpWinFoe,phase:'count',t:PVP_COUNTDOWN,spots:spots,guns:guns});
   message('第 '+pvpRound+' 轮 · '+PVP_COUNTDOWN+' 秒后开打',true);
   updatePvpBar();
 }
 /* 客人：收到房主的轮次同步 */
 function pvpApplyRound(msg){
+  if(gameState!=='playing'||!pvpMode()) return;   /* 3.85：开局时房主的 pvpRound 比 start 先到，还没进局就别乱重置 */
   if(msg.round) pvpRound=msg.round;
   /* 房主说的"我方"是房主自己，到客人这边正好反过来 */
   if(typeof msg.me==='number'){ pvpWinMe=msg.foe||0; pvpWinFoe=msg.me||0; }
@@ -9063,6 +9043,7 @@ function pvpApplyRound(msg){
     message('第 '+pvpRound+' 轮 · '+Math.ceil(pvpCountT)+' 秒后开打',true);
   }else if(msg.phase==='result'){
     pvpPhase='result'; pvpPhaseT=msg.t||PVP_RESULT_TIME;
+    if(msg.res==='foe') player.kill=(player.kill||0)+1;   /* 房主的“对手赢”= 客人把这轮打死了房主 */
     if(msg.res==='me') message('这轮被房主拿下 '+pvpWinMe+' : '+pvpWinFoe,true);
     else if(msg.res==='foe') message('这轮你拿下！'+pvpWinMe+' : '+pvpWinFoe,true);
     else message('这轮平了 '+pvpWinMe+' : '+pvpWinFoe,true);
@@ -9080,7 +9061,7 @@ function pvpApplyRound(msg){
 function pvpHostResolve(winner){
   if(pvpPhase!=='fight'||pvpMatchOver) return;
   pvpPhase='result'; pvpPhaseT=PVP_RESULT_TIME;
-  if(winner==='me'){ pvpWinMe++; message('第 '+pvpRound+' 轮你拿下！'+pvpWinMe+' : '+pvpWinFoe,true); playSound('pick'); }
+  if(winner==='me'){ pvpWinMe++; player.kill=(player.kill||0)+1; message('第 '+pvpRound+' 轮你拿下！'+pvpWinMe+' : '+pvpWinFoe,true); playSound('pick'); }
   else if(winner==='foe'){ pvpWinFoe++; message('第 '+pvpRound+' 轮丢了 '+pvpWinMe+' : '+pvpWinFoe,true); }
   else message('第 '+pvpRound+' 轮平了 '+pvpWinMe+' : '+pvpWinFoe,true);
   pvpBroadcast({round:pvpRound,me:pvpWinMe,foe:pvpWinFoe,phase:'result',res:winner,t:PVP_RESULT_TIME});
@@ -9219,6 +9200,36 @@ function spinUpPvpPanels(){
   const wt=document.getElementById('waveTag'), ws=document.getElementById('waveSub');
   if(wt) wt.textContent='死斗 · 第 '+pvpRound+' / '+PVP_MAX_ROUND+' 轮';
   if(ws) ws.textContent='比分 '+pvpWinMe+' : '+pvpWinFoe+' · 本轮剩 '+Math.ceil(Math.max(0,pvpTimer))+' 秒';
+  updatePvpBar();
+}
+/* 3.85 死斗状态机：单独每帧跑（不受“自己死了就跳过更新”限制，否则房主一死就卡在结算阶段进不了下一轮） */
+function pvpTick(tdt){
+  if(!pvpMode()||gameState!=='playing'||pvpMatchOver) return;
+  pvpFoeSeen=Math.max(pvpFoeSeen,remote.size);
+  pvpRadius=PVP_ARENA.r-2;    /* 轮制不缩圈，场地固定 */
+  if(pvpRing){ pvpRing.scale.setScalar(pvpRadius); pvpRing.material.opacity=.26; }
+  const isJudge=(myRole!=='guest');
+  if(pvpPhase==='count'){
+    pvpCountT=Math.max(0,pvpCountT-tdt);
+    if(pvpCountT<=0){
+      pvpPhase='fight'; pvpTimer=PVP_ROUND_TIME;
+      message('开打！第 '+pvpRound+' 轮',true); playSound('wave');
+    }
+  }else if(pvpPhase==='fight'){
+    pvpTimer=Math.max(0,pvpTimer-tdt);
+    if(isJudge){
+      /* 开打头 0.3 秒不判对面死：等对方把“活过来”的状态包发到 */
+      const foeDead=remote.size>0&&pvpTimer<PVP_ROUND_TIME-0.3&&[...remote.values()].every(r=>r.gone||r.dead);
+      if(player.dead) pvpHostResolve('foe');
+      else if(foeDead) pvpHostResolve('me');
+      else if(pvpTimer<=0){
+        pvpHostResolve('draw');    /* 时间耗完还没打死人：这把算平，谁都不加分 */
+      }
+    }
+  }else if(pvpPhase==='result'){
+    pvpPhaseT=Math.max(0,pvpPhaseT-tdt);
+    if(pvpPhaseT<=0&&isJudge) pvpHostNextRound();
+  }
   updatePvpBar();
 }
 function pvpAliveCount(){
@@ -10924,34 +10935,6 @@ function animate(){
       }
       if(ok){ spawnAirdrop(ax,az); message("空投补给落地！"); }
     }
-    /* 死斗：最多 9 轮、先赢 5 轮。一轮一条命，谁先倒下谁丢这轮，房主判定 */
-    if(pvpMode()&&gameState==='playing'&&!pvpMatchOver){
-      pvpFoeSeen=Math.max(pvpFoeSeen,remote.size);
-      pvpRadius=PVP_ARENA.r-2;    /* 轮制不缩圈，场地固定 */
-      if(pvpRing){ pvpRing.scale.setScalar(pvpRadius); pvpRing.material.opacity=.26; }
-      const isJudge=(myRole!=='guest');
-      if(pvpPhase==='count'){
-        pvpCountT=Math.max(0,pvpCountT-tdt);
-        if(pvpCountT<=0){
-          pvpPhase='fight'; pvpTimer=PVP_ROUND_TIME;
-          message('开打！第 '+pvpRound+' 轮',true); playSound('wave');
-        }
-      }else if(pvpPhase==='fight'){
-        pvpTimer=Math.max(0,pvpTimer-tdt);
-        if(isJudge){
-          const foeDead=remote.size>0&&[...remote.values()].every(r=>r.gone||r.dead);
-          if(player.dead) pvpHostResolve('foe');
-          else if(foeDead) pvpHostResolve('me');
-          else if(pvpTimer<=0){
-            pvpHostResolve('draw');    /* 时间耗完还没打死人：这把算平，谁都不加分 */
-          }
-        }
-      }else if(pvpPhase==='result'){
-        pvpPhaseT=Math.max(0,pvpPhaseT-tdt);
-        if(pvpPhaseT<=0&&isJudge) pvpHostNextRound();
-      }
-      updatePvpBar();
-    }
     updateWaveUI();
     updateBossBar();
     updateTouchCtx(dt);
@@ -11034,6 +11017,8 @@ function animate(){
   }
   /* 2.90：自己被打倒——镜头歪着沉到地面，画面慢慢黑下去，别一下跳下一轮
    * 放在渲染前一帧必过的位置：死亡后上面对局更新整块会跳过，这里才跑得到 */
+  /* 3.85 死斗计时/轮次推进：放在这里每帧都跑，自己死了也照样走 */
+  pvpTick(tdt);
   if(pvpMode()&&player.dead&&gameState==='playing'&&!pvpMatchOver){
     deathK=Math.min(1,deathK+dt/1.15);
     const k=deathK*deathK;
@@ -11897,8 +11882,9 @@ function ensureAcct(){
     else if(m.type==='friendRoom'){
       const cEl=document.getElementById('coopCode'); if(cEl) cEl.value=m.code;
       const nm=document.getElementById('coopName'); if(nm&&myUser) nm.value=myUser;
+      openCoop();                       /* 3.85：先把好友页关掉、切到联机房间页，不然界面一直停在好友页 */
       setCoopStatus('进 '+m.name+' 的房间 '+m.code+' …');
-      setTimeout(function(){ try{ coopConnect('join'); }catch(e){} },200);
+      setTimeout(function(){ try{ coopConnect('join'); }catch(e){} },260);
     }
     else if(m.type==='error'){ acctLine(m.msg||'出错了'); }
   };
