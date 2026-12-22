@@ -307,7 +307,7 @@ button:disabled{opacity:.5}
 </div>
 
 <div class="card">
-  <h2>发公告（会顶到游戏留言板最上面）</h2>
+  <h2>发公告（玩家一打开网址就直接弹窗，主菜单也有公告栏；不会混进建议列表）</h2>
   <textarea id="annText" maxlength="200" placeholder="比如：今晚 8 点开黑，房间码 XXXX"></textarea>
   <div class="row"><button id="sendAnn">发布公告</button><span class="msg" id="annMsg"></span></div>
 </div>
@@ -346,6 +346,11 @@ function load() {
       var d = document.createElement('div'); d.className = 'ann';
       var t = document.createElement('div'); t.className = 't'; t.textContent = '公告 · ' + tm(a.ts);
       var b = document.createElement('div'); b.className = 'b'; b.textContent = a.text;
+      if (key()) {
+        var ad = document.createElement('button'); ad.className = 'del'; ad.textContent = '删除';
+        ad.onclick = function () { if (!confirm('删掉这条公告？')) return; post('/api/wall/del', { id: a.id, key: key() }, load); };
+        t.appendChild(document.createTextNode(' ')); t.appendChild(ad);
+      }
       d.appendChild(t); d.appendChild(b); al.appendChild(d);
     });
     if (!j.msgs || !j.msgs.length) { ml.innerHTML = '<div class="empty">还没有留言</div>'; }
@@ -381,7 +386,7 @@ document.getElementById('sendAnn').onclick = function () {
   if (!text) { out.textContent = '公告内容不能为空'; return; }
   var btn = this; btn.disabled = true;
   post('/api/wall/post', { nick: '官方', text: text, key: key(), ann: true })
-    .then(function () { el.value = ''; out.textContent = '已发布，游戏里立刻能看到'; out.className = 'msg on'; load(); })
+    .then(function () { el.value = ''; out.textContent = '已发布，玩家打开网址就会直接弹出'; out.className = 'msg on'; load(); })
     .catch(function (e) { out.textContent = '失败：' + e.message; out.className = 'msg'; })
     .then(function () { btn.disabled = false; });
 };
@@ -396,7 +401,7 @@ function handleWall(req, res) {
     sendJson(res, 200, {
       ok: true, adminName: WALL_ADMIN_NAME,
       ann: DB.wall.ann.slice(-6),
-      msgs: DB.wall.msgs.slice(-120).reverse()
+      msgs: DB.wall.msgs.filter(m => m && !m.official).slice(-120).reverse()
     });
     return;
   }
@@ -414,11 +419,13 @@ function handleWall(req, res) {
         id: now.toString(36) + Math.random().toString(36).slice(2, 6),
         nick, text, ts: now, official: admin
       };
-      DB.wall.msgs.push(m);
-      if (DB.wall.msgs.length > 300) DB.wall.msgs = DB.wall.msgs.slice(-300);
       if (admin && b.ann) {
+        /* 3.86：公告只进公告区（打开网址直接弹窗 + 主菜单公告栏），不再混进建议留言里 */
         DB.wall.ann.push({ id: m.id, text, ts: now });
         if (DB.wall.ann.length > 6) DB.wall.ann = DB.wall.ann.slice(-6);
+      } else {
+        DB.wall.msgs.push(m);
+        if (DB.wall.msgs.length > 300) DB.wall.msgs = DB.wall.msgs.slice(-300);
       }
       wallIpLast.set(ip, now);
       saveDB();

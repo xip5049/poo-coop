@@ -113,6 +113,17 @@
   #scopeMask .scH{position:absolute;top:50%;left:calc(50% - 29vmin);right:calc(50% - 29vmin);height:1px;background:rgba(160,220,255,.55)}
   #scopeMask .scDot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#ff4b3e;box-shadow:0 0 6px rgba(255,75,62,.9)}
   #scopeMask .scTick{position:absolute;left:50%;top:50%;width:1px;height:7px;background:rgba(160,220,255,.8)}
+  /* ===== 3.86 主菜单公告栏：进页面就能直接看到公告 ===== */
+  #annBar{display:flex;align-items:center;gap:8px;max-width:430px;width:100%;box-sizing:border-box;
+    margin:-10px 0 12px;padding:8px 12px;border-radius:8px;cursor:pointer;text-align:left;
+    background:linear-gradient(180deg,#2a2113,#181410);border:1px solid rgba(232,196,106,.5);
+    box-shadow:0 0 14px rgba(232,196,106,.12);transition:filter .15s ease,transform .1s ease}
+  #annBar:hover{filter:brightness(1.15)}
+  #annBar:active{transform:scale(.99)}
+  #annBar .annBarTag{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:2px;color:#1a1510;background:#e8c46a;border-radius:4px;padding:2px 6px}
+  #annBarTxt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#f1e2b6}
+  #annBar .annBarMore{flex:0 0 auto;font-size:11px;color:#c9a84f;letter-spacing:.5px}
+  #annPop{z-index:40}
   /* ===== 公告弹窗（3.01 加大 + 入场/退场动画） ===== */
   #annPop{background:radial-gradient(62% 54% at 50% 38%,rgba(20,14,8,.72),rgba(0,0,0,.9));
     z-index:34;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -760,7 +771,8 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.85 · <span id="versionTag">3.85</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.86 · <span id="versionTag">3.86</span></div>
+  <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
     <p>据说那箱货是被<em>「天皇」孙笑川</em>的人故意弄洒的。单号查不到，调度记录停在<em>同一分钟</em>。现在这些都不重要了。</p>
@@ -1060,7 +1072,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.85";
+const VERSION="3.86";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -11562,7 +11574,7 @@ async function wallLoad(){
 function renderWall(j){
   const list=document.getElementById('wallList');
   if(!list) return;
-  const msgs=j.msgs||[];
+  const msgs=(j.msgs||[]).filter(m=>m&&!m.official);   /* 3.86：公告走顶部弹窗/公告栏，不混进建议列表 */
   if(!msgs.length){ list.innerHTML='<div class="wall-empty">还没有人提建议，来当第一个。</div>'; return; }
   list.innerHTML=msgs.map(m=>{
     const badge=m.official?'<span class="wall-badge">官方</span>':'';
@@ -11604,28 +11616,15 @@ function closeWall(){
   document.getElementById('wallPanel').classList.add('hide');
   document.getElementById('menu').classList.remove('hide');
 }
-/* ===== 2.91 公告：进游戏自动弹一次，叉掉之后就不再打扰（留言板里始终能看到） ===== */
-const ANN_SEEN_KEY='poo2_annSeen';
-let annShownIds=[];
-function annSeenList(){
-  try{ const a=JSON.parse(localStorage.getItem(ANN_SEEN_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
-}
-function annMarkSeen(){
-  try{
-    let a=annSeenList();
-    for(const id of annShownIds) if(a.indexOf(id)<0) a.push(id);
-    a=a.slice(-60);
-    localStorage.setItem(ANN_SEEN_KEY,JSON.stringify(a));
-  }catch(e){}
-}
+/* ===== 3.86 公告：每次进页面主菜单都直接弹（不再记“已读”），主菜单还有常驻公告栏；公告不再混进建议列表 ===== */
+let annListCache=[];
+let annPopped=false;                 /* 本次打开页面是否已经自动弹过 */
 function annPopVisible(){
   const el=document.getElementById('annPop');
   return !!(el&&!el.classList.contains('hide'));
 }
 function closeAnnPop(){
-  annMarkSeen();
   const el=document.getElementById('annPop');
-  annShownIds=[];
   if(!el||el.classList.contains('hide')){ if(el) el.classList.add('hide'); return; }
   /* 先播退场动画再收起来 */
   const card=el.querySelector('.annCard');
@@ -11637,28 +11636,50 @@ function closeAnnPop(){
     if(card) card.classList.remove('annOut');
   },195);
 }
+function renderAnnPop(list){
+  const body=document.getElementById('annBody');
+  if(!body) return;
+  body.innerHTML=list.map(a=>'<div class="d">'+wallTime(a.ts)+'</div><div class="a">'+escTxt(a.text)+'</div>').join('');
+}
+function openAnnPop(list){
+  if(gameState!=='menu') return;
+  if(!list||!list.length) return;
+  renderAnnPop(list);
+  const el=document.getElementById('annPop'); if(el) el.classList.remove('hide');
+}
+function annSetBar(anns){
+  const bar=document.getElementById('annBar'), txt=document.getElementById('annBarTxt');
+  if(!bar||!txt) return;
+  if(!anns||!anns.length){ bar.classList.add('hide'); txt.textContent=''; return; }
+  txt.textContent=anns[anns.length-1].text;
+  bar.classList.remove('hide');
+}
 async function checkAnnounce(force){
   const base=wallApiBase();
   if(base===null) return;
-  if(!force&&gameState!=='menu') return;      /* 只在主菜单弹，别打断对局 */
+  if(!force&&gameState!=='menu') return;      /* 只在主菜单弹/刷，别打断对局 */
   try{
     const r=await fetch(base+'/api/wall',{cache:'no-store'});
     const j=await r.json();
-    const seen=annSeenList();
-    const fresh=(j.ann||[]).filter(a=>a&&a.id&&seen.indexOf(a.id)<0);
-    if(!fresh.length) return;
-    annShownIds=fresh.map(a=>a.id);
-    const body=document.getElementById('annBody');
-    if(body){
-      body.innerHTML=fresh.map(a=>'<div class="d">'+wallTime(a.ts)+'</div><div class="a">'+escTxt(a.text)+'</div>').join('');
-    }
+    const anns=(j.ann||[]).filter(a=>a&&a.id&&a.text);
+    annListCache=anns;
+    annSetBar(anns);
+    if(!anns.length) return;
     if(!force&&gameState!=='menu') return;    /* 拉数据这一下可能已经开局了，别再盖上来 */
-    const el=document.getElementById('annPop'); if(el) el.classList.remove('hide');
+    if(force){ annPopped=true; openAnnPop(anns.slice(-6).reverse()); return; }
+    if(annPopped) return;                     /* 每次打开页面自动弹一次 */
+    annPopped=true;
+    openAnnPop(anns.slice(-3).reverse());     /* 自动弹时最多显示最近 3 条 */
   }catch(e){}
 }
 document.getElementById('annClose').onclick=closeAnnPop;
 document.getElementById('annOk').onclick=closeAnnPop;
-/* 页面进来先看一眼有没有新公告 */
+document.getElementById('annBar').onclick=function(){
+  if(gameState!=='menu') return;
+  if(annListCache.length) openAnnPop(annListCache.slice(-6).reverse());
+  try{ checkAnnounce(true); }catch(e){}
+};
+/* 页面进来先看一眼有没有公告（有就直接弹出来） */
 setTimeout(()=>{ try{ checkAnnounce(false); }catch(e){} },1600);
 document.getElementById('wallBtn').onclick=openWall;
 document.getElementById('wallCloseBtn').onclick=closeWall;
@@ -12196,6 +12217,7 @@ document.getElementById('coopStart').onclick=()=>{
 document.getElementById('coopBack').onclick=()=>{
   document.getElementById('coop').classList.add('hide');
   document.getElementById('menu').classList.remove('hide');
+  try{ checkAnnounce(false); }catch(e){}   /* 3.86：回菜单顺手刷新公告栏 */
 };
 /* 操作说明已改为独立面板 #helpPanel */
 document.getElementById('restartBtn').onclick=()=>{
@@ -12221,6 +12243,7 @@ document.getElementById('menuBtn').onclick=()=>{
   showGameUI(false);
   gameState='menu';
   document.getElementById('menu').classList.remove('hide');
+  try{ checkAnnounce(false); }catch(e){}   /* 3.86：回菜单顺手刷新公告栏 */
 };
 
 addEventListener('resize',()=>{ applyAspectFov(); renderer.setSize(innerWidth,innerHeight); fitViewModel(); setTimeout(()=>{ checkOrient(); fitViewModel(); },200); });
