@@ -115,6 +115,28 @@
   #scopeMask .scH{position:absolute;top:50%;left:calc(50% - 29vmin);right:calc(50% - 29vmin);height:1px;background:rgba(160,220,255,.55)}
   #scopeMask .scDot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#ff4b3e;box-shadow:0 0 6px rgba(255,75,62,.9)}
   #scopeMask .scTick{position:absolute;left:50%;top:50%;width:1px;height:7px;background:rgba(160,220,255,.8)}
+  /* ===== 3.90 模式分类分组 ===== */
+  .modeGroup{width:100%;max-width:430px;margin:0 0 12px;display:flex;flex-direction:column;gap:7px}
+  .modeGroupTitle{text-align:left;font-size:12px;letter-spacing:1.5px;color:#9aa3ad;padding:2px 4px 0;display:flex;align-items:center;gap:6px}
+  .modeGroupTitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+  .modeGroup .menu-btn{margin:0}
+  /* ===== 3.90 搜打撤 · 黑市仓库面板 ===== */
+  #exBank{z-index:45;background:rgba(6,7,9,.94)}
+  #exBank .ebWrap{width:min(580px,94vw);max-height:88vh;overflow:auto;text-align:left;background:#101216;border:1px solid #2a2f36;border-radius:14px;padding:16px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #exBank h1{font-size:26px;letter-spacing:3px;color:#f5c542;margin:0 0 10px;text-align:center}
+  .ebCoins{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(245,197,66,.04));border:1px solid rgba(245,197,66,.45);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#ffe08a}
+  .ebCoins b{font-size:22px;color:#ffd54a;white-space:nowrap}
+  .ebSec{font-size:12px;letter-spacing:1.5px;color:#8a929b;margin:12px 0 6px}
+  .ebRow{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#171a1f;border:1px solid #23272e;margin-bottom:6px;font-size:13px}
+  .ebRow .ebNm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ebRow .ebNm small{display:block;font-size:11px;color:#7f8892;white-space:normal;line-height:1.45}
+  .ebRow .ebPr{color:#ffd54a;font-weight:700;white-space:nowrap}
+  .ebRow button{background:#26323b;color:#bfe8ff;border:1px solid #3a5468;border-radius:7px;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap;min-height:32px}
+  .ebRow button:disabled{opacity:.35;cursor:not-allowed}
+  .ebRow button.buy{background:#2c3a24;color:#b6f39a;border-color:#4a6b3a}
+  .ebEmpty{font-size:13px;color:#7f8892;padding:8px 4px}
+  .ebLoad{font-size:13px;color:#9fe6a0;padding:4px 2px 2px;line-height:1.7}
+  .ebTip{font-size:11px;color:#6f7883;line-height:1.6;margin-top:10px}
   /* ===== 3.86 主菜单公告栏：进页面就能直接看到公告 ===== */
   #annBar{display:flex;align-items:center;gap:8px;max-width:430px;width:100%;box-sizing:border-box;
     margin:-10px 0 12px;padding:8px 12px;border-radius:8px;cursor:pointer;text-align:left;
@@ -775,7 +797,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.89 · <span id="versionTag">3.89</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.90 · <span id="versionTag">3.90</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -797,6 +819,7 @@
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
+  <button class="menu-btn alt" id="exBankBtn" style="border-color:#d4a017;color:#ffe08a">黑市 · 仓库<span style="display:block;font-size:11px;opacity:.85;font-weight:400">搜打撤带出的东西在这卖成金币</span></button>
   <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
   <button class="menu-btn ghost" id="wallBtn">建议</button>
   <div id="xipFooter">本网页由 <a href="https://xip5049.github.io" target="_blank" rel="noopener">XIP 集团</a> 出品</div>
@@ -811,14 +834,26 @@
 
 <div id="modeMenu" class="overlay hide">
   <h1>选择模式</h1>
-  <div class="pick-tip" id="modeChar" style="margin-bottom:6px"></div>
-  <button class="menu-btn" id="btnStandard" style="line-height:1.25">普通突围 · 老地图<span style="display:block;font-size:11px;opacity:.85">5 波丧尸 · 街区图（2.07 之前那张）</span></button>
-  <button class="menu-btn alt" id="btnEndless" style="line-height:1.25">无尽模式<span style="display:block;font-size:11px;opacity:.85">老地图 · 一直刷</span></button>
-  <button class="menu-btn alt" id="btnSiege" style="border-color:#e67e22;color:#ffcf8a;line-height:1.25">机场搜集油 · 轻尸潮<span style="display:block;font-size:11px;opacity:.85">有 BOSS · 丧尸少三成</span></button>
-  <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
-  <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
-  <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 38 把枪随便换着试</span></button>
-  <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 2.1 · 拉闸撤离<span style="display:block;font-size:11px;opacity:.85">更大的三栋楼+二楼 · 标点 · 拉闸通电撤离点才开 · 90 秒撤离窗口 · 整局 10 分钟</span></button>
+  <div class="pick-tip" id="modeChar" style="margin-bottom:8px"></div>
+  <div class="modeGroup">
+    <div class="modeGroupTitle">🧟 生存突围 · 守波跑路</div>
+    <button class="menu-btn" id="btnStandard" style="line-height:1.25">普通突围 · 老地图<span style="display:block;font-size:11px;opacity:.85">5 波丧尸 · 街区图（2.07 之前那张）</span></button>
+    <button class="menu-btn alt" id="btnEndless" style="line-height:1.25">无尽模式<span style="display:block;font-size:11px;opacity:.85">老地图 · 一直刷</span></button>
+    <button class="menu-btn alt" id="btnSiege" style="border-color:#e67e22;color:#ffcf8a;line-height:1.25">机场搜集油 · 轻尸潮<span style="display:block;font-size:11px;opacity:.85">有 BOSS · 丧尸少三成</span></button>
+    <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
+  </div>
+  <div class="modeGroup">
+    <div class="modeGroupTitle">🎒 搜打撤 · 带出卖钱</div>
+    <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 2.2 · 拉闸撤离<span style="display:block;font-size:11px;opacity:.85">更大的三栋楼+二楼 · 标点 · 拉闸倒计时 · 贵重战利品<br>带出 → 入仓库 → 黑市卖金币 → 买装备带下局</span></button>
+  </div>
+  <div class="modeGroup">
+    <div class="modeGroupTitle">⚔️ 玩家对战 · 要联机</div>
+    <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
+  </div>
+  <div class="modeGroup">
+    <div class="modeGroupTitle">🎯 训练</div>
+    <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 38 把枪随便换着试</span></button>
+  </div>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
@@ -865,6 +900,8 @@
       <p><b>总电闸在配电房</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。木箱 45 零件抽一次、能连抽，约 13% 出<b>小丑</b>（箱子消失、3 秒后换位置）。升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。</p>
       <p>油料间 / 军械间卷帘门 20 零件开，各两桶油。军械棚背墙有普通枪架，22~26 零件买（强枪只能开箱）。</p>
       <p>目标：16 桶油里 <b>14 桶锁在 7 间锁房</b>，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去（扛着油跑得慢）。加满油也走不了：飞机会<b>紧急故障</b>，刷出 <b>3 个维修件</b>，装齐才开撤离圈，进绿圈守满时间起飞。</p>
+      <h3>搜打撤 2.2 · 黑市经济</h3>
+      <p>局内除了 28 件普通物资，三栋楼和街区里还散着 <b>14 件发光贵重战利品</b>（金表 1500、钻石 3200、金项链 1100、猪屎肉罐头 888…）。捡到的都算进<b>背包价值</b>，成功撤离才带得出来 → 自动进<b>仓库</b> → 主菜单「<b>黑市 · 仓库</b>」里卖成<b>金币</b>（存币，自动保存在本机）。撤离失败 / 窗口超时 / 整局超时，背包里的东西全丢，已存的金币不受影响。金币可以在黑市买装备：医疗包 300、弹药箱 250、防弹护甲 500、兴奋剂 450，下一局搜打撤开局自动带上（用掉就没）。</p>
       <h3>死斗 PVP（联机 ≥2 人）</h3>
       <p>房间里模式选“死斗”再开。没有丧尸，玩家互相打，子弹 / 近战 / 手雷都能杀人，死掉直接出局。场地在 300 米外的废墟，残垣断壁高过整个人，不缩圈。轮次制：先赢 <b>4 把</b>获胜，每把 <b>60 秒</b>，时间到算平局，最多 <b>9 把</b>；9 把打完还没分胜负就比总胜场，一样多算平局。</p>
       <h3>生存压力</h3>
@@ -1011,15 +1048,22 @@
     <div class="char-pick" id="coopPick"></div>
     <div class="setting-row"><label>模式</label>
       <select id="coopMode">
-        <option value="standard">标准（5 波）</option>
-        <option value="siege_light">机场搜集油 · 轻尸潮（有BOSS·丧尸少）</option>
-        <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
-        <option value="endless">无尽模式</option>
-        <option value="extract">搜打撤 2.1 · 拉闸撤离（大楼+标点+电闸倒计时）</option>
-        <option value="pvp">死斗（玩家互杀）</option>
+        <optgroup label="🧟 生存突围">
+          <option value="standard">标准（5 波）</option>
+          <option value="endless">无尽模式</option>
+          <option value="siege_light">机场搜集油 · 轻尸潮（有BOSS·丧尸少）</option>
+          <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
+        </optgroup>
+        <optgroup label="🎒 搜打撤">
+          <option value="extract">搜打撤 2.2 · 拉闸撤离 · 黑市经济</option>
+        </optgroup>
+        <optgroup label="⚔️ 玩家对战">
+          <option value="pvp">死斗（玩家互杀）</option>
+        </optgroup>
       </select>
       <div id="coopModeRO" style="display:none;font-size:13px;color:#f5d76e;line-height:1.5"></div>
     </div>
+    <div id="coopModeDesc" class="pick-tip" style="margin:-2px 0 6px;min-height:16px"></div>
     <div id="coopCfgHost">
       <div class="setting-row"><label>波数</label>
         <select id="cfgWaves"><option value="3">3 波</option><option value="5" selected>5 波</option><option value="7">7 波</option><option value="10">10 波</option></select></div>
@@ -1044,8 +1088,24 @@
   </div>
   <button class="menu-btn" id="restartBtn">再来一局</button>
   <button class="menu-btn alt hide" id="backCoopBtn">回联机房间</button>
+  <button class="menu-btn alt hide" id="endBankBtn" style="border-color:#d4a017;color:#ffe08a">去黑市 · 仓库（卖东西 / 买装备）</button>
   <button class="menu-btn ghost" id="menuBtn">回主菜单</button>
   <p id="endHint" style="font-size:13px;color:#888;margin-top:12px"></p>
+</div>
+
+<div id="exBank" class="overlay hide">
+  <div class="ebWrap">
+    <h1>黑市 · 仓库</h1>
+    <div class="ebCoins"><span>💰 银行金币 · 撤离带出、卖东西到账、自动保存</span><b id="exBankCoins">0</b></div>
+    <div class="ebSec">仓库 · 从搜打撤带出来的东西（卖成金币存起来）</div>
+    <div id="exBankList"></div>
+    <div id="exBankSellAllRow"></div>
+    <div class="ebSec">黑市 · 用金币买装备，下一局搜打撤开局自动带上</div>
+    <div id="exShopList"></div>
+    <div class="ebLoad" id="exLoadTxt"></div>
+    <div class="ebTip">规则：搜打撤里捡到的物资按“卖价”进仓库；只有成功撤离才带得出来，撤离失败 / 窗口超时 / 整局超时全都丢。买来的装备在下一局搜打撤开局自动生效（用掉就没了）。金币和仓库只保存在这台设备上。</div>
+    <button class="menu-btn ghost" id="exBankClose" style="margin-top:12px">关闭</button>
+  </div>
 </div>
 
 <div id="fatal" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(58,0,0,.93);color:#ffdede;padding:12px 16px 14px;font-size:13px;line-height:1.7;max-height:52vh;overflow:auto;border-top:2px solid #ff6b6b">
@@ -1079,7 +1139,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.89";
+const VERSION="3.90";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -4232,7 +4292,7 @@ function modeLabel(v){
   return v==='siege_light'?'机场搜集油 · 轻尸潮':
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
-         v==='extract'?'搜打撤 2.1 · 拉闸撤离':
+         v==='extract'?'搜打撤 2.2 · 拉闸撤离 · 黑市经济':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -4260,6 +4320,7 @@ function renderCoopRoster(){
     sel.style.display=isG?'none':'';
     ro.style.display=isG?'block':'none';
     if(isG) ro.innerHTML='房主选的模式：<b>'+modeLabel(hostModeVal)+'</b><br><span style="color:#999;font-size:12px">模式由房主定，你跟着打</span>';
+    try{ updateCoopModeDesc(); }catch(e){}
   }
   { const ch=document.getElementById('coopCfgHost'), cr=document.getElementById('coopCfgRO');
     if(ch&&cr){
@@ -4812,7 +4873,7 @@ function coopHandleMessage(ev){
     }
     else if(msg.type==='hostBack'){
       /* 房主重连成功（新 id）：把旧的房主位置换成新的，游戏接着打 */
-      if(hostOfflineId&&hostOfflineId!==msg.id) removeRemote(hostOfflineId);
+      if(hostOfflineId&&hostOfflineId!==msg.id){ removeRemote(hostOfflineId); removeMark(hostOfflineId); }
       hostOfflineId=''; hostOfflineUntil=0;
       upsertRemote(msg.id,{id:msg.id,name:msg.name||'房主'});
       (msg.members||[]).forEach(function(m){ if(m.id!==myId) upsertRemote(m.id,{id:m.id,name:m.name}); });
@@ -4823,7 +4884,7 @@ function coopHandleMessage(ev){
     else if(msg.type==='hostResumed'){
       /* 房主端：重连成功，拿回房间 */
       coopReconnectTries=0;
-      myId=msg.id; myRole='host'; myRoomCode=msg.code;
+      myId=msg.id; myRole='host'; myRoomCode=msg.code; try{ clearAllMarks(); }catch(e){}
       (msg.members||[]).forEach(function(m){ upsertRemote(m.id,{id:m.id,name:m.name}); });
       renderCoopRoster(); updateCoopPingUI();
       setCoopStatus('已重新连上房间 '+msg.code);
@@ -4841,14 +4902,14 @@ function coopHandleMessage(ev){
       else{ message(msg.msg||'房间已解散',true); coopPane('home'); }
       renderCoopRoster();
     }
-    else if(msg.type==='created'){ myId=msg.id; myRole='host'; myRoomCode=msg.code; myHostKey=msg.hostKey||'';
+    else if(msg.type==='created'){ myId=msg.id; myRole='host'; myRoomCode=msg.code; myHostKey=msg.hostKey||''; try{ clearAllMarks(); }catch(e){}
       coopIntent={action:'create', host:window.__lastCoopHost||'', code:msg.code, name:document.getElementById('coopName').value.trim()||'机长'};
       setCoopStatus('房间已创建，房间码：'+msg.code+'（发给朋友让他们加入）'); coopPane('room'); renderCoopRoster(); showInviteBtn(msg.code);
       updateCoopPingUI();
       try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){} }
     else if(msg.type==='joined'){
       const wasRejoin=!!msg.rejoin;
-      myId=msg.id; myRole='guest'; myRoomCode=msg.code;
+      myId=msg.id; myRole='guest'; myRoomCode=msg.code; try{ clearAllMarks(); }catch(e){}
       coopIntent={action:'join', host:window.__lastCoopHost||'', code:msg.code, name:document.getElementById('coopName').value.trim()||'机长'};
       coopReconnectTries=0;
       if(wasRejoin){
@@ -4882,6 +4943,7 @@ function coopHandleMessage(ev){
       const m=msg.msg||'房主解散了房间';
       dropRecentRoom(myRoomCode);          /* 这房已经没了，别留在最近列表里让人再点 */
       for(const rid of [...remote.keys()]) removeRemote(rid);
+      try{ clearAllMarks(); }catch(e){}
       try{ voiceStopLocal(); }catch(e){}
       const wasGuest=myRole==='guest';
       myRole='solo'; myRoomCode=''; readySet.clear(); myReady=false;
@@ -5084,9 +5146,9 @@ function coopHandleMessage(ev){
       if(near) explodeBarrel(near,true);
     }
     else if(msg.type==='pick'){
-      const arr=msg.k==='med'?meds:msg.k==='ammo'?ammoDrops:msg.k==='armor'?armors:msg.k==='stim'?stims:msg.k==='air'?airdrops:msg.k==='sup'?supplyBoxes:null;
+      const arr=msg.k==='med'?meds:msg.k==='ammo'?ammoDrops:msg.k==='armor'?armors:msg.k==='stim'?stims:msg.k==='air'?airdrops:msg.k==='sup'?supplyBoxes:msg.k==='val'?exVals:null;
       if(arr) for(const it of arr){
-        if(!it.taken&&Math.abs(it.x-msg.x)<.4&&Math.abs(it.z-msg.z)<.4){ it.taken=true; it.mesh.visible=false; break; }
+        if(!it.taken&&Math.abs(it.x-msg.x)<.4&&Math.abs(it.z-msg.z)<.4){ it.taken=true; it.mesh.visible=false; if(it.ring) it.ring.visible=false; break; }
       }
     }
     else if(msg.type==='pickup'){
@@ -5452,35 +5514,38 @@ function sendWeapon(key){
 const marks=new Map();          /* id → {x,z,y,name,color,grp,dia} */
 const MARK_COLORS=['#ffd54a','#5ad8ff','#ff8ad8','#8dff6a','#ffa64d','#c58bff'];
 let markGroup=null;
+let myMarkKey=null;   /* 3.90：我自己标的那一个点的 key（掉线重连换了 id 也找得到、取消得了） */
 function markColorFor(id){
   let h=0; const k=String(id||'me'); for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
   return MARK_COLORS[h%MARK_COLORS.length];
 }
 function removeMark(id){
   const m=marks.get(id); if(!m) return;
-  try{ if(m.grp){ scene.remove(m.grp); m.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); } }catch(e){}
+  try{ if(m.grp){ if(m.grp.parent) m.grp.parent.remove(m.grp); else scene.remove(m.grp); m.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); }); } }catch(e){}
   marks.delete(id);
+  if(myMarkKey===id) myMarkKey=null;
 }
-function clearAllMarks(){ for(const id of [...marks.keys()]) removeMark(id); }
+function clearAllMarks(){ for(const id of [...marks.keys()]) removeMark(id); myMarkKey=null; }
 function setMark(id,x,z,y,name){
   removeMark(id);
   if(!markGroup){ markGroup=new THREE.Group(); scene.add(markGroup); }
   const col=markColorFor(id);
   const g=new THREE.Group();
-  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,8,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide})); beam.position.set(0,3.5,0); g.add(beam);
-  const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.26),new THREE.MeshBasicMaterial({color:col})); dia.position.set(0,7.4,0); g.add(dia);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.56,20),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.85,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=.06; g.add(ring);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,9,8,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide})); beam.position.set(0,4.5,0); g.add(beam);
+  const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.32),new THREE.MeshBasicMaterial({color:col})); dia.position.set(0,9.3,0); g.add(dia);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.5,.66,22),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=.06; g.add(ring);
   g.position.set(x,y,z); markGroup.add(g);
   marks.set(id,{x:x,z:z,y:y||0,name:name||'',color:col,grp:g,dia:dia});
 }
 function doMark(){
   if(gameState!=='playing'||player.dead||player.won) return;
-  const key=myId||'me';
-  if(marks.has(key)){   /* 已有自己的标记 → 再按一次取消 */
-    removeMark(key);
+  const ownKey=(myMarkKey&&marks.has(myMarkKey))?myMarkKey:((myId&&marks.has(myId))?myId:(marks.has('me')?'me':null));
+  if(ownKey){   /* 已有自己的标记 → 再按一次取消 */
+    removeMark(ownKey); myMarkKey=null;
     if(coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'mark',on:false})); }catch(e){} }
-    toast('标记已取消'); return;
+    toast('标记已取消'); updateMarkTip(); return;
   }
+  const key=myId||'me';
   const feetY=player.pos.y-1.7;
   const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
   let tx=player.pos.x+fx*4, tz=player.pos.z+fz*4;
@@ -5493,6 +5558,7 @@ function doMark(){
   let ty=groundH(tx,tz,feetY); if(feetY>1&&ty<feetY-1) ty=feetY;   /* 人在二楼就把标记也标在二楼 */
   tx=+tx.toFixed(2); tz=+tz.toFixed(2);
   let nm=''; try{ nm=(document.getElementById('coopName').value||'').trim(); }catch(e){} nm=nm||(myRole==='host'?'房主':(myRole==='guest'?'队友':'我'));
+  myMarkKey=key;
   setMark(key,tx,tz,ty,nm);
   if(coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'mark',on:true,x:tx,z:tz,y:ty,name:nm})); }catch(e){} }
   playSound('pick'); toast('已标点 · '+Math.round(Math.hypot(player.pos.x-tx,player.pos.z-tz))+'m（再按 T 取消）');
@@ -5506,7 +5572,8 @@ function updateMarkTip(){
   if(!best){ el.classList.add('hide'); return; }
   el.classList.remove('hide');
   el.style.color=best.color;
-  el.textContent='📍 '+(best.name?best.name+' · ':'')+Math.round(bd)+'m'+(marks.has(myId||'me')?' · 再按 T 取消自己的标记':'');
+  const hasOwn=(myMarkKey&&marks.has(myMarkKey))||(myId&&marks.has(myId))||marks.has('me');
+  el.textContent='📍 '+(best.name?best.name+' · ':'')+Math.round(bd)+'m'+(hasOwn?' · 再按 T 取消自己的标记':' · 按 T 也能标一个');
 }
 /* 通用：把本地可捡道具跟房主列表对齐（多余删、少了补） */
 function syncItemArr(arr,list,factory){
@@ -9110,6 +9177,7 @@ function nearItem(o,r){
 function nearInteractive(){
   const p=player.pos; let rescue=false, pickup=false;
   for(const r of remote.values()){ if(r.downed&&Math.hypot(p.x-r.mesh.position.x,p.z-r.mesh.position.z)<2.3){rescue=true;break;} }
+  for(const v of exVals){ if(nearItem(v,2)){pickup=true;break;} }
   for(const s of supplyBoxes){ if(nearItem(s,2.3)){pickup=true;break;} }
   for(const a of airdrops){ if(nearItem(a,2.3)){pickup=true;break;} }
   for(const m of meds){ if(nearItem(m,2)){pickup=true;break;} }
@@ -9180,9 +9248,16 @@ function interact(){
       return;
     }
   }
+  for(const v of exVals){
+    if(nearItem(v,2)){
+      v.taken=true; if(v.mesh) v.mesh.visible=false; if(v.ring) v.ring.visible=false;
+      sendPick('val',v.x,v.z); player.loot++; exNotePick(v);
+      playSound("pick"); message("捡到 "+v.name+"（值 "+v.price+" 币）",true); updateHud(); return;
+    }
+  }
   for(const s of supplyBoxes){
     if(nearItem(s,2.3)){
-      s.taken=true; s.mesh.visible=false; sendPick('sup',s.x,s.z); player.loot++; grantWeapon(rollWeapon()); updateHud(); return;
+      s.taken=true; s.mesh.visible=false; sendPick('sup',s.x,s.z); player.loot++; exNotePick(s); grantWeapon(rollWeapon()); updateHud(); return;
     }
   }
   for(const a of airdrops){
@@ -9193,7 +9268,7 @@ function interact(){
   }
   for(const m of meds){
     if(nearItem(m,2)){
-      m.taken=true; m.mesh.visible=false; sendPick('med',m.x,m.z); player.meds++;
+      m.taken=true; m.mesh.visible=false; sendPick('med',m.x,m.z); player.meds++; exNotePick(m);
       playSound("pick"); message("捡到药品包"); updateHud(); return;
     }
   }
@@ -9206,20 +9281,20 @@ function interact(){
   }
   for(const a of ammoDrops){
     if(nearItem(a,2)){
-      a.taken=true; a.mesh.visible=false; sendPick('ammo',a.x,a.z);
+      a.taken=true; a.mesh.visible=false; sendPick('ammo',a.x,a.z); exNotePick(a);
       if(isFinite(player.reserve)) player.reserve+=20;
       playSound("pick"); message("捡到弹药 +20"); updateHud(); return;
     }
   }
   for(const a of armors){
     if(nearItem(a,2)){
-      a.taken=true; a.mesh.visible=false; sendPick('armor',a.x,a.z); player.shield=1;
+      a.taken=true; a.mesh.visible=false; sendPick('armor',a.x,a.z); player.shield=1; exNotePick(a);
       playSound("pick"); message("护甲：可挡下一次攻击"); updateHud(); return;
     }
   }
   for(const s of stims){
     if(nearItem(s,2)){
-      s.taken=true; s.mesh.visible=false; sendPick('stim',s.x,s.z); player.stim=12;
+      s.taken=true; s.mesh.visible=false; sendPick('stim',s.x,s.z); player.stim=12; exNotePick(s);
       playSound("pick"); message("兴奋剂生效：加速 12 秒"); updateHud(); return;
     }
   }
@@ -9651,15 +9726,106 @@ function startRange(){
   updateWaveUI(); updateHud();
 }
 
+/* ===== 3.90 搜打撤 2.2 · 黑市经济 =====
+ * 玩法闭环：局内捡物资/贵重战利品 → 成功撤离 → 自动进“仓库” → 黑市一键卖成金币（存币，localStorage 持久化）
+ *          → 用金币在黑市买装备 → 下一局搜打撤开局自动带上（医疗包/备弹/护甲/兴奋剂）。
+ * 撤离失败（窗口到点 / 整局超时 / 阵亡）→ 本局背包里的东西全丢，已存下的金币不受影响。 */
+const EX_ITEMS={
+  sup:{n:'补给箱',p:120}, ammo:{n:'弹药箱',p:60}, med:{n:'医疗包',p:100}, armor:{n:'防弹护甲',p:180}, stim:{n:'兴奋剂',p:220},
+  goldwatch:{n:'金表',p:1500,c:0xf7d046}, diamond:{n:'钻石',p:3200,c:0xcdf3ff},
+  necklace:{n:'金项链',p:1100,c:0xffd76e}, dogtag:{n:'军牌',p:420,c:0xb8c4cc},
+  chip:{n:'电子芯片',p:650,c:0x58e08a}, copper:{n:'铜线',p:180,c:0xd98441},
+  porkcan:{n:'猪屎肉罐头',p:888,c:0xff6b8a}, canned:{n:'午餐肉罐头',p:140,c:0xd2a35a}
+};
+/* 贵重战利品：固定点位（双端一致，联机才能对上） */
+const EX_VALUABLES=[
+  ['goldwatch',-27.5,18.0,0], ['necklace',-16,21.5,2],
+  ['diamond',-23.5,-24.5,0], ['dogtag',-9.0,-23.5,0],
+  ['chip',25,-16.5,0], ['diamond',25,-27.5,2],
+  ['porkcan',-34,38,0], ['canned',12,-38,0],
+  ['copper',38,10,0], ['goldwatch',-8,-44,0],
+  ['necklace',41,-8,0], ['dogtag',4,30,0],
+  ['canned',-40,-10,0], ['copper',22,16,0]
+];
+const EX_SHOP=[
+  {k:'med',  name:'医疗包',   desc:'下一局搜打撤开局多带 1 个药（按 1 打药回血）', price:300},
+  {k:'ammo', name:'弹药箱',   desc:'下一局开局备弹 +40 发',                       price:250},
+  {k:'armor',name:'防弹护甲', desc:'下一局开局自带 1 层护甲（挡下一次攻击）',     price:500},
+  {k:'stim', name:'兴奋剂',   desc:'下一局开局直接进入 12 秒兴奋强化',            price:450}
+];
+let EXBANK={coins:0,stash:{},gear:{}};
+function exBankLoad(){
+  try{
+    const b=JSON.parse(localStorage.getItem('poo2_exbank_v1')||'null');
+    if(b&&typeof b==='object'){
+      EXBANK={coins:Math.max(0,Math.floor(+b.coins||0)), stash:(b.stash&&typeof b.stash==='object')?b.stash:{}, gear:(b.gear&&typeof b.gear==='object')?b.gear:{}};
+    }
+  }catch(e){}
+}
+function exBankSave(){ try{ localStorage.setItem('poo2_exbank_v1',JSON.stringify(EXBANK)); }catch(e){} }
+function exBankAdd(k){ if(!EX_ITEMS[k]) return; EXBANK.stash[k]=Math.max(0,Math.floor(EXBANK.stash[k]||0))+1; }
+function exBankSell(k,all){
+  const n=Math.floor(EXBANK.stash[k]||0); if(n<=0||!EX_ITEMS[k]) return 0;
+  const cnt=all?n:1, gain=cnt*EX_ITEMS[k].p;
+  EXBANK.stash[k]=n-cnt; if(EXBANK.stash[k]<=0) delete EXBANK.stash[k];
+  EXBANK.coins+=gain; exBankSave(); return gain;
+}
+function exBankSellAll(){
+  let gain=0; for(const k of Object.keys(EXBANK.stash)) gain+=exBankSell(k,true);
+  return gain;
+}
+function exBankBuy(k){
+  const it=EX_SHOP.find(x=>x.k===k); if(!it) return false;
+  if(EXBANK.coins<it.price) return false;
+  EXBANK.coins-=it.price; EXBANK.gear[k]=Math.max(0,Math.floor(EXBANK.gear[k]||0))+1;
+  exBankSave(); return true;
+}
+function renderExBank(){
+  const cEl=document.getElementById('exBankCoins'); if(!cEl) return;
+  cEl.textContent=EXBANK.coins.toLocaleString();
+  const list=document.getElementById('exBankList'), allRow=document.getElementById('exBankSellAllRow');
+  if(!list) return;
+  let html='', kinds=Object.keys(EXBANK.stash).filter(k=>EXBANK.stash[k]>0&&EX_ITEMS[k]);
+  kinds.sort((a,b)=>EX_ITEMS[b].p-EX_ITEMS[a].p);
+  let total=0;
+  for(const k of kinds){
+    const it=EX_ITEMS[k], n=EXBANK.stash[k], sub=n*it.p; total+=sub;
+    html+='<div class="ebRow"><div class="ebNm">'+it.n+' ×'+n+'<small>卖价 '+it.p+' 币/件 · 这堆值 '+sub.toLocaleString()+' 币</small></div>'+
+      '<span class="ebPr">'+it.p+'</span>'+
+      '<button data-sell="1" data-k="'+k+'">卖 1 件</button>'+
+      (n>1?'<button data-sell="all" data-k="'+k+'">全卖</button>':'')+'</div>';
+  }
+  list.innerHTML=html||'<div class="ebEmpty">仓库是空的 —— 去搜打撤搂点东西，活着撤出来就有了。</div>';
+  allRow.innerHTML=kinds.length?('<button id="exSellAll" style="width:100%;margin:2px 0 4px;padding:10px;border-radius:9px;border:1px solid #6b5a1e;background:#3a3212;color:#ffe08a;font-size:13px;cursor:pointer;min-height:38px">一键全部卖出 · +'+total.toLocaleString()+' 币</button>'):'';
+  const shop=document.getElementById('exShopList');
+  if(shop) shop.innerHTML=EX_SHOP.map(sh=>'<div class="ebRow"><div class="ebNm">'+sh.name+'<small>'+sh.desc+'</small></div><span class="ebPr">'+sh.price+' 币</span><button class="buy" data-buy="'+sh.k+'"'+(EXBANK.coins<sh.price?' disabled':'')+'>购买'+(EXBANK.gear[sh.k]?(' ×'+EXBANK.gear[sh.k]):'')+'</button></div>').join('');
+  const lt=document.getElementById('exLoadTxt');
+  if(lt){ const parts=[]; for(const sh of EX_SHOP){ const n=EXBANK.gear[sh.k]||0; if(n>0) parts.push(sh.name+' ×'+n); }
+    lt.innerHTML='🎒 下局携带：'+(parts.length?parts.join('、'):'无（去黑市买点装备再开）'); }
+}
+function openExBank(){ exBankLoad(); renderExBank(); const el=document.getElementById('exBank'); if(el) el.classList.remove('hide'); }
+function closeExBank(){ const el=document.getElementById('exBank'); if(el) el.classList.add('hide'); }
+exBankLoad();
+
 /* ===== 3.89 搜打撤 2.1 · 拉闸撤离 =====
  * 流程：进更大的三栋楼搜物资（T 标点）→ 跑到仓库最里面拉下配电闸 → 撤离点通电，90 秒撤离窗口开始倒数
  *      → 冲 130 米到东北角绿色光柱进圈守 8 秒走人。整局还有 10 分钟总时限，窗口/总时限任一归零 = 撤离失败。 */
 let exLootBuilt=false;
 let exLootTotal=28;
 const exLoot=[];
+const exVals=[];        /* 3.90 贵重战利品（也在 exLoot 里计数） */
+let exBag=[];           /* 3.90 本局背包：{k,name,price}，撤离成功才入库 */
 let exPower=false, exWindowLeft=0, exMatchLeft=0;      /* 电闸是否拉下 / 撤离窗口剩余秒 / 本局剩余秒 */
 let exWarned30=false, exLastBeep=0;
 const exLootCount=()=>exLoot.reduce((n,o)=>n+((o&&o.taken)?1:0),0);
+const exBagValue=()=>exBag.reduce((n,it)=>n+(it?it.price:0),0);
+/* 局内捡到一件搜打撤专属物资：记进背包（只有 extract 模式才算） */
+function exNotePick(o){
+  if(!o||!o.ex||gameMode!=='extract') return;
+  const k=o.exKind, it=EX_ITEMS[k]; if(!it) return;
+  exBag.push({k:k,name:it.n,price:it.p});
+  updateWaveUI();
+}
 /* 物资落点校验：不撞墙/家具、不悬空（二楼必须踩在楼板上）、不贴出生点/撤离圈 */
 function exFitSpot(x,z,y){
   y=y||0;
@@ -9714,7 +9880,19 @@ function buildExtractLoot(){
     else if(k==='armor'){ addArmor(px,pz); arr=armors; }
     else { addStim(px,pz); arr=stims; }
     const o=arr[arr.length-1];
-    if(o){ o.ex=true; o.y=fy; if(fy&&o.mesh) o.mesh.position.y+=fy+0.22; exLoot.push(o); }
+    if(o){ o.ex=true; o.exKind=k; o.y=fy; if(fy&&o.mesh) o.mesh.position.y+=fy+0.22; exLoot.push(o); }
+  }
+  /* 3.90 贵重战利品：发光宝石+地面光圈，捡到背包里按卖价算 */
+  for(const v of EX_VALUABLES){
+    const kind=v[0], fy=(v[3]===2)?FH:(v[3]||0), it=EX_ITEMS[kind]; if(!it) continue;
+    const raw=exFitSpot(v[1],v[2],fy), px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);
+    const col=it.c||0xffd54a;
+    const m=new THREE.Mesh(new THREE.OctahedronGeometry(.28),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.6,roughness:.25,metalness:.35}));
+    m.position.set(px,fy+.85,pz); m.castShadow=true; scene.add(m);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.035,6,18),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.8}));
+    ring.rotation.x=Math.PI/2; ring.position.set(px,fy+.1,pz); scene.add(ring);
+    const vo={mesh:m,ring:ring,x:px,z:pz,y:fy,taken:false,ex:true,exKind:kind,isVal:true,name:it.n,price:it.p};
+    exVals.push(vo); exLoot.push(vo);
   }
   exLootTotal=exLoot.length;
 }
@@ -9726,8 +9904,8 @@ function setExtractLoot(on){
   }
   for(const o of exLoot){
     if(!o) continue;
-    if(on){ o.taken=false; if(o.mesh) o.mesh.visible=true; }
-    else { o.taken=true; if(o.mesh) o.mesh.visible=false; }
+    if(on){ o.taken=false; if(o.mesh) o.mesh.visible=true; if(o.ring) o.ring.visible=true; }
+    else { o.taken=true; if(o.mesh) o.mesh.visible=false; if(o.ring) o.ring.visible=false; }
   }
 }
 function extractGrade(loot){
@@ -9736,6 +9914,16 @@ function extractGrade(loot){
   if(loot>=6) return 'B';
   if(loot>=3) return 'C';
   return 'D';
+}
+/* 黑市装备生效：开局加药/备弹/护甲/兴奋，返回说明文字（用掉的装备清零并保存） */
+function exApplyLoadout(){
+  const g=EXBANK.gear||{}, parts=[]; let used=false;
+  if(g.med>0){ player.meds=(player.meds||0)+Math.floor(g.med); parts.push('医疗包×'+Math.floor(g.med)); used=true; }
+  if(g.ammo>0){ if(isFinite(player.reserve)) player.reserve+=40*Math.floor(g.ammo); parts.push('备弹+'+40*Math.floor(g.ammo)); used=true; }
+  if(g.armor>0){ player.shield=1; parts.push('防弹护甲×1'); used=true; }
+  if(g.stim>0){ player.stim=Math.max(player.stim||0,12); parts.push('兴奋剂(12秒)'); used=true; }
+  if(used){ EXBANK.gear={}; exBankSave(); }
+  return parts.join('、');
 }
 /* 拉闸：撤离点通电 + 90 秒撤离窗口开始倒数（单机/房主执行；客人点闸由房主代拉） */
 function pullExtractSwitch(){
@@ -9797,6 +9985,9 @@ function startExtract(){
   player.pos.set(EXTRACT_SPAWN_POS.x,1.7,EXTRACT_SPAWN_POS.z);
   resetVertical(); camera.position.copy(player.pos);
   player.yaw=Math.atan2(-(EXTRACT_EVAC_POS.x-EXTRACT_SPAWN_POS.x),-(EXTRACT_EVAC_POS.z-EXTRACT_SPAWN_POS.z)); player.pitch=0;
+  /* 3.90：本局背包清空；把黑市买的装备带进来（用掉即清空） */
+  exBag=[];
+  const loadTxt=exApplyLoadout();
   /* 物资：两端都按同一份清单摆，位置一致 */
   buildExtractLoot(); setExtractLoot(true);
   /* 3.89：撤离点开局没电——灰圈、不亮光柱、进圈也没用；必须先去仓库拉闸 */
@@ -9805,7 +9996,7 @@ function startExtract(){
   exSetBeam(false); exSetSwitchVisual(false);
   /* 丧尸一次撒满整个街区（房主生成），之后不刷波、不刷 BOSS；客人等 zstate 同步 */
   if(myRole!=='guest') spawnExtractZombies();
-  message("搜打撤 2.1：进三栋大楼搜物资（按 T 标点）；拉下仓库最里面北墙的配电闸，东北角撤离点才通电，拉了只给 "+EX_WINDOW+" 秒；整局限时 "+Math.round(EX_MATCH_TIME/60)+" 分钟",true);
+  message("搜打撤 2.2：进楼搜物资和发光战利品（按 T 标点、捡到的撤离后能卖金币）；拉仓库北墙配电闸 → 东北角通电撤离点 → 90 秒窗口；整局限时 "+Math.round(EX_MATCH_TIME/60)+" 分钟"+(loadTxt?("；黑市携带："+loadTxt):""),true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -9999,10 +10190,10 @@ function updateWaveUI(){
     const dEv=Math.round(Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z));
     if(exPower){
       wtE.textContent="撤离窗口 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒！";
-      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 撤离点 "+dEv+"m（东北角光柱）· 本局剩 "+mm+":"+String(ss).padStart(2,"0");
+      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 背包 "+exBagValue()+"币 · 撤离点 "+dEv+"m（光柱）· 剩 "+mm+":"+String(ss).padStart(2,"0");
     }else{
       wtE.textContent="搜打撤 2.1 · 本局剩余 "+mm+":"+String(ss).padStart(2,"0");
-      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 撤离未通电：先拉仓库最里面的配电闸 · 撤离点 "+dEv+"m";
+      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 背包 "+exBagValue()+"币 · 未通电：先拉仓库最里面配电闸 · 撤离点 "+dEv+"m";
     }
     return;
   }
@@ -10257,6 +10448,13 @@ function endGame(won){
   clearLiveMatch();                    /* 打完这一局就没有"未完成"了 */
   gameState='over';                    /* 先冻结世界：结算界面后面别再跑丧尸 AI */
   player.dead=!won; player.won=won;
+  /* 3.90 黑市经济结算：搜打撤成功撤出 → 背包物品进仓库；失败 → 背包全丢（已存的金币不动） */
+  if(gameMode==='extract'){
+    const bagN=exBag.length, bagVal=exBagValue();
+    if(won&&bagN){ for(const it of exBag) exBankAdd(it.k); exBankSave(); }
+    player.endBag={n:bagN,val:bagVal,kept:!!won};
+    exBag=[];
+  }
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
   const rf=document.getElementById('rageFx'); if(rf){ rf.classList.remove('on'); rf.style.opacity=0; }
@@ -10279,7 +10477,9 @@ function endGame(won){
       (pvpDrawn?"<br>两边分数一样，这局算平":(won?"<br>分数更高，这场归你":"<br>对面分数更高，这局认了"))
     : `击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`+
       (gameMode==='extract'
-        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥12 / A≥9 / B≥6 / C≥3）`+(won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":"没撤出去，物资全丢了"))))
+        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥12 / A≥9 / B≥6 / C≥3）`+
+          (player.endBag&&player.endBag.n?`<br>背包战利品 <b>${player.endBag.n}</b> 件 · 估值 <b>${player.endBag.val.toLocaleString()}</b> 币`+(won?` · <span style="color:#9fe6a0">已存入仓库</span>（银行现有 <b>${EXBANK.coins.toLocaleString()}</b> 币，去黑市卖成金币）`:` · <span style="color:#ff8a8a">全丢了</span>`):'')+
+          (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":"没撤出去，物资全丢了"))))
         : `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
@@ -10287,6 +10487,7 @@ function endGame(won){
   /* 结算后的路怎么走：单人=直接再开；联机房主=重开并拉队友；联机客人=向房主申请 */
   const isCoop=inCoop(), isGuest=isCoop&&myRole==='guest';
   const rb=document.getElementById('restartBtn'), cb=document.getElementById('backCoopBtn'), ht=document.getElementById('endHint');
+  { const ebb=document.getElementById('endBankBtn'); if(ebb) ebb.classList.toggle('hide', gameMode!=='extract'); }
   if(rb){
     rb.textContent='再来一局';
     rb.disabled=false;
@@ -11689,7 +11890,7 @@ function animate(){
       for(const [rid,rr] of [...remote]){
         if(rr.t&&nowT-rr.t>3500){
           if(hostOfflineId&&rid===hostOfflineId&&Date.now()<hostOfflineUntil) continue;   /* 3.88 房主掉线宽限：等他重连，先别踢 */
-          message('队友 '+rr.name+' 掉线了',true); removeRemote(rid);
+          message('队友 '+rr.name+' 掉线了',true); removeRemote(rid); removeMark(rid);
         }
       }
     }
@@ -11756,6 +11957,7 @@ animate();
 /* ============ 16. 菜单绑定 ============ */
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
+  if(!on){ try{ clearAllMarks(); }catch(e){} }     /* 3.90：回菜单把 3D 标记全清掉，别留着光柱在菜单背景里 */
   ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
   if(!on&&voiceOn) try{ toggleVoice(true); }catch(e){}
   try{ voiceRefreshBtn(); }catch(e){}
@@ -11789,7 +11991,7 @@ function resetPlayerForStart(){
   player.dead=false; player.won=false; player.downed=false; player.knockT=0; player.pull=null;
   player.hp=100; player.stamina=100; player.bleedT=DOWN_BLEED; player.stim=0; player.rage=0;
   player.shield=0; player.overT=0; player.slideT=0; player.deathCause='zombie';
-  player.meds=1; player.grenades=3; player.loot=0; player.parts=0;
+  player.meds=1; player.grenades=3; player.loot=0; player.parts=0; player.endBag=null;
   player.heat=0; player.fireCd=0; player.reloading=false; player.tired=false;
   player.danceT=0; player.knockT=0; player.slideCd=0; player.traps=0;
   player.kill=0; player.hits=0; player.shots=0;
@@ -11825,6 +12027,7 @@ function startGame(mode,assign,horde,guns,cfg){
   { const rb=document.getElementById('rejoinBar'); if(rb) rb.classList.add('hide'); }
   { const pb=document.getElementById('pvpBar'); if(pb&&mode!=='pvp') pb.classList.add('hide'); }   /* 换回普通模式别留着死斗比分条 */
   if(horde==='light'||horde==='heavy'){ hordeMode=horde; try{ localStorage.setItem('poo2_horde',horde); }catch(e){} }
+  try{ clearAllMarks(); }catch(e){}
   initAudio(); bgmWarm(); gameState="playing";
   /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图，训练场用专用靶场走廊 */
   useMap((mode==='siege'||mode==='pvp')?'airport':(mode==='extract'?'extract':(mode==='range'?'range':'old')));
@@ -11962,6 +12165,27 @@ document.getElementById('btnPvp').onclick=()=>{
 };
 document.getElementById('btnRange').onclick=()=>startGame('range');
 document.getElementById('btnExtract').onclick=()=>startGame('extract');
+/* ===== 3.90 黑市 · 仓库：入口、关闭、出售/购买 ===== */
+document.getElementById('exBankBtn').onclick=()=>openExBank();
+document.getElementById('exBankClose').onclick=()=>closeExBank();
+document.getElementById('endBankBtn').onclick=()=>{
+  clearLiveMatch(); stopFailBgm(); stopWinBgm();
+  document.getElementById('end').classList.add('hide');
+  showGameUI(false); gameState='menu';
+  document.getElementById('menu').classList.remove('hide');
+  openExBank();
+};
+(function(){
+  const bk=document.getElementById('exBank'); if(!bk) return;
+  bk.addEventListener('click',function(e){
+    const t=e.target; if(!t||!t.getAttribute) return;
+    const sk=t.getAttribute('data-sell');
+    if(sk){ const k=t.getAttribute('data-k'); const gain=exBankSell(k,sk==='all'); if(gain){ playSound('pick'); toast('卖出 '+EX_ITEMS[k].n+' · +'+gain.toLocaleString()+' 币'); } renderExBank(); return; }
+    if(t.id==='exSellAll'){ const g=exBankSellAll(); if(g){ playSound('pick'); toast('全部卖出 · +'+g.toLocaleString()+' 币'); } renderExBank(); return; }
+    const bk2=t.getAttribute('data-buy');
+    if(bk2){ const it=EX_SHOP.find(x=>x.k===bk2); if(exBankBuy(bk2)){ playSound('pick'); toast('已购买 '+it.name+' · 下一局开局自动带上'); } else toast('金币不够（还差 '+(it?it.price-EXBANK.coins:0)+' 币）'); renderExBank(); }
+  });
+})();
 
 /* 3.61 靶场军火库面板：列出所有武器，点一把直接换 */
 function buildRangeGunList(){
@@ -12910,10 +13134,26 @@ function onCfgChange(){
 for(const cid of ['cfgWaves','cfgDiff','cfgCnt']){
   const el=document.getElementById(cid); if(el) el.onchange=onCfgChange;
 }
+/* 3.90：模式分类说明——下拉分了“生存突围 / 搜打撤 / 玩家对战”，选中哪个下面给一句人话说明 */
+const COOP_MODE_DESC={
+  standard:'🧟 生存突围 · 老地图 5 波丧尸，捡补给守波，最后进撤离圈。',
+  endless:'🧟 生存突围 · 老地图一直刷波，没头，看你能撑多久。',
+  siege_light:'🧟 生存突围 · 机场图扛油修飞机拉闸，丧尸少三成、有 BOSS。',
+  siege_heavy:'🧟 生存突围 · 机场图同上，但丧尸多五成、更凶。',
+  extract:'🎒 搜打撤 · 三栋楼搜物资+发光战利品 → 拉仓库配电闸 → 90 秒内冲东北角撤离。带出的东西回黑市卖金币、买装备带下局。',
+  pvp:'⚔️ 玩家对战 · 废墟死斗，玩家互杀，先赢 4 把获胜（至少 2 人）。'
+};
+function updateCoopModeDesc(){
+  const el=document.getElementById('coopModeDesc'); if(!el) return;
+  const sel=document.getElementById('coopMode');
+  const v=(myRole==='guest')?hostModeVal:(sel?sel.value:'standard');
+  el.textContent=COOP_MODE_DESC[v]||'';
+}
 document.getElementById('coopMode').onchange=function(){
   if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
     try{ coopWs.send(JSON.stringify({type:'mode',mode:this.value})); }catch(e){}
   }
+  try{ updateCoopModeDesc(); }catch(e){}
   renderCoopRoster();
 };
 document.getElementById('coopReady').onclick=()=>setReady(!myReady);
