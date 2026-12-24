@@ -12,7 +12,7 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
-const SERVER_VERSION = "index82";
+const SERVER_VERSION = "3.88";
 
 // 静态资源白名单（音乐 / 图片等），防止目录遍历
 const MIME = {
@@ -501,9 +501,55 @@ function dropUserSocket(ws) {
   }
 }
 
-// rooms: 房间码 -> Set(玩家id)；players: 玩家id -> {name, room, ws}
+// rooms: 房间码 -> Set(玩家id)；players: 玩家id -> {name, room, ws, host, lastState}
 const rooms = new Map();
 const players = new Map();
+/* 3.88 房间元信息：房主掉线后给 45 秒宽限，期间拿着 hostKey 重连回来房间继续用 */
+const roomMeta = new Map();     /* code -> { hostKey, hostId, graceTimer, graceUntil } */
+const HOST_GRACE_MS = 45000;
+
+function dissolveRoom(code, reason) {
+  const meta = roomMeta.get(code);
+  if (meta && meta.graceTimer) { clearTimeout(meta.graceTimer); meta.graceTimer = null; }
+  const set = rooms.get(code);
+  if (set) {
+    for (const pid of [...set]) {
+      const p = players.get(pid);
+      if (!p) continue;
+      p.room = null; p.host = false; p.lastState = null;
+      sendWs(p.ws, { type: 'closed', msg: reason || '房主解散了房间' });
+    }
+  }
+  rooms.delete(code); roomMeta.delete(code); roomOwner.delete(code);
+}
+/* 玩家自己主动换房/退房前，先把旧房关系清干净（不留下幽灵成员） */
+function leaveOldRoom(id) {
+  const me = players.get(id);
+  if (!me || !me.room) return;
+  const code = me.room, set = rooms.get(code);
+  const meta = roomMeta.get(code);
+  me.room = null; me.lastState = null;
+  if (!set) { me.host = false; return; }
+  set.delete(id);
+  if (me.host && meta && meta.hostId === id) {
+    me.host = false;
+    if (set.size > 0) {
+      /* 房主主动换房：宽限 8 秒等他可能回来，否则解散 */
+      meta.hostId = null; meta.graceUntil = Date.now() + 8000;
+      roomBroadcast(code, { type: 'hostGone', id, wait: 8 }, null);
+      if (meta.graceTimer) clearTimeout(meta.graceTimer);
+      meta.graceTimer = setTimeout(() => {
+        meta.graceTimer = null;
+        if (meta.hostId) return;
+        dissolveRoom(code, '房主离开了，房间解散');
+      }, 8000);
+    } else dissolveRoom(code, null);
+  } else {
+    me.host = false;
+    roomBroadcast(code, { type: 'leave', id }, null);
+    if (set.size === 0 && !(meta && meta.graceTimer)) { rooms.delete(code); roomMeta.delete(code); roomOwner.delete(code); }
+  }
+}
 
 function makeCode() {
   // 6 位大写字母数字，去掉易混的 0/O/1/I
@@ -517,10 +563,22 @@ function inRoom(roomCode) {
   return rooms.get(roomCode) || new Set();
 }
 
+/* 服务器主动心跳：30 秒没反应的死连接直接掐掉，免得幽灵队友占着房间 */
+const hbTimer = setInterval(() => {
+  wss.clients.forEach(ws => {
+    if (ws.isAlive === false) { try { ws.terminate(); } catch (e) {} return; }
+    ws.isAlive = false;
+    try { ws.ping(); } catch (e) {}
+  });
+}, 25000);
+wss.on('close', () => clearInterval(hbTimer));
+
 wss.on('connection', (ws) => {
   const id = Math.random().toString(36).slice(2, 8);
   players.set(id, { name: '玩家' + id, room: null, ws, user: null });
   sockPlayer.set(ws, id);
+  ws.isAlive = true;
+  ws.on('pong', () => { ws.isAlive = true; });
 
   ws.on('message', (raw) => {
     let msg;
@@ -530,6 +588,17 @@ wss.on('connection', (ws) => {
     const me0 = players.get(id);
     const bad = (m) => sendWs(ws, { type: 'error', msg: m });
 
+    if (msg.type === 'ping') {
+      sendWs(ws, { type: 'pong', t: msg.t, s: Date.now() });
+      return;
+    }
+    if (msg.type === 'leaveRoom') {
+      /* 主动点“离开房间”：房主离开直接解散（不用等宽限），客人离开立刻广播 leave */
+      if (me0 && me0.host && me0.room) dissolveRoom(me0.room, '房主解散了房间');
+      else leaveOldRoom(id);
+      notifyFriends(me0 ? me0.user : null);
+      return;
+    }
     if (msg.type === 'register') {
       const raw = String(msg.name || '').trim();
       const key = lowKey(raw);
@@ -765,14 +834,54 @@ wss.on('connection', (ws) => {
         let guard = 0;
         while (rooms.has(code) && guard++ < 50) code = makeCode();
       }
+      leaveOldRoom(id);
       rooms.set(code, new Set([id]));
       players.get(id).room = code;
       players.get(id).host = true;
+      players.get(id).lastState = null;
+      const hostKey = crypto.randomBytes(8).toString('hex');
+      roomMeta.set(code, { hostKey, hostId: id, graceTimer: null, graceUntil: 0 });
 
       if (msg.name) players.get(id).name = msg.name;
       roomOwner.set(code, players.get(id).user || null);
-      ws.send(JSON.stringify({ type: 'created', code, id, role: 'host' }));
+      ws.send(JSON.stringify({ type: 'created', code, id, role: 'host', hostKey }));
       notifyFriends(players.get(id).user);
+      return;
+    }
+
+    // 3.88 房主断线重连：凭 hostKey 在宽限期内拿回房间，客人端不用重新进房
+    if (msg.type === 'resumeHost') {
+      const code = String(msg.code || '').trim().toUpperCase();
+      const meta = roomMeta.get(code), set = rooms.get(code);
+      if (!meta || !set || !meta.hostKey || String(msg.hostKey || '') !== meta.hostKey) {
+        sendWs(ws, { type: 'hostResumeFail', code, msg: '房间已解散或房间码不对' });
+        return;
+      }
+      if (meta.graceTimer) { clearTimeout(meta.graceTimer); meta.graceTimer = null; }
+      leaveOldRoom(id);
+      const me = players.get(id);
+      me.room = code; me.host = true; me.lastState = null;
+      if (msg.name) me.name = msg.name;
+      /* 把之前那个掉线房主留下的旧连接记录清掉，避免名单里两个房主 */
+      if (meta.hostId && meta.hostId !== id) {
+        const oldP = players.get(meta.hostId);
+        if (oldP && oldP.room === code) set.delete(meta.hostId);
+      }
+      set.add(id); meta.hostId = id; meta.graceUntil = 0;
+      const members = [...set].filter(pid => pid !== id).map(pid => {
+        const p = players.get(pid);
+        return { id: pid, name: p ? p.name : '玩家' };
+      });
+      sendWs(ws, { type: 'hostResumed', code, id, role: 'host', members });
+      /* 告诉房间里所有人：房主回来了（带新 id，客户端把旧房主替换掉） */
+      roomBroadcast(code, { type: 'hostBack', id, name: me.name, members }, ws);
+      /* 把房间里客人的最新状态补发给房主，重连后立刻看到队友在哪 */
+      for (const pid of set) {
+        if (pid === id) continue;
+        const p = players.get(pid);
+        if (p && p.lastState) sendWs(ws, p.lastState);
+      }
+      notifyFriends(me.user);
       return;
     }
 
@@ -783,19 +892,29 @@ wss.on('connection', (ws) => {
         ws.send(JSON.stringify({ type: 'error', msg: '房间码不存在' }));
         return;
       }
-      players.get(id).room = code;
-      if (msg.name) players.get(id).name = msg.name;
-      if (players.get(id).user && DB.users[players.get(id).user]) players.get(id).name = DB.users[players.get(id).user].name;
+      leaveOldRoom(id);
+      const pj = players.get(id);
+      pj.room = code; pj.host = false; pj.lastState = null;
+      if (msg.name) pj.name = msg.name;
+      if (pj.user && DB.users[pj.user]) pj.name = DB.users[pj.user].name;
       inRoom(code).add(id);
+      const rejoin = !!msg.rejoin;
+      const meta = roomMeta.get(code);
       /* 把房间里现有成员一次性回传给新客人，名单秒显 */
       const members = [...inRoom(code)].filter(p => p !== id).map(pid => {
         const p = players.get(pid);
         return { id: pid, name: p ? p.name : '玩家' };
       });
-      ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest', members }));
-      notifyFriends(players.get(id).user);
+      ws.send(JSON.stringify({ type: 'joined', code, id, role: 'guest', members, rejoin, hostOn: !!(meta && meta.hostId) }));
+      /* 新来的（或重连回来的）客人：把现有成员的最新状态补发一份，不用等下一帧 */
+      for (const pid of inRoom(code)) {
+        if (pid === id) continue;
+        const p = players.get(pid);
+        if (p && p.lastState) sendWs(ws, p.lastState);
+      }
+      notifyFriends(pj.user);
       // 房间内其他人知道有新人进来（不发给自己）
-      roomBroadcast(code, { type: 'join', id, name: msg.name }, ws);
+      roomBroadcast(code, { type: 'join', id, name: pj.name, rejoin }, ws);
       return;
     }
 
@@ -807,6 +926,7 @@ wss.on('connection', (ws) => {
          否则队友颜色/盾牌/后坐力状态永远不同步） */
       const out = Object.assign({}, msg, { type: 'sync', id });
       delete out.code;
+      me.lastState = out;                 /* 3.88：留一份最新状态，新进房/重连的人立刻能看见 */
       roomBroadcast(me.room, out, ws);
       return;
     }
@@ -820,21 +940,29 @@ wss.on('connection', (ws) => {
     const me = players.get(id);
 
     if (me && me.room) {
-      const code = me.room;
-      inRoom(code).delete(id);
+      const code = me.room, set = rooms.get(code), meta = roomMeta.get(code);
+      if (set) set.delete(id);
+      me.lastState = null;
       if (me.host) {
-        /* 房主走了 = 房间解散。以前房主退了房间还留着，别人还能“加入”一个没主的死房，点了永远没反应 */
-        for (const pid of [...inRoom(code)]) {
-          const p = players.get(pid);
-          if (!p) continue;
-          p.room = null;
-          sendWs(p.ws, { type: 'closed', msg: '房主解散了房间' });
+        /* 3.88：房主断线不再立刻解散——给 45 秒宽限，房主带着 hostKey 重连回来房间原样继续；
+           超时没回来才真的解散（通知还在房间里的客人） */
+        if (set && set.size > 0 && meta) {
+          meta.hostId = null; meta.graceUntil = Date.now() + HOST_GRACE_MS;
+          roomBroadcast(code, { type: 'hostGone', id, wait: Math.round(HOST_GRACE_MS / 1000) }, null);
+          if (meta.graceTimer) clearTimeout(meta.graceTimer);
+          meta.graceTimer = setTimeout(() => {
+            meta.graceTimer = null;
+            if (meta.hostId) return;
+            dissolveRoom(code, '房主掉线太久，房间解散了');
+          }, HOST_GRACE_MS);
+        } else {
+          dissolveRoom(code, null);
         }
-        rooms.delete(code); roomOwner.delete(code);
       } else {
-        roomBroadcast(code, { type: 'leave', id }, me.ws);
-        // 房间空了就把码回收，自定义码下次还能用
-        if (inRoom(code).size === 0) { rooms.delete(code); roomOwner.delete(code); }
+        roomBroadcast(code, { type: 'leave', id }, null);
+        // 房间空了就把码回收（房主宽限期内不算空）
+        if (set && set.size === 0 && !(meta && meta.graceTimer)) { rooms.delete(code); roomMeta.delete(code); roomOwner.delete(code); }
+        if (set && set.size === 0 && meta && meta.graceTimer && !meta.hostId) dissolveRoom(code, null);
       }
     }
     dropUserSocket(ws);
@@ -845,10 +973,14 @@ wss.on('connection', (ws) => {
 
 // 只往同一个房间里的其他人转发，senderWs 不收回
 function roomBroadcast(roomCode, msg, senderWs) {
-  const data = JSON.stringify(msg);
+  const data = JSON.stringify(msg || {});
+  const droppable = msg && (msg.type === 'sync' || msg.type === 'zstate' || msg.type === 'state' || msg.type === 'vaudio');
   inRoom(roomCode).forEach((pid) => {
     const p = players.get(pid);
-    if (p && p.ws !== senderWs && p.ws.readyState === WebSocket.OPEN) p.ws.send(data);
+    if (!p || p.ws === senderWs || p.ws.readyState !== WebSocket.OPEN) return;
+    /* 3.88：对方彻底卡住时丢掉高频包（位置/丧尸/语音），别把服务器内存堆爆 */
+    if (droppable && p.ws.bufferedAmount > 400 * 1024) return;
+    p.ws.send(data);
   });
 }
 
