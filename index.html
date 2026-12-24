@@ -771,7 +771,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.86 · <span id="versionTag">3.86</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.87 · <span id="versionTag">3.87</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -814,6 +814,7 @@
   <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
   <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
   <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 38 把枪随便换着试</span></button>
+  <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 · 街区拾荒<span style="display:block;font-size:11px;opacity:.85">返璞归真：没波次没 BOSS · 搜物资 · 打散怪 · 自己跑西南角绿圈撤离</span></button>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
@@ -1009,6 +1010,7 @@
         <option value="siege_light">机场搜集油 · 轻尸潮（有BOSS·丧尸少）</option>
         <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
         <option value="endless">无尽模式</option>
+        <option value="extract">搜打撤 · 街区拾荒（返璞归真）</option>
         <option value="pvp">死斗（玩家互杀）</option>
       </select>
       <div id="coopModeRO" style="display:none;font-size:13px;color:#f5d76e;line-height:1.5"></div>
@@ -1072,7 +1074,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.86";
+const VERSION="3.87";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3366,6 +3368,7 @@ camera.position.copy(player.pos);
 let evacOpen=false;
 /* 撤离阶段：必须在圈里守够时间，期间尸潮不断涌来（必须穿越） */
 const EXTRACT_TIME=20;
+const EXTRACT_FAST=8;        /* 3.87 搜打撤模式的撤离读条（秒）：没尸潮围攻，不用守 20 秒 */
 let extractProg=0, extractTold=false, evacSpawnT=0;
 let joinGuardT=0;   /* 从房间中途拉进局的客人，给 3 秒保护，别一进门就被啃 */
 
@@ -3869,7 +3872,7 @@ function saveLiveMatch(){
     /* 房主页面一关房间就散了，记了也没法回来；只有客人能重返 */
     if(gameState!=='playing'||!inCoop()||myRole!=='guest'||!myRoomCode) return;
     localStorage.setItem(LIVE_KEY,JSON.stringify({
-      code:myRoomCode, host:localStorage.getItem('poo2_host')||'', wave:wave||1, ts:Date.now()
+      code:myRoomCode, host:localStorage.getItem('poo2_host')||'', wave:wave||1, mode:gameMode, ts:Date.now()
     }));
   }catch(e){}
 }
@@ -3891,7 +3894,7 @@ function showRejoinBar(){
   const m=readLiveMatch();
   if(!m){ bar.classList.add('hide'); return; }
   const sub=document.getElementById('rejoinSub');
-  if(sub) sub.textContent='房间 '+m.code+' · 第 '+(m.wave||1)+' 波 · 掉了也能回来';
+  if(sub) sub.textContent='房间 '+m.code+' · '+(m.mode==='extract'?'搜打撤':('第 '+(m.wave||1)+' 波'))+' · 掉了也能回来';
   bar.classList.remove('hide');
 }
 (function bindRejoin(){
@@ -3980,6 +3983,7 @@ function modeLabel(v){
   return v==='siege_light'?'机场搜集油 · 轻尸潮':
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
+         v==='extract'?'搜打撤 · 街区拾荒':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -6364,6 +6368,7 @@ function updateSanity(dt){
   }
   if(gameState!=='playing'||player.dead||player.won) return;
   if(pvpMode()){ sanity=Math.max(sanity,60); return; }   /* 死斗不玩理智，别让幻觉搅局 */
+  if(gameMode==='extract'){ sanity=Math.max(sanity,90); return; }   /* 3.87 搜打撤返璞归真：不掉理智、没幻觉 */
   if(sanCollapseT>0){
     sanCollapseT-=dt;
     if(sanCollapseT<=0){ sanity=Math.max(sanity,22); message("缓过来了，手还在抖"); }
@@ -6436,7 +6441,7 @@ function updateEvents(dt){
   }
   if(stampedeT>0) stampedeT-=dt;
   /* 房主定时摇事件 */
-  if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameState==='playing'&&!player.dead){
+  if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'&&gameState==='playing'&&!player.dead){
     eventTimer-=dt;
     if(eventTimer<=0){
       eventTimer=105+Math.random()*45;   /* 别太密：一分半到两分半一次 */
@@ -9162,6 +9167,107 @@ function startRange(){
   message("训练场：7 条靶道 · 最远 88 米。左边「换枪」"+Object.keys(WEAPONS).length+" 把枪随便试，「靶子」里能改每个靶的距离和血量",true);
   updateWaveUI(); updateHud();
 }
+
+/* ===== 3.87 搜打撤 · 街区拾荒（返璞归真）=====
+ * 规则就三件事：搜物资 → 打散怪 → 自己挑时机跑西南角绿圈撤离。
+ * 没有波次、没有 BOSS、没有燃油/发电机/停电/血月/理智幻觉；撤离点从开局就亮着，进圈守 8 秒走人。 */
+let exLootBuilt=false;
+const exLoot=[];
+function exFreeSpot(x,z,used){
+  for(let r=0;r<42;r++){
+    const n=(r===0?1:10);
+    for(let t=0;t<n;t++){
+      const a=t/n*Math.PI*2 + r*0.63;
+      const tx=Math.max(-33,Math.min(33,x+Math.cos(a)*r*1.35));
+      const tz=Math.max(-33,Math.min(33,z+Math.sin(a)*r*1.35));
+      if(collide(tx,tz)) continue;
+      if(Math.hypot(tx,tz)<6.5) continue;                         /* 别贴出生点 */
+      if(Math.hypot(tx-evacPos.x,tz-evacPos.z)<5.5) continue;    /* 别摆进撤离圈 */
+      if(used.some(u=>Math.hypot(u[0]-tx,u[1]-tz)<3.2)) continue;
+      used.push([tx,tz]); return [tx,tz];
+    }
+  }
+  return null;
+}
+function buildExtractLoot(){
+  if(exLootBuilt) return;
+  exLootBuilt=true;
+  const used=[[0,0],[9,-6],[-16,9],[-8,-12],[18,6],[-4,16]];
+  for(const arr of [ammoDrops,armors,stims]) for(const o of arr) used.push([o.x,o.z]);
+  /* 固定清单（坐标都写死，房主和客人算出来的位置一模一样，才能对上同步） */
+  const plan=[
+    ['sup',-20,22],['sup',22,-20],['sup',-26,-6],['sup',26,12],['sup',6,26],['sup',-8,-26],
+    ['ammo',-28,-24],['ammo',14,24],['ammo',-14,8],['ammo',28,-2],['ammo',2,-18],['ammo',-30,12],
+    ['med',-6,18],['med',18,4],['med',8,-10],['med',-18,-14],
+    ['armor',24,22],['armor',-22,-22],
+    ['stim',12,-26]
+  ];
+  for(const sp of plan){
+    const k=sp[0], p=exFreeSpot(sp[1],sp[2],used);
+    if(!p) continue;
+    let arr;
+    if(k==='sup'){ spawnSupply(p[0],p[1]); arr=supplyBoxes; }
+    else if(k==='ammo'){ addAmmoDrop(p[0],p[1]); arr=ammoDrops; }
+    else if(k==='med'){ spawnPickup(meds,p[0],p[1],0x2ecc71,.5); arr=meds; }
+    else if(k==='armor'){ addArmor(p[0],p[1]); arr=armors; }
+    else { addStim(p[0],p[1]); arr=stims; }
+    const o=arr[arr.length-1];
+    if(o){ o.ex=true; exLoot.push(o); }
+  }
+}
+function setExtractLoot(on){
+  for(const o of exLoot){
+    if(!o) continue;
+    if(on){ o.taken=false; if(o.mesh) o.mesh.visible=true; }
+    else { o.taken=true; if(o.mesh) o.mesh.visible=false; }
+  }
+}
+function extractGrade(loot){
+  if(loot>=8) return 'S';
+  if(loot>=6) return 'A';
+  if(loot>=4) return 'B';
+  if(loot>=2) return 'C';
+  return 'D';
+}
+function spawnExtractZombies(){
+  const used=[[0,0]];
+  const spot=()=>{
+    for(let k=0;k<80;k++){
+      const a=Math.random()*Math.PI*2, r=10+Math.random()*27;
+      const x=Math.cos(a)*r, z=Math.sin(a)*r;
+      if(collide(x,z)) continue;
+      if(Math.hypot(x,z)<11) continue;                            /* 别骑脸出生 */
+      if(Math.hypot(x-evacPos.x,z-evacPos.z)<7) continue;         /* 撤离圈旁边留空 */
+      if(used.some(u=>Math.hypot(u[0]-x,u[1]-z)<2.4)) continue;
+      used.push([x,z]); return [x,z];
+    }
+    return null;
+  };
+  const mul=(typeof ROOM_CFG!=='undefined'&&ROOM_CFG.cnt)||1;
+  const plan=[];
+  const add=(t,n)=>{ n=Math.max(1,Math.round(n*mul)); for(let i=0;i<n;i++) plan.push(t); };
+  add('normal',12); add('runner',6); add('brute',2); add('exploder',2); add('spitter',1); add('screamer',1);
+  for(let i=plan.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=plan[i]; plan[i]=plan[j]; plan[j]=t; }
+  let n=0;
+  for(const t of plan){ const p=spot(); if(!p) continue; makeZombie(p[0],p[1],t); n++; }
+  return n;
+}
+function startExtract(){
+  { const wt0=document.getElementById('waveTag'), ws0=document.getElementById('waveSub');
+    if(wt0) wt0.classList.remove('hide'); if(ws0) ws0.classList.remove('hide'); }
+  gameMode='extract'; endless=false;
+  wave=0; breakState=false; bossPending=false; bossRef=null;
+  extractProg=0; extractTold=false; evacSpawnT=0;
+  /* 额外物资：两条端都按同一份清单摆，位置一致 */
+  buildExtractLoot(); setExtractLoot(true);
+  /* 撤离点从开局就亮绿灯，随时能去撤 */
+  evacOpen=true;
+  evac.material.color.set(0x27e06a); evac.material.opacity=.55; evacLight.intensity=1.8;
+  /* 丧尸一次撒满全街区（含房主权威），之后不刷波、不刷 BOSS；客人等 zstate 同步 */
+  if(myRole!=='guest') spawnExtractZombies();
+  message("搜打撤：搜物资、打丧尸，随时能去西南角绿圈撤离（守 "+EXTRACT_FAST+" 秒）",true);
+  updateWaveUI(); updateHud();
+}
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
 const PVP_TIME=180;
 function startPvp(){
@@ -9343,6 +9449,14 @@ function updateWaveUI(){
   if(gameMode==="range"){
     document.getElementById('waveTag').textContent="训练场 · 靶场";
     document.getElementById('waveSub').textContent="「换枪」随便试 · 人偶打不倒";
+    return;
+  }
+  if(gameMode==="extract"){
+    const wtE=document.getElementById('waveTag'), wsE=document.getElementById('waveSub');
+    if(wtE&&wtE.classList.contains('hide')) wtE.classList.remove('hide');
+    if(wsE&&wsE.classList.contains('hide')) wsE.classList.remove('hide');
+    wtE.textContent="搜打撤 · 街区拾荒";
+    wsE.textContent="剩余丧尸："+remainingZombies()+" · 搜物资 · 西南角绿圈撤离";
     return;
   }
   document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波"):("第 "+wave+" / "+ROOM_CFG.waves+" 波")));
@@ -9596,16 +9710,18 @@ function endGame(won){
   { const exE=document.getElementById('extract'); if(exE){ exE.classList.add('hide'); exE.textContent=''; } }
   document.getElementById('endTitle').textContent=pvpMode()
     ? (pvpDrawn?'平局！':(won?"这场单挑你赢了！":"这场单挑你输了"))
-    : (won?"成功突围！":(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":"被屎尸淹没了")));
+    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":"被屎尸淹没了")));
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
   document.getElementById('endText').innerHTML= pvpMode()
     ? `比分 <b>${pvpWinMe} : ${pvpWinFoe}</b> · 打了 <b>${Math.min(pvpRound,PVP_MAX_ROUND)}</b> 轮<br>`+
       `干掉 <b>${player.kill}</b> 人 · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）`+
       (pvpDrawn?"<br>两边分数一样，这局算平":(won?"<br>分数更高，这场归你":"<br>对面分数更高，这局认了"))
     : `击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`+
-      `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`+
+      (gameMode==='extract'
+        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥8 / A≥6 / B≥4 / C≥2）`+(won?"<br>成功撤离，物资全带出来了！":"")
+        : `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
-      (won?"<br>成功跑路！":"");
+      (won&&gameMode!=='extract'?"<br>成功跑路！":"");
   document.getElementById('end').classList.remove('hide');
   /* 结算后的路怎么走：单人=直接再开；联机房主=重开并拉队友；联机客人=向房主申请 */
   const isCoop=inCoop(), isGuest=isCoop&&myRole==='guest';
@@ -10910,7 +11026,7 @@ function animate(){
     }
 
     /* 波次推进（主机权威；客人跟随主机 zstate 的波次）；死斗没有尸潮 */
-    if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'){
+    if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'){
       if(!breakState&&remainingZombies()===0&&bossPending){
         bossPending=false;
         spawnBossEmerge(bossKindForWave(wave));
@@ -10951,20 +11067,22 @@ function animate(){
     updateBossBar();
     updateTouchCtx(dt);
 
-    /* 撤离：必须在圈内守满 EXTRACT_TIME 秒，期间尸潮持续补充（死斗没有撤离） */
+    /* 撤离：必须在圈内守满时间，期间尸潮持续补充（死斗没有撤离；搜打撤没围攻尸潮、读条更短） */
     if(evacOpen&&!pvpMode()){
+      const extIsScav=(gameMode==='extract');
+      const extNeed=extIsScav?EXTRACT_FAST:EXTRACT_TIME;
       const canMove=!player.downed&&!player.dead&&!player.won;
       /* 撤离进度每人各自算（站圈里才涨），主机额外负责刷围攻尸潮 */
       if(canMove){
         const dist=Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z);
         if(dist<3.4){
-          if(!extractTold){ extractTold=true; message("开始撤离！在圈里守 "+EXTRACT_TIME+" 秒",true); }
-          extractProg=Math.min(EXTRACT_TIME,extractProg+tdt);
-          if(myRole!=='guest'){
+          if(!extractTold){ extractTold=true; message("开始撤离！在圈里守 "+extNeed+" 秒",true); }
+          extractProg=Math.min(extNeed,extractProg+tdt);
+          if(myRole!=='guest'&&!extIsScav){
             evacSpawnT-=dt;
             if(evacSpawnT<=0){ evacSpawnT=2.0; spawnEvacHorde(false); }
           }
-          if(extractProg>=EXTRACT_TIME){ endGame(true); }
+          if(extractProg>=extNeed){ endGame(true); }
         }else{
           /* 出圈就慢慢掉进度，别站着不动也算 */
           if(extractProg>0) extractProg=Math.max(0,extractProg-dt*.6);
@@ -10974,10 +11092,10 @@ function animate(){
       const nearEvacNow=Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<3.4;
       if(extractProg>0||nearEvacNow){
         exEl.classList.remove('hide');
-        exEl.textContent="撤离中 "+Math.ceil(EXTRACT_TIME-extractProg)+" 秒 · 守住别出圈";
+        exEl.textContent="撤离中 "+Math.ceil(extNeed-extractProg)+" 秒 · "+(extIsScav?"别出圈，守住":"守住别出圈");
       }else if(!player.won&&!player.dead){
         exEl.classList.remove('hide');
-        exEl.textContent="撤离点已开启 · 西南角绿色光圈进圈撤离";
+        exEl.textContent=extIsScav?("撤离点已开启 · 西南角绿色光圈 · 进圈守 "+EXTRACT_FAST+" 秒撤离"):"撤离点已开启 · 西南角绿色光圈进圈撤离";
       }else exEl.classList.add('hide');
     }
     updateSiege(dt);
@@ -11206,7 +11324,8 @@ function startGame(mode,assign,horde,guns,cfg){
   showGameUI(true);
   /* 竖屏开局时如果没触发 resize，横屏提示层根本不会出来，界面直接被挤成一条 */
   setTimeout(()=>{ checkOrient(); fitViewModel(); }, 150);
-  if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else { startWave(1); }
+  if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else if(mode==='extract'){ startExtract(); } else { startWave(1); }
+  if(mode!=='extract'){ try{ setExtractLoot(false); }catch(e){} }   /* 3.87：别的模式把搜打撤额外的物资收起来 */
   updateHud();
   if(!isTouch){
     try{
@@ -11252,6 +11371,7 @@ document.getElementById('btnPvp').onclick=()=>{
   toast("死斗是玩家互杀，得先<b>创建/加入房间</b>，人齐了在房间里选“死斗”再开始");
 };
 document.getElementById('btnRange').onclick=()=>startGame('range');
+document.getElementById('btnExtract').onclick=()=>startGame('extract');
 
 /* 3.61 靶场军火库面板：列出所有武器，点一把直接换 */
 function buildRangeGunList(){
