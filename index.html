@@ -688,6 +688,76 @@
   #keyEditBar .ke-tip{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.keyedit .touch{outline:2px dashed rgba(255,255,255,.6);outline-offset:2px;touch-action:none;z-index:120}
   body.keyedit #crosshair,body.keyedit #hint{display:none!important}
+/* ===== 3.91 搜打撤基地 / 容器搜索 / 退出按钮 ===== */
+  #exQuitBtn{position:fixed;left:104px;top:12px;z-index:30;background:rgba(120,20,20,.62);border:1px solid #a33;color:#ffd9d9;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  @media (max-width:900px),(max-height:480px){ #exQuitBtn{left:auto;right:8px;top:132px;padding:5px 9px;font-size:12px;border-radius:6px} }
+  #exQuitPop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
+  #exQuitPop .qp{width:min(420px,92vw);background:#14161a;border:1px solid #4a2a2a;border-radius:14px;padding:18px;color:#eee;text-align:center}
+  #exQuitPop h3{margin:0 0 8px;font-size:20px;color:#ff8a8a}
+  #exQuitPop p{margin:0 0 14px;font-size:13px;color:#c9c9c9;line-height:1.7}
+  #exQuitPop .qpB{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #exQuitPop .qpB button{padding:10px 16px;border-radius:9px;font-size:14px;cursor:pointer;border:1px solid #444;background:#222;color:#ddd}
+  #exQuitPop .qpB button.danger{background:#5a1c1c;border-color:#a33;color:#ffd9d9}
+  #exLobby{z-index:46;background:radial-gradient(ellipse at 50% 0%,#161b14 0%,#070808 62%)}
+  .exlWrap{width:min(760px,96vw);max-height:94vh;display:flex;flex-direction:column;background:#0e1114;border:1px solid #2a2f36;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.7);overflow:hidden;text-align:left}
+  .exlTop{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#12161a;border-bottom:1px solid #23282e;flex-wrap:wrap}
+  .exlTitle{font-size:17px;font-weight:800;color:#8fe3a8;letter-spacing:1px;white-space:nowrap}
+  .exlTabs{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+  .exlTab{background:#181d23;border:1px solid #2b333c;color:#aab6c0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .exlTab.on{background:#1f3a2a;border-color:#3f8a5c;color:#b9ffd2;font-weight:700}
+  .exlCoins{font-size:14px;color:#ffd54a;white-space:nowrap}
+  .exlCoins b{font-size:17px}
+  .exlBody{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .exlCard{background:#12161a;border:1px solid #222a32;border-radius:11px;padding:9px 11px}
+  .exlH{font-size:13px;color:#8fb7d9;font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+  .exlNote{font-size:12.5px;color:#b9c2ca;line-height:1.85}
+  .exlNote b{color:#ffe08a}
+  .exlGrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}
+  .exlSlot{background:#171c22;border:1px solid #242c34;border-radius:8px;padding:6px 9px}
+  .exlSlot small{display:block;font-size:11px;color:#7f8892;margin-bottom:2px}
+  .exlSlot b{font-size:12.5px;color:#e6edf3;font-weight:600;line-height:1.5;word-break:break-all}
+  .exlRow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#161a1f;border:1px solid #222830;margin-bottom:5px}
+  .exlRow .exlNm{flex:1;min-width:0;font-size:13px;color:#e6edf3}
+  .exlRow .exlNm small{display:block;font-size:11px;color:#7f8892;line-height:1.5;margin-top:1px}
+  .exlBtns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .exlPr{color:#ffd54a;font-weight:700;font-size:12.5px;white-space:nowrap}
+  .exlBtn{background:#26323b;color:#bfe8ff;border:1px solid #3a5468;border-radius:7px;padding:6px 10px;font-size:12px;cursor:pointer;white-space:nowrap;min-height:32px}
+  .exlBtn.on{background:#1f3a2a;border-color:#3f8a5c;color:#b9ffd2}
+  .exlBtn.buy{background:#2c3a24;color:#b6f39a;border-color:#4a6b3a}
+  .exlBtn.dis,.exlBtn:disabled{opacity:.35;cursor:not-allowed}
+  .exlBtn.go{background:#1f5a36;border-color:#3fa868;color:#d6ffe4;font-weight:800;font-size:14px;padding:10px 22px}
+  .exlActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .exlEmpty{font-size:13px;color:#8a949e;padding:18px 6px;text-align:center}
+  .exlStats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#9fb0bf;margin-bottom:8px}
+  .exlStats b{color:#e6edf3}
+  .exlFoot{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #23282e;background:#101417}
+  .exlFoot .pick-tip{flex:1;font-size:11px;text-align:left;margin:0}
+  #exLobbyClose{background:#222;border:1px solid #444;color:#ddd;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+  /* 容器搜索面板 */
+  #lootUI{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;width:min(318px,92vw);max-height:86vh;overflow:auto;background:rgba(13,16,19,.96);border:1px solid #3a4652;border-radius:13px;box-shadow:0 10px 36px rgba(0,0,0,.65);padding:10px 11px 11px;color:#e6edf3;text-align:left}
+  .loTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:15px;color:#ffe08a}
+  #lootClose{width:28px;height:28px;line-height:26px;text-align:center;border-radius:7px;background:#232a31;border:1px solid #3a444e;color:#cfd8df;cursor:pointer;font-size:13px}
+  .loSlot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;background:#171c22;border:1px solid #242c34;margin-bottom:5px;min-height:42px;font-size:12.5px}
+  .loSlot.taken,.loSlot.empty{color:#6f7a84;font-size:12px;justify-content:center;min-height:32px}
+  .loSlot.found{border-color:#4a6b3a;background:#182018}
+  .loSlot .loItem{flex:1;min-width:0;font-size:12.5px;line-height:1.45}
+  .loSlot.searching{flex-direction:column;align-items:stretch;gap:5px;font-size:12px;color:#bfe8ff}
+  .loBar{display:block;height:7px;border-radius:4px;background:#243039;overflow:hidden}
+  .loBar b{display:block;height:100%;background:linear-gradient(90deg,#3fa868,#9fe6a0)}
+  .loBtn{background:#26323b;color:#bfe8ff;border:1px solid #3a5468;border-radius:7px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;min-height:34px}
+  .loBtn.take{background:#2c3a24;color:#b6f39a;border-color:#4a6b3a;font-weight:700}
+  .loBtn.tiny{padding:4px 8px;min-height:26px;font-size:11px}
+  .loBag{display:flex;justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px dashed #2b343d;font-size:12.5px;color:#aab6c0}
+  .loBag b{color:#ffe08a}
+  #lootBagList{margin-top:5px;max-height:120px;overflow:auto}
+  .loBagRow{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;padding:3px 2px;color:#cfd8df}
+  .loBagRow small{color:#7f8892}
+  .loTip{margin-top:7px;font-size:11px;color:#7f8892;text-align:center}
+  @media (max-width:900px),(max-height:480px){
+    #lootUI{right:8px;top:44px;transform:none;width:min(268px,66vw);max-height:78vh;padding:8px}
+    .loSlot{min-height:36px;padding:5px 7px;font-size:11.5px}
+    .loBtn{padding:6px 9px;font-size:11.5px;min-height:32px}
+  }
 </style>
 </head>
 <body class="in-menu">
@@ -776,6 +846,7 @@
 <div id="useTip" style="display:none"></div>
 <div id="siegeHud" style="display:none"></div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
+<button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
 
 <div id="joyMove" class="touch"><div id="joyKnob"></div></div>
@@ -797,7 +868,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.90 · <span id="versionTag">3.90</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.91 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -819,7 +890,7 @@
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
-  <button class="menu-btn alt" id="exBankBtn" style="border-color:#d4a017;color:#ffe08a">黑市 · 仓库<span style="display:block;font-size:11px;opacity:.85;font-weight:400">搜打撤带出的东西在这卖成金币</span></button>
+  <button class="menu-btn alt" id="exBankBtn" style="border-color:#d4a017;color:#ffe08a;line-height:1.25">🎒 搜打撤 · 行动基地<span style="display:block;font-size:11px;opacity:.85;font-weight:400">独立模式：仓库 · 头甲 · 改枪 · 黑市 · 进图翻容器</span></button>
   <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
   <button class="menu-btn ghost" id="wallBtn">建议</button>
   <div id="xipFooter">本网页由 <a href="https://xip5049.github.io" target="_blank" rel="noopener">XIP 集团</a> 出品</div>
@@ -844,7 +915,7 @@
   </div>
   <div class="modeGroup">
     <div class="modeGroupTitle">🎒 搜打撤 · 带出卖钱</div>
-    <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 2.2 · 拉闸撤离<span style="display:block;font-size:11px;opacity:.85">更大的三栋楼+二楼 · 标点 · 拉闸倒计时 · 贵重战利品<br>带出 → 入仓库 → 黑市卖金币 → 买装备带下局</span></button>
+    <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">🎒 搜打撤 3.0 · 行动基地<span style="display:block;font-size:11px;opacity:.85">独立界面 · 仓库/头甲/改枪/黑市 · 翻容器 · 撤离卖钱</span></button>
   </div>
   <div class="modeGroup">
     <div class="modeGroupTitle">⚔️ 玩家对战 · 要联机</div>
@@ -1055,7 +1126,7 @@
           <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
         </optgroup>
         <optgroup label="🎒 搜打撤">
-          <option value="extract">搜打撤 2.2 · 拉闸撤离 · 黑市经济</option>
+          <option value="extract">搜打撤 3.0 · 行动基地（仓库/改枪/容器搜索）</option>
         </optgroup>
         <optgroup label="⚔️ 玩家对战">
           <option value="pvp">死斗（玩家互杀）</option>
@@ -1088,7 +1159,7 @@
   </div>
   <button class="menu-btn" id="restartBtn">再来一局</button>
   <button class="menu-btn alt hide" id="backCoopBtn">回联机房间</button>
-  <button class="menu-btn alt hide" id="endBankBtn" style="border-color:#d4a017;color:#ffe08a">去黑市 · 仓库（卖东西 / 买装备）</button>
+  <button class="menu-btn alt hide" id="endBankBtn" style="border-color:#d4a017;color:#ffe08a">🎒 回搜打撤基地（仓库 / 改枪 / 黑市）</button>
   <button class="menu-btn ghost" id="menuBtn">回主菜单</button>
   <p id="endHint" style="font-size:13px;color:#888;margin-top:12px"></p>
 </div>
@@ -1108,6 +1179,46 @@
   </div>
 </div>
 
+
+<div id="exQuitPop" class="hide">
+  <div class="qp">
+    <h3>确定退出本局？</h3>
+    <p>退出 = 放弃行动：背包里捡到的所有东西<b>全部丢失</b>，已经打碎的护甲/头盔也回不来了（基地里的金币和仓库不受影响）。</p>
+    <div class="qpB">
+      <button class="danger" id="exQuitYes">确定退出（丢包）</button>
+      <button id="exQuitNo">继续战斗</button>
+    </div>
+  </div>
+</div>
+
+<div id="lootUI" class="hide">
+  <div class="loTop"><b id="lootName">容器</b><span id="lootClose" data-close="1">✕</span></div>
+  <div id="lootSlots"></div>
+  <div class="loBag"><span>🎒 背包 <b id="lootBagN">0/4</b></span><span>估值 <b id="lootBagV">0</b> 币</span></div>
+  <div id="lootBagList"></div>
+  <div class="loTip">逐格翻找要时间，翻的时候丧尸照样会过来 · 按 E / Esc 关闭</div>
+</div>
+
+<div id="exLobby" class="overlay hide">
+  <div class="exlWrap">
+    <div class="exlTop">
+      <div class="exlTitle">🎒 搜打撤 · 行动基地</div>
+      <div class="exlTabs">
+        <button class="exlTab on" data-tab="deploy">出击</button>
+        <button class="exlTab" data-tab="gear">装备</button>
+        <button class="exlTab" data-tab="stash">仓库</button>
+        <button class="exlTab" data-tab="shop">黑市</button>
+        <button class="exlTab" data-tab="mod">改枪</button>
+      </div>
+      <div class="exlCoins">💰 <b id="exlCoins">0</b> 币</div>
+    </div>
+    <div id="exlBody" class="exlBody"></div>
+    <div class="exlFoot">
+      <span class="pick-tip">撤离成功才入库 · 装备/改枪只对搜打撤模式生效 · 存档自动保存</span>
+      <button id="exLobbyClose" data-act="close">返回主菜单</button>
+    </div>
+  </div>
+</div>
 <div id="fatal" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(58,0,0,.93);color:#ffdede;padding:12px 16px 14px;font-size:13px;line-height:1.7;max-height:52vh;overflow:auto;border-top:2px solid #ff6b6b">
   <div style="font-size:15px;color:#ff8a8a;margin-bottom:6px">出了个小错（把这段发给开发者）</div>
   <div id="fatalMsg" style="white-space:pre-wrap;font-family:monospace;font-size:12px"></div>
@@ -1139,7 +1250,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.90";
+const VERSION="3.91";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3723,7 +3834,7 @@ const WEAPONS={
   vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
 };
 let curWpn="pistol";
-function wpn(){ return WEAPONS[curWpn]; }
+function wpn(){ if(EXW&&EXW.key&&EXW.stats&&EXW.key===curWpn&&gameMode==='extract') return EXW.stats.w; return WEAPONS[curWpn]; }
 /* 每把枪的后坐力（枪口上跳/枪身回弹的幅度）不一样：手枪最轻，霰弹/狙/火箭最重 */
 const RECOIL_KICK={
   pistol:.36, revolver:.72, dual:.85, marker:.32, taser:.34,
@@ -3734,7 +3845,7 @@ const RECOIL_KICK={
   rocket:1.70, grenade:1.15, sonic:.75, ricochet:.70, sticky:.70,
   split:1.0, vortex:.85, boomerang:.45, bowling:1.10, homing:1.0
 };
-function weaponKick(key,w){ const k=RECOIL_KICK[key]; return k!==undefined?k:.55; }
+function weaponKick(key,w){ const k=RECOIL_KICK[key]; return (k!==undefined?k:.55)*((w&&w.recoilMul)||1); }
 buildGunModel("pistol");
 
 /* ============ 4. 世界物件 ============ */
@@ -4292,7 +4403,7 @@ function modeLabel(v){
   return v==='siege_light'?'机场搜集油 · 轻尸潮':
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
-         v==='extract'?'搜打撤 2.2 · 拉闸撤离 · 黑市经济':
+         v==='extract'?'搜打撤 3.0 · 行动基地':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -5101,13 +5212,14 @@ function coopHandleMessage(ev){
             /* 死斗整场结果由 pvpRound 那套广播决定，这里不插手 */
           }
           else if(msg.won){ player.deathCause=msg.cause||'zombie'; endGame(true); }  /* 队友撤成功了，一起赢 */
-          else if(gameMode==='extract'&&(msg.cause==='extractfail'||msg.cause==='timeout')){ player.deathCause=msg.cause; endGame(false); }  /* 3.89 窗口关了/超时：整队失败 */
+          else if(gameMode==='extract'&&(msg.cause==='extractfail'||msg.cause==='timeout'||msg.cause==='quit')){ player.deathCause=msg.cause; endGame(false); }  /* 3.89 窗口关了/超时/队友退出：整队失败 */
           else if(player.downed){                                                    /* 自己也倒了，没得救，一起结束 */
             player.deathCause=msg.cause||'zombie'; endGame(false);
           }else message(pvpMode()?"对手出局了，剩下的你自己跑":"队友出局了，剩下的你自己跑",true);                          /* 自己还站着，继续打 */
         }
       }else{
         if(msg.won&&!pvpMode()&&!player.dead&&!player.won){ player.deathCause=msg.cause||'zombie'; endGame(true); }   /* 3.89：队友先撤出去了，整队一起算撤离成功 */
+        else if(gameMode==='extract'&&msg.cause==='quit'&&!player.dead&&!player.won){ player.deathCause='quit'; endGame(false); }   /* 3.91：队友退出了本局 */
         else checkTeamDown();
       }
     }
@@ -5151,6 +5263,7 @@ function coopHandleMessage(ev){
         if(!it.taken&&Math.abs(it.x-msg.x)<.4&&Math.abs(it.z-msg.z)<.4){ it.taken=true; it.mesh.visible=false; if(it.ring) it.ring.visible=false; break; }
       }
     }
+    else if(msg.type==='cbox'){ if(typeof ex3PeerBox==='function') ex3PeerBox(msg); }
     else if(msg.type==='pickup'){
       for(let i=drops.length-1;i>=0;i--){
         const d=drops[i];
@@ -5439,7 +5552,7 @@ const partsBy=new Map(); // 主机权威：各方零件数 {id:count}
 function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
-  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1), pw:exPower?1:0, exW:+exWindowLeft.toFixed(1), exM:+exMatchLeft.toFixed(1),
+  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1), pw:exPower?1:0, exW:+exWindowLeft.toFixed(1), exM:+exMatchLeft.toFixed(1), xs:(typeof exSeed!=='undefined'?exSeed:0),
     endless, mode:gameMode, horde:hordeMode, kills:Object.fromEntries(killsBy), parts:Object.fromEntries(partsBy),
     zombies: zombies.filter(z=>(z.hp>0&&!z.dying)||z.type==='dummy').map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:Math.max(0,z.hp),wind:z.windup>0?1:0,fz:z._frozen?1:0,tb:z.tumbleT>0?1:0,em:+(z.emergeT||0).toFixed(2),bk:z.bossKind||0,dd:z.type==='dummy'?+(z.downT||0).toFixed(2):0})),
     allies: allies.map(a=>({id:a.id,n:a.name,k:a.kind||'',num:a.num||0,x:+a.mesh.position.x.toFixed(2),z:+a.mesh.position.z.toFixed(2),yaw:+a.mesh.rotation.y.toFixed(2)})),
@@ -5664,6 +5777,7 @@ function applyZstate(msg){
   if(msg.evac===false){ evacOpen=false; extractProg=0; }
   if(msg.pw!==undefined){ const wasPw=exPower; exPower=!!msg.pw; exWindowLeft=msg.exW||0; exMatchLeft=msg.exM||0;
     if(exPower&&!wasPw){ exSetSwitchVisual(true); exSetBeam(true); } }
+  if(msg.xs&&gameMode==='extract'&&myRole==='guest'&&msg.xs!==EX_BOX_SEED&&typeof exBuildBoxes==='function'){ exBuildBoxes(msg.xs); if(lootBox) exCloseLoot(); }
   if(evacOpen&&!evacWas) openEvacVisual(true);   /* 客人端也要点亮撤离点并收到提醒 */
   /* 模式以房主为准：siege 模式本身 endless=true，别被 endless 标志反推成“无尽”，
      否则客人端整局都当无尽模式跑（HUD、交互、结算全错） */
@@ -6653,7 +6767,8 @@ addEventListener('keydown',e=>{
   keys[e.code]=true;
   if(e.code==='KeyR') reload();
   if(e.code==='Digit1') useMed();
-  if(e.code==='KeyE') interact();
+  if(e.code==='Digit2'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3SwapGun(); }catch(err){} }
+  if(e.code==='KeyE'){ if(typeof lootBox!=='undefined'&&lootBox) exCloseLoot(); else interact(); }
   if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); }
   if(e.code==='KeyQ') throwGrenade();
   if(e.code==='KeyX') throwPigTrap();
@@ -6661,7 +6776,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyF'&&!e.repeat) useSkill(0);
   if(e.code==='KeyG'&&!e.repeat) useSkill(1);
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
-  if(e.code==='Escape'){ if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
+  if(e.code==='Escape'){ if(typeof lootBox!=='undefined'&&lootBox){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
   if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
@@ -6674,6 +6789,7 @@ addEventListener('mousemove',e=>{
 });
 addEventListener('mousedown',e=>{
   if(isTouch||gameState!=="playing") return;
+  if(typeof lootBox!=='undefined'&&lootBox) return;
   if(e.button===0){ mouseDown=true; shoot(); }
   else if(e.button===2){ e.preventDefault(); pushAim=true; scopeOn(); }   /* 右键：抬枪瞄准 / 开镜 */
 });
@@ -8990,6 +9106,10 @@ function hurtPlayer(dmg,cause,ax,az){
   if(player.shield>0){  /* 护盾：挡下这一次伤害后消失 */
     player.shield=0; playSound("pick"); message("护盾挡下了一次攻击！",true); updateHud(); return;
   }
+  if(gameMode==='extract'&&(player.exArmor||player.exHead)&&typeof exArmorAbsorb==='function'){
+    dmg=exArmorAbsorb(dmg);
+    if(dmg<=0){ updateHud(); return; }
+  }
   player.deathCause=cause||"zombie";
   player.hp-=dmg; playSound("hurt");
   const d=document.getElementById('damage'); d.style.opacity=1; setTimeout(()=>d.style.opacity=0,180);
@@ -9110,6 +9230,7 @@ function shoot(){
     spawnProj(origin,d,curWpn,false);
   }
   sendProj(origin,dir,curWpn);
+  if(gameMode==='extract'&&typeof exNoise==='function') exNoise(player.pos.x,player.pos.z,26);
   const _kick=weaponKick(curWpn,w);
   playSound("shoot"); recoil=_kick; recoilKick=_kick; flashT=1; updateHud();
   const pose=(curGrip&&curGrip.pose)||'mag';
@@ -9123,7 +9244,7 @@ function reload(){
   scopeOff();
   if(player.reloading||player.reserve<=0||player.ammo===w.mag) return;
   const pose=(curGrip&&curGrip.pose)||'mag';
-  const dur=(curWpn==='slug')?1850:(RELOAD_T[pose]||1100);   /* 前装枪：捅通条，换弹慢 */
+  const dur=((curWpn==='slug')?1850:(RELOAD_T[pose]||1100))*(w.reloadMul||1);   /* 前装枪：捅通条，换弹慢；快速弹匣 ×0.7 */
   player.reloading=true; player.reloadTotal=dur; player.reloadStart=performance.now();
   message(curWpn==='slug'?"倒火药、捅通条…":(pose==='bolt'?"拉栓换弹…":(pose==='pump'?"上膛…":"换弹中…")));
   setTimeout(()=>{
@@ -9135,31 +9256,20 @@ function reload(){
   },dur);
 }
 function useMed(){
+  if(player.dead||player.hp>=100) return;
+  if(gameMode==='extract'&&player.meds<=0){
+    const i=exBag.findIndex(it=>it&&it.k==='med');
+    if(i>=0){
+      exBag.splice(i,1); player.hp=Math.min(100,player.hp+50); sanity=Math.min(100,sanity+9);
+      playSound("heal"); message("用掉背包里的医疗包，回血 +50"); updateHud(); updateWaveUI();
+      if(lootBox) renderLootUI();
+      return;
+    }
+    message("没有医疗包了（背包里也没翻到）"); return;
+  }
   if(player.meds<=0||player.hp>=100||player.dead) return;
   player.meds--; player.hp=Math.min(100,player.hp+50); sanity=Math.min(100,sanity+9);
   playSound("heal"); message("回血 +50，心里也稳了点"); updateHud();
-}
-/* 武器分三档：普通最常出，高级枪稀有。同类机制不重复（锤/太刀/钢管那几把换皮的已下架） */
-const WPN_TIERS={
-  common:[["pistol",14],["knife",11],["smg",10],["assault",9],["revolver",9],["shotgun",9],["crossbow",8],["nailer",8],["pike",8],["katana",7],["pipe",7],["mace",6],["tommy",7],["rifle",6],["dual",6],["slug",5]],
-  rare:[["flame",10],["minigun",9],["grenade",9],["taser",8],["marker",7],["cryo",7],["ricochet",6],["toxin",6]],
-  epic:[["sniper",5],["rocket",4],["railgun",3],["sonic",3],["laser",3],["flail",3],["sticky",2],["boomerang",2]],
-  legend:[["scythe",3],["greatsword",3],["bowling",2],["homing",2],["split",2],["vortex",1]]
-};
-/* 出枪概率：普通 68% / 稀有 23% / 史诗 7% / 传说 2% */
-const WPN_TIER_ROLL=[["common",68],["rare",23],["epic",7],["legend",2]];
-function rollWeapon(tierHint){
-  let tier=tierHint;
-  if(!tier){
-    let r=Math.random()*100;
-    for(const [t,w] of WPN_TIER_ROLL){ r-=w; if(r<=0){ tier=t; break; } }
-    tier=tier||"common";
-  }
-  const pool=(WPN_TIERS[tier]||WPN_TIERS.common).filter(([k,w])=>w>0&&WEAPONS[k]);
-  let total=0; for(const [,w] of pool) total+=w;
-  let r2=Math.random()*total;
-  for(const [k,w] of pool){ r2-=w; if(r2<=0) return k; }
-  return "pistol";
 }
 function grantWeapon(key){
   scopeOff(); curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
@@ -9178,6 +9288,7 @@ function nearInteractive(){
   const p=player.pos; let rescue=false, pickup=false;
   for(const r of remote.values()){ if(r.downed&&Math.hypot(p.x-r.mesh.position.x,p.z-r.mesh.position.z)<2.3){rescue=true;break;} }
   for(const v of exVals){ if(nearItem(v,2)){pickup=true;break;} }
+  if(gameMode==='extract'&&typeof exNearBox==='function'&&exNearBox()) pickup=true;
   for(const s of supplyBoxes){ if(nearItem(s,2.3)){pickup=true;break;} }
   for(const a of airdrops){ if(nearItem(a,2.3)){pickup=true;break;} }
   for(const m of meds){ if(nearItem(m,2)){pickup=true;break;} }
@@ -9200,6 +9311,11 @@ function doRescue(){
   message("附近没有倒地的队友");
 }
 function interact(){
+  /* 3.91 搜打撤：站在容器旁按交互 = 打开容器逐格搜索 */
+  if(gameMode==='extract'&&typeof exNearBox==='function'){
+    const _bx=exNearBox();
+    if(_bx){ exOpenLoot(_bx); return; }
+  }
   /* 3.89 搜打撤：站在仓库配电闸前面按交互 = 拉闸（客人喊房主代拉，房主权威） */
   if(gameMode==='extract'&&!exPower){
     const dSw=Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z);
@@ -9803,9 +9919,735 @@ function renderExBank(){
   if(lt){ const parts=[]; for(const sh of EX_SHOP){ const n=EXBANK.gear[sh.k]||0; if(n>0) parts.push(sh.name+' ×'+n); }
     lt.innerHTML='🎒 下局携带：'+(parts.length?parts.join('、'):'无（去黑市买点装备再开）'); }
 }
-function openExBank(){ exBankLoad(); renderExBank(); const el=document.getElementById('exBank'); if(el) el.classList.remove('hide'); }
+function openExBank(){ if(typeof openExLobby==='function'){ openExLobby(); return; } exBankLoad(); renderExBank(); const el=document.getElementById('exBank'); if(el) el.classList.remove('hide'); }
 function closeExBank(){ const el=document.getElementById('exBank'); if(el) el.classList.add('hide'); }
 exBankLoad();
+
+/* ===== 3.91 搜打撤 3.0 · 行动基地（独立界面：仓库 / 装备 / 黑市 / 改枪 / 容器搜索 / 逐只刷怪） ===== */
+var EXW={key:null,stats:null};        /* 本局当前武器（含改枪配件后的属性）；wpn() 优先读它 */
+const EX3_ITEMS={
+  /* 贵重品：只能卖 */
+  goldwatch:{n:'金表',p:1500,b:0,sz:1,kind:'val',ico:'⌚'},
+  diamond:{n:'钻石',p:3200,b:0,sz:1,kind:'val',ico:'💎'},
+  necklace:{n:'金项链',p:1100,b:0,sz:1,kind:'val',ico:'📿'},
+  dogtag:{n:'军牌',p:420,b:0,sz:1,kind:'val',ico:'🏷'},
+  chip:{n:'电子芯片',p:650,b:0,sz:1,kind:'val',ico:'🔩'},
+  copper:{n:'铜线',p:180,b:0,sz:1,kind:'val',ico:'🧵'},
+  porkcan:{n:'猪屎肉罐头',p:888,b:0,sz:1,kind:'val',ico:'🥫'},
+  canned:{n:'午餐肉罐头',p:140,b:0,sz:1,kind:'val',ico:'🥫'},
+  /* 消耗 / 补给 */
+  med:{n:'医疗包',p:120,b:220,sz:1,kind:'use',ico:'💊',desc:'局内按 1 回血 50（也可放背包带出来卖）'},
+  ammo:{n:'弹药盒',p:130,b:220,sz:1,kind:'use',ico:'📦',desc:'出击携带：开局备弹 +1 个弹匣'},
+  stim:{n:'兴奋剂',p:260,b:450,sz:1,kind:'use',ico:'💉',desc:'贵重补给，可卖给黑市'},
+  /* 头盔 */
+  helmet1:{n:'轻型头盔',p:350,b:650,sz:1,kind:'helmet',val:1,dur:35,ico:'🪖',desc:'受击减伤 30% · 耐久 35 · 移速 -2%'},
+  helmet2:{n:'重型头盔',p:800,b:1500,sz:1,kind:'helmet',val:2,dur:70,ico:'🪖',desc:'受击减伤 45% · 耐久 70 · 移速 -6%'},
+  /* 护甲 */
+  armor1:{n:'轻型防弹衣',p:550,b:1000,sz:1,kind:'armor',val:1,dur:60,ico:'🦺',desc:'受击减伤 35% · 耐久 60 · 移速 -4%'},
+  armor2:{n:'重型防弹衣',p:1300,b:2400,sz:1,kind:'armor',val:2,dur:120,ico:'🦺',desc:'受击减伤 55% · 耐久 120 · 移速 -9%'},
+  /* 背包 */
+  bp1:{n:'战术腰包',p:250,b:450,sz:1,kind:'bp',cap:6,ico:'👝',desc:'背包容量 6 格'},
+  bp2:{n:'军用背包',p:650,b:1150,sz:1,kind:'bp',cap:12,ico:'🎒',desc:'背包容量 12 格'},
+  bp3:{n:'重型登山包',p:1400,b:2500,sz:1,kind:'bp',cap:20,ico:'🎒',desc:'背包容量 20 格'},
+  /* 枪械配件 */
+  m_supp:{n:'消音器',p:450,b:900,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -10% · 枪声引怪范围减半'},
+  m_brake:{n:'制退器',p:260,b:500,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -22%'},
+  m_reddot:{n:'红点瞄具',p:240,b:450,sz:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -22%'},
+  m_scope4:{n:'4 倍镜',p:650,b:1300,sz:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -40% · 后坐力 -8%'},
+  m_vgrip:{n:'垂直握把',p:300,b:600,sz:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -18%'},
+  m_lgrip:{n:'轻量握把',p:220,b:420,sz:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -8%'},
+  m_xmag:{n:'扩容弹匣',p:320,b:650,sz:1,kind:'mod',slot:'mag',ico:'📏',desc:'弹匣容量 +50%'},
+  m_qmag:{n:'快速弹匣',p:280,b:550,sz:1,kind:'mod',slot:'mag',ico:'📏',desc:'换弹速度 +30%'}
+};
+const EX3_GUNS={
+  smg:{b:1200,p:700,t:'pri'}, assault:{b:2200,p:1300,t:'pri'}, tommy:{b:1500,p:900,t:'pri'},
+  shotgun:{b:1400,p:800,t:'pri'}, rifle:{b:2800,p:1700,t:'pri'}, nailer:{b:1700,p:1000,t:'pri'},
+  crossbow:{b:1300,p:800,t:'pri'}, sniper:{b:3600,p:2200,t:'pri'},
+  pistol:{b:400,p:240,t:'sec'}, revolver:{b:1000,p:600,t:'sec'}
+};
+const EX3_SLOTS=['muzzle','sight','grip','mag'];
+const EX3_SLOT_N={muzzle:'枪口',sight:'瞄具',grip:'握把',mag:'弹匣'};
+let EX3=null, EXL_TAB='deploy', EX3_SELGUN=null;
+let EX_RAID={pri:null,sec:null,cur:'pri',ammo:{}};
+function ex3Default(){ return {coins:0,stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1}; }
+function ex3Migrate(){
+  const st={}; let coins=0;
+  try{
+    const b=JSON.parse(localStorage.getItem('poo2_exbank_v1')||'null');
+    if(b&&typeof b==='object'){
+      coins=Math.max(0,Math.floor(+b.coins||0));
+      const map={ammo:'ammo',med:'med',stim:'stim',armor:'armor1',goldwatch:'goldwatch',diamond:'diamond',necklace:'necklace',dogtag:'dogtag',chip:'chip',copper:'copper',porkcan:'porkcan',canned:'canned'};
+      for(const k in (b.stash||{})){ const n=Math.floor(+b.stash[k]||0); if(n<=0) continue; const nk=map[k]||(k==='sup'?'m_brake':null); if(nk) st[nk]=(st[nk]||0)+n; }
+      const g=b.gear||{};
+      for(const k of ['med','ammo','stim']) if(g[k]>0) st[k]=(st[k]||0)+Math.floor(g[k]);
+      if(g.armor>0) st['armor1']=(st['armor1']||0)+Math.floor(g.armor);
+    }
+  }catch(e){}
+  return {coins:coins,stash:st};
+}
+function ex3Load(){
+  let d=null;
+  try{ d=JSON.parse(localStorage.getItem('poo2_exbank_v2')||'null'); }catch(e){}
+  if(d&&typeof d==='object'){
+    EX3=Object.assign(ex3Default(),d);
+    EX3.loadout=Object.assign({head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},EX3.loadout||{});
+    if(!Array.isArray(EX3.guns)) EX3.guns=[];
+    if(!EX3.stash||typeof EX3.stash!=='object') EX3.stash={};
+    EX3.coins=Math.max(0,Math.floor(+EX3.coins||0)); EX3.uid=Math.max(1,Math.floor(+EX3.uid||1));
+  }else{
+    const m=ex3Migrate();
+    EX3=ex3Default(); EX3.coins=m.coins; EX3.stash=m.stash;
+    if(!EX3.coins&&!Object.keys(EX3.stash).length){ EX3.coins=500; EX3.stash={med:1,ammo:1}; }   /* 新玩家启动资金 */
+    ex3Save();
+  }
+}
+function ex3Save(){ try{ localStorage.setItem('poo2_exbank_v2',JSON.stringify(EX3)); }catch(e){} }
+function ex3Meta(k){
+  if(!k) return null;
+  if(k.indexOf('gun:')===0){ const kind=k.slice(4), g=EX3_GUNS[kind]; if(!g||!WEAPONS[kind]) return null; return {k:k,n:WEAPONS[kind].name,p:g.p,sz:4,kind:'gun',gunKind:kind,ico:'🔫',desc:'枪械 · 带出击需在改枪页装配件'}; }
+  return EX3_ITEMS[k]||null;
+}
+function ex3GunName(g){ if(!g) return '无'; const st=exGunBuildStats(g); return st.w.fullName; }
+function ex3Coins(n){ EX3.coins=Math.max(0,EX3.coins+Math.floor(n)); }
+function ex3StashAdd(k,n){ if(!EX3_ITEMS[k]) return; EX3.stash[k]=Math.max(0,Math.floor(EX3.stash[k]||0))+(n||1); if(EX3.stash[k]<=0) delete EX3.stash[k]; }
+function ex3Sell(k,n){
+  const it=EX3_ITEMS[k]; if(!it) return 0; const have=Math.floor(EX3.stash[k]||0); if(have<=0) return 0;
+  const c=Math.min(have,n||1); ex3StashAdd(k,-c); ex3Coins(c*it.p); ex3Save(); return c*it.p;
+}
+function ex3Buy(k){
+  const it=EX3_ITEMS[k]; if(!it||!it.b) return false;
+  if(EX3.coins<it.b){ return false; }
+  ex3Coins(-it.b); ex3StashAdd(k,1); ex3Save(); return true;
+}
+function ex3BuyGun(kind){
+  const g=EX3_GUNS[kind]; if(!g||EX3.coins<g.b) return false;
+  ex3Coins(-g.b); EX3.guns.push({uid:EX3.uid++,k:kind,mods:{muzzle:null,sight:null,grip:null,mag:null}}); ex3Save(); return true;
+}
+function ex3SellGun(uid){
+  const i=EX3.guns.findIndex(g=>g.uid===uid); if(i<0) return 0;
+  const g=EX3.guns[i], val=EX3_GUNS[g.k]?EX3_GUNS[g.k].p:100;
+  EX3.guns.splice(i,1); ex3Coins(val);
+  if(EX3.loadout.primary===uid) EX3.loadout.primary=null;
+  if(EX3.loadout.secondary===uid) EX3.loadout.secondary=null;
+  if(EX3_SELGUN===uid) EX3_SELGUN=EX3.guns.length?EX3.guns[0].uid:null;
+  ex3Save(); return val;
+}
+function ex3GearMaxDur(k){ return (EX3_ITEMS[k]&&EX3_ITEMS[k].dur)||1; }
+function ex3EquipGear(slot,k){
+  const it=EX3_ITEMS[k]; if(!it) return;
+  if(slot==='head'&&it.kind!=='helmet') return;
+  if(slot==='armor'&&it.kind!=='armor') return;
+  if(slot==='bp'&&it.kind!=='bp') return;
+  if(!(EX3.stash[k]>0)) return;
+  const old=EX3.loadout[slot];
+  if(old){ const ok=(slot==='bp')?old:old.k; if(slot==='bp') ex3StashAdd(old,1); else if(old.dur>0) ex3StashAdd(old.k,1); }
+  ex3StashAdd(k,-1);
+  EX3.loadout[slot]=(slot==='bp')?k:{k:k,dur:it.dur};
+  ex3Save();
+}
+function ex3Unequip(slot){
+  const old=EX3.loadout[slot]; if(!old) return;
+  if(slot==='bp') ex3StashAdd(old,1); else if(old.dur>0) ex3StashAdd(old.k,1);
+  EX3.loadout[slot]=null; ex3Save();
+}
+function ex3EquipGun(which,uid){
+  const g=EX3.guns.find(x=>x.uid===uid); if(!g) return;
+  const other=(which==='pri')?'secondary':'primary';
+  if(EX3.loadout[other]===uid) EX3.loadout[other]=null;
+  EX3.loadout[which==='pri'?'primary':'secondary']=uid; ex3Save();
+}
+function ex3UnequipGun(which){ EX3.loadout[which==='pri'?'primary':'secondary']=null; ex3Save(); }
+function ex3SelGun(){
+  let g=EX3.guns.find(x=>x.uid===EX3_SELGUN);
+  if(!g&&EX3.guns.length){ g=EX3.guns[0]; EX3_SELGUN=g.uid; }
+  return g||null;
+}
+function ex3Attach(slot,id){
+  const g=ex3SelGun(); if(!g||!EX3_ITEMS[id]||EX3_ITEMS[id].slot!==slot) return;
+  if(!(EX3.stash[id]>0)) return;
+  if(g.mods[slot]) ex3StashAdd(g.mods[slot],1);
+  ex3StashAdd(id,-1); g.mods[slot]=id; ex3Save();
+}
+function ex3Detach(slot){
+  const g=ex3SelGun(); if(!g||!g.mods[slot]) return;
+  ex3StashAdd(g.mods[slot],1); g.mods[slot]=null; ex3Save();
+}
+/* 枪 + 配件 → 实际属性 */
+function exGunBuildStats(g){
+  const base=WEAPONS[g.k]||WEAPONS.pistol;
+  const w=Object.assign({},base);
+  let recoilMul=1, spreadMul=1, magMul=1, reloadMul=1, noiseMul=1; const ml=[];
+  const md=g.mods||{};
+  const has=id=>id&&EX3_ITEMS[id];
+  if(has(md.muzzle)){ const n=md.muzzle; ml.push(EX3_ITEMS[n].n); if(n==='m_supp'){ recoilMul*=.90; noiseMul*=.45; } else if(n==='m_brake') recoilMul*=.78; }
+  if(has(md.sight)){ const n=md.sight; ml.push(EX3_ITEMS[n].n); if(n==='m_reddot') spreadMul*=.78; else if(n==='m_scope4'){ spreadMul*=.60; recoilMul*=.92; } }
+  if(has(md.grip)){ const n=md.grip; ml.push(EX3_ITEMS[n].n); if(n==='m_vgrip') recoilMul*=.82; else if(n==='m_lgrip') recoilMul*=.92; }
+  if(has(md.mag)){ const n=md.mag; ml.push(EX3_ITEMS[n].n); if(n==='m_xmag') magMul=1.5; else if(n==='m_qmag') reloadMul*=.70; }
+  w.spread=(base.spread||0)*spreadMul;
+  w.mag=Math.ceil(base.mag*magMul);
+  w.recoilMul=recoilMul; w.reloadMul=reloadMul; w.noiseMul=noiseMul;
+  w.fullName=base.name+(ml.length?' · '+ml.join(' '):'');
+  w.mods=ml; w.key=g.k;
+  return {key:g.k,w:w,base:base,recoilMul:recoilMul,spreadMul:spreadMul,magMul:magMul,reloadMul:reloadMul};
+}
+function ex3SellAllVals(){
+  let gain=0;
+  for(const k of Object.keys(EX3.stash)){ const it=EX3_ITEMS[k]; if(it&&it.kind==='val'&&EX3.stash[k]>0) gain+=ex3Sell(k,EX3.stash[k]); }
+  return gain;
+}
+/* ===== 独立界面渲染 ===== */
+function openExLobby(){
+  if(!EX3) ex3Load();
+  const el=document.getElementById('exLobby'); if(!el) return;
+  if(EX3_SELGUN==null&&EX3.guns.length) EX3_SELGUN=EX3.guns[0].uid;
+  el.classList.remove('hide'); exRenderLobby();
+}
+function closeExLobby(){ const el=document.getElementById('exLobby'); if(el) el.classList.add('hide'); }
+function exRenderLobby(){
+  if(!EX3) ex3Load();
+  const c=document.getElementById('exlCoins'); if(c) c.textContent=EX3.coins.toLocaleString();
+  document.querySelectorAll('#exLobby .exlTab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===EXL_TAB));
+  const body=document.getElementById('exlBody'); if(!body) return;
+  if(EXL_TAB==='deploy') body.innerHTML=exlDeploy();
+  else if(EXL_TAB==='gear') body.innerHTML=exlGear();
+  else if(EXL_TAB==='stash') body.innerHTML=exlStash();
+  else if(EXL_TAB==='shop') body.innerHTML=exlShop();
+  else body.innerHTML=exlMod();
+}
+function exlDeploy(){
+  const L=EX3.loadout;
+  const pg=EX3.guns.find(g=>g.uid===L.primary), sg=EX3.guns.find(g=>g.uid===L.secondary);
+  const he=L.head?`${EX3_ITEMS[L.head.k].n}（耐久 ${Math.ceil(L.head.dur)}/${ex3GearMaxDur(L.head.k)}）`:'无（头顶蹦迪）';
+  const ar=L.armor?`${EX3_ITEMS[L.armor.k].n}（耐久 ${Math.ceil(L.armor.dur)}/${ex3GearMaxDur(L.armor.k)}）`:'无（肉身抗）';
+  const bp=L.bp?EX3_ITEMS[L.bp].n+`（${EX3_ITEMS[L.bp].cap} 格）`:'无背包（只能装 4 格口袋）';
+  const pm=pg?exGunBuildStats(pg):null, sm=sg?exGunBuildStats(sg):null;
+  return `
+  <div class="exlCard">
+    <div class="exlH">出击装备</div>
+    <div class="exlGrid2">
+      <div class="exlSlot"><small>🪖 头盔</small><b>${he}</b></div>
+      <div class="exlSlot"><small>🦺 护甲</small><b>${ar}</b></div>
+      <div class="exlSlot"><small>🎒 背包</small><b>${bp}</b></div>
+      <div class="exlSlot"><small>🎒 携带</small><b>医疗包 ×${L.meds||0} · 弹药盒 ×${L.ammoBoxes||0}</b></div>
+      <div class="exlSlot"><small>🔫 主武器</small><b>${pm?pm.w.fullName+'（弹匣 '+pm.w.mag+' / 备弹 '+baseReserve(pg)+'）':'无'}</b></div>
+      <div class="exlSlot"><small>🔫 副武器</small><b>${sm?sm.w.fullName:'无（可按 2 / 切枪键切换）'}</b></div>
+    </div>
+  </div>
+  <div class="exlCard">
+    <div class="exlH">行动情报 · 康宁街区</div>
+    <div class="exlNote">
+      · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器（木箱/医疗柜/武器箱/保险箱/储物柜/行李箱/工具箱/弹药箱），走到跟前按 <b>E</b> 逐格翻找（1.2 秒一格，可能翻空）。<br>
+      · 丧尸<b>不会一落地就铺满街</b>：开局只有零星几只，之后每隔几秒从远处<b>一只一只</b>摸过来，越拖越多；拉闸后还会加速。它们比普通模式更耐打、更快，会听枪声、会包抄绕后。<br>
+      · 枪声会引来附近丧尸 —— 装<b>消音器</b>能把引怪范围砍半。打不过就跑，别硬刚。<br>
+      · 去<b>仓库北墙配电闸</b>拉闸 → 东北角撤离点亮起，<b>90 秒</b>内进圈撤走；整局 <b>10 分钟</b>。没撤出去 = 背包物资全丢。<br>
+      · 背包有格子上限（默认 4 格，背包越大装越多）；头盔/护甲按耐久抵伤，碎了就没了。撤离成功，背包里的东西全部入库。
+    </div>
+    <div class="exlActions">
+      <button class="exlBtn go" data-act="start">▶ 进入战区</button>
+      <span class="pick-tip">带什么进去自己定 —— 「装备」页换头甲枪和补给，「黑市」页买，「改枪」页装配件</span>
+    </div>
+  </div>`;
+}
+function baseReserve(g){ const st=exGunBuildStats(g); return st.w.reserve+(EX3.loadout.ammoBoxes||0)*st.w.mag; }
+function exlGear(){
+  const L=EX3.loadout, st=EX3.stash;
+  const listOf=kind=>Object.keys(st).filter(k=>st[k]>0&&EX3_ITEMS[k]&&EX3_ITEMS[k].kind===kind);
+  const slotHtml=(slot,kind,label)=>{
+    const cur=L[slot];
+    const curTxt=cur?(slot==='bp'?EX3_ITEMS[cur].n:EX3_ITEMS[cur.k].n+`（耐久 ${Math.ceil(cur.dur)}/${ex3GearMaxDur(cur.k)}）`):'<span style="color:#7f8892">空</span>';
+    const opts=listOf(kind).map(k=>{
+      const it=EX3_ITEMS[k];
+      return `<button class="exlBtn" data-act="equipGear" data-slot="${slot}" data-k="${k}">${it.ico} ${it.n} ×${st[k]}</button>`;
+    }).join('');
+    return `<div class="exlRow"><div class="exlNm"><b>${label}</b><small>当前：${curTxt}</small></div><div class="exlBtns">${cur?`<button class="exlBtn" data-act="unequip" data-slot="${slot}">卸下</button>`:''}${opts||'<span class="pick-tip">仓库里没有，去黑市买</span>'}</div></div>`;
+  };
+  const gunRow=(which,label)=>{
+    const uid=which==='pri'?L.primary:L.secondary;
+    const cur=EX3.guns.find(g=>g.uid===uid);
+    const tag=which==='pri'?'pri':'sec';
+    const opts=EX3.guns.filter(g=>(EX3_GUNS[g.k]||{}).t===tag).map(g=>{
+      const dis=(which==='pri'?L.secondary:L.primary)===g.uid?' disabled':'';
+      return `<button class="exlBtn${cur&&cur.uid===g.uid?' on':''}" data-act="equipGun" data-which="${which}" data-uid="${g.uid}"${dis}>${exGunBuildStats(g).w.fullName}</button>`;
+    }).join('');
+    return `<div class="exlRow"><div class="exlNm"><b>${label}</b><small>当前：${cur?exGunBuildStats(cur).w.fullName:'<span style="color:#7f8892">空</span>'}</small></div><div class="exlBtns">${cur?`<button class="exlBtn" data-act="unequipGun" data-which="${which}">卸下</button>`:''}${opts||'<span class="pick-tip">没有这类枪，去黑市买</span>'}</div></div>`;
+  };
+  const supRow=(key,label,limit)=>{
+    const n=L[key]||0, have=Math.floor(st[key]||0);
+    return `<div class="exlRow"><div class="exlNm"><b>${label}</b><small>仓库剩 ${have} 个 · 本局带 ${n} 个（上限 ${limit}）</small></div><div class="exlBtns"><button class="exlBtn" data-act="${key}Dec">－</button><b style="min-width:24px;text-align:center">${n}</b><button class="exlBtn" data-act="${key}Inc">＋</button></div></div>`;
+  };
+  return `
+  <div class="exlCard"><div class="exlH">随身装备（从头盔开始一件件配）</div>
+    ${slotHtml('head','helmet','🪖 头盔')}
+    ${slotHtml('armor','armor','🦺 护甲')}
+    ${slotHtml('bp','bp','🎒 背包')}
+  </div>
+  <div class="exlCard"><div class="exlH">武器</div>
+    ${gunRow('pri','🔫 主武器')}
+    ${gunRow('sec','🔫 副武器')}
+  </div>
+  <div class="exlCard"><div class="exlH">随身补给（开了局就扣掉，没用的也不会退）</div>
+    ${supRow('meds','💊 医疗包',3)}
+    ${supRow('ammoBoxes','📦 弹药盒',6)}
+  </div>`;
+}
+function exlStash(){
+  const st=EX3.stash;
+  const ks=Object.keys(st).filter(k=>st[k]>0&&EX3_ITEMS[k]).sort((a,b)=>EX3_ITEMS[b].p-EX3_ITEMS[a].p);
+  let html='';
+  if(!ks.length&&!EX3.guns.length) html='<div class="exlEmpty">仓库是空的 —— 进战区翻容器，活着撤出来东西就入库了。</div>';
+  if(ks.length){
+    html+='<div class="exlCard"><div class="exlH">战利品 / 物资（点卖换金币）</div>';
+    for(const k of ks){
+      const it=EX3_ITEMS[k], n=st[k];
+      html+=`<div class="exlRow"><div class="exlNm">${it.ico} <b>${it.n}</b> ×${n}<small>${it.desc||('卖价 '+it.p+' 币/件')} · 这堆值 ${(n*it.p).toLocaleString()} 币</small></div><div class="exlBtns"><span class="exlPr">${it.p}</span><button class="exlBtn" data-act="sell" data-k="${k}">卖 1</button>${n>1?`<button class="exlBtn" data-act="sellAll" data-k="${k}">全卖</button>`:''}</div></div>`;
+    }
+    html+='<div class="exlActions"><button class="exlBtn go" data-act="sellVals">💰 一键卖掉所有贵重品</button></div></div>';
+  }
+  if(EX3.guns.length){
+    html+='<div class="exlCard"><div class="exlH">武器库</div>';
+    for(const g of EX3.guns){
+      const stt=exGunBuildStats(g);
+      const tag=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid)?' · <span style="color:#9fe6a0">已装备</span>':'';
+      html+=`<div class="exlRow"><div class="exlNm">🔫 <b>${stt.w.fullName}</b>${tag}<small>伤害 ${stt.w.dmg} · 弹匣 ${stt.w.mag} · 射速 ${stt.w.rpm}/分 · 散布 ${stt.w.spread.toFixed(3)} · 后坐力 ×${stt.recoilMul.toFixed(2)}</small></div><div class="exlBtns"><span class="exlPr">${EX3_GUNS[g.k].p}</span><button class="exlBtn" data-act="sellGun" data-uid="${g.uid}">卖枪</button></div></div>`;
+    }
+    html+='</div>';
+  }
+  return html;
+}
+function exlShop(){
+  const sec=(title,keys)=>`<div class="exlCard"><div class="exlH">${title}</div>`+keys.map(k=>{
+    const it=EX3_ITEMS[k]; if(!it||!it.b) return '';
+    const can=EX3.coins>=it.b;
+    return `<div class="exlRow"><div class="exlNm">${it.ico} <b>${it.n}</b><small>${it.desc||''}</small></div><div class="exlBtns"><span class="exlPr">${it.b} 币</span><button class="exlBtn buy${can?'':' dis'}" data-act="buy" data-k="${k}"${can?'':' disabled'}>购买</button></div></div>`;
+  }).join('')+'</div>';
+  const guns='<div class="exlCard"><div class="exlH">🔫 枪械（买来是裸枪，去「改枪」页装配件）</div>'+Object.keys(EX3_GUNS).map(kind=>{
+    const g=EX3_GUNS[kind], w=WEAPONS[kind]; if(!w) return '';
+    const can=EX3.coins>=g.b;
+    return `<div class="exlRow"><div class="exlNm">🔫 <b>${w.name}</b><small>${g.t==='pri'?'主武器':'副武器'} · 伤害 ${w.dmg} · 弹匣 ${w.mag} · 射速 ${w.rpm}/分 · 散布 ${(w.spread||0).toFixed(3)}</small></div><div class="exlBtns"><span class="exlPr">${g.b} 币</span><button class="exlBtn buy${can?'':' dis'}" data-act="buyGun" data-k="${kind}"${can?'':' disabled'}>购买</button></div></div>`;
+  }).join('')+'</div>';
+  return guns+
+    sec('🔧 枪械配件（改枪用）',['m_supp','m_brake','m_reddot','m_scope4','m_vgrip','m_lgrip','m_xmag','m_qmag'])+
+    sec('🪖🦺 头盔 / 护甲',['helmet1','helmet2','armor1','armor2'])+
+    sec('🎒 背包',['bp1','bp2','bp3'])+
+    sec('💊 补给 / 弹药',['med','ammo','stim']);
+}
+function exlMod(){
+  const g=ex3SelGun();
+  if(!g) return '<div class="exlEmpty">还没有枪。去「黑市」买一把，或者进战区开武器箱。</div>';
+  const stt=exGunBuildStats(g);
+  const picker=EX3.guns.map(x=>`<button class="exlBtn${x.uid===g.uid?' on':''}" data-act="selGun" data-uid="${x.uid}">${WEAPONS[x.k].name}</button>`).join('');
+  const rows=EX3_SLOTS.map(slot=>{
+    const cur=g.mods[slot];
+    const opts=Object.keys(EX3.stash).filter(k=>EX3_ITEMS[k].slot===slot&&EX3.stash[k]>0).map(k=>`<button class="exlBtn" data-act="attach" data-slot="${slot}" data-k="${k}">装 ${EX3_ITEMS[k].n} ×${EX3.stash[k]}</button>`).join('');
+    return `<div class="exlRow"><div class="exlNm"><b>${EX3_SLOT_N[slot]}</b><small>${cur?EX3_ITEMS[cur].n+' · '+EX3_ITEMS[cur].desc:'<span style="color:#7f8892">空槽</span>'}</small></div><div class="exlBtns">${cur?`<button class="exlBtn" data-act="detach" data-slot="${slot}">拆下</button>`:''}${opts||'<span class="pick-tip">仓库没有该配件</span>'}</div></div>`;
+  }).join('');
+  const w=stt.w;
+  const dps=((w.dmg||0)*(w.pellets||1)*(w.rpm||0)/60).toFixed(1);
+  return `
+  <div class="exlCard"><div class="exlH">选择要改的枪</div><div class="exlBtns" style="flex-wrap:wrap">${picker}</div></div>
+  <div class="exlCard"><div class="exlH">${w.fullName}</div>
+    <div class="exlStats">
+      <span>伤害 <b>${w.dmg}${w.pellets?'×'+w.pellets:''}</b></span><span>弹匣 <b>${w.mag}</b></span><span>备弹 <b>${w.reserve}</b></span>
+      <span>射速 <b>${w.rpm}/分</b></span><span>理论秒伤 <b>${dps}</b></span><span>散布 <b>${(w.spread||0).toFixed(3)}</b></span><span>后坐力 <b>×${stt.recoilMul.toFixed(2)}</b></span>${stt.reloadMul<1?'<span>换弹 <b>+'+Math.round((1/stt.reloadMul-1)*100)+'%</b></span>':''}
+    </div>
+    ${rows}
+  </div>
+  <div class="exlCard"><div class="pick-tip">配件是装上就拆不坏的东西：想在别的枪上用，拆下来再装。同槽位换新的会把旧的退回仓库。</div></div>`;
+}
+/* ===== 出击装备生效 ===== */
+function ex3GunEquipNow(which, reset){
+  const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
+  if(!g) return false;
+  EX_RAID.cur=which;
+  const st=exGunBuildStats(g); EXW.key=g.k; EXW.stats=st;
+  curWpn=g.k;
+  try{ scopeOff(); buildGunModel(g.k); fitViewModel(); applyGrip(g.k); }catch(e){}
+  if(reset||!EX_RAID.ammo[which]) EX_RAID.ammo[which]={mag:st.w.mag, reserve:st.w.reserve};
+  player.ammo=EX_RAID.ammo[which].mag; player.reserve=EX_RAID.ammo[which].reserve;
+  player.reloading=false;
+  try{ sendWeapon(g.k); }catch(e){}
+  updateHud();
+  return true;
+}
+function ex3SwapGun(){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead) return;
+  const other=EX_RAID.cur==='pri'?'sec':'pri';
+  if(!EX_RAID[other]){ message('没有副武器'); return; }
+  EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve};
+  if(ex3GunEquipNow(other,false)) message('切到 '+(EXW.stats&&EXW.stats.w.fullName||WEAPONS[curWpn].name));
+}
+function ex3ApplyLoadout(){
+  if(!EX3) ex3Load();
+  const L=EX3.loadout||(EX3.loadout={head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0});
+  const parts=[];
+  const gid=u=>EX3.guns.find(g=>g.uid===u)||null;
+  let pri=gid(L.primary), sec=gid(L.secondary);
+  if(!pri&&!sec){
+    EX3.guns.push({uid:EX3.uid++,k:'pistol',mods:{muzzle:null,sight:null,grip:null,mag:null}});
+    pri=EX3.guns[EX3.guns.length-1]; L.primary=pri.uid; parts.push('配发手枪');
+  }
+  EX_RAID={pri:pri?pri.uid:null, sec:sec?sec.uid:null, cur:pri?'pri':'sec', ammo:{}};
+  player.exHead=(L.head&&L.head.dur>0&&EX3_ITEMS[L.head.k])?{k:L.head.k,dur:L.head.dur}:null;
+  player.exArmor=(L.armor&&L.armor.dur>0&&EX3_ITEMS[L.armor.k])?{k:L.armor.k,dur:L.armor.dur}:null;
+  const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCap=(bpi&&bpi.cap)?bpi.cap:4;
+  ex3GunEquipNow(EX_RAID.cur,true);
+  const st=EX3.stash||{};
+  let na=Math.min(6,Math.floor(L.ammoBoxes||0),Math.floor(st.ammo||0));
+  if(na>0){
+    st.ammo-=na; if(st.ammo<=0) delete st.ammo; L.ammoBoxes=Math.max(0,(L.ammoBoxes||0)-na);
+    const w=EXW.stats?EXW.stats.w:wpn(); player.reserve+=na*(w.mag||12);
+    if(EX_RAID.ammo[EX_RAID.cur]) EX_RAID.ammo[EX_RAID.cur].reserve=player.reserve;
+    parts.push('弹药盒×'+na);
+  }
+  let nm=Math.min(3,Math.floor(L.meds||0),Math.floor(st.med||0));
+  if(nm>0){ st.med-=nm; if(st.med<=0) delete st.med; L.meds=Math.max(0,(L.meds||0)-nm); player.meds=nm; parts.push('医疗包×'+nm); }
+  else player.meds=0;
+  let sp=1;
+  if(player.exArmor) sp*=EX3_ITEMS[player.exArmor.k].val===2?0.91:0.96;
+  if(player.exHead) sp*=EX3_ITEMS[player.exHead.k].val===2?0.94:0.98;
+  player.exSpeedMul=sp; player.speed=5*sp;
+  if(player.exHead) parts.push(EX3_ITEMS[player.exHead.k].n);
+  if(player.exArmor) parts.push(EX3_ITEMS[player.exArmor.k].n);
+  ex3Save();
+  return parts.join('、');
+}
+function ex3DepositBag(){
+  if(!EX3) ex3Load();
+  for(const it of exBag){
+    if(!it||!it.k) continue;
+    const k=it.k;
+    if(k.indexOf('gun:')===0){ const kind=k.slice(4); if(EX3_GUNS[kind]&&WEAPONS[kind]) EX3.guns.push({uid:EX3.uid++,k:kind,mods:{muzzle:null,sight:null,grip:null,mag:null}}); }
+    else if(EX3_ITEMS[k]) ex3StashAdd(k,1);
+  }
+  ex3Save();
+}
+/* 头甲结算：按耐久吸收伤害，返回剩余伤害；耐久写回基地存档 */
+function exArmorAbsorb(dmg){
+  let d=dmg;
+  const hit=(slot,red,tag)=>{
+    const a=player[slot]; if(!a||a.dur<=0) return;
+    const abs=Math.min(a.dur,d*red);
+    a.dur=Math.max(0,a.dur-abs*0.85); d-=abs;
+    if(a.dur<=0.01){ a.dur=0; message(tag+'碎了！',true); playSound('hurt'); }
+    try{ const L=EX3.loadout; const key=(slot==='exArmor')?'armor':'head'; if(L&&L[key]&&L[key].k===a.k) L[key].dur=a.dur; }catch(e){}
+  };
+  if(player.exArmor) hit('exArmor',EX3_ITEMS[player.exArmor.k].val===2?0.55:0.35,'防弹衣');
+  if(player.exHead) hit('exHead',EX3_ITEMS[player.exHead.k].val===2?0.45:0.30,'头盔');
+  return Math.max(0,Math.round(d));
+}
+/* ===== 容器搜索系统 ===== */
+const EX_BOX_TYPES={
+  crate:{n:'补给木箱',slots:4,empty:.18,table:[['canned',24],['copper',18],['ammo',15],['med',12],['chip',8],['goldwatch',5],['porkcan',5],['m_brake',4],['m_reddot',4],['m_xmag',2],['diamond',1]]},
+  med:{n:'医疗柜',slots:4,empty:.18,table:[['med',46],['stim',14],['canned',16],['copper',10],['dogtag',8],['chip',4],['m_lgrip',2]]},
+  ammo:{n:'弹药箱',slots:4,empty:.15,table:[['ammo',58],['canned',14],['copper',10],['m_xmag',6],['m_qmag',6],['m_brake',4],['chip',2]]},
+  weapon:{n:'武器箱',slots:4,empty:.15,table:[['ammo',28],['m_supp',8],['m_scope4',6],['m_vgrip',10],['m_xmag',8],['m_qmag',8],['m_lgrip',8],['gun:smg',6],['gun:shotgun',5],['gun:revolver',5],['gun:crossbow',4],['gun:assault',3],['gun:rifle',2]]},
+  safe:{n:'保险箱',slots:3,empty:.12,table:[['diamond',14],['goldwatch',22],['necklace',22],['chip',20],['dogtag',12],['porkcan',8],['m_scope4',2]]},
+  locker:{n:'储物柜',slots:4,empty:.2,table:[['canned',22],['copper',20],['dogtag',16],['chip',10],['med',12],['ammo',10],['goldwatch',4],['necklace',3],['helmet1',2]]},
+  case:{n:'行李箱',slots:4,empty:.2,table:[['canned',20],['copper',16],['med',14],['necklace',8],['goldwatch',6],['dogtag',10],['armor1',2],['bp1',2],['stim',6]]},
+  tool:{n:'工具箱',slots:4,empty:.16,table:[['copper',30],['chip',16],['m_vgrip',10],['m_brake',10],['m_lgrip',8],['m_qmag',8],['m_xmag',6],['m_reddot',6],['m_supp',3],['m_scope4',3]]}
+};
+const EX_BOX_DEFS=[
+  ['crate',-24.5,24.5,0],['med',-9.4,24.4,0],['tool',-7.4,13,0],
+  ['locker',-25.5,13.5,3.4],['case',-14.5,14,3.4],['med',-8.6,20,3.4],
+  ['crate',-30,-22.5,0],['locker',-7,-5.5,0],['tool',-30,-8,0],['case',-7,-20,0],
+  ['safe',-22.5,-15,0],['locker',-15.5,-8,0],['ammo',-15.5,-22,0],
+  ['med',12,-18,0],['weapon',31,-33,0],['ammo',31,-18.5,0],
+  ['safe',20,-32.5,3.4],['locker',31.5,-25,3.4],['med',12,-15.5,3.4],
+  ['case',-2,12,0],['crate',44,26,0],['ammo',-48,10,0],['weapon',16,40,0],
+  ['crate',-42,-42,0],['safe',44,4,0],['safe',8,-50,0],['locker',-8,-46,0],['case',46,20,0]
+];
+let exBoxGroup=null, EX_BOXES=[], EX_BOX_SEED=-1, exSeed=0, lootBox=null, exLootRerenderT=0;
+function exRng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function exBoxRoll(type,rng){
+  const T=EX_BOX_TYPES[type]; if(rng()<T.empty) return null;
+  let tot=0; for(const [,w] of T.table) tot+=w;
+  let r=rng()*tot;
+  for(const [k,w] of T.table){ r-=w; if(r<=0) return k; }
+  return T.table[0][0];
+}
+function exBoxMesh(t){
+  const g=new THREE.Group();
+  const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.72,metalness:.18});
+  let h=.8;
+  if(t==='crate'){ const b=new THREE.Mesh(new THREE.BoxGeometry(1.05,.72,.78),mat(0x7a5a34)); b.position.y=.36; const s1=new THREE.Mesh(new THREE.BoxGeometry(1.09,.09,.82),mat(0x4a3520)); s1.position.y=.55; const s2=s1.clone(); s2.position.y=.18; g.add(b,s1,s2); h=.72; }
+  else if(t==='locker'){ const b=new THREE.Mesh(new THREE.BoxGeometry(.72,1.85,.55),mat(0x556677)); b.position.y=.925; const d=new THREE.Mesh(new THREE.BoxGeometry(.07,.05,.06),mat(0xd8c070)); d.position.set(.2,1.0,.3); g.add(b,d); h=1.85; }
+  else if(t==='med'){ const b=new THREE.Mesh(new THREE.BoxGeometry(.7,1.15,.45),mat(0xd8dcd4)); b.position.y=.575; const c1=new THREE.Mesh(new THREE.BoxGeometry(.28,.09,.04),mat(0xd23a3a)); c1.position.set(0,.74,.24); const c2=new THREE.Mesh(new THREE.BoxGeometry(.09,.28,.04),mat(0xd23a3a)); c2.position.set(0,.74,.24); g.add(b,c1,c2); h=1.15; }
+  else if(t==='weapon'){ const b=new THREE.Mesh(new THREE.BoxGeometry(1.25,.42,.55),mat(0x3f5230)); b.position.y=.21; const l=new THREE.Mesh(new THREE.BoxGeometry(1.28,.06,.58),mat(0x28361c)); l.position.y=.41; g.add(b,l); h=.42; }
+  else if(t==='safe'){ const b=new THREE.Mesh(new THREE.BoxGeometry(.74,.74,.66),mat(0x363b42)); b.position.y=.37; const d=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.06,14),mat(0xe0b84a)); d.rotation.x=Math.PI/2; d.position.set(0,.42,.35); g.add(b,d); h=.74; }
+  else if(t==='tool'){ const b=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,.46),mat(0xb23a2e)); b.position.y=.25; const hd=new THREE.Mesh(new THREE.BoxGeometry(.32,.07,.06),mat(0x222222)); hd.position.y=.56; g.add(b,hd); h=.5; }
+  else { const b=new THREE.Mesh(new THREE.BoxGeometry(.8,.58,.36),mat(0x8a6a4a)); b.position.y=.29; const hd=new THREE.Mesh(new THREE.BoxGeometry(.2,.06,.06),mat(0x333333)); hd.position.y=.62; g.add(b,hd); h=.58; }
+  g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
+  g.userData.h=h;
+  return g;
+}
+function exBuildBoxes(seed){
+  if(!exBoxGroup){ exBoxGroup=new THREE.Group(); scene.add(exBoxGroup); exBoxGroup.visible=false; }
+  if(!EX_BOXES.length){
+    for(let i=0;i<EX_BOX_DEFS.length;i++){
+      const d=EX_BOX_DEFS[i], t=d[0], fy=d[3]||0;
+      const raw=exFitSpot(d[1],d[2],fy), px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);
+      const m=exBoxMesh(t); m.position.set(px,fy,pz); exBoxGroup.add(m);
+      EX_BOXES.push({i:i,t:t,name:EX_BOX_TYPES[t].n,x:px,z:pz,y:fy,mesh:m,slots:[]});
+    }
+  }
+  EX_BOX_SEED=(seed>>>0)||1;
+  for(let i=0;i<EX_BOXES.length;i++){
+    const b=EX_BOXES[i], T=EX_BOX_TYPES[b.t], rng=exRng((EX_BOX_SEED^0x9e3779b9)+i*7919+13);
+    b.slots=[];
+    for(let s=0;s<T.slots;s++){
+      const k=exBoxRoll(b.t,rng);
+      const meta=k?ex3Meta(k):null;
+      b.slots.push({k:(meta?k:null), meta:meta, found:false, taken:false, prog:-1, _p:-1});
+    }
+  }
+  if(lootBox) exCloseLoot();
+}
+function exSetBoxes(on){ if(exBoxGroup) exBoxGroup.visible=!!on; if(!on&&lootBox) exCloseLoot(true); }
+function exBoxesProgress(){
+  let done=0,total=0;
+  for(const b of EX_BOXES) for(const s of b.slots){ total++; if(s.taken||(!s.k&&s.found)) done++; }
+  return {done:done,total:total};
+}
+function exNearBox(){
+  if(gameMode!=='extract') return null;
+  const p=player.pos; let best=null,bd=2.7;
+  for(const b of EX_BOXES){
+    const d=Math.hypot(p.x-b.x,p.z-b.z); if(d>=bd) continue;
+    if(Math.abs((p.y-1.7)-b.y)>1.5) continue;
+    bd=d; best=b;
+  }
+  return best;
+}
+function ex3ItemLine(meta,price){
+  return `${meta.ico||'📦'} <b>${meta.n}</b> <span style="color:#ffd54a">${price} 币</span> <span style="color:#7f8892">· 占 ${meta.sz||1} 格</span>`;
+}
+function exOpenLoot(box){
+  if(!box) return;
+  lootBox=box; exLootRerenderT=0;
+  try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
+  playSound('pick');
+  renderLootUI();
+  const el=document.getElementById('lootUI'); if(el) el.classList.remove('hide');
+}
+function exCloseLoot(silent){
+  if(!lootBox) { const el=document.getElementById('lootUI'); if(el) el.classList.add('hide'); return; }
+  lootBox=null;
+  const el=document.getElementById('lootUI'); if(el) el.classList.add('hide');
+  if(!silent) playSound('pick');
+}
+function exDropBagItem(i){
+  if(i<0||i>=exBag.length) return;
+  const it=exBag.splice(i,1)[0];
+  message('丢掉了 '+(it?it.name:'东西'));
+  updateWaveUI(); renderLootUI();
+}
+function renderLootUI(){
+  const box=lootBox; if(!box) return;
+  const nm=document.getElementById('lootName'); if(nm) nm.textContent=(box.y>1?'二楼 · ':'')+box.name;
+  const wrap=document.getElementById('lootSlots'); if(!wrap) return;
+  let html='';
+  for(let i=0;i<box.slots.length;i++){
+    const s=box.slots[i];
+    if(s.taken){ html+=`<div class="loSlot taken"><span>已拿走</span></div>`; continue; }
+    if(s.found){
+      if(!s.k||!s.meta){ html+=`<div class="loSlot empty"><span>空的…</span></div>`; continue; }
+      html+=`<div class="loSlot found"><div class="loItem">${ex3ItemLine(s.meta, s.meta.p)}</div><button class="loBtn take" data-act="take" data-si="${i}">拿取</button></div>`;
+      continue;
+    }
+    if(s.prog>=0){
+      const pc=Math.min(100,Math.round(s.prog*100));
+      html+=`<div class="loSlot searching"><span>翻找中… ${pc}%</span><i class="loBar"><b style="width:${pc}%"></b></i></div>`;
+      continue;
+    }
+    html+=`<div class="loSlot"><button class="loBtn" data-act="search" data-si="${i}">🔍 搜索</button></div>`;
+  }
+  wrap.innerHTML=html;
+  const used=exBagUsed(), cap=exBagCap();
+  const bn=document.getElementById('lootBagN'); if(bn){ bn.textContent=used+'/'+cap; bn.style.color=used>=cap?'#ff8a8a':'#9fe6a0'; }
+  const bv=document.getElementById('lootBagV'); if(bv) bv.textContent=exBagValue().toLocaleString();
+  const bl=document.getElementById('lootBagList');
+  if(bl){
+    if(!exBag.length) bl.innerHTML='<div class="pick-tip">背包是空的</div>';
+    else bl.innerHTML=exBag.map((it,i)=>`<div class="loBagRow"><span>${it.ico||'📦'} ${it.name} <small>${it.price}币 · ${it.sz||1}格</small></span><button class="loBtn tiny" data-act="drop" data-i="${i}">丢</button></div>`).join('');
+  }
+}
+function exBagCap(){ return player.exCap||4; }
+function exBagUsed(){ let n=0; for(const it of exBag) n+=(it&&it.sz)||1; return n; }
+function exBoxSearchSlot(si){
+  const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||s.taken||s.found||s.prog>=0) return;
+  s.prog=0; playSound('pick'); renderLootUI();
+}
+function exBoxTakeSlot(si){
+  const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||!s.found||s.taken||!s.k||!s.meta) return;
+  const sz=s.meta.sz||1;
+  if(exBagUsed()+sz>exBagCap()){ message('背包满了（'+exBagUsed()+'/'+exBagCap()+' 格）—— 先丢掉点便宜的腾位置',true); return; }
+  s.taken=true;
+  exBag.push({k:s.k, name:s.meta.n, price:s.meta.p, sz:sz, ico:s.meta.ico});
+  playSound('pick'); message('装进背包：'+s.meta.n+'（+'+s.meta.p+' 币）');
+  if(gameMode==='extract'&&exBag.length) player.loot=(player.loot||0)+1;
+  try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'cbox',ci:box.i,si:si,act:'take'})); }catch(e){}
+  renderLootUI(); updateWaveUI(); updateHud();
+}
+function exLootTick(dt){
+  if(!lootBox||gameState!=='playing') return;
+  if(player.dead||player.won){ exCloseLoot(true); return; }
+  const p=player.pos, b=lootBox;
+  if(Math.hypot(p.x-b.x,p.z-b.z)>3.8||Math.abs((p.y-1.7)-b.y)>2.0){ exCloseLoot(true); return; }
+  let need=false, done=false;
+  for(const s of b.slots){
+    if(s.prog>=0&&s.prog<1){
+      s.prog+=dt/1.2; need=true;
+      if(s.prog>=1){ s.prog=1; s.found=true; done=true; }
+    }
+  }
+  if(done){
+    for(const s of b.slots){
+      if(s.found&&s.prog===1&&s._p!==2){ s._p=2;
+        if(s.k){ playSound('pick'); }
+        else { message('空的…'); }
+        try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN&&s.k) coopWs.send(JSON.stringify({type:'cbox',ci:b.i,si:b.slots.indexOf(s),act:'found',k:s.k})); }catch(e){}
+      }
+    }
+    renderLootUI();
+  }else if(need){
+    exLootRerenderT-=dt;
+    if(exLootRerenderT<=0){ exLootRerenderT=0.08; renderLootUI(); }
+  }
+}
+/* 联机：队友搜/拿容器，同步到本端（内容双端同种子一致，只需同步进度） */
+function ex3PeerBox(msg){
+  if(gameMode!=='extract') return;
+  const b=EX_BOXES[msg.ci]; if(!b) return;
+  const s=b.slots[msg.si]; if(!s) return;
+  if(msg.act==='found'){ if(msg.k&&!s.k){ s.k=msg.k; s.meta=ex3Meta(msg.k); } if(!s.k&&!s.meta) s.k=null; s.found=true; s.prog=1; s._p=2; }
+  else if(msg.act==='take'){ s.found=true; s.prog=1; s.taken=true; s._p=2; }
+  if(lootBox===b) renderLootUI();
+}
+/* ===== 3.91 丧尸：逐个刷新 + 加强（听到枪声、包抄） ===== */
+const EX_Z={total:0,spawnT:3,el:0,winT:0};
+function exZPlayerList(){ const a=[{x:player.pos.x,z:player.pos.z}]; for(const r of remote.values()){ if(!r.dead&&!r.gone) a.push({x:r.mesh.position.x,z:r.mesh.position.z}); } return a; }
+function exZFindSpot(minD){
+  const pls=exZPlayerList();
+  for(let k=0;k<180;k++){
+    const x=(Math.random()*2-1)*50, z=(Math.random()*2-1)*50;
+    if(collide(x,z,0)) continue;
+    let ok=true; for(const p of pls){ if(Math.hypot(p.x-x,p.z-z)<minD){ ok=false; break; } }
+    if(!ok) continue;
+    if(Math.hypot(x-EXTRACT_EVAC_POS.x,z-EXTRACT_EVAC_POS.z)<8) continue;
+    return [x,z];
+  }
+  return null;
+}
+function exPickZType(el){
+  const w=[['normal',42],['runner',20],['crawler',12]];
+  if(el>45) w.push(['exploder',7]);
+  if(el>75) w.push(['brute',6],['spitter',5],['screamer',4]);
+  if(el>190) w.push(['brute',5],['exploder',5],['spitter',4]);
+  let tot=0; for(const [,x] of w) tot+=x;
+  let r=Math.random()*tot;
+  for(const [k,x] of w){ r-=x; if(r<=0) return k; }
+  return 'normal';
+}
+function exSpawnOne(){
+  const el=EX_MATCH_TIME-exMatchLeft;
+  const t=exPickZType(el), p=exZFindSpot(22);
+  if(!p) return null;
+  const z=makeZombie(p[0],p[1],t);
+  if(z&&z.mesh){
+    z.ex=true;
+    z.hp=Math.round(z.hp*1.5); z.maxHp=z.hp;
+    z.dmg=Math.round(z.dmg*1.35);
+    z.speed=z.speed*1.15;
+    z.alertT=0;
+  }
+  return z;
+}
+function exZTick(dt){
+  if(gameMode!=='extract'||gameState!=='playing'||myRole==='guest') return;
+  EX_Z.el+=dt;
+  const alive=zombies.filter(z=>z.hp>0&&z.type!=='dummy').length;
+  const el=EX_MATCH_TIME-exMatchLeft;
+  const cap=Math.min(12,3+Math.floor(el/35));
+  EX_Z.spawnT-=dt;
+  if(EX_Z.spawnT<=0){
+    if(alive<cap&&EX_Z.total<70){
+      const z=exSpawnOne();
+      if(z){ EX_Z.total++; EX_Z.spawnT=Math.max(4.5,11-el/80); if(exPower) EX_Z.spawnT=Math.min(EX_Z.spawnT,5.5); }
+      else EX_Z.spawnT=1.2;
+    }else EX_Z.spawnT=2;
+  }
+  if(exPower){
+    EX_Z.winT=(EX_Z.winT||0)+dt;
+    if(EX_Z.winT>12){ EX_Z.winT=0; if(alive<cap+4&&EX_Z.total<90){ if(exSpawnOne()) EX_Z.total++; } }
+  }
+}
+function exNoise(x,z,r){
+  if(gameMode!=='extract') return;
+  if(EXW.stats&&EXW.stats.w&&EXW.stats.w.noiseMul) r*=EXW.stats.w.noiseMul;
+  for(const zb of zombies){
+    if(zb.hp<=0||!zb.ex) continue;
+    if(Math.hypot(zb.x-x,zb.z-z)<r){ zb.alertX=x; zb.alertZ=z; zb.alertT=9; }
+  }
+}
+/* ===== 退出本局 ===== */
+function exQuitAsk(){ if(gameState!=='playing'||gameMode!=='extract') return; const el=document.getElementById('exQuitPop'); if(el) el.classList.remove('hide'); try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){} }
+function exQuitCancel(){ const el=document.getElementById('exQuitPop'); if(el) el.classList.add('hide'); }
+function exQuitRaid(){
+  exQuitCancel(); exCloseLoot(true);
+  if(gameState!=='playing'||gameMode!=='extract') return;
+  player.deathCause='quit';
+  if(myRole==='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'over',won:false,cause:'quit',killer:null})); }catch(e){} }
+  endGame(false);
+}
+/* 基地界面事件委托 */
+(function(){
+  const el=document.getElementById('exLobby'); if(!el) return;
+  el.addEventListener('click',function(e){
+    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-tab]'):null; if(!t) return;
+    const tab=t.getAttribute('data-tab');
+    if(tab&&t.classList.contains('exlTab')){ EXL_TAB=tab; exRenderLobby(); return; }
+    const act=t.getAttribute('data-act'); if(!act) return;
+    if(act==='close'){ closeExLobby(); return; }
+    if(act==='start'){ closeExLobby(); startGame('extract'); return; }
+    if(act==='equipGear') ex3EquipGear(t.getAttribute('data-slot'),t.getAttribute('data-k'));
+    else if(act==='unequip') ex3Unequip(t.getAttribute('data-slot'));
+    else if(act==='equipGun') ex3EquipGun(t.getAttribute('data-which'),+t.getAttribute('data-uid'));
+    else if(act==='unequipGun') ex3UnequipGun(t.getAttribute('data-which'));
+    else if(act==='medsInc'){ const L=EX3.loadout; if((L.meds||0)<3&&(EX3.stash.med||0)>0){ L.meds=(L.meds||0)+1; ex3Save(); } }
+    else if(act==='medsDec'){ const L=EX3.loadout; if((L.meds||0)>0){ L.meds--; ex3Save(); } }
+    else if(act==='ammoBoxesInc'){ const L=EX3.loadout; if((L.ammoBoxes||0)<6&&(EX3.stash.ammo||0)>0){ L.ammoBoxes=(L.ammoBoxes||0)+1; ex3Save(); } }
+    else if(act==='ammoBoxesDec'){ const L=EX3.loadout; if((L.ammoBoxes||0)>0){ L.ammoBoxes--; ex3Save(); } }
+    else if(act==='sell') ex3Sell(t.getAttribute('data-k'),1);
+    else if(act==='sellAll') ex3Sell(t.getAttribute('data-k'),999);
+    else if(act==='sellVals') ex3SellAllVals();
+    else if(act==='sellGun') ex3SellGun(+t.getAttribute('data-uid'));
+    else if(act==='buy') ex3Buy(t.getAttribute('data-k'));
+    else if(act==='buyGun') ex3BuyGun(t.getAttribute('data-k'));
+    else if(act==='selGun'){ EX3_SELGUN=+t.getAttribute('data-uid'); }
+    else if(act==='attach') ex3Attach(t.getAttribute('data-slot'),t.getAttribute('data-k'));
+    else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
+    exRenderLobby();
+  });
+})();
+/* 搜尸体…不对，搜容器面板事件 */
+(function(){
+  const el=document.getElementById('lootUI'); if(!el) return;
+  el.addEventListener('click',function(e){
+    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-close]'):null; if(!t) return;
+    if(t.getAttribute('data-close')!==null||t.id==='lootClose'){ exCloseLoot(); return; }
+    const act=t.getAttribute('data-act');
+    if(act==='search') exBoxSearchSlot(+t.getAttribute('data-si'));
+    else if(act==='take') exBoxTakeSlot(+t.getAttribute('data-si'));
+    else if(act==='drop') exDropBagItem(+t.getAttribute('data-i'));
+  });
+})();
+ex3Load();
+/* 3.91 退出本局 / 基地按钮绑定 */
+(function(){
+  const b=document.getElementById('exQuitBtn'); if(b) b.onclick=exQuitAsk;
+  const y=document.getElementById('exQuitYes'); if(y) y.onclick=exQuitRaid;
+  const n=document.getElementById('exQuitNo'); if(n) n.onclick=exQuitCancel;
+})();
 
 /* ===== 3.89 搜打撤 2.1 · 拉闸撤离 =====
  * 流程：进更大的三栋楼搜物资（T 标点）→ 跑到仓库最里面拉下配电闸 → 撤离点通电，90 秒撤离窗口开始倒数
@@ -9848,53 +10690,8 @@ function exFitSpot(x,z,y){
   return [x,z];
 }
 function buildExtractLoot(){
-  if(exLootBuilt) return;
-  exLootBuilt=true;
-  const FH=EXTRACT_FH;
-  /* 固定清单（坐标+楼层写死，房主和客人算出来一模一样，联机才能对上） */
-  const plan=[
-    /* 居民楼 A · 1F / 2F（西侧外挂楼梯上二楼） */
-    ['sup',-24.5,24.5,0],['med',-9.4,24.4,0],['ammo',-7.4,13.0,0],
-    ['sup',-25.5,13.5,FH],['ammo',-14.5,14.0,FH],['armor',-8.6,20.0,FH],
-    /* 中转仓库 B · 货架过道里 */
-    ['sup',-30,-22.5,0],['sup',-7,-5.5,0],['ammo',-30,-8.0,0],['med',-7,-20,0],
-    ['stim',-22.5,-15,0],['armor',-15.5,-8,0],['ammo',-15.5,-22,0],
-    /* 康宁诊所 C · 1F / 2F（东侧外挂楼梯上二楼） */
-    ['med',12,-18,0],['sup',31,-33,0],['ammo',31,-18.5,0],
-    ['sup',20,-32.5,FH],['armor',31.5,-25,FH],['stim',12,-15.5,FH],
-    /* 街区散落 */
-    ['sup',-2,12,0],['sup',44,26,0],
-    ['ammo',-48,10,0],['ammo',16,40,0],
-    ['med',-42,-42,0],['med',44,4,0],
-    ['armor',8,-50,0],
-    ['stim',-8,-46,0],['stim',46,20,0]
-  ];
-  for(const sp of plan){
-    const k=sp[0], fy=sp[3]||0;
-    const raw=exFitSpot(sp[1],sp[2],fy);
-    const px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);
-    let arr;
-    if(k==='sup'){ spawnSupply(px,pz); arr=supplyBoxes; }
-    else if(k==='ammo'){ addAmmoDrop(px,pz); arr=ammoDrops; }
-    else if(k==='med'){ spawnPickup(meds,px,pz,0x2ecc71,.5); arr=meds; }
-    else if(k==='armor'){ addArmor(px,pz); arr=armors; }
-    else { addStim(px,pz); arr=stims; }
-    const o=arr[arr.length-1];
-    if(o){ o.ex=true; o.exKind=k; o.y=fy; if(fy&&o.mesh) o.mesh.position.y+=fy+0.22; exLoot.push(o); }
-  }
-  /* 3.90 贵重战利品：发光宝石+地面光圈，捡到背包里按卖价算 */
-  for(const v of EX_VALUABLES){
-    const kind=v[0], fy=(v[3]===2)?FH:(v[3]||0), it=EX_ITEMS[kind]; if(!it) continue;
-    const raw=exFitSpot(v[1],v[2],fy), px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);
-    const col=it.c||0xffd54a;
-    const m=new THREE.Mesh(new THREE.OctahedronGeometry(.28),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.6,roughness:.25,metalness:.35}));
-    m.position.set(px,fy+.85,pz); m.castShadow=true; scene.add(m);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.035,6,18),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.8}));
-    ring.rotation.x=Math.PI/2; ring.position.set(px,fy+.1,pz); scene.add(ring);
-    const vo={mesh:m,ring:ring,x:px,z:pz,y:fy,taken:false,ex:true,exKind:kind,isVal:true,name:it.n,price:it.p};
-    exVals.push(vo); exLoot.push(vo);
-  }
-  exLootTotal=exLoot.length;
+  /* 3.91：散落物资清单作废 —— 搜打撤的物资全部改到容器（EX_BOX_DEFS / exBuildBoxes）里 */
+  exLootBuilt=true; exLootTotal=0;
 }
 function setExtractLoot(on){
   for(const arr of [supplyBoxes,meds,ammoDrops,armors,stims,airdrops]) for(const o of arr){
@@ -9907,6 +10704,7 @@ function setExtractLoot(on){
     if(on){ o.taken=false; if(o.mesh) o.mesh.visible=true; if(o.ring) o.ring.visible=true; }
     else { o.taken=true; if(o.mesh) o.mesh.visible=false; if(o.ring) o.ring.visible=false; }
   }
+  if(typeof exSetBoxes==='function') exSetBoxes(on);
 }
 function extractGrade(loot){
   if(loot>=12) return 'S';
@@ -9947,33 +10745,7 @@ function exExtractFail(cause){
   }
   endGame(false);
 }
-function spawnExtractZombies(){
-  const mul=(typeof ROOM_CFG!=='undefined'&&ROOM_CFG.cnt)||1;
-  const plan=[];
-  const add=(t,n)=>{ n=Math.max(1,Math.round(n*mul)); for(let i=0;i<n;i++) plan.push(t); };
-  add('normal',16); add('runner',8); add('brute',4); add('exploder',3); add('spitter',2); add('screamer',2);
-  const used=[];
-  let n=0;
-  /* 室内固定点：三栋楼里都有，逼你进门清楼（仓库里三只，两条过道各一只） */
-  const indoor=[['normal',-22,13.5],['runner',-10.5,21.5],['normal',-29.5,-20],['runner',-7.5,-18],['normal',-22.5,-7],['normal',20,-18],['runner',24,-30]];
-  for(const q of indoor){
-    if(!collide(q[1],q[2],0)){ used.push([q[1],q[2]]); makeZombie(q[1],q[2],q[0]); n++; }
-  }
-  const spot=()=>{
-    for(let k=0;k<110;k++){
-      const x=(Math.random()*2-1)*52, z=(Math.random()*2-1)*52;
-      if(collide(x,z,0)) continue;
-      if(Math.hypot(x-EXTRACT_SPAWN_POS.x,z-EXTRACT_SPAWN_POS.z)<15) continue;   /* 别骑脸出生 */
-      if(Math.hypot(x-EXTRACT_EVAC_POS.x,z-EXTRACT_EVAC_POS.z)<9) continue;      /* 撤离圈旁边留空 */
-      if(used.some(u=>Math.hypot(u[0]-x,u[1]-z)<2.6)) continue;
-      used.push([x,z]); return [x,z];
-    }
-    return null;
-  };
-  for(let i=plan.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=plan[i]; plan[i]=plan[j]; plan[j]=t; }
-  for(const t of plan){ const p=spot(); if(!p) continue; makeZombie(p[0],p[1],t); n++; }
-  return n;
-}
+function spawnExtractZombies(){ return 0; }   /* 3.91：不再一落地撒满街，改由 exZTick 逐个从远处刷 */
 function startExtract(){
   { const wt0=document.getElementById('waveTag'), ws0=document.getElementById('waveSub');
     if(wt0) wt0.classList.remove('hide'); if(ws0) ws0.classList.remove('hide'); }
@@ -9981,22 +10753,25 @@ function startExtract(){
   wave=0; breakState=false; bossPending=false; bossRef=null;
   extractProg=0; extractTold=false; evacSpawnT=0;
   exPower=false; exWindowLeft=0; exMatchLeft=EX_MATCH_TIME; exWarned30=false; exLastBeep=0;
+  exBag=[]; try{ exCloseLoot(true); }catch(e){}
   /* 出生点：街区西南角，面冲东北（撤离点方向） */
   player.pos.set(EXTRACT_SPAWN_POS.x,1.7,EXTRACT_SPAWN_POS.z);
   resetVertical(); camera.position.copy(player.pos);
   player.yaw=Math.atan2(-(EXTRACT_EVAC_POS.x-EXTRACT_SPAWN_POS.x),-(EXTRACT_EVAC_POS.z-EXTRACT_SPAWN_POS.z)); player.pitch=0;
-  /* 3.90：本局背包清空；把黑市买的装备带进来（用掉即清空） */
-  exBag=[];
-  const loadTxt=exApplyLoadout();
-  /* 物资：两端都按同一份清单摆，位置一致 */
+  /* 3.91：按行动基地里的配置出发（主/副武器+配件、头盔护甲、背包容量、携带补给） */
+  EXW.key=null; EXW.stats=null;
+  let loadTxt=''; try{ loadTxt=ex3ApplyLoadout()||''; }catch(e){ console.warn('loadout',e); }
+  /* 旧版散落物资全收起（数组为空），容器由 exBuildBoxes 摆放；双端同种子内容一致 */
   buildExtractLoot(); setExtractLoot(true);
-  /* 3.89：撤离点开局没电——灰圈、不亮光柱、进圈也没用；必须先去仓库拉闸 */
+  exSeed=(myRole==='guest')?0:((Math.random()*1e9)|0);
+  try{ exBuildBoxes(exSeed); exSetBoxes(true); }catch(e){ console.warn('boxes',e); }
+  /* 撤离点开局没电：灰圈、不亮光柱；必须先去仓库拉闸 */
   evacOpen=false;
   evac.material.color.set(0x555555); evac.material.opacity=.22; evacLight.intensity=0;
   exSetBeam(false); exSetSwitchVisual(false);
-  /* 丧尸一次撒满整个街区（房主生成），之后不刷波、不刷 BOSS；客人等 zstate 同步 */
-  if(myRole!=='guest') spawnExtractZombies();
-  message("搜打撤 2.2：进楼搜物资和发光战利品（按 T 标点、捡到的撤离后能卖金币）；拉仓库北墙配电闸 → 东北角通电撤离点 → 90 秒窗口；整局限时 "+Math.round(EX_MATCH_TIME/60)+" 分钟"+(loadTxt?("；黑市携带："+loadTxt):""),true);
+  /* 3.91：丧尸重置 —— 房主每几秒从远处逐个刷一只（exZTick），客人等 zstate */
+  EX_Z.total=0; EX_Z.spawnT=3; EX_Z.el=0; EX_Z.winT=0;
+  message("搜打撤 3.0：翻容器（E 搜索）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸一只只摸过来，枪声会招怪"+(loadTxt?("｜携带："+loadTxt):""),true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -10143,10 +10918,12 @@ function updateHud(){
   document.getElementById('killText').textContent=player.kill;
   document.getElementById('partText').textContent=player.parts;
   document.getElementById('lootText').textContent=player.loot;
-  document.getElementById('wpnName').textContent=wpn().name+(wpnTrait(curWpn)?" · "+wpnTrait(curWpn):"");
+  document.getElementById('wpnName').textContent=(wpn().fullName||wpn().name)+(wpnTrait(curWpn)?" · "+wpnTrait(curWpn):"");
   document.querySelector('#hpbar i').style.width=Math.max(0,player.hp)+'%';
   document.querySelector('#hpbar i').style.background=player.shield>0?"#3498db":"#c0392b";
-  document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp))+(player.shield>0?" 🛡":"");
+  { let _h=Math.max(0,Math.round(player.hp))+(player.shield>0?" 🛡":"");
+    if(gameMode==='extract'){ if(player.exArmor&&player.exArmor.dur>0) _h+=" 🦺"+Math.ceil(player.exArmor.dur); if(player.exHead&&player.exHead.dur>0) _h+=" 🪖"+Math.ceil(player.exHead.dur); }
+    document.getElementById('hpText').textContent=_h; }
   document.querySelector('#stbar i').style.width=Math.max(0,player.stamina)+'%';
   const sanT=document.getElementById('sanText'); if(sanT) sanT.textContent=Math.max(0,Math.round(sanity))+(sanity<30?" ⚠":"");
   const sanB=document.querySelector('#sanbar i'); if(sanB) sanB.style.width=Math.max(0,sanity)+'%';
@@ -10165,6 +10942,7 @@ function updateTouchCtx(dt){
   let pickup=false,rescue=false;
   try{ const n=nearInteractive(); pickup=n.pickup; rescue=n.rescue; }catch(e){}
   const bi=document.getElementById('btnInteract'), br=document.getElementById('btnRescue');
+  if(bi&&gameMode==='extract'){ let bxTxt='拾取'; try{ if(typeof exNearBox==='function'&&exNearBox()) bxTxt='搜索'; }catch(e){} bi.textContent=bxTxt; }
   if(bi) bi.classList.toggle('hide',!pickup);
   if(br) br.classList.toggle('hide',!rescue);
 }
@@ -10188,12 +10966,14 @@ function updateWaveUI(){
     if(wsE&&wsE.classList.contains('hide')) wsE.classList.remove('hide');
     const mLeft=Math.max(0,exMatchLeft), mm=Math.floor(mLeft/60), ss=Math.floor(mLeft%60);
     const dEv=Math.round(Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z));
+    const prg=(typeof exBoxesProgress==='function')?exBoxesProgress():{done:0,total:0};
+    const bagN=(typeof exBagUsed==='function')?exBagUsed():(typeof exBag!=='undefined'?exBag.length:0), cap=(player.exCap||4), val=(typeof exBagValue==='function')?exBagValue():0;
     if(exPower){
-      wtE.textContent="撤离窗口 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒！";
-      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 背包 "+exBagValue()+"币 · 撤离点 "+dEv+"m（光柱）· 剩 "+mm+":"+String(ss).padStart(2,"0");
+      wtE.textContent="⚡ 撤离窗口 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒！";
+      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 撤离点 "+dEv+"m · 剩 "+mm+":"+String(ss).padStart(2,"0");
     }else{
-      wtE.textContent="搜打撤 2.1 · 本局剩余 "+mm+":"+String(ss).padStart(2,"0");
-      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 背包 "+exBagValue()+"币 · 未通电：先拉仓库最里面配电闸 · 撤离点 "+dEv+"m";
+      wtE.textContent="搜打撤 3.0 · 剩余 "+mm+":"+String(ss).padStart(2,"0");
+      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 未通电：去仓库北墙配电闸 · 撤离点 "+dEv+"m";
     }
     return;
   }
@@ -10451,9 +11231,12 @@ function endGame(won){
   /* 3.90 黑市经济结算：搜打撤成功撤出 → 背包物品进仓库；失败 → 背包全丢（已存的金币不动） */
   if(gameMode==='extract'){
     const bagN=exBag.length, bagVal=exBagValue();
-    if(won&&bagN){ for(const it of exBag) exBankAdd(it.k); exBankSave(); }
+    if(won&&bagN&&typeof ex3DepositBag==='function') ex3DepositBag();
     player.endBag={n:bagN,val:bagVal,kept:!!won};
     exBag=[];
+    try{ exCloseLoot(true); }catch(e){}
+    try{ const qp=document.getElementById('exQuitPop'); if(qp) qp.classList.add('hide'); }catch(e){}
+    try{ ex3Save(); }catch(e){}
   }
   const lh=document.getElementById('lowHp'); if(lh){ lh.classList.remove('pulse'); lh.style.opacity=0; }
   const sf=document.getElementById('stimFx'); if(sf){ sf.classList.remove('pulse'); sf.style.opacity=0; }
@@ -10469,17 +11252,17 @@ function endGame(won){
   { const exE=document.getElementById('extract'); if(exE){ exE.classList.add('hide'); exE.textContent=''; } }
   document.getElementById('endTitle').textContent=pvpMode()
     ? (pvpDrawn?'平局！':(won?"这场单挑你赢了！":"这场单挑你输了"))
-    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":(player.deathCause==="extractfail"?"撤离失败！窗口关了，没跑出去":(player.deathCause==="timeout"?"时间到！没在时限内撤离":"被屎尸淹没了")))));
+    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":(player.deathCause==="extractfail"?"撤离失败！窗口关了，没跑出去":(player.deathCause==="timeout"?"时间到！没在时限内撤离":(player.deathCause==="quit"?"已退出本局":"被屎尸淹没了"))))));
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
   document.getElementById('endText').innerHTML= pvpMode()
     ? `比分 <b>${pvpWinMe} : ${pvpWinFoe}</b> · 打了 <b>${Math.min(pvpRound,PVP_MAX_ROUND)}</b> 轮<br>`+
       `干掉 <b>${player.kill}</b> 人 · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）`+
       (pvpDrawn?"<br>两边分数一样，这局算平":(won?"<br>分数更高，这场归你":"<br>对面分数更高，这局认了"))
-    : `击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`+
+    : (gameMode==='extract'?'':`击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`)+
       (gameMode==='extract'
-        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥12 / A≥9 / B≥6 / C≥3）`+
-          (player.endBag&&player.endBag.n?`<br>背包战利品 <b>${player.endBag.n}</b> 件 · 估值 <b>${player.endBag.val.toLocaleString()}</b> 币`+(won?` · <span style="color:#9fe6a0">已存入仓库</span>（银行现有 <b>${EXBANK.coins.toLocaleString()}</b> 币，去黑市卖成金币）`:` · <span style="color:#ff8a8a">全丢了</span>`):'')+
-          (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":"没撤出去，物资全丢了"))))
+        ? `📦 搜过的容器 <b>${(typeof exBoxesProgress==='function'?exBoxesProgress().done:0)}/${(typeof exBoxesProgress==='function'?exBoxesProgress().total:0)}</b> 格 · 击杀 <b>${player.kill}</b>`+
+          (player.endBag&&player.endBag.n?`<br>背包 <b>${player.endBag.n}</b> 件 · 估值 <b>${player.endBag.val.toLocaleString()}</b> 币`+(won?` · <span style="color:#9fe6a0">已存入基地仓库</span>（基地金币现有 <b>${(typeof EX3!=='undefined'&&EX3?EX3.coins:0).toLocaleString()}</b> 币，去「行动基地」卖东西/改枪）`:` · <span style="color:#ff8a8a">全丢了</span>`):`<br>背包是空的，这趟白跑`)+
+          (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":(player.deathCause==='quit'?"你主动退出了本局，背包物资全丢了":"没撤出去，物资全丢了")))))
         : `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
@@ -10548,6 +11331,7 @@ function animate(){
   if(joinGuardT>0) joinGuardT-=dt;
   /* 3.89 搜打撤：整局总时限 + 拉闸后的撤离窗口（单机/房主权威计时，客人端数字从 zstate 同步） */
   if(gameMode==='extract'&&gameState==='playing'&&myRole!=='guest'){
+    try{ if(typeof exZTick==='function') exZTick(tdt); }catch(e){}
     if(exMatchLeft>0){
       exMatchLeft=Math.max(0,exMatchLeft-tdt);
       if(exMatchLeft<=0) exExtractFail('timeout');
@@ -10559,6 +11343,7 @@ function animate(){
       if(exWindowLeft<=0) exExtractFail('extractfail');
     }
   }
+  try{ if(typeof exLootTick==='function') exLootTick(tdt); }catch(e){}
   qT+=dt; qF++;
   if(qT>=2){
     const fps=qF/qT; qT=0; qF=0;
@@ -11958,7 +12743,9 @@ animate();
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
   if(!on){ try{ clearAllMarks(); }catch(e){} }     /* 3.90：回菜单把 3D 标记全清掉，别留着光柱在菜单背景里 */
-  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause'].forEach(id=>document.getElementById(id).classList.toggle('hide',!on));
+  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause','exQuitBtn'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); });
+  { const eq=document.getElementById('exQuitBtn'); if(eq){ if(!on||gameMode!=='extract') eq.classList.add('hide'); }
+    if(!on){ try{ if(typeof exCloseLoot==='function') exCloseLoot(true); }catch(e){} try{ const qp=document.getElementById('exQuitPop'); if(qp) qp.classList.add('hide'); }catch(e){} } }
   if(!on&&voiceOn) try{ toggleVoice(true); }catch(e){}
   try{ voiceRefreshBtn(); }catch(e){}
   /* 撤离条不跟大开关走：只有真在撤离时才由撤离逻辑显示，否则开局会留一个空框 */
@@ -11989,6 +12776,7 @@ function resetWorldForRestart(){
 function resetPlayerForStart(){
   /* 重开 = 完全重新来：血量/状态/道具/枪械全部回默认，什么都不从上一局带过来 */
   player.dead=false; player.won=false; player.downed=false; player.knockT=0; player.pull=null;
+  player.speed=5; player.exHead=null; player.exArmor=null; player.exCap=4; player.exSpeedMul=1;
   player.hp=100; player.stamina=100; player.bleedT=DOWN_BLEED; player.stim=0; player.rage=0;
   player.shield=0; player.overT=0; player.slideT=0; player.deathCause='zombie';
   player.meds=1; player.grenades=3; player.loot=0; player.parts=0; player.endBag=null;
@@ -12164,7 +12952,7 @@ document.getElementById('btnPvp').onclick=()=>{
   toast("死斗是玩家互杀，得先<b>创建/加入房间</b>，人齐了在房间里选“死斗”再开始");
 };
 document.getElementById('btnRange').onclick=()=>startGame('range');
-document.getElementById('btnExtract').onclick=()=>startGame('extract');
+document.getElementById('btnExtract').onclick=()=>{ if(typeof openExLobby==='function') openExLobby(); else startGame('extract'); };
 /* ===== 3.90 黑市 · 仓库：入口、关闭、出售/购买 ===== */
 document.getElementById('exBankBtn').onclick=()=>openExBank();
 document.getElementById('exBankClose').onclick=()=>closeExBank();
@@ -13140,7 +13928,7 @@ const COOP_MODE_DESC={
   endless:'🧟 生存突围 · 老地图一直刷波，没头，看你能撑多久。',
   siege_light:'🧟 生存突围 · 机场图扛油修飞机拉闸，丧尸少三成、有 BOSS。',
   siege_heavy:'🧟 生存突围 · 机场图同上，但丧尸多五成、更凶。',
-  extract:'🎒 搜打撤 · 三栋楼搜物资+发光战利品 → 拉仓库配电闸 → 90 秒内冲东北角撤离。带出的东西回黑市卖金币、买装备带下局。',
+  extract:'🎒 搜打撤 3.0 · 独立行动基地（仓库/装备/黑市/改枪）→ 进图翻容器、逐只刷怪、拉闸撤离；成功带出才入库。',
   pvp:'⚔️ 玩家对战 · 废墟死斗，玩家互杀，先赢 4 把获胜（至少 2 人）。'
 };
 function updateCoopModeDesc(){
