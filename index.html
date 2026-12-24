@@ -103,6 +103,8 @@
   #btnSkill3{bottom:134px;left:232px}
   #btnInteract{right:124px;bottom:146px;width:56px;height:56px;border-radius:50%;background:rgba(52,152,219,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   #btnRescue{right:60px;bottom:210px;width:56px;height:56px;border-radius:50%;background:rgba(46,204,113,.55);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
+  #btnMark{left:12px;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(241,196,15,.42);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;line-height:1.15}
+  #markTip{position:fixed;left:50%;top:58%;transform:translateX(-50%);color:#ffd54a;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85);z-index:11;pointer-events:none;white-space:nowrap}
   #btnRun{right:196px;bottom:110px;width:56px;height:56px;border-radius:50%;background:rgba(155,89,182,.45);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px}
   #btnGrenade{right:196px;bottom:40px;width:56px;height:56px;border-radius:50%;background:rgba(212,175,55,.45);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12px}
   body.touch-mode .touch{display:flex}
@@ -740,6 +742,7 @@
 </div>
 <div id="waveSub" class="hud hide"></div>
 <div id="extract" class="hud hide"></div>
+<div id="markTip" class="hide"></div>
 <div id="bleedTip" style="position:fixed;left:50%;top:14%;transform:translateX(-50%);font:700 17px/1.4 system-ui,sans-serif;color:#ff9f43;text-shadow:0 2px 10px #000;z-index:60;display:none;text-align:center;pointer-events:none"></div>
 <div id="msg" class="hud"></div>
 <div id="scopeMask"><div class="scV"></div><div class="scH"></div><div class="scDot"></div>
@@ -759,6 +762,7 @@
 <div id="btnMed" class="touch">打药</div>
 <div id="btnInteract" class="touch">拾取</div>
 <div id="btnRescue" class="touch">救援</div>
+<div id="btnMark" class="touch">📍标点</div>
 <div id="btnGrenade" class="touch">手雷</div>
 <div id="btnScope" class="touch">镜</div>
 <div id="btnTrap" class="touch">屎雷</div>
@@ -771,7 +775,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.88 · <span id="versionTag">3.88</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.89 · <span id="versionTag">3.89</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -814,7 +818,7 @@
   <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
   <button class="menu-btn alt" id="btnPvp" style="border-color:#8e44ad;color:#d7b3ec">死斗 PVP（要联机 ≥2 人）</button>
   <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 38 把枪随便换着试</span></button>
-  <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 2.0 · 楼房拾荒<span style="display:block;font-size:11px;opacity:.85">三栋真楼房能进能上二楼 · 楼里翻物资 · 打丧尸 · 跑 100 米去东北角撤离</span></button>
+  <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">搜打撤 2.1 · 拉闸撤离<span style="display:block;font-size:11px;opacity:.85">更大的三栋楼+二楼 · 标点 · 拉闸通电撤离点才开 · 90 秒撤离窗口 · 整局 10 分钟</span></button>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
 
@@ -1011,7 +1015,7 @@
         <option value="siege_light">机场搜集油 · 轻尸潮（有BOSS·丧尸少）</option>
         <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
         <option value="endless">无尽模式</option>
-        <option value="extract">搜打撤 2.0 · 楼房拾荒（三栋楼+二楼+远撤离点）</option>
+        <option value="extract">搜打撤 2.1 · 拉闸撤离（大楼+标点+电闸倒计时）</option>
         <option value="pvp">死斗（玩家互杀）</option>
       </select>
       <div id="coopModeRO" style="display:none;font-size:13px;color:#f5d76e;line-height:1.5"></div>
@@ -1075,7 +1079,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.88";
+const VERSION="3.89";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2475,7 +2479,7 @@ scene.add(sun);
 const flashlight=new THREE.PointLight(0xfff2d8,1.1,13);
 scene.add(flashlight);
 
-const WORLD=48;            /* 小地图：±48 边界，四周用楼围起来 */
+const WORLD=60;            /* 3.89：小地图/边界扩到 ±60，搜打撤街区变大，四周用楼围起来 */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(150,150),
   new THREE.MeshStandardMaterial({color:0x232527,roughness:1}));
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
@@ -2486,8 +2490,10 @@ const grid=new THREE.GridHelper(150,30,0x33383b,0x282c2e); grid.position.y=.012;
 const evacPos=new THREE.Vector3(-24,0,-20);
 /* 3.88：老图/机场的撤离点保持原位；搜打撤 2.0 用自己地图的西南出生点 / 东北撤离点（约 100 米） */
 const OLD_EVAC_POS={x:-24,z:-20};
-const EXTRACT_EVAC_POS={x:36,z:-36};
-const EXTRACT_SPAWN_POS={x:-36,z:34};
+const EXTRACT_EVAC_POS={x:46,z:-46};
+const EXTRACT_SPAWN_POS={x:-46,z:44};
+const EX_MATCH_TIME=600;   /* 3.89 搜打撤：一局总时长 10 分钟 */
+const EX_WINDOW=90;        /* 3.89 搜打撤：拉闸后撤离窗口只有 90 秒 */
 /* ===== 2.96 两张图：普通/无尽跑 2.07 那张老图，机场搜集油跑现在的机场图 ===== */
 const airportCols=[], oldCols=[];      /* 两套碰撞盒，切图时换引用 */
 let colliders=airportCols;
@@ -3061,14 +3067,15 @@ function buildOldMap(){
     pl.position.set(q[0]+.45,6.95,q[1]); oldGroup.add(pl);
   }
 }
-/* ===== 3.88 搜打撤 2.0「拾荒街区」专用地图 =====
- * 独立城市场景：西南角出生 (-36,34)，东北角撤离 (36,-36)，直线约 100 米。
- * 三栋能进去的楼：居民楼 A（2 层）、中转仓库 B（挑高单层+货架）、康宁诊所 C（2 层），
- * 楼板=平台(platforms)、室外楼梯=斜坡(ramps)，二楼有真实高度；物资一楼二楼都能搜。
- * 所有坐标写死，房主和客人算出来一模一样，联机才对得上。 */
+/* ===== 3.89 搜打撤 2.1 · 大楼区 =====
+ * 可玩区 ±54（小地图 ±60）：西南角出生 (-46,44)，东北角撤离 (46,-46)，直线约 130 米。
+ * 三栋更大的楼：居民楼 A（2 层，24×18）、中转仓库 B（挑高单层 30×26 + 三排货架 + 配电闸）、康宁诊所 C（2 层，26×24）。
+ * 撤离点开局是灰的、没电：必须跑到 B 仓库最里面拉下电闸才通电；一拉闸 90 秒撤离窗口开始倒数，整局另有 10 分钟总时限。 */
 let extractGroup=null;
+let exSwitch=null, exBeam=null, exRing2=null;
 const extractCols=[], exPlat=[], exRamp=[], exMinimapRects=[];
-const EXTRACT_FH=3.4;      /* 一层楼高 */
+const EXTRACT_FH=3.4;
+const EX_SWITCH_POS={x:-19,z:-27.3};
 function buildExtractMap(){
   if(extractGroup) return;
   extractGroup=new THREE.Group(); extractGroup.visible=false; scene.add(extractGroup);
@@ -3089,7 +3096,6 @@ function buildExtractMap(){
   const FH=EXTRACT_FH;
   const mesh=(geo,x,y,z,mat,ry,rx,rz)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); if(ry)m.rotation.y=ry; if(rx)m.rotation.x=rx; if(rz)m.rotation.z=rz; m.castShadow=m.receiveShadow=true; G.add(m); return m; };
   const box=(x,z,w,h,d,mat,y0,solid)=>{ const m=mesh(new THREE.BoxGeometry(w,h,d),x,(y0||0)+h/2,z,mat); if(solid!==false) extractCols.push({x:x,z:z,hw:w/2,hd:d/2,h:(y0||0)+h,y0:y0||0}); return m; };
-  /* 一堵直墙，中间按 gaps=[{at,w}] 留门洞 */
   const wallLine=(isX,fixed,from,to,y0,y1,gaps,mat)=>{
     const gs=(gaps||[]).slice().sort((a,b)=>a.at-b.at);
     let cur=from;
@@ -3109,10 +3115,11 @@ function buildExtractMap(){
       else mesh(new THREE.BoxGeometry(L,.07,.07),x,y0+rise/2+.9,z+s*(hw-.05),matMetal,0,0,ang);
     }
   };
-  const windows=(isX,fixed,from,to,y,face)=>{
-    for(let t=from;t<=to;t+=3.4){
-      if(isX) mesh(new THREE.BoxGeometry(1.5,1.1,.07),t,y,fixed+face*.19,matGlass);
-      else mesh(new THREE.BoxGeometry(.07,1.1,1.5),fixed+face*.19,y,t,matGlass);
+  const windows=(isX,fixed,from,to,y,face,step)=>{
+    step=step||3.6;
+    for(let t=from;t<=to;t+=step){
+      if(isX) mesh(new THREE.BoxGeometry(1.6,1.15,.07),t,y,fixed+face*.19,matGlass);
+      else mesh(new THREE.BoxGeometry(.07,1.15,1.6),fixed+face*.19,y,t,matGlass);
     }
   };
   const signPlate=(txt,w,h,x,y,z,ry,color)=>{
@@ -3120,134 +3127,159 @@ function buildExtractMap(){
     m.position.set(x,y,z); if(ry)m.rotation.y=ry; G.add(m); return m;
   };
 
-  /* —— 地面 + 十字街区道路 —— */
-  const ground1=new THREE.Mesh(new THREE.PlaneGeometry(104,104),new THREE.MeshStandardMaterial({color:0x22252a,roughness:.97}));
+  /* —— 地面 + 十字主路 —— */
+  const ground1=new THREE.Mesh(new THREE.PlaneGeometry(128,128),new THREE.MeshStandardMaterial({color:0x22252a,roughness:.97}));
   ground1.rotation.x=-Math.PI/2; ground1.position.set(0,.018,0); ground1.receiveShadow=true; G.add(ground1);
   const roadMat=new THREE.MeshStandardMaterial({color:0x2f3338,roughness:.95});
   const mkRoad=(x,z,w,d)=>{ const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat); r.rotation.x=-Math.PI/2; r.position.set(x,.04,z); r.receiveShadow=true; G.add(r); };
-  mkRoad(0,0,8,98); mkRoad(0,0,98,8);
-  /* 路面中线 */
+  mkRoad(0,0,10,116); mkRoad(0,0,116,10);
   const lineMat=new THREE.MeshBasicMaterial({color:0xb9a45a});
-  for(let t=-44;t<=44;t+=6){ if(Math.abs(t)<5) continue; mesh(new THREE.BoxGeometry(.16,.02,2.4),0,.06,t,lineMat); mesh(new THREE.BoxGeometry(2.4,.02,.16),t,.06,0,lineMat); }
+  for(let t=-54;t<=54;t+=6){ if(Math.abs(t)<7) continue; mesh(new THREE.BoxGeometry(.18,.02,2.6),0,.06,t,lineMat); mesh(new THREE.BoxGeometry(2.6,.02,.18),t,.06,0,lineMat); }
 
-  /* —— 四周边界：一圈高楼封边（挡住出界） —— */
+  /* —— 四周边界：一圈高楼封边（挡住出界，内沿约 ±56.5） —— */
   const edgeMat=new THREE.MeshStandardMaterial({color:0x31353a,roughness:.95});
-  box(0,-49.5,112,15,6,edgeMat); box(0,49.5,112,15,6,edgeMat);
-  box(-49.5,0,6,15,100,edgeMat); box(49.5,0,6,15,100,edgeMat);
-  /* 外围天际线楼（只是背景，不挡路） */
+  box(0,-59.5,128,16,6,edgeMat); box(0,59.5,128,16,6,edgeMat);
+  box(-59.5,0,6,16,116,edgeMat); box(59.5,0,6,16,116,edgeMat);
   const skyMat=new THREE.MeshStandardMaterial({color:0x2b2f35,roughness:.98});
-  [[-56,-34,14,24,14],[-56,-8,16,18,12],[-56,22,15,28,16],[56,-30,15,22,13],[56,2,14,30,15],[56,32,16,20,12],
-   [-30,-56,18,20,12],[8,-56,16,26,14],[36,-56,18,22,13],[-32,56,17,24,13],[4,56,15,20,12],[36,56,18,28,15]].forEach(q=>{
+  [[-68,-40,14,24,14],[-68,-10,16,18,12],[-68,24,15,28,16],[68,-36,15,22,13],[68,2,14,30,15],[68,38,16,20,12],
+   [-36,-68,18,20,12],[8,-68,16,26,14],[42,-68,18,22,13],[-38,68,17,24,13],[4,68,15,20,12],[42,68,18,28,15]].forEach(q=>{
     const m=mesh(new THREE.BoxGeometry(q[2],q[3],q[4]),q[0],q[3]/2,q[1],skyMat); m.castShadow=false;
   });
 
-  /* ================ 居民楼 A（2 层，x -21..-3，z 11..25） ================ */
-  { const x0=-21,x1=-3,z0=11,z1=25,cx=(x0+x1)/2,cz=(z0+z1)/2;
-    wallLine(true,z0,x0,x1,0,FH,[],matWall);                        /* 北墙 1F */
-    wallLine(true,z1,x0,x1,0,FH,[{at:-12,w:3.0}],matWall);          /* 南墙 1F：大门 */
-    wallLine(false,x0,z0,z1,0,FH,[],matWall);                       /* 西墙 1F */
-    wallLine(false,x1,z0,z1,0,FH,[],matWall);                       /* 东墙 1F */
-    wallLine(true,z0,x0,x1,FH,FH*2,[],matWall2);                    /* 2F 外墙 */
-    wallLine(true,z1,x0,x1,FH,FH*2,[],matWall2);
-    wallLine(false,x0,z0,z1,FH,FH*2,[{at:21.5,w:2.4}],matWall2);    /* 2F 西墙：门通室外楼梯平台 */
-    wallLine(false,x1,z0,z1,FH,FH*2,[],matWall2);
-    slab(cx,cz,x1-x0,z1-z0,FH,matSlab);                             /* 2F 楼板（可行走） */
-    mesh(new THREE.BoxGeometry(x1-x0+.5,.3,z1-z0+.5),cx,FH*2+.15,cz,matRoof);   /* 屋顶 */
-    /* 室外楼梯（西侧外挂）：从北往南走上平台，再进 2F 西门 */
-    ramp(-23.3,16.4,1.15,3.2,0,FH,'z'); rampVis(-23.3,16.4,1.15,3.2,0,FH,'z');
-    slab(-23.0,21.4,4.0,4.0,FH,matSlab);                            /* 楼梯顶平台 x[-25,-21] z[19.4,23.4] */
-    /* 1F 家具（挡人） */
-    box(-17.5,15.2,3.2,1.0,1.0,matCnt);
-    box(-6.8,14.0,2.4,.8,1.5,matWood);
-    box(-19.6,23.0,1.1,1.9,2.2,matWood);
-    /* 2F 家具（y0=FH 只挡二楼的人） */
-    box(-19.4,24.0,1.1,1.9,1.4,matWood,FH);   /* 2F 衣柜贴北墙，不挡西门进来那条路 */
-    box(-6.2,22.6,2.0,.75,2.6,matBed,FH);
-    box(-5.4,12.4,1.8,.9,1.0,matWood,FH);
-    windows(true,z0,-19,-5,2.0,-1); windows(true,z1,-19,-5,2.0,1);
-    windows(true,z0,-19,-5,FH+1.8,-1); windows(true,z1,-19,-5,FH+1.8,1);
-    windows(false,x1,13,23,2.0,1); windows(false,x1,13,23,FH+1.8,1);
-    const l1=new THREE.PointLight(0xffdca8,.6,16,2); l1.position.set(-12,2.7,18); G.add(l1);
-    const l2=new THREE.PointLight(0xffdca8,.55,16,2); l2.position.set(-12,FH+2.4,18); G.add(l2);
-    signPlate('幸福里 3 号楼',5.4,1.35,cx,FH+1.35,z1+.2,0,'#ffe9a8');
-    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
-  }
-
-  /* ================ 中转仓库 B（挑高单层，x -25..-3，z -20..0） ================ */
-  { const x0=-25,x1=-3,z0=-20,z1=0,cx=(x0+x1)/2,cz=(z0+z1)/2,BH=5.2;
-    wallLine(true,z0,x0,x1,0,BH,[],matWall2);                       /* 北墙 */
-    wallLine(true,z1,x0,x1,0,BH,[{at:-14,w:3.2}],matWall2);         /* 南门 */
-    wallLine(false,x0,z0,z1,0,BH,[{at:-10,w:3.2}],matWall2);        /* 西侧门 */
-    wallLine(false,x1,z0,z1,0,BH,[{at:-10,w:2.8}],matWall2);        /* 东侧门（通主路） */
-    mesh(new THREE.BoxGeometry(x1-x0+.5,.3,z1-z0+.5),cx,BH+.15,cz,matRoof);
-    /* 三排货架（挡人，留出 3 条过道） */
-    for(const rx of [-17.5,-13,-8.5]) for(const rz of [-17,-14,-11,-8,-5]) box(rx,rz,.9,1.6,2.6,matShelf);
-    /* 货堆/木箱 */
-    box(-6.2,-14.4,1.4,1.2,1.4,matWood); box(-21.8,-9.0,1.5,1.1,1.5,matWood);
-    windows(true,z1,-22,-6,3.4,1); windows(false,x0,-18,-2,3.4,-1); windows(false,x1,-18,-2,3.4,1);
-    const l3=new THREE.PointLight(0xfff0c8,.75,22,1.8); l3.position.set(-14,4.3,-10); G.add(l3);
-    const l4=new THREE.PointLight(0xfff0c8,.6,18,1.8); l4.position.set(-6,4.3,-4); G.add(l4);
-    signPlate('中转仓库 · 7 号',5.8,1.45,cx,3.9,z1+.2,0,'#cfe3ee');
-    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
-  }
-
-  /* ================ 康宁诊所 C（2 层，x 9..25，z -22..-8） ================ */
-  { const x0=9,x1=25,z0=-22,z1=-8,cx=(x0+x1)/2,cz=(z0+z1)/2;
+  /* ================ 居民楼 A（2 层，x -30..-6，z 10..28，24×18） ================ */
+  { const x0=-30,x1=-6,z0=10,z1=28,cx=-18,cz=19;
     wallLine(true,z0,x0,x1,0,FH,[],matWall);
-    wallLine(true,z1,x0,x1,0,FH,[{at:17,w:3.0}],matWall);           /* 南门 */
+    wallLine(true,z1,x0,x1,0,FH,[{at:-18,w:3.4}],matWall);
+    wallLine(false,x0,z0,z1,0,FH,[],matWall);
+    wallLine(false,x1,z0,z1,0,FH,[],matWall);
+    wallLine(false,-12,10.16,17.6,0,FH,[],matWall);                 /* 1F 里屋隔断（东侧留大过道） */
+    wallLine(true,z0,x0,x1,FH,FH*2,[],matWall2);
+    wallLine(true,z1,x0,x1,FH,FH*2,[],matWall2);
+    wallLine(false,x0,z0,z1,FH,FH*2,[{at:24.5,w:2.6}],matWall2);
+    wallLine(false,x1,z0,z1,FH,FH*2,[],matWall2);
+    slab(cx,cz,x1-x0,z1-z0,FH,matSlab);
+    mesh(new THREE.BoxGeometry(x1-x0+.6,.3,z1-z0+.6),cx,FH*2+.15,cz,matRoof);
+    ramp(-32.4,18.3,1.2,3.6,0,FH,'z'); rampVis(-32.4,18.3,1.2,3.6,0,FH,'z');
+    slab(-32.0,24.0,4.6,4.6,FH,matSlab);   /* 3.89：平台往东多伸 0.4 盖住墙缝，避免踩到楼板缝掉下去 */
+    box(-23,16.5,4.0,1.0,1.2,matCnt);
+    box(-9.5,15.0,2.8,.8,1.6,matWood);
+    box(-28.6,26.2,1.2,1.9,2.4,matWood);
+    box(-12,26.2,3.2,.8,1.2,matBed);
+    box(-28.2,12.4,1.3,1.9,1.6,matWood,FH);
+    box(-21,11.9,2.2,.7,2.4,matBed,FH);
+    box(-9.2,26.2,2.4,.7,3.0,matBed,FH);
+    box(-9.4,12.6,2.2,.9,1.2,matWood,FH);
+    windows(true,z0,-28,-8,2.2,-1); windows(true,z1,-28,-8,2.2,1);
+    windows(true,z0,-28,-8,FH+2.0,-1); windows(true,z1,-28,-8,FH+2.0,1);
+    windows(false,x1,12,26,2.2,1,3.4); windows(false,x1,12,26,FH+2.0,1,3.4);
+    const la=new THREE.PointLight(0xffdca8,.6,20,2); la.position.set(-22,2.9,22); G.add(la);
+    const lb=new THREE.PointLight(0xffdca8,.55,18,2); lb.position.set(-10,2.9,15); G.add(lb);
+    const lc=new THREE.PointLight(0xffdca8,.55,20,2); lc.position.set(-22,FH+2.5,22); G.add(lc);
+    const ld=new THREE.PointLight(0xffdca8,.5,18,2); ld.position.set(-10,FH+2.5,15); G.add(ld);
+    signPlate('幸福里 3 号楼',6.2,1.55,cx,FH+1.4,z1+.22,0,'#ffe9a8');
+    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
+  }
+
+  /* ================ 中转仓库 B（挑高单层 30×26，x -34..-4，z -28..-2） ================ */
+  { const x0=-34,x1=-4,z0=-28,z1=-2,cx=-19,cz=-15,BH=5.6;
+    wallLine(true,z0,x0,x1,0,BH,[],matWall2);
+    wallLine(true,z1,x0,x1,0,BH,[{at:-19,w:3.6}],matWall2);
+    wallLine(false,x0,z0,z1,0,BH,[{at:-15,w:3.2}],matWall2);
+    wallLine(false,x1,z0,z1,0,BH,[{at:-15,w:3.2}],matWall2);
+    mesh(new THREE.BoxGeometry(x1-x0+.6,.3,z1-z0+.6),cx,BH+.15,cz,matRoof);
+    for(const rx of [-26,-19,-12]) box(rx,-14.8,1.0,1.7,21.6,matShelf);
+    box(-31.8,-19.0,1.6,1.3,1.6,matWood);
+    box(-6.6,-11.0,1.8,1.2,1.6,matWood);
+    windows(true,z1,-31,-7,3.8,1,4.0); windows(false,x0,-25,-5,3.8,-1,4.0); windows(false,x1,-25,-5,3.8,1,4.0);
+    const m1=new THREE.PointLight(0xfff0c8,.8,26,1.8); m1.position.set(-23,4.6,-15); G.add(m1);
+    const m2=new THREE.PointLight(0xfff0c8,.8,26,1.8); m2.position.set(-15,4.6,-15); G.add(m2);
+    const m3=new THREE.PointLight(0xfff0c8,.7,22,1.8); m3.position.set(-8,4.6,-8); G.add(m3);
+    signPlate('中转仓库 · 7 号',6.0,1.5,cx,4.1,z1+.22,0,'#cfe3ee');
+    /* —— 3.89 配电闸：装在仓库最北面墙中段，拉下才给撤离点通电 —— */
+    { const cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.4,.45),new THREE.MeshStandardMaterial({color:0x4b5158,roughness:.6,metalness:.35}));
+      cab.position.set(-19,1.55,-27.6); cab.castShadow=true; G.add(cab);
+      const strip=new THREE.Mesh(new THREE.BoxGeometry(1.2,.18,.06),new THREE.MeshBasicMaterial({color:0x1b1e21}));
+      strip.position.set(-19,2.08,-27.36); G.add(strip);
+      const lever=new THREE.Mesh(new THREE.BoxGeometry(.12,.5,.12),new THREE.MeshStandardMaterial({color:0xd94b3a,roughness:.5}));
+      lever.position.set(-19,1.62,-27.3); lever.rotation.x=-0.55; G.add(lever);
+      const lamp=new THREE.Mesh(new THREE.SphereGeometry(.11,10,10),new THREE.MeshBasicMaterial({color:0xff3b30}));
+      lamp.position.set(-19,2.35,-27.38); G.add(lamp);
+      const swLight=new THREE.PointLight(0xff3b30,.7,8,2); swLight.position.set(-19,2.2,-26.9); G.add(swLight);
+      signPlate('配 电 闸',2.6,.65,-19,2.95,-27.58,0,'#ffd166');
+      extractCols.push({x:-19,z:-27.6,hw:.85,hd:.24,h:2.5,y0:0});
+      exSwitch={x:EX_SWITCH_POS.x,z:EX_SWITCH_POS.z,lever:lever,lamp:lamp,light:swLight};
+      exSetSwitchVisual(false);
+    }
+    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
+  }
+
+  /* ================ 康宁诊所 C（2 层 26×24，x 8..34，z -36..-12） ================ */
+  { const x0=8,x1=34,z0=-36,z1=-12,cx=21,cz=-24;
+    wallLine(true,z0,x0,x1,0,FH,[],matWall);
+    wallLine(true,z1,x0,x1,0,FH,[{at:21,w:3.2}],matWall);
     wallLine(false,x0,z0,z1,0,FH,[],matWall);
     wallLine(false,x1,z0,z1,0,FH,[],matWall);
     wallLine(true,z0,x0,x1,FH,FH*2,[],matWall2);
     wallLine(true,z1,x0,x1,FH,FH*2,[],matWall2);
     wallLine(false,x0,z0,z1,FH,FH*2,[],matWall2);
-    wallLine(false,x1,z0,z1,FH,FH*2,[{at:-11.6,w:2.4}],matWall2);   /* 2F 东门通楼梯平台 */
+    wallLine(false,x1,z0,z1,FH,FH*2,[{at:-15.5,w:2.6}],matWall2);
     slab(cx,cz,x1-x0,z1-z0,FH,matSlab);
-    mesh(new THREE.BoxGeometry(x1-x0+.5,.3,z1-z0+.5),cx,FH*2+.15,cz,matRoof);
-    /* 室外楼梯（东侧外挂） */
-    ramp(27.3,-17.0,1.15,3.3,0,FH,'z'); rampVis(27.3,-17.0,1.15,3.3,0,FH,'z');
-    slab(27.0,-11.5,4.0,5.0,FH,matSlab);                            /* 平台 x[25,29] z[-14,-9] */
-    /* 1F 家具 */
-    box(12.5,-10.2,3.2,.95,1.0,matCnt);
-    box(12.0,-19.5,2.2,.7,3.0,matBed);
-    box(20.8,-18.0,1.2,1.8,1.8,matWood);   /* 靠里放，东墙留出 2.6 米通道，墙角金箱子进出都顺 */
-    /* 2F 家具 */
-    box(12.0,-19.5,2.2,.7,3.0,matBed,FH);
-    box(21.5,-19.5,2.2,.7,3.0,matBed,FH);
-    box(21.6,-10.0,1.8,.85,1.0,matWood,FH);
-    windows(true,z0,11,23,2.0,-1); windows(true,z1,11,23,2.0,1);
-    windows(true,z0,11,23,FH+1.8,-1); windows(true,z1,11,23,FH+1.8,1);
-    windows(false,x0,-20,-10,2.0,-1); windows(false,x0,-20,-10,FH+1.8,-1);
-    const l5=new THREE.PointLight(0xdff0ff,.6,16,2); l5.position.set(17,2.7,-15); G.add(l5);
-    const l6=new THREE.PointLight(0xdff0ff,.55,16,2); l6.position.set(17,FH+2.4,-15); G.add(l6);
-    signPlate('康宁诊所',4.2,1.05,cx,FH+1.25,z1+.2,0,'#d9f2ff');
+    mesh(new THREE.BoxGeometry(x1-x0+.6,.3,z1-z0+.6),cx,FH*2+.15,cz,matRoof);
+    ramp(36.4,-21.0,1.2,3.6,0,FH,'z'); rampVis(36.4,-21.0,1.2,3.6,0,FH,'z');
+    slab(36.0,-15.4,4.6,5.2,FH,matSlab);   /* 3.89：同上，盖住东墙缝 */
+    box(16.5,-14.5,4.0,1.0,1.2,matCnt);
+    box(14.0,-33.2,2.4,.7,3.4,matBed);
+    box(30.5,-30.0,1.3,1.8,2.0,matWood);
+    box(30.8,-22.0,2.6,.8,1.0,matBed);
+    box(13.5,-33.2,2.4,.7,3.2,matBed,FH);
+    box(30.0,-33.2,2.4,.7,3.2,matBed,FH);
+    box(30.6,-14.2,2.0,.85,1.1,matWood,FH);
+    box(10.2,-20.0,1.2,1.9,1.8,matWood,FH);
+    windows(true,z0,10,32,2.2,-1); windows(true,z1,10,32,2.2,1);
+    windows(true,z0,10,32,FH+2.0,-1); windows(true,z1,10,32,FH+2.0,1);
+    windows(false,x0,-34,-14,2.2,-1); windows(false,x0,-34,-14,FH+2.0,-1);
+    const c1=new THREE.PointLight(0xdff0ff,.65,22,2); c1.position.set(20,2.9,-20); G.add(c1);
+    const c2=new THREE.PointLight(0xdff0ff,.65,22,2); c2.position.set(20,2.9,-30); G.add(c2);
+    const c3=new THREE.PointLight(0xdff0ff,.55,22,2); c3.position.set(20,FH+2.5,-20); G.add(c3);
+    signPlate('康宁诊所',5.0,1.25,cx,FH+1.35,z1+.22,0,'#d9f2ff');
     exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
   }
 
-  /* —— 街面掩体：废车 / 集装箱 / 垃圾箱（都计算碰撞，联机两侧一致） —— */
+  /* —— 街面掩体：废车 / 集装箱 / 垃圾箱 —— */
   const mkCar=(x,z,rot,mat)=>{ const w=rot?2.0:4.4, d=rot?4.4:2.0; box(x,z,w,1.35,d,mat||matCar); mesh(new THREE.BoxGeometry(w*.86,.5,d*.84),x,1.55,z,matGlass); };
-  mkCar(6,-9,0,matCar); mkCar(-9,7,1,matCar2); mkCar(27,-4,1,matCar); mkCar(-16,-27,0,matCar2); mkCar(-3,30,1,matCar);
-  box(12,22,6.0,2.6,2.5,matMetal); box(-34,-8,5.6,2.5,2.4,matMetal2);
-  box(-28,15,2.4,1.4,1.5,matShelf);
-  /* 破路灯（不挡路） */
-  for(const q of [[-30,30],[30,-30],[-10,-6],[14,12],[34,26],[-34,-32]]){
-    const pole=mesh(new THREE.CylinderGeometry(.11,.14,7.4,6),q[0],3.7,q[1],matMetal);
+  mkCar(10,-6,0,matCar2); mkCar(-42,20,1,matCar); mkCar(46,-14,1,matCar2); mkCar(-12,40,0,matCar); mkCar(30,-46,0,matCar);
+  box(-14,-46,6.4,2.6,2.6,matMetal); box(22,28,6.4,2.6,2.6,matMetal2);
+  box(-40,28,2.6,1.4,1.6,matShelf);
+  for(const q of [[-40,40],[40,-40],[-12,4],[24,6],[46,32],[-46,-30]]){
+    mesh(new THREE.CylinderGeometry(.11,.14,7.4,6),q[0],3.7,q[1],matMetal);
     mesh(new THREE.BoxGeometry(.9,.14,.2),q[0]+.45,7.3,q[1],matMetal);
-    const lamp=mesh(new THREE.BoxGeometry(.78,.1,.34),q[0]+.45,7.16,q[1],new THREE.MeshBasicMaterial({color:0xffe3b0}));
-    const pl=new THREE.PointLight(0xffdcA4,.5,20,2); pl.position.set(q[0]+.45,6.9,q[1]); G.add(pl);
+    mesh(new THREE.BoxGeometry(.78,.1,.34),q[0]+.45,7.16,q[1],new THREE.MeshBasicMaterial({color:0xffe3b0}));
+    const pl=new THREE.PointLight(0xffdcA4,.5,22,2); pl.position.set(q[0]+.45,6.9,q[1]); G.add(pl);
   }
-  /* 撤离点光柱：很远就能看见东北角那道绿光 */
-  { const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.8,26,16,1,true),
-      new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.15,side:THREE.DoubleSide,depthWrite:false}));
-    beam.position.set(EXTRACT_EVAC_POS.x,13,EXTRACT_EVAC_POS.z); G.add(beam);
-    const ring2=new THREE.Mesh(new THREE.RingGeometry(3.4,4.0,32),new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.55,side:THREE.DoubleSide}));
-    ring2.rotation.x=-Math.PI/2; ring2.position.set(EXTRACT_EVAC_POS.x,.08,EXTRACT_EVAC_POS.z); G.add(ring2);
+  /* 撤离点光柱：开局是熄的，拉闸后才亮（exSetBeam 控制） */
+  { const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.0,2.0,34,16,1,true),
+      new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false}));
+    beam.position.set(EXTRACT_EVAC_POS.x,17,EXTRACT_EVAC_POS.z); beam.visible=false; G.add(beam); exBeam=beam;
+    const ring2=new THREE.Mesh(new THREE.RingGeometry(3.4,4.0,32),new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.6,side:THREE.DoubleSide}));
+    ring2.rotation.x=-Math.PI/2; ring2.position.set(EXTRACT_EVAC_POS.x,.08,EXTRACT_EVAC_POS.z); ring2.visible=false; G.add(ring2); exRing2=ring2;
   }
-  /* 出生点指示牌 */
-  signPlate('拾荒街区 · 撤离点 → 东北角',6.4,1.2,-33,3.0,31.5,Math.PI/4,'#9fe6ff');
-  /* 环境光（只在搜打撤地图生效） */
-  G.add(new THREE.AmbientLight(0x9fb0c4,.55));
-  G.add(new THREE.HemisphereLight(0x9db4cc,0x2b2620,.42));
-  const sun2=new THREE.DirectionalLight(0xffd9a8,.55); sun2.position.set(-24,38,-16); G.add(sun2);
+  signPlate('拾荒街区 · 撤离点 → 东北角',6.8,1.3,-42.5,3.1,41.5,Math.PI/4,'#9fe6ff');
+  G.add(new THREE.AmbientLight(0x9fb0c4,.6));
+  G.add(new THREE.HemisphereLight(0x9db4cc,0x2b2620,.45));
+  const sun2=new THREE.DirectionalLight(0xffd9a8,.55); sun2.position.set(-24,40,-16); G.add(sun2);
+}
+/* 配电闸/光柱外观切换（3.89） */
+function exSetSwitchVisual(on){
+  if(!exSwitch) return;
+  try{
+    exSwitch.lamp.material.color.set(on?0x35ff7a:0xff3b30);
+    exSwitch.lever.rotation.x=on?0.9:-0.55;
+    exSwitch.lever.material.color.set(on?0x35ff7a:0xd94b3a);
+    exSwitch.light.color.set(on?0x35ff7a:0xff3b30); exSwitch.light.intensity=on?1.4:.7;
+  }catch(e){}
+}
+function exSetBeam(on){
+  try{ if(exBeam) exBeam.visible=!!on; if(exRing2) exRing2.visible=!!on; }catch(e){}
 }
 
 /* 3.76 靶场专用地图：26m 宽 × 103m 长的室内射击馆 —— 7 条标准靶道、射击位隔间、射击桌、顶棚吊靶轨、
@@ -4200,7 +4232,7 @@ function modeLabel(v){
   return v==='siege_light'?'机场搜集油 · 轻尸潮':
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
-         v==='extract'?'搜打撤 2.0 · 楼房拾荒':
+         v==='extract'?'搜打撤 2.1 · 拉闸撤离':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -5007,12 +5039,14 @@ function coopHandleMessage(ev){
             /* 死斗整场结果由 pvpRound 那套广播决定，这里不插手 */
           }
           else if(msg.won){ player.deathCause=msg.cause||'zombie'; endGame(true); }  /* 队友撤成功了，一起赢 */
+          else if(gameMode==='extract'&&(msg.cause==='extractfail'||msg.cause==='timeout')){ player.deathCause=msg.cause; endGame(false); }  /* 3.89 窗口关了/超时：整队失败 */
           else if(player.downed){                                                    /* 自己也倒了，没得救，一起结束 */
             player.deathCause=msg.cause||'zombie'; endGame(false);
           }else message(pvpMode()?"对手出局了，剩下的你自己跑":"队友出局了，剩下的你自己跑",true);                          /* 自己还站着，继续打 */
         }
       }else{
-        checkTeamDown();
+        if(msg.won&&!pvpMode()&&!player.dead&&!player.won){ player.deathCause=msg.cause||'zombie'; endGame(true); }   /* 3.89：队友先撤出去了，整队一起算撤离成功 */
+        else checkTeamDown();
       }
     }
     else if(msg.type==='spit'){
@@ -5111,7 +5145,9 @@ function coopHandleMessage(ev){
     else if(msg.type==='givew'){
       if(msg.id===myId&&msg.wpn&&WEAPONS[msg.wpn]) grantWeapon(msg.wpn);
     }
-    else if(msg.type==='leave'){ removeRemote(msg.id); }
+    else if(msg.type==='leave'){ removeRemote(msg.id); removeMark(msg.id); }
+    else if(msg.type==='mark'){ const mid=msg._from||'peer'; if(msg.on===false) removeMark(mid); else if(typeof msg.x==='number'&&typeof msg.z==='number') setMark(mid,msg.x,msg.z,msg.y||0,msg.name||'队友'); }
+    else if(msg.type==='eswitch'){ if(myRole!=='guest') pullExtractSwitch(); }
     else if(msg.type==='vsig'){ /* 3.85 旧 WebRTC 握手，已废弃 */ }
     else if(msg.type==='vaudio'){ if(msg._from&&msg._from!==myId&&msg.d){ try{ voicePlayPcm(msg._from,voiceU8FromB64(msg.d)); }catch(e){} } }
     else if(msg.type==='vstate'){ if(msg._from&&msg._from!==myId){ voiceMic[msg._from]=!!msg.on; renderCoopRoster(); try{ voiceSync(); }catch(e){} } }
@@ -5341,7 +5377,7 @@ const partsBy=new Map(); // 主机权威：各方零件数 {id:count}
 function broadcastZstate(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   if(myRole==='guest') return; // 丧尸/波次/掉落状态只由房主权威广播，客人不回传
-  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1),
+  coopWs.send(JSON.stringify({type:'zstate', wave, remain:remainingZombies(), evac:evacOpen, ext:+extractProg.toFixed(1), pw:exPower?1:0, exW:+exWindowLeft.toFixed(1), exM:+exMatchLeft.toFixed(1),
     endless, mode:gameMode, horde:hordeMode, kills:Object.fromEntries(killsBy), parts:Object.fromEntries(partsBy),
     zombies: zombies.filter(z=>(z.hp>0&&!z.dying)||z.type==='dummy').map(z=>({id:z.id,type:z.type,x:+z.x.toFixed(2),z:+z.z.toFixed(2),yaw:+z.mesh.rotation.y.toFixed(3),hp:Math.max(0,z.hp),wind:z.windup>0?1:0,fz:z._frozen?1:0,tb:z.tumbleT>0?1:0,em:+(z.emergeT||0).toFixed(2),bk:z.bossKind||0,dd:z.type==='dummy'?+(z.downT||0).toFixed(2):0})),
     allies: allies.map(a=>({id:a.id,n:a.name,k:a.kind||'',num:a.num||0,x:+a.mesh.position.x.toFixed(2),z:+a.mesh.position.z.toFixed(2),yaw:+a.mesh.rotation.y.toFixed(2)})),
@@ -5411,6 +5447,66 @@ function sendPickup(x,z){
 function sendWeapon(key){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'weapon',key}));
+}
+/* ===== 3.89 标记点：按 T（手机点左侧 📍标点）朝准星方向标一个点，联机队友都能看到 ===== */
+const marks=new Map();          /* id → {x,z,y,name,color,grp,dia} */
+const MARK_COLORS=['#ffd54a','#5ad8ff','#ff8ad8','#8dff6a','#ffa64d','#c58bff'];
+let markGroup=null;
+function markColorFor(id){
+  let h=0; const k=String(id||'me'); for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
+  return MARK_COLORS[h%MARK_COLORS.length];
+}
+function removeMark(id){
+  const m=marks.get(id); if(!m) return;
+  try{ if(m.grp){ scene.remove(m.grp); m.grp.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); } }catch(e){}
+  marks.delete(id);
+}
+function clearAllMarks(){ for(const id of [...marks.keys()]) removeMark(id); }
+function setMark(id,x,z,y,name){
+  removeMark(id);
+  if(!markGroup){ markGroup=new THREE.Group(); scene.add(markGroup); }
+  const col=markColorFor(id);
+  const g=new THREE.Group();
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,8,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide})); beam.position.set(0,3.5,0); g.add(beam);
+  const dia=new THREE.Mesh(new THREE.OctahedronGeometry(.26),new THREE.MeshBasicMaterial({color:col})); dia.position.set(0,7.4,0); g.add(dia);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.56,20),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.85,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=.06; g.add(ring);
+  g.position.set(x,y,z); markGroup.add(g);
+  marks.set(id,{x:x,z:z,y:y||0,name:name||'',color:col,grp:g,dia:dia});
+}
+function doMark(){
+  if(gameState!=='playing'||player.dead||player.won) return;
+  const key=myId||'me';
+  if(marks.has(key)){   /* 已有自己的标记 → 再按一次取消 */
+    removeMark(key);
+    if(coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'mark',on:false})); }catch(e){} }
+    toast('标记已取消'); return;
+  }
+  const feetY=player.pos.y-1.7;
+  const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
+  let tx=player.pos.x+fx*4, tz=player.pos.z+fz*4;
+  for(let d=4;d<=64;d+=0.8){
+    const x=player.pos.x+fx*d, z=player.pos.z+fz*d;
+    if(Math.abs(x)>54||Math.abs(z)>54) break;
+    if(collide(x,z,feetY)){ tx=player.pos.x+fx*(d-0.7); tz=player.pos.z+fz*(d-0.7); break; }
+    tx=x; tz=z;
+  }
+  let ty=groundH(tx,tz,feetY); if(feetY>1&&ty<feetY-1) ty=feetY;   /* 人在二楼就把标记也标在二楼 */
+  tx=+tx.toFixed(2); tz=+tz.toFixed(2);
+  let nm=''; try{ nm=(document.getElementById('coopName').value||'').trim(); }catch(e){} nm=nm||(myRole==='host'?'房主':(myRole==='guest'?'队友':'我'));
+  setMark(key,tx,tz,ty,nm);
+  if(coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'mark',on:true,x:tx,z:tz,y:ty,name:nm})); }catch(e){} }
+  playSound('pick'); toast('已标点 · '+Math.round(Math.hypot(player.pos.x-tx,player.pos.z-tz))+'m（再按 T 取消）');
+}
+/* HUD 标记距离提示（跟小地图同频刷新） */
+function updateMarkTip(){
+  const el=document.getElementById('markTip'); if(!el) return;
+  if(gameMode!=='extract'||!marks.size){ if(!el.classList.contains('hide')) el.classList.add('hide'); return; }
+  let best=null,bd=1e9;
+  for(const m of marks.values()){ const d=Math.hypot(player.pos.x-m.x,player.pos.z-m.z); if(d<bd){ bd=d; best=m; } }
+  if(!best){ el.classList.add('hide'); return; }
+  el.classList.remove('hide');
+  el.style.color=best.color;
+  el.textContent='📍 '+(best.name?best.name+' · ':'')+Math.round(bd)+'m'+(marks.has(myId||'me')?' · 再按 T 取消自己的标记':'');
 }
 /* 通用：把本地可捡道具跟房主列表对齐（多余删、少了补） */
 function syncItemArr(arr,list,factory){
@@ -5499,6 +5595,8 @@ function applyZstate(msg){
   const evacWas=evacOpen;
   if(msg.evac!==undefined) evacOpen=msg.evac;
   if(msg.evac===false){ evacOpen=false; extractProg=0; }
+  if(msg.pw!==undefined){ const wasPw=exPower; exPower=!!msg.pw; exWindowLeft=msg.exW||0; exMatchLeft=msg.exM||0;
+    if(exPower&&!wasPw){ exSetSwitchVisual(true); exSetBeam(true); } }
   if(evacOpen&&!evacWas) openEvacVisual(true);   /* 客人端也要点亮撤离点并收到提醒 */
   /* 模式以房主为准：siege 模式本身 endless=true，别被 endless 标志反推成“无尽”，
      否则客人端整局都当无尽模式跑（HUD、交互、结算全错） */
@@ -6497,6 +6595,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyG'&&!e.repeat) useSkill(1);
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
   if(e.code==='Escape'){ if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
+  if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -6592,6 +6691,7 @@ bindBtn('btnReload',()=>reload());
 bindBtn('btnMed',()=>useMed());
 bindBtn('btnInteract',()=>interact());
 bindBtn('btnRescue',()=>doRescue());
+bindBtn('btnMark',()=>doMark());
 bindBtn('btnGrenade',()=>throwGrenade());
 bindBtn('btnScope',()=>scopeToggle());
 bindBtn('btnTrap',()=>throwPigTrap());
@@ -8728,8 +8828,12 @@ function openEvacVisual(fromNet){
   evacOpen=true;
   evac.material.color.set(0x27e06a); evac.material.opacity=.55;
   evacLight.intensity=1.8;
+  if(gameMode==='extract'){ evac.material.opacity=.6; evacLight.intensity=2.2; exSetBeam(true); exSetSwitchVisual(true); }
   playSound("pick");
-  if(fromNet) message("撤离点已开启！去西南角绿色光圈集合撤离",true);
+  if(fromNet){
+    if(gameMode==='extract') message("电闸被拉下了！撤离点已通电——东北角绿色光柱，只剩 "+EX_WINDOW+" 秒！",true);
+    else message("撤离点已开启！去西南角绿色光圈集合撤离",true);
+  }
   else message("守住了！撤离点被尸潮围住，打穿它们进圈！",true);
 }
 function checkTeamDown(){
@@ -9013,6 +9117,7 @@ function nearInteractive(){
   for(const a of ammoDrops){ if(nearItem(a,2)){pickup=true;break;} }
   for(const a of armors){ if(nearItem(a,2)){pickup=true;break;} }
   for(const s of stims){ if(nearItem(s,2)){pickup=true;break;} }
+  if(gameMode==='extract'&&!exPower&&Math.hypot(p.x-EX_SWITCH_POS.x,p.z-EX_SWITCH_POS.z)<2.8&&(p.y-1.7)<1.6) pickup=true;   /* 3.89 配电闸 */
   if(SIEGE.on&&SIEGE.near) pickup=true;   /* 搜集油模式的油桶/门/木箱/电闸/发电机 */
   return {rescue,pickup};
 }
@@ -9027,6 +9132,17 @@ function doRescue(){
   message("附近没有倒地的队友");
 }
 function interact(){
+  /* 3.89 搜打撤：站在仓库配电闸前面按交互 = 拉闸（客人喊房主代拉，房主权威） */
+  if(gameMode==='extract'&&!exPower){
+    const dSw=Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z);
+    if(dSw<2.8&&(player.pos.y-1.7)<1.6){
+      if(myRole==='guest'){
+        if(coopWs&&coopWs.readyState===WebSocket.OPEN){ try{ coopWs.send(JSON.stringify({type:'eswitch'})); }catch(e){} message('喊房主拉闸…',true); }
+        else message('没连上房主，拉不了闸',true);
+      }else pullExtractSwitch();
+      return;
+    }
+  }
   if(SIEGE.on){
     /* 每次点都现算：SIEGE.near 可能是上一帧的旧目标（比如刚装好的维修件），
        拿它去执行就会"点了没反应"。现算空了才退回缓存。 */
@@ -9535,24 +9651,26 @@ function startRange(){
   updateWaveUI(); updateHud();
 }
 
-/* ===== 3.88 搜打撤 2.0 · 楼房拾荒 =====
- * 规则：进楼搜物资 → 打散怪 → 自己挑时机跑到东北角绿色光柱守 8 秒撤离（离出生 ~100 米）。
- * 三栋能进去的楼：居民楼 A（2 层）、中转仓库 B（挑高单层+货架）、康宁诊所 C（2 层）；物资分楼层摆。 */
+/* ===== 3.89 搜打撤 2.1 · 拉闸撤离 =====
+ * 流程：进更大的三栋楼搜物资（T 标点）→ 跑到仓库最里面拉下配电闸 → 撤离点通电，90 秒撤离窗口开始倒数
+ *      → 冲 130 米到东北角绿色光柱进圈守 8 秒走人。整局还有 10 分钟总时限，窗口/总时限任一归零 = 撤离失败。 */
 let exLootBuilt=false;
-let exLootTotal=25;
+let exLootTotal=28;
 const exLoot=[];
+let exPower=false, exWindowLeft=0, exMatchLeft=0;      /* 电闸是否拉下 / 撤离窗口剩余秒 / 本局剩余秒 */
+let exWarned30=false, exLastBeep=0;
 const exLootCount=()=>exLoot.reduce((n,o)=>n+((o&&o.taken)?1:0),0);
 /* 物资落点校验：不撞墙/家具、不悬空（二楼必须踩在楼板上）、不贴出生点/撤离圈 */
 function exFitSpot(x,z,y){
   y=y||0;
   const ok=(tx,tz)=>{
-    if(tx<-42||tx>42||tz<-42||tz>42) return false;
+    if(tx<-52||tx>52||tz<-52||tz>52) return false;
     if(collide(tx,tz,y)) return false;
     if(y>0.5){
       if(groundH(tx,tz,y-0.6)<y-0.1) return false;
     }else{
-      if(Math.hypot(tx-EXTRACT_SPAWN_POS.x,tz-EXTRACT_SPAWN_POS.z)<4.5) return false;
-      if(Math.hypot(tx-EXTRACT_EVAC_POS.x,tz-EXTRACT_EVAC_POS.z)<5.5) return false;
+      if(Math.hypot(tx-EXTRACT_SPAWN_POS.x,tz-EXTRACT_SPAWN_POS.z)<5) return false;
+      if(Math.hypot(tx-EXTRACT_EVAC_POS.x,tz-EXTRACT_EVAC_POS.z)<6) return false;
     }
     return true;
   };
@@ -9569,26 +9687,26 @@ function buildExtractLoot(){
   const FH=EXTRACT_FH;
   /* 固定清单（坐标+楼层写死，房主和客人算出来一模一样，联机才能对上） */
   const plan=[
-    /* 居民楼 A · 1F */
-    ['sup',-16.8,21.5,0],['med',-6.5,22.8,0],['ammo',-5.6,12.6,0],
-    /* 居民楼 A · 2F（走西侧外挂楼梯上去） */
-    ['sup',-17.5,13.8,FH],['ammo',-9.5,15.5,FH],['armor',-5.6,17.5,FH],
+    /* 居民楼 A · 1F / 2F（西侧外挂楼梯上二楼） */
+    ['sup',-24.5,24.5,0],['med',-9.4,24.4,0],['ammo',-7.4,13.0,0],
+    ['sup',-25.5,13.5,FH],['ammo',-14.5,14.0,FH],['armor',-8.6,20.0,FH],
     /* 中转仓库 B · 货架过道里 */
-    ['sup',-22.5,-17.5,0],['sup',-5.0,-3.0,0],['ammo',-22.0,-3.5,0],['med',-5.2,-17.2,0],['stim',-15.2,-9.5,0],
-    /* 康宁诊所 C · 1F / 2F（走东侧外挂楼梯上去） */
-    ['med',10.4,-13.5,0],['sup',22.8,-19.6,0],['ammo',22.6,-9.6,0],
-    ['sup',15.5,-19.8,FH],['armor',21.8,-12.6,FH],['stim',11.8,-12.0,FH],
+    ['sup',-30,-22.5,0],['sup',-7,-5.5,0],['ammo',-30,-8.0,0],['med',-7,-20,0],
+    ['stim',-22.5,-15,0],['armor',-15.5,-8,0],['ammo',-15.5,-22,0],
+    /* 康宁诊所 C · 1F / 2F（东侧外挂楼梯上二楼） */
+    ['med',12,-18,0],['sup',31,-33,0],['ammo',31,-18.5,0],
+    ['sup',20,-32.5,FH],['armor',31.5,-25,FH],['stim',12,-15.5,FH],
     /* 街区散落 */
-    ['sup',6,7,0],['sup',26,18,0],
-    ['ammo',-34,4,0],['ammo',22,26,0],
-    ['med',-28,-28,0],['med',30,6,0],
-    ['armor',8,-32,0],
-    ['stim',-3,-30,0],['stim',30,12,0]
+    ['sup',-2,12,0],['sup',44,26,0],
+    ['ammo',-48,10,0],['ammo',16,40,0],
+    ['med',-42,-42,0],['med',44,4,0],
+    ['armor',8,-50,0],
+    ['stim',-8,-46,0],['stim',46,20,0]
   ];
   for(const sp of plan){
     const k=sp[0], fy=sp[3]||0;
     const raw=exFitSpot(sp[1],sp[2],fy);
-    const px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);   /* 两位小数：sendPick 对比坐标才对得上 */
+    const px=+raw[0].toFixed(2), pz=+raw[1].toFixed(2);
     let arr;
     if(k==='sup'){ spawnSupply(px,pz); arr=supplyBoxes; }
     else if(k==='ammo'){ addAmmoDrop(px,pz); arr=ammoDrops; }
@@ -9601,7 +9719,6 @@ function buildExtractLoot(){
   exLootTotal=exLoot.length;
 }
 function setExtractLoot(on){
-  /* 搜打撤地图里把老图那批摆在原位的箱子/药包先收起来（不然街面上会多出一堆对不上号的物资） */
   for(const arr of [supplyBoxes,meds,ammoDrops,armors,stims,airdrops]) for(const o of arr){
     if(!o||o.ex) continue;
     if(on){ o.taken=true; o._hidByEx=true; if(o.mesh) o.mesh.visible=false; }
@@ -9614,30 +9731,52 @@ function setExtractLoot(on){
   }
 }
 function extractGrade(loot){
-  if(loot>=10) return 'S';
-  if(loot>=8) return 'A';
+  if(loot>=12) return 'S';
+  if(loot>=9) return 'A';
   if(loot>=6) return 'B';
   if(loot>=3) return 'C';
   return 'D';
+}
+/* 拉闸：撤离点通电 + 90 秒撤离窗口开始倒数（单机/房主执行；客人点闸由房主代拉） */
+function pullExtractSwitch(){
+  if(gameMode!=='extract'||exPower||gameState!=='playing') return;
+  exPower=true; exWindowLeft=EX_WINDOW; evacOpen=true; exWarned30=false; exLastBeep=0;
+  evac.material.color.set(0x27e06a); evac.material.opacity=.6; evacLight.intensity=2.2;
+  exSetSwitchVisual(true); exSetBeam(true);
+  playSound("pick");
+  message("电闸拉下！撤离点通电了——只有 "+EX_WINDOW+" 秒，快往东北角绿色光柱跑！",true);
+  updateWaveUI();
+}
+/* 搜打撤失败（撤离窗口到点 / 整局超时）：自己还活着就正常结算，自己已出局就负责把消息广播给队友 */
+function exExtractFail(cause){
+  if(gameState!=='playing') return;
+  player.deathCause=cause;
+  if(player.dead||player.won){
+    if(myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
+      try{ coopWs.send(JSON.stringify({type:'over',won:false,cause:cause,killer:null})); }catch(e){}
+    }
+    return;
+  }
+  endGame(false);
 }
 function spawnExtractZombies(){
   const mul=(typeof ROOM_CFG!=='undefined'&&ROOM_CFG.cnt)||1;
   const plan=[];
   const add=(t,n)=>{ n=Math.max(1,Math.round(n*mul)); for(let i=0;i<n;i++) plan.push(t); };
-  add('normal',14); add('runner',7); add('brute',3); add('exploder',2); add('spitter',2); add('screamer',1);
+  add('normal',16); add('runner',8); add('brute',4); add('exploder',3); add('spitter',2); add('screamer',2);
   const used=[];
   let n=0;
-  /* 室内固定点：每栋楼一楼各塞两只，逼你进门清楼 */
-  const indoor=[['normal',-15.0,13.4],['runner',-7.5,19.0],['normal',-20.5,-15.5],['runner',-7.0,-5.5],['normal',20.5,-18.5],['runner',12.0,-12.0]];
+  /* 室内固定点：三栋楼里都有，逼你进门清楼（仓库里三只，两条过道各一只） */
+  const indoor=[['normal',-22,13.5],['runner',-10.5,21.5],['normal',-29.5,-20],['runner',-7.5,-18],['normal',-22.5,-7],['normal',20,-18],['runner',24,-30]];
   for(const q of indoor){
     if(!collide(q[1],q[2],0)){ used.push([q[1],q[2]]); makeZombie(q[1],q[2],q[0]); n++; }
   }
   const spot=()=>{
-    for(let k=0;k<90;k++){
-      const x=(Math.random()*2-1)*42, z=(Math.random()*2-1)*42;
+    for(let k=0;k<110;k++){
+      const x=(Math.random()*2-1)*52, z=(Math.random()*2-1)*52;
       if(collide(x,z,0)) continue;
-      if(Math.hypot(x-EXTRACT_SPAWN_POS.x,z-EXTRACT_SPAWN_POS.z)<13) continue;   /* 别骑脸出生 */
-      if(Math.hypot(x-EXTRACT_EVAC_POS.x,z-EXTRACT_EVAC_POS.z)<8) continue;      /* 撤离圈旁边留空 */
+      if(Math.hypot(x-EXTRACT_SPAWN_POS.x,z-EXTRACT_SPAWN_POS.z)<15) continue;   /* 别骑脸出生 */
+      if(Math.hypot(x-EXTRACT_EVAC_POS.x,z-EXTRACT_EVAC_POS.z)<9) continue;      /* 撤离圈旁边留空 */
       if(used.some(u=>Math.hypot(u[0]-x,u[1]-z)<2.6)) continue;
       used.push([x,z]); return [x,z];
     }
@@ -9653,18 +9792,20 @@ function startExtract(){
   gameMode='extract'; endless=false;
   wave=0; breakState=false; bossPending=false; bossRef=null;
   extractProg=0; extractTold=false; evacSpawnT=0;
+  exPower=false; exWindowLeft=0; exMatchLeft=EX_MATCH_TIME; exWarned30=false; exLastBeep=0;
   /* 出生点：街区西南角，面冲东北（撤离点方向） */
   player.pos.set(EXTRACT_SPAWN_POS.x,1.7,EXTRACT_SPAWN_POS.z);
   resetVertical(); camera.position.copy(player.pos);
   player.yaw=Math.atan2(-(EXTRACT_EVAC_POS.x-EXTRACT_SPAWN_POS.x),-(EXTRACT_EVAC_POS.z-EXTRACT_SPAWN_POS.z)); player.pitch=0;
   /* 物资：两端都按同一份清单摆，位置一致 */
   buildExtractLoot(); setExtractLoot(true);
-  /* 撤离点从开局就亮绿灯，随时能去撤 */
-  evacOpen=true;
-  evac.material.color.set(0x27e06a); evac.material.opacity=.55; evacLight.intensity=1.8;
+  /* 3.89：撤离点开局没电——灰圈、不亮光柱、进圈也没用；必须先去仓库拉闸 */
+  evacOpen=false;
+  evac.material.color.set(0x555555); evac.material.opacity=.22; evacLight.intensity=0;
+  exSetBeam(false); exSetSwitchVisual(false);
   /* 丧尸一次撒满整个街区（房主生成），之后不刷波、不刷 BOSS；客人等 zstate 同步 */
   if(myRole!=='guest') spawnExtractZombies();
-  message("搜打撤 2.0：三栋楼都能进（居民楼 / 仓库 / 诊所），搜物资打丧尸，然后跑了——撤离点在东北角绿色光柱，守 "+EXTRACT_FAST+" 秒",true);
+  message("搜打撤 2.1：进三栋大楼搜物资（按 T 标点）；拉下仓库最里面北墙的配电闸，东北角撤离点才通电，拉了只给 "+EX_WINDOW+" 秒；整局限时 "+Math.round(EX_MATCH_TIME/60)+" 分钟",true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -9854,8 +9995,15 @@ function updateWaveUI(){
     const wtE=document.getElementById('waveTag'), wsE=document.getElementById('waveSub');
     if(wtE&&wtE.classList.contains('hide')) wtE.classList.remove('hide');
     if(wsE&&wsE.classList.contains('hide')) wsE.classList.remove('hide');
-    wtE.textContent="搜打撤 2.0 · 楼房拾荒";
-    wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 撤离点 "+Math.round(Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z))+"m（东北角）";
+    const mLeft=Math.max(0,exMatchLeft), mm=Math.floor(mLeft/60), ss=Math.floor(mLeft%60);
+    const dEv=Math.round(Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z));
+    if(exPower){
+      wtE.textContent="撤离窗口 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒！";
+      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 撤离点 "+dEv+"m（东北角光柱）· 本局剩 "+mm+":"+String(ss).padStart(2,"0");
+    }else{
+      wtE.textContent="搜打撤 2.1 · 本局剩余 "+mm+":"+String(ss).padStart(2,"0");
+      wsE.textContent="丧尸 "+remainingZombies()+" · 物资 "+exLootCount()+"/"+exLootTotal+" · 撤离未通电：先拉仓库最里面的配电闸 · 撤离点 "+dEv+"m";
+    }
     return;
   }
   document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波"):("第 "+wave+" / "+ROOM_CFG.waves+" 波")));
@@ -10018,6 +10166,15 @@ function drawMinimap(){
     mm.beginPath(); mm.arc(ex,ez,7,0,7); mm.stroke();
     mm.fillStyle=evacOpen?"#3ddc84":"#5d6b62"; mm.beginPath(); mm.arc(ex,ez,2.6,0,7); mm.fill();
     mm.lineWidth=1; }
+  /* 3.89 标记点：小菱形 */
+  if(marks.size){
+    for(const m of marks.values()){
+      const [mx,mz]=toMM(m.x,m.z);
+      mm.fillStyle=m.color||'#ffd54a';
+      mm.beginPath(); mm.moveTo(mx,mz-4.5); mm.lineTo(mx+4.5,mz); mm.lineTo(mx,mz+4.5); mm.lineTo(mx-4.5,mz); mm.closePath(); mm.fill();
+      mm.strokeStyle='#111'; mm.lineWidth=1; mm.stroke();
+    }
+  }
   /* 搜集任务的油 / 维修件：橙色是还没扛的油，青色是故障后的维修件 */
   if(typeof SIEGE!=='undefined'&&SIEGE.on){
     mm.fillStyle="#ff9f43";
@@ -10114,7 +10271,7 @@ function endGame(won){
   { const exE=document.getElementById('extract'); if(exE){ exE.classList.add('hide'); exE.textContent=''; } }
   document.getElementById('endTitle').textContent=pvpMode()
     ? (pvpDrawn?'平局！':(won?"这场单挑你赢了！":"这场单挑你输了"))
-    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":"被屎尸淹没了")));
+    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":(player.deathCause==="extractfail"?"撤离失败！窗口关了，没跑出去":(player.deathCause==="timeout"?"时间到！没在时限内撤离":"被屎尸淹没了")))));
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
   document.getElementById('endText').innerHTML= pvpMode()
     ? `比分 <b>${pvpWinMe} : ${pvpWinFoe}</b> · 打了 <b>${Math.min(pvpRound,PVP_MAX_ROUND)}</b> 轮<br>`+
@@ -10122,7 +10279,7 @@ function endGame(won){
       (pvpDrawn?"<br>两边分数一样，这局算平":(won?"<br>分数更高，这场归你":"<br>对面分数更高，这局认了"))
     : `击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`+
       (gameMode==='extract'
-        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥10 / A≥8 / B≥6 / C≥3）`+(won?"<br>成功撤离，物资全带出来了！":"")
+        ? `搜刮带出补给 <b>${player.loot}</b> 件 · 零件 <b>${player.parts}</b> · 评价 <b>${extractGrade(player.loot)}</b>（S≥12 / A≥9 / B≥6 / C≥3）`+(won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":"没撤出去，物资全丢了"))))
         : `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
@@ -10145,7 +10302,8 @@ function endGame(won){
   renderCharPick();   /* 结算面板也能直接换人，重开就用新的 */
   if(won){ stopFailBgm(); playWinBgm(); } else { stopWinBgm(); playFailBgm(); }
   /* 主机广播结算，保证客人端也弹同一个结束界面；死斗里客人被打死也要报，不然房主不知道赢没赢 */
-  if(!pvpMode()&&myRole!=='guest'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
+  if(!pvpMode()&&(myRole!=='guest'||won)&&coopWs&&coopWs.readyState===WebSocket.OPEN){
+    /* 3.89：客人成功撤离也要报给房主（以前只有房主广播，客人先撤了房主不知道，会一直打到超时） */
     coopWs.send(JSON.stringify({type:'over',won:!!won,cause:player.deathCause||'zombie',killer:lastHurtBy||null}));
   }
 }
@@ -10187,6 +10345,19 @@ function animate(){
      低帧率手机原来会被 dt 截断，20 秒倒计时拖到 40 秒，玩家以为卡死了 */
   const tdt=Math.min(rawDt,.2);
   if(joinGuardT>0) joinGuardT-=dt;
+  /* 3.89 搜打撤：整局总时限 + 拉闸后的撤离窗口（单机/房主权威计时，客人端数字从 zstate 同步） */
+  if(gameMode==='extract'&&gameState==='playing'&&myRole!=='guest'){
+    if(exMatchLeft>0){
+      exMatchLeft=Math.max(0,exMatchLeft-tdt);
+      if(exMatchLeft<=0) exExtractFail('timeout');
+    }
+    if(gameState==='playing'&&exPower&&exWindowLeft>0){
+      exWindowLeft=Math.max(0,exWindowLeft-tdt);
+      if(exWindowLeft<=30&&!exWarned30){ exWarned30=true; message('撤离窗口只剩 30 秒！',true); }
+      if(exWindowLeft<=10&&exWindowLeft>0){ const bs=Math.ceil(exWindowLeft); if(bs!==exLastBeep){ exLastBeep=bs; playSound('pick'); } }
+      if(exWindowLeft<=0) exExtractFail('extractfail');
+    }
+  }
   qT+=dt; qF++;
   if(qT>=2){
     const fps=qF/qT; qT=0; qF=0;
@@ -11499,7 +11670,9 @@ function animate(){
         exEl.textContent="撤离中 "+Math.ceil(extNeed-extractProg)+" 秒 · "+(extIsScav?"别出圈，守住":"守住别出圈");
       }else if(!player.won&&!player.dead){
         exEl.classList.remove('hide');
-        exEl.textContent=extIsScav?("撤离点已开启 · 东北角绿色光柱 · 进圈守 "+EXTRACT_FAST+" 秒撤离"):"撤离点已开启 · 西南角绿色光圈进圈撤离";
+        exEl.textContent=extIsScav
+          ? (exPower ? ("撤离窗口剩 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒 · 东北角绿色光柱 · 进圈守 "+EXTRACT_FAST+" 秒撤离") : "撤离点没电 · 先去仓库最里面（北墙）拉下配电闸")
+          : "撤离点已开启 · 西南角绿色光圈进圈撤离";
       }else exEl.classList.add('hide');
     }
     updateSiege(dt);
@@ -11543,14 +11716,17 @@ function animate(){
     tickNetSync();   /* 联机同步：帧率高时由这里推，低时由定时器兜底 */
     /* 交互按钮：靠近目标才显示 */
     const near=nearInteractive();
-    const btnR=document.getElementById('btnRescue'), btnP=document.getElementById('btnInteract');
-    if(isTouch){ btnR.style.display=near.rescue?'flex':'none'; btnP.style.display=near.pickup?'flex':'none'; }
+    const btnR=document.getElementById('btnRescue'), btnP=document.getElementById('btnInteract'), btnM=document.getElementById('btnMark');
+    if(isTouch){ btnR.style.display=near.rescue?'flex':'none'; btnP.style.display=near.pickup?'flex':'none';
+      if(btnM) btnM.classList.toggle('hide', !(gameMode==='extract'&&gameState==='playing'&&!player.dead));
+      if(btnP) btnP.textContent=(gameMode==='extract'&&!exPower&&Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z)<2.8)?'拉闸':'拾取';
+    }
     updateHud();
     /* 客人端：每帧只处理一份最新快照，卡顿时的积压包直接丢掉 */
     if(myRole==='guest'&&pendingZstate){ const pz=pendingZstate; pendingZstate=null; applyZstate(pz); }
     /* 小地图降到 15fps，省掉每帧的 2D 绘制 */
     mmT+=dt;
-    if(mmT>=0.066){ mmT=0; drawMinimap(); }
+    if(mmT>=0.066){ mmT=0; drawMinimap(); updateMarkTip(); }
   }
   /* 2.90：自己被打倒——镜头歪着沉到地面，画面慢慢黑下去，别一下跳下一轮
    * 放在渲染前一帧必过的位置：死亡后上面对局更新整块会跳过，这里才跑得到 */
@@ -11589,6 +11765,7 @@ function showGameUI(on){
 }
 /* 重开一局：清丧尸、把道具刷新回来、把玩家状态归零（不重载页面，联机房间不掉） */
 function resetWorldForRestart(){
+  clearAllMarks();
   for(const z of zombies){ if(z.mesh) scene.remove(z.mesh); }
   zombies.length=0;
   zombieSeq=0;
@@ -11664,7 +11841,7 @@ function startGame(mode,assign,horde,guns,cfg){
   /* 3.88 搜打撤 2.0 街区太大（100 米），雾拉远才看得见东北角的撤离光柱 */
   if(mode==='extract'){
     if(!exFogSaved) exFogSaved={n:scene.fog.near,f:scene.fog.far};
-    scene.fog.near=16; scene.fog.far=130;
+    scene.fog.near=22; scene.fog.far=185;
   }else if(exFogSaved){ scene.fog.near=exFogSaved.n; scene.fog.far=exFogSaved.f; exFogSaved=null; }
   hideVoicePanel();
   enterVoiceDone=false; enterVoicePending=false;
@@ -11737,7 +11914,8 @@ function startGame(mode,assign,horde,guns,cfg){
   /* 竖屏开局时如果没触发 resize，横屏提示层根本不会出来，界面直接被挤成一条 */
   setTimeout(()=>{ checkOrient(); fitViewModel(); }, 150);
   if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else if(mode==='extract'){ startExtract(); } else { startWave(1); }
-  if(mode!=='extract'){ try{ setExtractLoot(false); }catch(e){} }   /* 3.87：别的模式把搜打撤额外的物资收起来 */
+  if(mode!=='extract'){ try{ setExtractLoot(false); }catch(e){}   /* 3.87：别的模式把搜打撤额外的物资收起来 */
+    try{ exPower=false; exWindowLeft=0; exMatchLeft=0; exSetBeam(false); exSetSwitchVisual(false); }catch(e){} }   /* 3.89：离开搜打撤把电闸/光柱也复位 */
   updateHud();
   if(!isTouch){
     try{
