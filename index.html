@@ -819,6 +819,30 @@
     .modStat span{width:96px;font-size:11px}
     #exLobby .exlWrap{height:96vh;width:98vw}
   }
+
+/* ===== 3.93 搜打撤：准星扩散刻度 / 干员页 / HUD 新按钮 ===== */
+  #chTicks{position:fixed;left:50%;top:50%;width:0;height:0;z-index:22;pointer-events:none;display:none}
+  #chTicks i{position:absolute;display:block;border-radius:1px}
+  #exInspBtn{position:fixed;left:352px;top:12px;z-index:30;background:rgba(0,0,0,.55);border:1px solid #5a6a3a;color:#e6f2c8;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  #exSkillBtn{position:fixed;left:474px;top:12px;z-index:30;background:rgba(28,44,60,.72);border:1px solid #3d6a94;color:#cfe8ff;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+  @media (max-width:900px),(max-height:480px){
+    #exInspBtn{left:auto;right:8px;top:196px;padding:5px 9px;font-size:12px;border-radius:6px}
+    #exSkillBtn{left:auto;right:8px;top:228px;padding:5px 9px;font-size:12px;border-radius:6px}
+  }
+  .opWrap{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .opStage{flex:1 1 320px;min-width:260px;background:radial-gradient(ellipse at 50% 30%,#16241c 0%,#090d0b 75%);border:1px solid #263a2e;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}
+  .opCvBox{width:100%;height:400px;border-radius:10px;overflow:hidden}
+  .opHint{font-size:11px;color:#7f8892;text-align:center}
+  .opSide{flex:1 1 320px;min-width:260px;display:flex;flex-direction:column;gap:8px}
+  .opCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+  .opCard{background:#161c22;border:1px solid #2a343e;color:#cfd9e2;border-radius:10px;padding:8px 9px;text-align:left;cursor:pointer;min-height:52px}
+  .opCard b{display:block;font-size:13px;color:#eef6fc}
+  .opCard small{display:block;font-size:11px;color:#8a98a6;margin-top:2px}
+  .opCard.on{border-color:#3fa868;background:#16301f;box-shadow:0 0 0 1px #3fa868 inset}
+  .opCard.on b{color:#b9ffd2}
+  .opLine{font-size:12.5px;color:#c6d2dc;line-height:1.75;margin:4px 0}
+  .opLine b{color:#ffe08a}
+  @media (max-width:720px){ .opCvBox{height:300px} }
 </style>
 </head>
 <body class="in-menu">
@@ -861,6 +885,7 @@
 
 <div id="allyHud"></div>
 <div id="crosshair" class="hud"></div>
+<div id="chTicks" class="hud"><i></i><i></i><i></i><i></i></div>
 <div id="hitmark" class="hud"></div>
 
 <div id="panel" class="hud hide">
@@ -909,6 +934,8 @@
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 <button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
 <button id="bagBtn" class="hud hide">🎒 背包 (B)</button>
+<button id="exInspBtn" class="hud hide">🔍 检视 (F)</button>
+<button id="exSkillBtn" class="hud hide">⚡ 技能 (G)</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
 
 <div id="joyMove" class="touch"><div id="joyKnob"></div></div>
@@ -930,7 +957,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.92 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.93 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1277,6 +1304,7 @@
     <div class="exlTop">
       <div class="exlTitle">🎯 搜打撤世界 · 行动基地</div>
       <div class="exlTabs">
+        <button class="exlTab" data-tab="op">干员</button>
         <button class="exlTab on" data-tab="deploy">出击</button>
         <button class="exlTab" data-tab="gear">装备</button>
         <button class="exlTab" data-tab="stash">仓库</button>
@@ -1324,7 +1352,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.92";
+const VERSION="3.93";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -6848,8 +6876,8 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyQ') throwGrenade();
   if(e.code==='KeyX') throwPigTrap();
   if(e.code==='KeyC'&&!e.repeat) startSlide();
-  if(e.code==='KeyF'&&!e.repeat) useSkill(0);
-  if(e.code==='KeyG'&&!e.repeat) useSkill(1);
+  if(e.code==='KeyF'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exInspectStart==='function') exInspectStart(); else useSkill(0); }
+  if(e.code==='KeyG'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exOpSkill==='function') exOpSkill(); else useSkill(1); }
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
   if(e.code==='Escape'){ if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
   if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
@@ -9248,6 +9276,7 @@ function meleeStrike(w){
 }
 function shoot(){
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
+  if(typeof EX_INS!=='undefined'&&EX_INS.on) return;
   if(shieldStow>0){ if(blockMsgT<=0){ blockMsgT=1.2; message("盾还在往背后收，先别开枪"); } return; }
   if(shieldOn){ startShieldStow(); return; }
   if(player.knockT>0){ message("被撞倒了，站都站不稳"); return; }
@@ -9301,13 +9330,14 @@ function shoot(){
   player.shots+=pellets;
   for(let k=0;k<pellets;k++){
     const d=dir.clone();
-    const spr=w.spread*(scoped?0.22:1);   /* 开镜几乎不飘 */
+    const spr=w.spread*(scoped?0.22:1)*((gameMode==='extract'&&typeof exShotSpread==='function')?exShotSpread():1);   /* 开镜几乎不飘；搜打撤叠加动态扩散 */
     d.x+=(Math.random()-.5)*spr; d.y+=(Math.random()-.5)*spr; d.z+=(Math.random()-.5)*spr;
     spawnProj(origin,d,curWpn,false);
   }
   sendProj(origin,dir,curWpn);
   if(gameMode==='extract'&&typeof exNoise==='function') exNoise(player.pos.x,player.pos.z,26);
   const _kick=weaponKick(curWpn,w);
+  if(gameMode==='extract'&&typeof exApplyRecoil==='function') exApplyRecoil(w);
   playSound("shoot"); recoil=_kick; recoilKick=_kick; flashT=1; updateHud();
   const pose=(curGrip&&curGrip.pose)||'mag';
   if(pose==='bolt') vmBoltT=1;         /* 栓动：拉一下栓 */
@@ -9336,7 +9366,7 @@ function useMed(){
   if(gameMode==='extract'&&player.meds<=0){
     const i=exBag.findIndex(it=>it&&it.k==='med');
     if(i>=0){
-      exBag.splice(i,1); player.hp=Math.min(100,player.hp+50); sanity=Math.min(100,sanity+9);
+      exBag.splice(i,1); player.hp=Math.min(100,player.hp+Math.round(50*(exMedBonus?exMedBonus():1))); sanity=Math.min(100,sanity+9);
       playSound("heal"); message("用掉背包里的医疗包，回血 +50"); updateHud(); updateWaveUI();
       if(lootBox) renderLootUI();
       return;
@@ -10045,7 +10075,7 @@ const EX3_SLOTS=['muzzle','sight','grip','mag'];
 const EX3_SLOT_N={muzzle:'枪口',sight:'瞄具',grip:'握把',mag:'弹匣'};
 let EX3=null, EXL_TAB='deploy', EX3_SELGUN=null;
 let EX_RAID={pri:null,sec:null,cur:'pri',ammo:{}};
-function ex3Default(){ return {coins:0,stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1}; }
+function ex3Default(){ return {coins:0,op:'assault',stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1}; }
 function ex3Migrate(){
   const st={}; let coins=0;
   try{
@@ -10443,6 +10473,321 @@ function exlMod(){
   <div class="exlCard"><div class="exlH">🔧 四个配件槽（微调档位 −2 ~ +2，档位越高效果越强、代价也越大）</div>${rows}</div>
   <div class="exlCard"><div class="pick-tip">当前配置：${roster}。拆下来的配件退回仓库；同一槽位换新的会把旧的退回仓库。</div></div>`;
 }
+/* ===== 3.93 搜打撤：干员系统 / 准星扩散 / 后坐力 / 检视 ===== */
+const EX_OPS={
+  assault:{n:'突击兵 · 老K',tag:'突击',ico:'💥',color:0xc94a32,tip:'正面刚枪，压枪更稳',pas:'全自动武器后坐力 -15%',sk:'肾上腺素',skd:'3.5 秒内移速 +35%、后坐力再降 35%、换弹 +40%',cd:26,recoil:.85},
+  engineer:{n:'工程兵 · 铁锤',tag:'工程',ico:'🛠',color:0xd9a23a,tip:'护甲就是命',pas:'头盔/护甲耐久消耗 -35%',sk:'紧急加固',skd:'立刻修复 45 点头甲耐久，5 秒内再减伤 25%',cd:30},
+  support:{n:'支援兵 · 白鸽',tag:'支援',ico:'🩹',color:0x4a9fd8,tip:'打不死的小强',pas:'医疗包 / 兴奋剂效果 +30%',sk:'战地急救',skd:'立刻回 45 血（满血也能用），并回 20 理智',cd:24},
+  scout:{n:'侦察兵 · 影子',tag:'侦察',ico:'👁',color:0x4fae68,tip:'幽灵一样',pas:'枪声引怪范围 -30%，移速 +6%',sk:'热成像扫描',skd:'8 秒内标记 35 米内所有丧尸，并报出附近容器数量',cd:22}
+};
+function exOpDef(){ const k=(typeof player!=='undefined'&&player.exOp)||(EX3&&EX3.op)||'assault'; return EX_OPS[k]||EX_OPS.assault; }
+function exOpKey(){ return (EX3&&EX3.op&&EX_OPS[EX3.op])?EX3.op:'assault'; }
+function exDuraCost(){ return (typeof player!=='undefined'&&player.exOp==='engineer')?0.55:0.85; }
+function exMedBonus(){ return (typeof player!=='undefined'&&player.exOp==='support')?1.3:1; }
+function ex3ApplyOp(){
+  if(!EX3) ex3Load();
+  player.exOp=exOpKey();
+  player.exOpCd=0; player.exOpBuffT=0; player.exEngT=0;
+  if(typeof EX_INS!=='undefined') EX_INS.on=false;
+  if(typeof exResetRec==='function') exResetRec();
+  if(player.exOp==='scout'){ player.exSpeedMul=(player.exSpeedMul||1)*1.06; player.speed=5*player.exSpeedMul; }
+}
+/* ===== 准星扩散 + 后坐力（仅搜打撤） ===== */
+const EX_REC={bloom:0,shots:0,lastShot:0};
+function exResetRec(){ EX_REC.bloom=0; EX_REC.shots=0; EX_REC.lastShot=0; }
+function exShotSpread(){
+  let d=1+EX_REC.bloom;
+  if(typeof playerMoving!=='undefined'&&playerMoving) d+=0.45;
+  if(typeof onGround!=='undefined'&&!onGround) d+=1.1;
+  if(player.slideT>0) d+=0.9;
+  if(player.reloading) d+=0.35;
+  if(typeof scoped!=='undefined'&&scoped) d*=0.32;
+  return Math.max(.2,d);
+}
+function exApplyRecoil(w){
+  const op=exOpDef();
+  let k=weaponKick(curWpn,w);
+  if(op.recoil) k*=op.recoil;
+  if(player.exOpBuffT>0&&player.exOp==='assault') k*=0.65;
+  const n=EX_REC.shots++;
+  const t=performance.now();
+  if(n===0||t-EX_REC.lastShot>180) EX_REC.shots=1;      /* 停火 0.18 秒，连发计数归零 */
+  const shot=EX_REC.shots-1; EX_REC.lastShot=t;
+  const up=(0.0045+0.0095*k)*(0.82+0.36*Math.random());
+  const ramp=Math.min(1.25,0.8+shot*0.03);
+  player.pitch=Math.max(-1.4,Math.min(1.4,player.pitch+up*ramp));
+  /* 水平后坐力：左右交替（先右后左再右…），练过的可以压枪 */
+  const side=(shot%2?1:-1)*k*0.0024+(Math.random()-.5)*k*0.0022;
+  player.yaw+=side;
+  EX_REC.bloom=Math.min(1.8,EX_REC.bloom+0.20*(0.55+0.45*k));
+}
+function exInspectStart(){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won||player.downed) return;
+  if(typeof bagOpen!=='undefined'&&bagOpen) return;
+  if(player.reloading) return;
+  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=2.4;
+  try{ if(player.exOp==='scout'){} }catch(e){}
+  playSound('pick'); message('检视武器');
+}
+function exOpSkill(){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won||player.downed) return;
+  if(player.exOpCd>0){ message(exOpDef().sk+' 冷却中 '+Math.ceil(player.exOpCd)+'s'); return; }
+  const op=exOpDef(); const k=player.exOp||'assault';
+  player.exOpCd=op.cd||25;
+  if(k==='assault'){ player.exOpBuffT=3.5; message('肾上腺素！移速 +35% · 后坐力 -35%（3.5 秒）',true); playSound('wave'); }
+  else if(k==='engineer'){
+    let n=0;
+    for(const slot of ['exHead','exArmor']){
+      const a=player[slot]; if(a&&a.dur>0){ const mx=ex3GearMaxDur(a.k); const add=Math.min(45,mx-a.dur); if(add>0){ a.dur+=add; n+=add; try{ const L=EX3.loadout, kk=(slot==='exArmor')?'armor':'head'; if(L&&L[kk]&&L[kk].k===a.k) L[kk].dur=a.dur; }catch(e){} } }
+    }
+    player.exEngT=5; message('紧急加固！修复 '+(n?Math.round(n):0)+' 点头甲耐久 · 5 秒减伤 25%',true); playSound('heal');
+  }
+  else if(k==='support'){ player.hp=Math.min(100,player.hp+45); sanity=Math.min(100,sanity+20); message('战地急救！回血 +45',true); playSound('heal'); }
+  else if(k==='scout'){
+    let zc=0;
+    for(const z of zombies){ if(z.hp>0&&Math.hypot(z.x-player.pos.x,z.z-player.pos.z)<35){ z.markT=Math.max(z.markT||0,8); zc++; } }
+    let bc=0; for(const b of EX_BOXES){ if(Math.hypot(b.x-player.pos.x,b.z-player.pos.z)<35) bc++; }
+    player.exScanT=8;
+    message('热成像扫描：35 米内 '+zc+' 只丧尸已标记 · '+bc+' 个容器',true); playSound('wave');
+  }
+  updateHud();
+}
+function exTick92(dt){
+  if(gameMode!=='extract') return;
+  /* 扩散回落 */
+  EX_REC.bloom=Math.max(0,EX_REC.bloom-Math.min(1,dt*3.4)*EX_REC.bloom-dt*0.04);
+  /* 技能冷却 / buff */
+  if(player.exOpCd>0) player.exOpCd=Math.max(0,player.exOpCd-dt);
+  if(player.exOpBuffT>0){
+    player.exOpBuffT=Math.max(0,player.exOpBuffT-dt);
+    player.speed=5*(player.exSpeedMul||1)*(player.exOpBuffT>0?1.35:1);
+    if(player.exOpBuffT<=0){ player.speed=5*(player.exSpeedMul||1); message('肾上腺素效果结束'); }
+  }
+  if(player.exEngT>0) player.exEngT=Math.max(0,player.exEngT-dt);
+  if(player.exScanT>0) player.exScanT=Math.max(0,player.exScanT-dt);
+  /* HUD 技能按钮 */
+  const sb=document.getElementById('exSkillBtn');
+  if(sb){ const op=exOpDef(); sb.textContent=(player.exOpCd>0?('⏳ '+op.sk+' '+Math.ceil(player.exOpCd)+'s'):('⚡ '+op.sk+(isTouch?'':' (G)'))); sb.style.opacity=player.exOpCd>0?'.55':'1'; }
+  /* 准星扩散刻度 */
+  const ch=document.getElementById('chTicks');
+  if(ch){
+    const show=gameState==='playing'&&!player.dead&&!player.won&&!player.downed&&!((typeof bagOpen!=='undefined'&&bagOpen));
+    if(!show){ if(ch.style.display!=='none') ch.style.display='none'; }
+    else{
+      if(ch.style.display==='none'||!ch.style.display) ch.style.display='block';
+      const w=wpn(); const base=(w.spread||0.02);
+      let gap=5+base*exShotSpread()*420;
+      if(typeof scoped!=='undefined'&&scoped) gap=Math.max(2,gap*.25);
+      gap=Math.max(3,Math.min(52,gap));
+      const ns=ch.children; if(ns.length===4){
+        const len=8, col=(EX_REC.bloom>0.9||gap>30)?'#ff8a5a':(EX_REC.bloom>0.35?'#ffd66a':'#e8ffe8');
+        ns[0].style.cssText='position:absolute;left:-1px;top:'+(-(gap+len))+'px;width:2px;height:'+len+'px;background:'+col+';box-shadow:0 0 2px #000';
+        ns[1].style.cssText='position:absolute;left:-1px;top:'+(gap)+'px;width:2px;height:'+len+'px;background:'+col+';box-shadow:0 0 2px #000';
+        ns[2].style.cssText='position:absolute;left:'+(-(gap+len))+'px;top:-1px;width:'+len+'px;height:2px;background:'+col+';box-shadow:0 0 2px #000';
+        ns[3].style.cssText='position:absolute;left:'+(gap)+'px;top:-1px;width:'+len+'px;height:2px;background:'+col+';box-shadow:0 0 2px #000';
+      }
+    }
+  }
+}
+
+/* ===== 干员 3D 模型（站在屏幕中间，可做动作） ===== */
+function exBuildOpModel(opKey){
+  const op=EX_OPS[opKey]||EX_OPS.assault;
+  const acc=new THREE.MeshStandardMaterial({color:op.color,roughness:.55,metalness:.25});
+  const dark=new THREE.MeshStandardMaterial({color:0x1c2024,roughness:.7,metalness:.25});
+  const cloth=new THREE.MeshStandardMaterial({color:0x2a3034,roughness:.85,metalness:.05});
+  const skin=new THREE.MeshStandardMaterial({color:0xd8b08a,roughness:.75,metalness:0});
+  const glass=new THREE.MeshBasicMaterial({color:0x7fe0ff});
+  const root=new THREE.Group();
+  const B=(w,h,d,mat,x,y,z,p)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); (p||root).add(m); return m; };
+  /* 腿（髋部枢轴） */
+  const mkLeg=side=>{
+    const g=new THREE.Group(); g.position.set(side*.125,0.92,0);
+    const th=new THREE.Mesh(new THREE.BoxGeometry(.19,.50,.22),cloth); th.position.y=-.25; g.add(th);
+    const pad=new THREE.Mesh(new THREE.BoxGeometry(.21,.2,.24),acc); pad.position.set(0,-.42,-.03); g.add(pad);
+    const sh=new THREE.Mesh(new THREE.BoxGeometry(.16,.46,.18),dark); sh.position.y=-.70; g.add(sh);
+    const boot=new THREE.Mesh(new THREE.BoxGeometry(.19,.14,.30),dark); boot.position.set(0,-.87,-.05); g.add(boot);
+    root.add(g); return g;
+  };
+  const legL=mkLeg(-1), legR=mkLeg(1);
+  /* 躯干 */
+  const torso=new THREE.Group(); torso.position.set(0,0.92,0); root.add(torso);
+  B(.44,.56,.27,cloth,0,.30,0,torso);
+  B(.47,.42,.31,acc,0,.34,0,torso);                 /* 战术背心 */
+  B(.10,.14,.32,dark,0,.30,-.005,torso);            /* 弹匣袋 */
+  B(.12,.12,.33,acc,-.15,.20,0,torso); B(.12,.12,.33,acc,.15,.20,0,torso);
+  B(.43,.09,.29,dark,0,-.01,0,torso);               /* 腰带 */
+  B(.16,.30,.12,dark,-.14,-.06,-.18,torso);         /* 腿挂包 */
+  if(opKey==='engineer'){ B(.30,.34,.20,dark,0,.38,.22,torso); }
+  else if(opKey==='support'){ B(.34,.38,.18,acc,0,.36,.22,torso); B(.10,.10,.05,new THREE.MeshStandardMaterial({color:0xffffff}),0,.45,.315,torso); B(.03,.08,.05,new THREE.MeshStandardMaterial({color:0xd23a3a}),0,.45,.32,torso); }
+  else if(opKey==='scout'){ B(.12,.42,.14,dark,0,.40,.22,torso); B(.25,.2,.10,cloth,0,.28,.19,torso); }
+  else { B(.30,.36,.18,dark,0,.36,.22,torso); B(.06,.36,.05,acc,0,.36,.31,torso); }
+  /* 头 + 头盔 */
+  const head=new THREE.Group(); head.position.set(0,.72,0); torso.add(head);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.10,10),skin); neck.position.y=-.04; head.add(neck);
+  const face=new THREE.Mesh(new THREE.SphereGeometry(.135,14,12),skin); face.position.y=.10; face.scale.set(.95,1.08,1); head.add(face);
+  const helm=new THREE.Mesh(new THREE.SphereGeometry(.165,14,10,0,Math.PI*2,0,Math.PI*.62),acc); helm.position.y=.125; head.add(helm);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.175,.175,.045,14),dark); rim.position.y=.125; head.add(rim);
+  const visor=new THREE.Mesh(new THREE.BoxGeometry(.19,.045,.045),opKey==='scout'?glass:dark); visor.position.set(0,.115,-.135); head.add(visor);
+  if(opKey==='engineer'){ const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.03,.035,.05,10),new THREE.MeshStandardMaterial({color:0xffe08a,emissive:0x8a6a10})); lamp.rotation.x=Math.PI/2; lamp.position.set(.08,.19,-.15); head.add(lamp); }
+  if(opKey==='support'){ const cross1=new THREE.Mesh(new THREE.BoxGeometry(.09,.025,.02),new THREE.MeshBasicMaterial({color:0xffffff})); cross1.position.set(0,.13,-.17); head.add(cross1); const cross2=cross1.clone(); cross2.rotation.z=Math.PI/2; head.add(cross2); }
+  if(opKey==='scout'){ const ant=new THREE.Mesh(new THREE.BoxGeometry(.012,.16,.012),dark); ant.position.set(-.10,.26,.06); head.add(ant); }
+  /* 手臂（肩部枢轴） */
+  const mkArm=side=>{
+    const g=new THREE.Group(); g.position.set(side*.29,.50,0); torso.add(g);
+    const sh=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.20),acc); g.add(sh);
+    const ua=new THREE.Mesh(new THREE.BoxGeometry(.115,.32,.135),cloth); ua.position.y=-.195; g.add(ua);
+    const fa=new THREE.Group(); fa.position.y=-.36; g.add(fa);
+    const lo=new THREE.Mesh(new THREE.BoxGeometry(.105,.30,.12),cloth); lo.position.y=-.14; fa.add(lo);
+    const hand=new THREE.Mesh(new THREE.BoxGeometry(.10,.11,.12),dark); hand.position.y=-.32; fa.add(hand);
+    return {g:g,fa:fa};
+  };
+  const armL=mkArm(-1), armR=mkArm(1);
+  /* 手上的枪（挂在躯干前） */
+  const gun=new THREE.Group(); gun.position.set(.10,.30,-.30); torso.add(gun);
+  const bodyG=new THREE.Mesh(new THREE.BoxGeometry(.075,.11,.50),dark); bodyG.position.z=-.12; gun.add(bodyG);
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.46,10),dark); barrel.rotation.x=Math.PI/2; barrel.position.set(0,.02,-.55); gun.add(barrel);
+  const mag=new THREE.Mesh(new THREE.BoxGeometry(.05,.18,.075),dark); mag.position.set(0,-.12,-.02); gun.add(mag);
+  const stock=new THREE.Mesh(new THREE.BoxGeometry(.06,.11,.26),acc); stock.position.set(0,-.01,.22); gun.add(stock);
+  const grip2=new THREE.Mesh(new THREE.BoxGeometry(.05,.14,.06),dark); grip2.position.set(0,-.09,.10); gun.add(grip2);
+  /* 基础站姿：双手端枪 */
+  armR.g.rotation.set(-.95,0,-.12); armR.fa.rotation.x=-.75;
+  armL.g.rotation.set(-1.02,0,.34); armL.fa.rotation.x=-.55;
+  root.userData.parts={legL:legL,legR:legR,torso:torso,head:head,armL:armL,armR:armR,gun:gun};
+  root.userData.op=opKey;
+  return root;
+}
+const EXOPV={rend:null,scene:null,cam:null,holder:null,model:null,op:'',anim:0,t:0,rotY:.35,drag:null,raf:0,w:0,h:0};
+function exOpvInit(){
+  if(EXOPV.rend) return;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.setClearColor(0x000000,0);
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,16/9,.1,60); cam.position.set(0,1.18,4.35); cam.lookAt(0,0.95,0);
+  sc.add(new THREE.HemisphereLight(0xd6e6ff,0x1c2228,1.05));
+  const d1=new THREE.DirectionalLight(0xffffff,1.35); d1.position.set(2.5,5,4); sc.add(d1);
+  const d2=new THREE.DirectionalLight(0x8fb4ff,.6); d2.position.set(-4,1.5,-3); sc.add(d2);
+  const holder=new THREE.Group(); sc.add(holder);
+  const plat=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.08,.08,28),new THREE.MeshStandardMaterial({color:0x1e262c,roughness:.6,metalness:.4}));
+  plat.position.y=-.04; sc.add(plat);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.0,.02,8,40),new THREE.MeshBasicMaterial({color:0x5fe08a}));
+  ring.rotation.x=Math.PI/2; ring.position.y=.012; sc.add(ring);
+  EXOPV.rend=r; EXOPV.scene=sc; EXOPV.cam=cam; EXOPV.holder=holder;
+  const cv=r.domElement; cv.style.cssText='width:100%;height:100%;display:block;border-radius:10px;touch-action:none;cursor:grab';
+  const dn=e=>{ const p=e.touches?e.touches[0]:e; EXOPV.drag={x:p.clientX,y:p.clientY}; };
+  const mv=e=>{ if(!EXOPV.drag) return; const p=e.touches?e.touches[0]:e; EXOPV.rotY+=(p.clientX-EXOPV.drag.x)*.014; EXOPV.drag={x:p.clientX,y:p.clientY}; if(e.cancelable) e.preventDefault(); };
+  const up=()=>{ EXOPV.drag=null; };
+  cv.addEventListener('mousedown',dn); window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',dn,{passive:true}); cv.addEventListener('touchmove',mv,{passive:false}); cv.addEventListener('touchend',up);
+}
+function exOpvLoad(opKey){
+  if(typeof THREE==='undefined'||!THREE.WebGLRenderer) return;
+  exOpvInit();
+  EXOPV.op=opKey;
+  while(EXOPV.holder.children.length) EXOPV.holder.remove(EXOPV.holder.children[0]);
+  const m=exBuildOpModel(opKey); EXOPV.holder.add(m); EXOPV.model=m; EXOPV.t=0;
+}
+function exOpvSync(){
+  try{
+    if(EXL_TAB!=='op'||typeof THREE==='undefined') return;
+    const k=exOpKey();
+    if(EXOPV.op!==k) exOpvLoad(k);
+    if(EXOPV.model) EXOPV.model.rotation.y=0;   /* 面向由 holder 转，模型自转只用于展示动作 */
+    exOpvKick();
+  }catch(e){}
+}
+function exOpvAnimTick(dt){
+  const m=EXOPV.model; if(!m) return;
+  const p=m.userData.parts; if(!p) return;
+  EXOPV.t+=dt; const t=EXOPV.t, a=EXOPV.anim;
+  /* 复位基础姿态 */
+  p.legL.rotation.set(0,0,0); p.legR.rotation.set(0,0,0);
+  p.torso.rotation.set(0,0,0); p.head.rotation.set(0,0,0);
+  p.armL.g.rotation.set(-1.02,0,.34); p.armL.fa.rotation.x=-.55;
+  p.armR.g.rotation.set(-.95,0,-.12); p.armR.fa.rotation.x=-.75;
+  p.gun.position.set(.10,.30,-.30); p.gun.rotation.set(0,0,0);
+  /* 待机呼吸 */
+  const br=Math.sin(t*1.7);
+  p.torso.position.y=.92+br*.012; p.torso.rotation.x=br*.015;
+  p.head.rotation.y=Math.sin(t*.8)*.22+Math.sin(t*2.3)*.04;
+  p.armR.g.rotation.x+=Math.sin(t*1.5)*.04; p.armL.g.rotation.x+=Math.sin(t*1.5+.6)*.04;
+  p.gun.position.y+=br*.008;
+  if(a===1){ /* 敬礼 */
+    const k=Math.min(1,t/.45)*(t>2.1?Math.max(0,1-(t-2.1)/.45):1);
+    p.armR.g.rotation.set(-1.02+1.55*k,0,-.12-.55*k); p.armR.fa.rotation.x=-.75-1.15*k;
+    p.head.rotation.set(-.05*k,0,0);
+    if(t>2.7){ EXOPV.anim=0; }
+  }else if(a===2){ /* 举枪瞄准 */
+    const k=Math.min(1,t/.5)*(t>2.3?Math.max(0,1-(t-2.3)/.5):1);
+    p.armR.g.rotation.set(-.95-1.15*k,0,-.12+.20*k); p.armR.fa.rotation.x=-.75-.55*k;
+    p.armL.g.rotation.set(-1.02-1.05*k,0,.34-.30*k); p.armL.fa.rotation.x=-.55-.50*k;
+    p.gun.position.set(.10-.06*k,.30+.44*k,-.30-.04*k); p.torso.rotation.x=-.07*k; p.head.rotation.x=.05*k;
+    if(t>3.1){ EXOPV.anim=0; }
+  }else if(a===3){ /* 换弹动作 */
+    const k=Math.min(1,t/.4)*(t>2.3?Math.max(0,1-(t-2.3)/.4):1);
+    const dip=Math.sin(Math.min(1,t/2.0)*Math.PI);
+    p.gun.rotation.x=.35*dip; p.gun.rotation.z=.55*dip; p.gun.position.y=.30-.10*dip; p.gun.position.x=.10+.10*dip;
+    p.armR.g.rotation.set(-.95-.25*dip,0,-.12-.15*dip); p.armR.fa.rotation.x=-.75+.1*dip;
+    p.armL.g.rotation.set(-1.02+1.35*dip,0,.34-.1*dip); p.armL.fa.rotation.x=-.55-.9*dip;
+    p.head.rotation.set(.22*dip,0,0);
+    if(t>2.8){ EXOPV.anim=0; }
+  }else if(a===4){ /* 挥手 */
+    const k=Math.min(1,t/.35)*(t>1.8?Math.max(0,1-(t-1.8)/.35):1);
+    p.armR.g.rotation.set(-.4*k-.1,0,-.12-1.9*k); p.armR.fa.rotation.x=-.75+.45*k;
+    p.armR.g.rotation.z+=Math.sin(t*11)*.32*k;
+    p.head.rotation.y=Math.sin(t*1.2)*.1; p.armL.g.rotation.set(-.35-(-1.02),0,.34); p.armL.fa.rotation.x=-.25;
+    if(t>2.3){ EXOPV.anim=0; }
+  }else if(a===5){ /* 转身展示 */
+    m.rotation.y=Math.min(1,t/2.2)*Math.PI*2; p.armR.g.rotation.set(-.3,0,-.35); p.armR.fa.rotation.x=-.4;
+    p.armL.g.rotation.set(-.3,0,.35); p.armL.fa.rotation.x=-.4;
+    p.head.rotation.y=0;
+    if(t>2.4){ m.rotation.y=0; EXOPV.anim=0; }
+  }else{ m.rotation.y=0; }
+}
+function exOpvLoop(){
+  EXOPV.raf=0;
+  try{
+    if(EXL_TAB!=='op') return;
+    const lob=document.getElementById('exLobby'); if(!lob||lob.classList.contains('hide')) return;
+    const host=document.getElementById('opCanvasWrap'); if(!host||!EXOPV.rend) return;
+    if(EXOPV.rend.domElement.parentNode!==host){ host.innerHTML=''; host.appendChild(EXOPV.rend.domElement); }
+    const w=Math.max(120,host.clientWidth|0), h=Math.max(120,host.clientHeight|0);
+    if(w!==EXOPV.w||h!==EXOPV.h){ EXOPV.w=w; EXOPV.h=h; EXOPV.rend.setSize(w,h,false); EXOPV.cam.aspect=w/h; EXOPV.cam.updateProjectionMatrix(); }
+    if(!EXOPV.drag) EXOPV.rotY+=.004;
+    EXOPV.holder.rotation.y=EXOPV.rotY;
+    exOpvAnimTick(Math.min(.05,1/40));
+    EXOPV.rend.render(EXOPV.scene,EXOPV.cam);
+  }catch(e){}
+  if(EXL_TAB==='op') EXOPV.raf=requestAnimationFrame(exOpvLoop);
+}
+function exOpvKick(){ if(!EXOPV.raf) EXOPV.raf=requestAnimationFrame(exOpvLoop); }
+/* ---- 干员页 UI ---- */
+function exlOp(){
+  const cur=exOpKey();
+  const cards=Object.keys(EX_OPS).map(k=>{
+    const o=EX_OPS[k];
+    return `<button class="opCard${k===cur?' on':''}" data-act="pickOp" data-k="${k}"><b>${o.ico} ${o.n}</b><small>${o.tag} · ${o.tip}</small></button>`;
+  }).join('');
+  const o=EX_OPS[cur];
+  const acts=[[1,'敬礼'],[2,'举枪瞄准'],[3,'换弹'],[4,'挥手'],[5,'转身展示']].map(x=>`<button class="exlBtn" data-act="opAnim" data-a="${x[0]}">${x[1]}</button>`).join('');
+  return `
+  <div class="opWrap">
+    <div class="opStage">
+      <div class="opCvBox" id="opCanvasWrap"></div>
+      <div class="opHint">🖱 / 手指拖动旋转 · 干员会自动做待机小动作</div>
+    </div>
+    <div class="opSide">
+      <div class="exlCard"><div class="exlH">🥷 选择干员（站中间的 3D 模型会跟着换）</div><div class="opCards">${cards}</div></div>
+      <div class="exlCard"><div class="exlH">🎬 展示动作</div><div class="exlBtns" style="justify-content:flex-start;flex-wrap:wrap">${acts}</div></div>
+      <div class="exlCard opInfo"><div class="exlH">${o.ico} ${o.n} · <span style="color:#ffd54a">${o.tag}</span></div>
+        <div class="opLine"><b>被动</b>：${o.pas}</div>
+        <div class="opLine"><b>主动技能（局内按 G / 点 HUD 按钮）</b>：${o.sk}<br><span style="color:#9fb0bf">${o.skd} · 冷却 ${o.cd} 秒</span></div>
+      </div>
+    </div>
+  </div>`;
+}function exOpvAnimSet(a){ EXOPV.anim=a|0; EXOPV.t=0; if(EXOPV.model) EXOPV.model.rotation.y=0; }
+const EX_INS={on:false,t:0,dur:2.4};
+
 function ex3SellAllVals(){
   let gain=0;
   for(const k of Object.keys(EX3.stash)){ const it=EX3_ITEMS[k]; if(it&&it.kind==='val'&&EX3.stash[k]>0) gain+=ex3Sell(k,EX3.stash[k]); }
@@ -10477,8 +10822,10 @@ function exRenderLobby(){
   else if(EXL_TAB==='gear') body.innerHTML=exlGear();
   else if(EXL_TAB==='stash') body.innerHTML=exlStash();
   else if(EXL_TAB==='shop') body.innerHTML=exlShop();
+  else if(EXL_TAB==='op') body.innerHTML=exlOp();
   else body.innerHTML=exlMod();
   if(EXL_TAB==='mod'&&typeof exPvSync==='function') exPvSync();
+  if(EXL_TAB==='op'&&typeof exOpvSync==='function') exOpvSync();
 }
 function exlDeploy(){
   const L=EX3.loadout;
@@ -10495,6 +10842,7 @@ function exlDeploy(){
       <div class="exlSlot"><small>🦺 护甲</small><b>${ar}</b></div>
       <div class="exlSlot"><small>🎒 背包</small><b>${bp}</b></div>
       <div class="exlSlot"><small>🎒 携带</small><b>医疗包 ×${L.meds||0} · 弹药盒 ×${L.ammoBoxes||0}</b></div>
+      <div class="exlSlot"><small>🥷 干员</small><b>${(()=>{const o=EX_OPS[exOpKey()];return o.ico+' '+o.n+'（'+o.tag+'）· 被动：'+o.pas+' · G 技能：'+o.sk;})()}</b></div>
       <div class="exlSlot"><small>🔫 主武器</small><b>${pm?pm.w.fullName+'（弹匣 '+pm.w.mag+' / 备弹 '+baseReserve(pg)+'）':'无'}</b></div>
       <div class="exlSlot"><small>🔫 副武器</small><b>${sm?sm.w.fullName:'无（可按 2 / 切枪键切换）'}</b></div>
     </div>
@@ -10599,6 +10947,7 @@ function exlShop(){
 }
 /* ===== 出击装备生效 ===== */
 function ex3GunEquipNow(which, reset){
+  try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; }catch(e){}
   const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
   if(!g) return false;
   EX_RAID.cur=which;
@@ -10650,6 +10999,7 @@ function ex3ApplyLoadout(){
   if(player.exHead) sp*=EX3_ITEMS[player.exHead.k].val===2?0.94:0.98;
   { const gm=(EXW.stats&&EXW.stats.w&&EXW.stats.w.speedMul)||1; sp*=Math.max(.7,gm); }
   player.exSpeedMul=sp; player.speed=5*sp;
+  if(typeof ex3ApplyOp==='function') ex3ApplyOp();
   if(player.exHead) parts.push(EX3_ITEMS[player.exHead.k].n);
   if(player.exArmor) parts.push(EX3_ITEMS[player.exArmor.k].n);
   ex3Save();
@@ -10671,12 +11021,13 @@ function exArmorAbsorb(dmg){
   const hit=(slot,red,tag)=>{
     const a=player[slot]; if(!a||a.dur<=0) return;
     const abs=Math.min(a.dur,d*red);
-    a.dur=Math.max(0,a.dur-abs*0.85); d-=abs;
+    a.dur=Math.max(0,a.dur-abs*((typeof exDuraCost==='function')?exDuraCost():0.85)); d-=abs;
     if(a.dur<=0.01){ a.dur=0; message(tag+'碎了！',true); playSound('hurt'); }
     try{ const L=EX3.loadout; const key=(slot==='exArmor')?'armor':'head'; if(L&&L[key]&&L[key].k===a.k) L[key].dur=a.dur; }catch(e){}
   };
   if(player.exArmor) hit('exArmor',EX3_ITEMS[player.exArmor.k].val===2?0.55:0.35,'防弹衣');
   if(player.exHead) hit('exHead',EX3_ITEMS[player.exHead.k].val===2?0.45:0.30,'头盔');
+  if(player.exEngT>0) d*=0.75;
   return Math.max(0,Math.round(d));
 }
 /* ===== 容器搜索系统 ===== */
@@ -10800,10 +11151,10 @@ function exUseBagItem(i){
   const it=exBag[i]; if(!it) return;
   if(it.k==='med'){
     if(player.hp>=100){ message('血是满的，先别浪费'); return; }
-    exBag.splice(i,1); player.hp=Math.min(100,player.hp+50); sanity=Math.min(100,sanity+9);
+    exBag.splice(i,1); player.hp=Math.min(100,player.hp+Math.round(50*(exMedBonus?exMedBonus():1))); sanity=Math.min(100,sanity+9);
     playSound('heal'); message('用掉医疗包，回血 +50');
   }else if(it.k==='stim'){
-    exBag.splice(i,1); player.stim=Math.max(player.stim||0,12);
+    exBag.splice(i,1); player.stim=Math.max(player.stim||0,Math.round(12*(exMedBonus?exMedBonus():1)));
     playSound('pick'); message('兴奋剂生效：12 秒无敌加速');
   }else{ message(it.name+' 不能直接用，撤离回基地卖钱'); return; }
   bagSel=-1; updateHud(); updateWaveUI(); renderLootUI();
@@ -11010,6 +11361,7 @@ function exZTick(dt){
 function exNoise(x,z,r){
   if(gameMode!=='extract') return;
   if(EXW.stats&&EXW.stats.w&&EXW.stats.w.noiseMul) r*=EXW.stats.w.noiseMul;
+  if(player&&player.exOp==='scout') r*=0.70;
   for(const zb of zombies){
     if(zb.hp<=0||!zb.ex) continue;
     if(Math.hypot(zb.x-x,zb.z-z)<r){ zb.alertX=x; zb.alertZ=z; zb.alertT=9; }
@@ -11054,6 +11406,8 @@ function exQuitRaid(){
     else if(act==='attach') ex3Attach(t.getAttribute('data-slot'),t.getAttribute('data-k'));
     else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
     else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
+    else if(act==='pickOp'){ const k=t.getAttribute('data-k'); if(EX_OPS[k]){ EX3.op=k; ex3Save(); } }
+    else if(act==='opAnim'&&typeof exOpvAnimSet==='function') exOpvAnimSet(+t.getAttribute('data-a'));
     exRenderLobby();
   });
 })();
@@ -11073,6 +11427,8 @@ function exQuitRaid(){
     else if(act==='drop') exDropBagItem(+t.getAttribute('data-i'));
   });
   const bb=document.getElementById('bagBtn'); if(bb) bb.addEventListener('click',function(){ exOpenBag(); });
+  const ib=document.getElementById('exInspBtn'); if(ib) ib.addEventListener('click',function(){ if(typeof exInspectStart==='function') exInspectStart(); });
+  const sb=document.getElementById('exSkillBtn'); if(sb) sb.addEventListener('click',function(){ if(typeof exOpSkill==='function') exOpSkill(); });
 })();
 ex3Load();
 try{ if(localStorage.getItem('poo2_world')==='ex'){ setTimeout(function(){ try{ if(typeof openExLobby==='function'&&gameState==='menu') openExLobby(); }catch(e){} },60); } }catch(e){}
@@ -12131,6 +12487,21 @@ function animate(){
     viewModel.rotation.x=recoil*0.12+mrx+0.10*vmRunK-0.02*vmAimK;
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
+    /* 3.93 武器检视：举起来翻个面，看得到枪身和配件 */
+    if(typeof EX_INS!=='undefined'&&EX_INS.on){
+      EX_INS.t+=dt;
+      const it=EX_INS.t/EX_INS.dur;
+      if(it>=1){ EX_INS.on=false; }
+      else{
+        const kk=Math.sin(Math.PI*it), kk2=Math.sin(Math.PI*Math.min(1,it*1.35));
+        viewModel.rotation.y+=kk*1.15+kk2*.35;
+        viewModel.rotation.z+=kk*.42;
+        viewModel.rotation.x+=-kk*.22;
+        viewModel.position.y+=kk*.055;
+        viewModel.position.x-=kk*.035;
+        viewModel.position.z+=kk*.03;
+      }
+    }
     /* 3.72 长矛突刺：捅到最前面时，矛尖必须正好落在屏幕正中央的准星上（平移整个视图模型把矛尖对到准心） */
     if(meleeT>0&&meleeKind==='thrust'&&curWpn==='pike'&&gunRoot.children[0]){
       const kw=Math.max(0,Math.min(1,-mvz/0.36));
@@ -13160,6 +13531,9 @@ function animate(){
     const f=document.getElementById('deathFade');
     if(f) f.style.opacity=(0.86*Math.max(0,Math.min(1,(deathK-0.22)/0.78))).toFixed(3);
   }
+  if(isTouch&&gameMode==='extract'){ const _ib=document.getElementById('exInspBtn'); if(_ib&&/(F)/.test(_ib.textContent)) _ib.textContent='🔍 检视'; }
+  /* 3.93 搜打撤：准星扩散刻度 / 干员技能冷却 / buff —— 统一在渲染前每帧跑一次（单机、房主、客人都走这里） */
+  if(gameMode==='extract'&&gameState==='playing'&&!orientHold&&typeof exTick92==='function'){ try{ exTick92(dt); }catch(e){} }
   renderer.render(scene,camera);
   if(worldClearPending){ worldClearPending=false; clearTransientWorld(); }
 }
@@ -13177,9 +13551,10 @@ animate();
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
   if(!on){ try{ clearAllMarks(); }catch(e){} }     /* 3.90：回菜单把 3D 标记全清掉，别留着光柱在菜单背景里 */
-  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause','exQuitBtn','bagBtn'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); });
+  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause','exQuitBtn','bagBtn','exInspBtn','exSkillBtn'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); });
   { const eq=document.getElementById('exQuitBtn'); if(eq){ if(!on||gameMode!=='extract') eq.classList.add('hide'); }
     const bb=document.getElementById('bagBtn'); if(bb){ if(!on||gameMode!=='extract') bb.classList.add('hide'); }
+    ['exInspBtn','exSkillBtn'].forEach(id=>{ const e=document.getElementById(id); if(e){ if(!on||gameMode!=='extract') e.classList.add('hide'); } });
     if(!on){ try{ if(typeof exCloseLoot==='function') exCloseLoot(true); }catch(e){} try{ const qp=document.getElementById('exQuitPop'); if(qp) qp.classList.add('hide'); }catch(e){} } }
   if(!on&&voiceOn) try{ toggleVoice(true); }catch(e){}
   try{ voiceRefreshBtn(); }catch(e){}
@@ -13275,6 +13650,7 @@ function startGame(mode,assign,horde,guns,cfg){
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless"||mode==="siege");
   try{ document.body.classList.toggle('exraid',mode==='extract'); }catch(e){}
+  if(mode!=='extract'){ try{ const _ch=document.getElementById('chTicks'); if(_ch) _ch.style.display='none'; }catch(e){} try{ player.exOp=null; player.exOpBuffT=0; player.exEngT=0; player.exScanT=0; player.exOpCd=0; }catch(e){} }
   siegeReset(mode==="siege");
   if(mode!=='pvp'){
     pvpZoneClear(); clearArena(); pvpGuns=null;
