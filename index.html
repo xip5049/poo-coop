@@ -829,20 +829,23 @@
     #exInspBtn{left:auto;right:8px;top:196px;padding:5px 9px;font-size:12px;border-radius:6px}
     #exSkillBtn{left:auto;right:8px;top:228px;padding:5px 9px;font-size:12px;border-radius:6px}
   }
-  .opWrap{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
-  .opStage{flex:1 1 320px;min-width:260px;background:radial-gradient(ellipse at 50% 30%,#16241c 0%,#090d0b 75%);border:1px solid #263a2e;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}
-  .opCvBox{width:100%;height:400px;border-radius:10px;overflow:hidden}
+
+  /* 3.94 干员页：中间常驻角色站台 + 底部小按钮 */
+  .opWrap{display:flex;flex-direction:column;gap:8px}
+  .opStage{width:100%;background:radial-gradient(ellipse at 50% 30%,#16241c 0%,#090d0b 75%);border:1px solid #263a2e;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}
+  .opCvBox{width:100%;height:390px;border-radius:10px;overflow:hidden}
   .opHint{font-size:11px;color:#7f8892;text-align:center}
-  .opSide{flex:1 1 320px;min-width:260px;display:flex;flex-direction:column;gap:8px}
-  .opCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
-  .opCard{background:#161c22;border:1px solid #2a343e;color:#cfd9e2;border-radius:10px;padding:8px 9px;text-align:left;cursor:pointer;min-height:52px}
-  .opCard b{display:block;font-size:13px;color:#eef6fc}
-  .opCard small{display:block;font-size:11px;color:#8a98a6;margin-top:2px}
-  .opCard.on{border-color:#3fa868;background:#16301f;box-shadow:0 0 0 1px #3fa868 inset}
-  .opCard.on b{color:#b9ffd2}
-  .opLine{font-size:12.5px;color:#c6d2dc;line-height:1.75;margin:4px 0}
-  .opLine b{color:#ffe08a}
-  @media (max-width:720px){ .opCvBox{height:300px} }
+  .opDock{display:flex;flex-direction:column;gap:7px}
+  .opRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+  .opLbl{font-size:11px;color:#7f8b96;letter-spacing:1px;margin-right:2px}
+  .opChip{background:#161c22;border:1px solid #2a343e;color:#cfd9e2;border-radius:999px;padding:7px 14px;font-size:13px;line-height:1;cursor:pointer}
+  .opChip.on{border-color:#3fa868;background:#16301f;color:#b9ffd2;box-shadow:0 0 0 1px #3fa868 inset}
+  .opAct{background:#1a2129;border:1px solid #33404d;color:#dbe6f0;border-radius:9px;padding:7px 12px;font-size:13px;line-height:1;cursor:pointer}
+  .opAct:active,.opChip:active{transform:scale(.96)}
+  .opInfo2{background:#11161b;border:1px solid #232d36;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#c6d2dc;line-height:1.7;text-align:center}
+  .opInfo2 b{color:#ffe08a}
+  .opDim{color:#8a98a6}
+  @media (max-width:720px){ .opCvBox{height:280px} .opChip{padding:6px 11px;font-size:12px} .opAct{padding:6px 10px;font-size:12px} .opInfo2{font-size:12px;line-height:1.6} }
 </style>
 </head>
 <body class="in-menu">
@@ -957,7 +960,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.93 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.94 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1352,7 +1355,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.93";
+const VERSION="3.94";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -10073,7 +10076,7 @@ const EX3_GUNS={
 };
 const EX3_SLOTS=['muzzle','sight','grip','mag'];
 const EX3_SLOT_N={muzzle:'枪口',sight:'瞄具',grip:'握把',mag:'弹匣'};
-let EX3=null, EXL_TAB='deploy', EX3_SELGUN=null;
+let EX3=null, EXL_TAB='op', EX3_SELGUN=null;   /* 3.94：一进基地就是干员页——人物站在正中间 */
 let EX_RAID={pri:null,sec:null,cur:'pri',ammo:{}};
 function ex3Default(){ return {coins:0,op:'assault',stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1}; }
 function ex3Migrate(){
@@ -10590,82 +10593,86 @@ function exTick92(dt){
   }
 }
 
-/* ===== 干员 3D 模型（站在屏幕中间，可做动作） ===== */
-function exBuildOpModel(opKey){
-  const op=EX_OPS[opKey]||EX_OPS.assault;
-  const acc=new THREE.MeshStandardMaterial({color:op.color,roughness:.55,metalness:.25});
-  const dark=new THREE.MeshStandardMaterial({color:0x1c2024,roughness:.7,metalness:.25});
-  const cloth=new THREE.MeshStandardMaterial({color:0x2a3034,roughness:.85,metalness:.05});
-  const skin=new THREE.MeshStandardMaterial({color:0xd8b08a,roughness:.75,metalness:0});
-  const glass=new THREE.MeshBasicMaterial({color:0x7fe0ff});
+/* ===== 3.94 干员页：原版角色 3D 展示台（一打开就站在中间，配一排小按钮） ===== */
+const EX_CH_ORDER=['captain','hog','reddog','sixseven'];
+const EX_CH_EMOJI={captain:'🧔',hog:'🛡',reddog:'🐧',sixseven:'🏀'};
+function exBuildOpModel(chKey){
+  const key=(typeof CHARS!=='undefined'&&CHARS[chKey])?chKey:'captain';
   const root=new THREE.Group();
-  const B=(w,h,d,mat,x,y,z,p)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); (p||root).add(m); return m; };
-  /* 腿（髋部枢轴） */
-  const mkLeg=side=>{
-    const g=new THREE.Group(); g.position.set(side*.125,0.92,0);
-    const th=new THREE.Mesh(new THREE.BoxGeometry(.19,.50,.22),cloth); th.position.y=-.25; g.add(th);
-    const pad=new THREE.Mesh(new THREE.BoxGeometry(.21,.2,.24),acc); pad.position.set(0,-.42,-.03); g.add(pad);
-    const sh=new THREE.Mesh(new THREE.BoxGeometry(.16,.46,.18),dark); sh.position.y=-.70; g.add(sh);
-    const boot=new THREE.Mesh(new THREE.BoxGeometry(.19,.14,.30),dark); boot.position.set(0,-.87,-.05); g.add(boot);
-    root.add(g); return g;
-  };
-  const legL=mkLeg(-1), legR=mkLeg(1);
-  /* 躯干 */
-  const torso=new THREE.Group(); torso.position.set(0,0.92,0); root.add(torso);
-  B(.44,.56,.27,cloth,0,.30,0,torso);
-  B(.47,.42,.31,acc,0,.34,0,torso);                 /* 战术背心 */
-  B(.10,.14,.32,dark,0,.30,-.005,torso);            /* 弹匣袋 */
-  B(.12,.12,.33,acc,-.15,.20,0,torso); B(.12,.12,.33,acc,.15,.20,0,torso);
-  B(.43,.09,.29,dark,0,-.01,0,torso);               /* 腰带 */
-  B(.16,.30,.12,dark,-.14,-.06,-.18,torso);         /* 腿挂包 */
-  if(opKey==='engineer'){ B(.30,.34,.20,dark,0,.38,.22,torso); }
-  else if(opKey==='support'){ B(.34,.38,.18,acc,0,.36,.22,torso); B(.10,.10,.05,new THREE.MeshStandardMaterial({color:0xffffff}),0,.45,.315,torso); B(.03,.08,.05,new THREE.MeshStandardMaterial({color:0xd23a3a}),0,.45,.32,torso); }
-  else if(opKey==='scout'){ B(.12,.42,.14,dark,0,.40,.22,torso); B(.25,.2,.10,cloth,0,.28,.19,torso); }
-  else { B(.30,.36,.18,dark,0,.36,.22,torso); B(.06,.36,.05,acc,0,.36,.31,torso); }
-  /* 头 + 头盔 */
-  const head=new THREE.Group(); head.position.set(0,.72,0); torso.add(head);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.10,10),skin); neck.position.y=-.04; head.add(neck);
-  const face=new THREE.Mesh(new THREE.SphereGeometry(.135,14,12),skin); face.position.y=.10; face.scale.set(.95,1.08,1); head.add(face);
-  const helm=new THREE.Mesh(new THREE.SphereGeometry(.165,14,10,0,Math.PI*2,0,Math.PI*.62),acc); helm.position.y=.125; head.add(helm);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.175,.175,.045,14),dark); rim.position.y=.125; head.add(rim);
-  const visor=new THREE.Mesh(new THREE.BoxGeometry(.19,.045,.045),opKey==='scout'?glass:dark); visor.position.set(0,.115,-.135); head.add(visor);
-  if(opKey==='engineer'){ const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.03,.035,.05,10),new THREE.MeshStandardMaterial({color:0xffe08a,emissive:0x8a6a10})); lamp.rotation.x=Math.PI/2; lamp.position.set(.08,.19,-.15); head.add(lamp); }
-  if(opKey==='support'){ const cross1=new THREE.Mesh(new THREE.BoxGeometry(.09,.025,.02),new THREE.MeshBasicMaterial({color:0xffffff})); cross1.position.set(0,.13,-.17); head.add(cross1); const cross2=cross1.clone(); cross2.rotation.z=Math.PI/2; head.add(cross2); }
-  if(opKey==='scout'){ const ant=new THREE.Mesh(new THREE.BoxGeometry(.012,.16,.012),dark); ant.position.set(-.10,.26,.06); head.add(ant); }
-  /* 手臂（肩部枢轴） */
-  const mkArm=side=>{
-    const g=new THREE.Group(); g.position.set(side*.29,.50,0); torso.add(g);
-    const sh=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.20),acc); g.add(sh);
-    const ua=new THREE.Mesh(new THREE.BoxGeometry(.115,.32,.135),cloth); ua.position.y=-.195; g.add(ua);
-    const fa=new THREE.Group(); fa.position.y=-.36; g.add(fa);
-    const lo=new THREE.Mesh(new THREE.BoxGeometry(.105,.30,.12),cloth); lo.position.y=-.14; fa.add(lo);
-    const hand=new THREE.Mesh(new THREE.BoxGeometry(.10,.11,.12),dark); hand.position.y=-.32; fa.add(hand);
-    return {g:g,fa:fa};
-  };
-  const armL=mkArm(-1), armR=mkArm(1);
-  /* 手上的枪（挂在躯干前） */
-  const gun=new THREE.Group(); gun.position.set(.10,.30,-.30); torso.add(gun);
-  const bodyG=new THREE.Mesh(new THREE.BoxGeometry(.075,.11,.50),dark); bodyG.position.z=-.12; gun.add(bodyG);
-  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.46,10),dark); barrel.rotation.x=Math.PI/2; barrel.position.set(0,.02,-.55); gun.add(barrel);
-  const mag=new THREE.Mesh(new THREE.BoxGeometry(.05,.18,.075),dark); mag.position.set(0,-.12,-.02); gun.add(mag);
-  const stock=new THREE.Mesh(new THREE.BoxGeometry(.06,.11,.26),acc); stock.position.set(0,-.01,.22); gun.add(stock);
-  const grip2=new THREE.Mesh(new THREE.BoxGeometry(.05,.14,.06),dark); grip2.position.set(0,-.09,.10); gun.add(grip2);
-  /* 基础站姿：双手端枪 */
-  armR.g.rotation.set(-.95,0,-.12); armR.fa.rotation.x=-.75;
-  armL.g.rotation.set(-1.02,0,.34); armL.fa.rotation.x=-.55;
-  root.userData.parts={legL:legL,legR:legR,torso:torso,head:head,armL:armL,armR:armR,gun:gun};
-  root.userData.op=opKey;
+  const rig={type:'human',key:key};
+  if(key==='reddog'){
+    const pg=makePenguin(1.16); pg.group.position.y=.02; root.add(pg.group);
+    rig.type='pgn'; rig.body=pg.bodyP; rig.head=pg.headG; rig.by=pg.bodyP.position.y; rig.hy=pg.headG.position.y;
+  }else if(key==='sixseven'){
+    const kk=makeKun(); root.add(kk.group);
+    rig.type='kun'; rig.body=kk.torso; rig.head=kk.head; rig.by=kk.torso.position.y; rig.hy=kk.head.position.y;
+  }else{
+    const c=CHARS[key];
+    const colM=new THREE.MeshStandardMaterial({color:c.color,roughness:.7});
+    const dark=new THREE.MeshStandardMaterial({color:0x23282e,roughness:.82});
+    const skin=new THREE.MeshStandardMaterial({color:0xd39a63,roughness:.85});
+    const metal=new THREE.MeshStandardMaterial({color:0x3a424c,roughness:.45,metalness:.5});
+    const woodM=new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7});
+    const B=(w,h,d,m,x,y,z,p)=>{ const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); q.position.set(x,y,z); (p||root).add(q); return q; };
+    /* 腿脚 */
+    for(const sx of [-1,1]){ B(.27,.40,.31,dark,sx*.19,.22,0); B(.30,.10,.42,dark,sx*.19,.05,.05); }
+    /* 原版角色的身体 + 脑袋（角色配色躯干 + 肤色方块头） */
+    B(.70,1.06,.45,colM,0,.93,0);
+    const head=B(.50,.50,.50,skin,0,1.66,0);
+    /* 两只眼睛（原版方块人也有；正面对着镜头时看得出是个人） */
+    const eyeM=new THREE.MeshBasicMaterial({color:0x1b1e22});
+    B(.07,.09,.03,eyeM,-.115,1.70,.243); B(.07,.09,.03,eyeM,.115,1.70,.243);
+    if(key==='hog'){ B(.30,.055,.03,eyeM,0,1.60,.243); }   /* 猪屎盾：一副横眉 */    if(key==='captain'){ B(.56,.10,.50,dark,0,1.94,0); B(.34,.05,.20,dark,0,1.895,.28); }   /* 机长帽 + 帽檐 */
+    if(key==='hog'){
+      /* 猪屎盾的大盾（游戏里那面） */
+      const sh=new THREE.Group();
+      const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.28),new THREE.MeshBasicMaterial({map:guardBodyTex,transparent:true,opacity:.98,side:THREE.DoubleSide}));
+      sh.add(pl);
+      const rimM=new THREE.MeshStandardMaterial({color:0x2b3036,roughness:.8});
+      const RR=(w,h,x,y)=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,.06),rimM); b.position.set(x,y,0); sh.add(b); };
+      RR(1.02,.07,0,.64); RR(1.02,.07,0,-.64); RR(.07,1.30,-.48,0); RR(.07,1.30,.48,0);
+      sh.position.set(-.36,1.02,.42); sh.rotation.y=.34; root.add(sh); rig.shield=sh;   /* 侧挎在身前，身子和盾都看得见 */
+    }
+    /* 双臂：肩 → 手，按手的位置摆朝向 */
+    const mkArm=(sh,target)=>{
+      const dir=target.clone().sub(sh); const L=dir.length();
+      const g=new THREE.Group(); g.position.copy(sh);
+      g.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0), dir.normalize());
+      const ua=new THREE.Mesh(new THREE.BoxGeometry(.19,.48,.21),colM); ua.position.y=-.24; g.add(ua);
+      const fl=Math.max(.18,L-.46);
+      const fa=new THREE.Mesh(new THREE.BoxGeometry(.165,fl,.185),colM); fa.position.y=-.46-fl/2; g.add(fa);
+      const hand=new THREE.Mesh(new THREE.BoxGeometry(.17,.17,.17),skin); hand.position.y=-L+.05; g.add(hand);
+      root.add(g); g.userData.base=g.quaternion.clone(); g.userData.dir0=dir.clone(); return g;
+    };
+    const shL=new THREE.Vector3(.455,1.34,.10), shR=new THREE.Vector3(-.455,1.34,.10);
+    const handL=new THREE.Vector3(.06,1.10,.72), handR=new THREE.Vector3(-.14,1.00,.46);
+    const armL=mkArm(shL,handL.clone()), armR=mkArm(shR,handR.clone());
+    /* 手里的枪：握把在原点，枪口朝 +z；按右手（握把）↔ 左手（前护木）方向摆 */
+    const gun=new THREE.Group();
+    const gb=new THREE.Mesh(new THREE.BoxGeometry(.085,.16,.58),metal); gb.position.set(0,.07,.30); gun.add(gb);
+    const br=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.52,10),metal); br.rotation.x=Math.PI/2; br.position.set(0,.085,.83); gun.add(br);
+    const stock=new THREE.Mesh(new THREE.BoxGeometry(.075,.15,.28),woodM); stock.position.set(0,.045,-.20); gun.add(stock);
+    const mg=new THREE.Mesh(new THREE.BoxGeometry(.06,.20,.09),metal); mg.position.set(0,-.09,.16); mg.rotation.x=.22; gun.add(mg);
+    const gp2=new THREE.Mesh(new THREE.BoxGeometry(.065,.16,.085),dark); gp2.position.set(0,-.065,.02); gun.add(gp2);
+    const fg=new THREE.Mesh(new THREE.BoxGeometry(.075,.075,.30),woodM); fg.position.set(0,-.035,.55); gun.add(fg);
+    gun.position.copy(handR);
+    gun.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), handL.clone().sub(handR).normalize());
+    root.add(gun);
+    rig.armL=armL; rig.armR=armR; rig.gun=gun; rig.gunPos=gun.position.clone(); rig.gunQ=gun.quaternion.clone();
+    rig.headMesh=head;
+  }
+  root.userData.rig=rig; root.userData.ch=key;
   return root;
 }
-const EXOPV={rend:null,scene:null,cam:null,holder:null,model:null,op:'',anim:0,t:0,rotY:.35,drag:null,raf:0,w:0,h:0};
+const EXOPV={rend:null,scene:null,cam:null,holder:null,model:null,op:'',anim:0,t:0,rotY:.5,drag:null,raf:0,w:0,h:0};
 function exOpvInit(){
   if(EXOPV.rend) return;
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
   r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.setClearColor(0x000000,0);
   const sc=new THREE.Scene();
-  const cam=new THREE.PerspectiveCamera(30,16/9,.1,60); cam.position.set(0,1.18,4.35); cam.lookAt(0,0.95,0);
-  sc.add(new THREE.HemisphereLight(0xd6e6ff,0x1c2228,1.05));
-  const d1=new THREE.DirectionalLight(0xffffff,1.35); d1.position.set(2.5,5,4); sc.add(d1);
+  const cam=new THREE.PerspectiveCamera(30,16/9,.1,60); cam.position.set(0,1.18,4.4); cam.lookAt(0,.98,0);
+  sc.add(new THREE.HemisphereLight(0xd6e6ff,0x1c2228,.85));
+  const d1=new THREE.DirectionalLight(0xffffff,1.05); d1.position.set(2.5,5,4); sc.add(d1);
   const d2=new THREE.DirectionalLight(0x8fb4ff,.6); d2.position.set(-4,1.5,-3); sc.add(d2);
   const holder=new THREE.Group(); sc.add(holder);
   const plat=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.08,.08,28),new THREE.MeshStandardMaterial({color:0x1e262c,roughness:.6,metalness:.4}));
@@ -10680,69 +10687,71 @@ function exOpvInit(){
   cv.addEventListener('mousedown',dn); window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
   cv.addEventListener('touchstart',dn,{passive:true}); cv.addEventListener('touchmove',mv,{passive:false}); cv.addEventListener('touchend',up);
 }
-function exOpvLoad(opKey){
+function exOpvLoad(chKey){
   if(typeof THREE==='undefined'||!THREE.WebGLRenderer) return;
   exOpvInit();
-  EXOPV.op=opKey;
+  EXOPV.op=chKey;
   while(EXOPV.holder.children.length) EXOPV.holder.remove(EXOPV.holder.children[0]);
-  const m=exBuildOpModel(opKey); EXOPV.holder.add(m); EXOPV.model=m; EXOPV.t=0;
+  const m=exBuildOpModel(chKey); EXOPV.holder.add(m); EXOPV.model=m; EXOPV.t=0; EXOPV.anim=0;
 }
 function exOpvSync(){
   try{
     if(EXL_TAB!=='op'||typeof THREE==='undefined') return;
-    const k=exOpKey();
+    const k=(typeof myChar!=='undefined'&&CHARS[myChar])?myChar:'captain';
     if(EXOPV.op!==k) exOpvLoad(k);
-    if(EXOPV.model) EXOPV.model.rotation.y=0;   /* 面向由 holder 转，模型自转只用于展示动作 */
     exOpvKick();
   }catch(e){}
 }
+const EXQ_TMP=new THREE.Quaternion?null:null;
 function exOpvAnimTick(dt){
   const m=EXOPV.model; if(!m) return;
-  const p=m.userData.parts; if(!p) return;
+  const rig=m.userData.rig; if(!rig) return;
   EXOPV.t+=dt; const t=EXOPV.t, a=EXOPV.anim;
-  /* 复位基础姿态 */
-  p.legL.rotation.set(0,0,0); p.legR.rotation.set(0,0,0);
-  p.torso.rotation.set(0,0,0); p.head.rotation.set(0,0,0);
-  p.armL.g.rotation.set(-1.02,0,.34); p.armL.fa.rotation.x=-.55;
-  p.armR.g.rotation.set(-.95,0,-.12); p.armR.fa.rotation.x=-.75;
-  p.gun.position.set(.10,.30,-.30); p.gun.rotation.set(0,0,0);
-  /* 待机呼吸 */
-  const br=Math.sin(t*1.7);
-  p.torso.position.y=.92+br*.012; p.torso.rotation.x=br*.015;
-  p.head.rotation.y=Math.sin(t*.8)*.22+Math.sin(t*2.3)*.04;
-  p.armR.g.rotation.x+=Math.sin(t*1.5)*.04; p.armL.g.rotation.x+=Math.sin(t*1.5+.6)*.04;
-  p.gun.position.y+=br*.008;
-  if(a===1){ /* 敬礼 */
-    const k=Math.min(1,t/.45)*(t>2.1?Math.max(0,1-(t-2.1)/.45):1);
-    p.armR.g.rotation.set(-1.02+1.55*k,0,-.12-.55*k); p.armR.fa.rotation.x=-.75-1.15*k;
-    p.head.rotation.set(-.05*k,0,0);
-    if(t>2.7){ EXOPV.anim=0; }
-  }else if(a===2){ /* 举枪瞄准 */
-    const k=Math.min(1,t/.5)*(t>2.3?Math.max(0,1-(t-2.3)/.5):1);
-    p.armR.g.rotation.set(-.95-1.15*k,0,-.12+.20*k); p.armR.fa.rotation.x=-.75-.55*k;
-    p.armL.g.rotation.set(-1.02-1.05*k,0,.34-.30*k); p.armL.fa.rotation.x=-.55-.50*k;
-    p.gun.position.set(.10-.06*k,.30+.44*k,-.30-.04*k); p.torso.rotation.x=-.07*k; p.head.rotation.x=.05*k;
-    if(t>3.1){ EXOPV.anim=0; }
-  }else if(a===3){ /* 换弹动作 */
-    const k=Math.min(1,t/.4)*(t>2.3?Math.max(0,1-(t-2.3)/.4):1);
-    const dip=Math.sin(Math.min(1,t/2.0)*Math.PI);
-    p.gun.rotation.x=.35*dip; p.gun.rotation.z=.55*dip; p.gun.position.y=.30-.10*dip; p.gun.position.x=.10+.10*dip;
-    p.armR.g.rotation.set(-.95-.25*dip,0,-.12-.15*dip); p.armR.fa.rotation.x=-.75+.1*dip;
-    p.armL.g.rotation.set(-1.02+1.35*dip,0,.34-.1*dip); p.armL.fa.rotation.x=-.55-.9*dip;
-    p.head.rotation.set(.22*dip,0,0);
-    if(t>2.8){ EXOPV.anim=0; }
-  }else if(a===4){ /* 挥手 */
-    const k=Math.min(1,t/.35)*(t>1.8?Math.max(0,1-(t-1.8)/.35):1);
-    p.armR.g.rotation.set(-.4*k-.1,0,-.12-1.9*k); p.armR.fa.rotation.x=-.75+.45*k;
-    p.armR.g.rotation.z+=Math.sin(t*11)*.32*k;
-    p.head.rotation.y=Math.sin(t*1.2)*.1; p.armL.g.rotation.set(-.35-(-1.02),0,.34); p.armL.fa.rotation.x=-.25;
-    if(t>2.3){ EXOPV.anim=0; }
-  }else if(a===5){ /* 转身展示 */
-    m.rotation.y=Math.min(1,t/2.2)*Math.PI*2; p.armR.g.rotation.set(-.3,0,-.35); p.armR.fa.rotation.x=-.4;
-    p.armL.g.rotation.set(-.3,0,.35); p.armL.fa.rotation.x=-.4;
-    p.head.rotation.y=0;
-    if(t>2.4){ m.rotation.y=0; EXOPV.anim=0; }
-  }else{ m.rotation.y=0; }
+  if(a!==3) m.rotation.y=0;
+  /* 基础待机 */
+  if(rig.type==='human'){
+    rig.armL.quaternion.copy(rig.armL.userData.base); rig.armR.quaternion.copy(rig.armR.userData.base);
+    rig.gun.position.copy(rig.gunPos); rig.gun.quaternion.copy(rig.gunQ);
+    rig.headMesh.rotation.set(0,Math.sin(t*.7)*.20+Math.sin(t*2.1)*.03,0);
+    m.position.y=Math.sin(t*1.7)*.012;
+    rig.armL.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.sin(t*1.5)*.03));
+    rig.armR.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-Math.sin(t*1.5)*.03));
+  }else if(rig.type==='pgn'){
+    rig.body.rotation.set(0,0,0); rig.head.rotation.set(0,Math.sin(t*.8)*.24,0);
+    rig.body.position.y=rig.by+Math.sin(t*2)*.02; rig.head.position.y=rig.hy+Math.sin(t*2+.4)*.02;
+    m.position.y=0;
+  }else{
+    rig.body.rotation.set(0,0,0); rig.head.rotation.set(0,Math.sin(t*.8)*.22,0);
+    rig.body.position.y=rig.by+Math.sin(t*1.6)*.015; rig.head.position.y=rig.hy+Math.sin(t*1.6+.3)*.015;
+    m.position.y=0;
+  }
+  if(a===1){ /* 挥手 */
+    const k=Math.min(1,t/.3)*(t>2.0?Math.max(0,1-(t-2.0)/.3):1);
+    if(rig.type==='human'){
+      const dir=new THREE.Vector3(.42+Math.sin(t*10)*.34,.88,.16).normalize();
+      const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),dir);
+      rig.armL.quaternion.copy(rig.armL.userData.base).slerp(q,Math.max(0,k));
+    }else if(rig.type==='pgn'){ const w=Math.sin(t*9)*k; rig.body.rotation.z=w*.24; rig.head.rotation.z=-w*.20; }
+    else{ const w=Math.sin(t*9)*k; rig.body.rotation.z=w*.13; rig.head.rotation.z=w*.22; }
+    if(t>2.5) EXOPV.anim=0;
+  }else if(a===2){ /* 敬礼 */
+    const k=Math.min(1,t/.35)*(t>2.0?Math.max(0,1-(t-2.0)/.35):1);
+    if(rig.type==='human'){
+      const dir=new THREE.Vector3(-.42,.30,.12).normalize();
+      const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),dir);
+      rig.armL.quaternion.copy(rig.armL.userData.base).slerp(q,Math.max(0,k));
+    }else if(rig.type==='pgn'){ rig.body.rotation.x=.12*k; rig.head.rotation.x=-.26*k; }
+    else{ rig.body.rotation.x=.18*k; rig.head.rotation.x=.26*k; }
+    if(t>2.5) EXOPV.anim=0;
+  }else if(a===3){ /* 转一圈 */
+    const k=Math.min(1,t/1.7); m.rotation.y=k*Math.PI*2;
+    if(k>=1){ m.rotation.y=0; EXOPV.anim=0; }
+  }else if(a===4){ /* 蹦一下 */
+    const hop=Math.abs(Math.sin(t/0.62*Math.PI));
+    m.position.y=hop*.30;
+    if(rig.type==='kun'){ rig.body.rotation.z=Math.sin(t/0.62*Math.PI)*.06; }
+    if(t>1.3){ m.position.y=0; if(rig.type==='kun') rig.body.rotation.z=0; EXOPV.anim=0; }
+  }
 }
 function exOpvLoop(){
   EXOPV.raf=0;
@@ -10753,7 +10762,7 @@ function exOpvLoop(){
     if(EXOPV.rend.domElement.parentNode!==host){ host.innerHTML=''; host.appendChild(EXOPV.rend.domElement); }
     const w=Math.max(120,host.clientWidth|0), h=Math.max(120,host.clientHeight|0);
     if(w!==EXOPV.w||h!==EXOPV.h){ EXOPV.w=w; EXOPV.h=h; EXOPV.rend.setSize(w,h,false); EXOPV.cam.aspect=w/h; EXOPV.cam.updateProjectionMatrix(); }
-    if(!EXOPV.drag) EXOPV.rotY+=.004;
+    if(!EXOPV.drag) EXOPV.rotY+=.0028;
     EXOPV.holder.rotation.y=EXOPV.rotY;
     exOpvAnimTick(Math.min(.05,1/40));
     EXOPV.rend.render(EXOPV.scene,EXOPV.cam);
@@ -10761,31 +10770,29 @@ function exOpvLoop(){
   if(EXL_TAB==='op') EXOPV.raf=requestAnimationFrame(exOpvLoop);
 }
 function exOpvKick(){ if(!EXOPV.raf) EXOPV.raf=requestAnimationFrame(exOpvLoop); }
-/* ---- 干员页 UI ---- */
+/* ---- 干员页 UI：中间永远是角色本身，下面一排小按钮 ---- */
 function exlOp(){
-  const cur=exOpKey();
-  const cards=Object.keys(EX_OPS).map(k=>{
-    const o=EX_OPS[k];
-    return `<button class="opCard${k===cur?' on':''}" data-act="pickOp" data-k="${k}"><b>${o.ico} ${o.n}</b><small>${o.tag} · ${o.tip}</small></button>`;
-  }).join('');
-  const o=EX_OPS[cur];
-  const acts=[[1,'敬礼'],[2,'举枪瞄准'],[3,'换弹'],[4,'挥手'],[5,'转身展示']].map(x=>`<button class="exlBtn" data-act="opAnim" data-a="${x[0]}">${x[1]}</button>`).join('');
+  const curOp=exOpKey(), o=EX_OPS[curOp];
+  const curCh=(typeof myChar!=='undefined'&&CHARS[myChar])?myChar:'captain';
+  const chars=EX_CH_ORDER.map(k=>`<button class="opChip${k===curCh?' on':''}" data-act="pickChar" data-k="${k}">${EX_CH_EMOJI[k]||''} ${CHARS[k].name}</button>`).join('');
+  const ops=Object.keys(EX_OPS).map(k=>{ const x=EX_OPS[k]; return `<button class="opChip${k===curOp?' on':''}" data-act="pickOp" data-k="${k}">${x.ico} ${x.tag}</button>`; }).join('');
+  const acts=[[1,'👋 挥手'],[2,'🫡 敬礼'],[3,'🔄 转一圈'],[4,'⏫ 蹦一下']].map(x=>`<button class="opAct" data-act="opAnim" data-a="${x[0]}">${x[1]}</button>`).join('');
   return `
   <div class="opWrap">
     <div class="opStage">
       <div class="opCvBox" id="opCanvasWrap"></div>
-      <div class="opHint">🖱 / 手指拖动旋转 · 干员会自动做待机小动作</div>
+      <div class="opHint">🖱 / 手指拖动旋转 · 站在中间的就是你现在的角色「${CHARS[curCh].name}」</div>
     </div>
-    <div class="opSide">
-      <div class="exlCard"><div class="exlH">🥷 选择干员（站中间的 3D 模型会跟着换）</div><div class="opCards">${cards}</div></div>
-      <div class="exlCard"><div class="exlH">🎬 展示动作</div><div class="exlBtns" style="justify-content:flex-start;flex-wrap:wrap">${acts}</div></div>
-      <div class="exlCard opInfo"><div class="exlH">${o.ico} ${o.n} · <span style="color:#ffd54a">${o.tag}</span></div>
-        <div class="opLine"><b>被动</b>：${o.pas}</div>
-        <div class="opLine"><b>主动技能（局内按 G / 点 HUD 按钮）</b>：${o.sk}<br><span style="color:#9fb0bf">${o.skd} · 冷却 ${o.cd} 秒</span></div>
-      </div>
+    <div class="opDock">
+      <div class="opRow"><span class="opLbl">角色</span>${chars}</div>
+      <div class="opRow"><span class="opLbl">动作</span>${acts}</div>
+      <div class="opRow"><span class="opLbl">干员</span>${ops}</div>
+      <div class="opInfo2"><b>${o.ico} ${o.n} · ${o.tag}</b>　被动：${o.pas}<br><span class="opDim">局内按 G（手机点按钮）放技能</span>：<b>${o.sk}</b> — ${o.skd}（冷却 ${o.cd} 秒）</div>
     </div>
   </div>`;
-}function exOpvAnimSet(a){ EXOPV.anim=a|0; EXOPV.t=0; if(EXOPV.model) EXOPV.model.rotation.y=0; }
+}
+function exOpvAnimSet(a){ EXOPV.anim=a|0; EXOPV.t=0; if(EXOPV.model){ EXOPV.model.rotation.y=0; EXOPV.model.position.y=0; } }
+
 const EX_INS={on:false,t:0,dur:2.4};
 
 function ex3SellAllVals(){
@@ -11408,6 +11415,7 @@ function exQuitRaid(){
     else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
     else if(act==='pickOp'){ const k=t.getAttribute('data-k'); if(EX_OPS[k]){ EX3.op=k; ex3Save(); } }
     else if(act==='opAnim'&&typeof exOpvAnimSet==='function') exOpvAnimSet(+t.getAttribute('data-a'));
+    else if(act==='pickChar'&&typeof pickChar==='function'){ pickChar(t.getAttribute('data-k')); }
     exRenderLobby();
   });
 })();
