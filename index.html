@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.82 -->
+<!-- 版本编号：3.96 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -924,6 +924,254 @@
     .shopCvBox{height:170px}
     .exlBtn.go.big{width:100%;padding:13px 0}
   }
+/* ===== 3.96 搜打撤大厅：三角洲行动风格皮肤（深色战术 + 橙色高亮 + 左侧竖排导航 + 顶部状态栏） ===== */
+#exLobby{
+  --df-o:#ff6a00; --df-o2:#ffa24d; --df-bg:#0b0c0f; --df-p:#14161b; --df-l:#252930;
+  --df-t:#e3e7ec; --df-m:#8a919b; --df-d:#5c636d;
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(120% 100% at 82% 0%, rgba(255,106,0,.13) 0%, rgba(255,106,0,0) 52%),
+    radial-gradient(90% 80% at 0% 100%, rgba(40,90,140,.14) 0%, rgba(0,0,0,0) 58%),
+    linear-gradient(180deg,#101216 0%,#060708 100%);
+  font-family:"HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--df-t);
+}
+#exLobby.hide{display:none}
+#exLobby::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);
+  background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 55% 42%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse at 55% 42%,#000 25%,transparent 78%)}
+#exLobby .exlWrap{position:relative;width:min(1180px,98vw);height:92vh;max-height:92vh;display:flex;flex-direction:column;
+  background:#0d0f13;border:1px solid #2b3038;border-radius:3px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.7),0 30px 90px rgba(0,0,0,.8);z-index:1}
+#exLobby .exlWrap::before{content:'';position:absolute;left:0;top:0;width:110px;height:2px;background:linear-gradient(90deg,#ff6a00,#ffb347);z-index:6}
+#exLobby .exlWrap::after{content:'';position:absolute;right:0;bottom:0;width:110px;height:2px;background:linear-gradient(270deg,#ff6a00,#ffb347);z-index:6}
+
+/* —— 顶栏 —— */
+#exLobby .exlTop{display:flex;align-items:center;gap:14px;height:60px;flex:none;padding:0 18px;flex-wrap:nowrap;
+  background:linear-gradient(180deg,#181b20 0%,#101216 100%);border-bottom:1px solid #262a31}
+#exLobby .exlTitle{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#fff}
+#exLobby .exlLogo{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ff7a1a,#e04e00);color:#fff;font-size:14px;transform:skewX(-12deg);box-shadow:0 0 16px rgba(255,106,0,.4)}
+#exLobby .exlTitleTxt{display:flex;flex-direction:column;line-height:1.15}
+#exLobby .exlTitleTxt b{font-size:19px;font-weight:900;color:#fff;letter-spacing:4px}
+#exLobby .exlTitleTxt i{font-style:normal;font-size:8.5px;letter-spacing:2.4px;color:#7c838d;margin-top:2px}
+#exLobby .exlTopInfo{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:1.6px;color:#6c737d;white-space:nowrap;overflow:hidden}
+#exLobby .dfDot{width:6px;height:6px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;display:inline-block;flex:none}
+#exLobby .exlCoins{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:5px 12px;background:#14161a;border:1px solid #2b3037;border-radius:2px;font-size:12px;color:#ffc45e}
+#exLobby .exlCoins .coinIco{color:#ffb347;font-size:13px}
+#exLobby .exlCoins b{font-size:18px;font-weight:800;letter-spacing:.5px;color:#ffc45e}
+#exLobby .exlCoins i{font-style:normal;font-size:10px;color:#7c838d;letter-spacing:1.2px}
+#exLobby #exlCoop{background:rgba(255,106,0,.08);border:1px solid rgba(255,106,0,.42);color:#ffb072;border-radius:2px;padding:8px 13px;font-size:12.5px;letter-spacing:.6px;cursor:pointer;white-space:nowrap;min-height:34px}
+#exLobby #exlCoop:hover{background:rgba(255,106,0,.2);color:#fff}
+#exLobby #dfGoQuick{background:linear-gradient(90deg,#ff7a1a,#ff5a00);border:none;color:#fff;font-weight:900;font-size:13.5px;letter-spacing:2px;padding:10px 22px;cursor:pointer;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);box-shadow:0 3px 16px rgba(255,106,0,.38);font-family:inherit}
+#exLobby #dfGoQuick:hover{filter:brightness(1.12)}
+
+/* —— 左导航 + 内容区 —— */
+#exLobby .exlMain{flex:1;display:flex;min-height:0;position:relative;z-index:1}
+#exLobby .exlMainR{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#exLobby .exlTabs{width:138px;flex:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:12px 0;flex-wrap:nowrap;overflow:hidden auto;
+  background:#0a0b0e;border-right:1px solid #22262c}
+#exLobby .exlTab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:transparent;border:none;border-left:3px solid transparent;border-radius:0;padding:11px 12px 10px 17px;color:#8d949e;cursor:pointer;text-align:left;white-space:nowrap;font-family:inherit;transition:background .15s,color .15s}
+#exLobby .exlTab b{font-size:15px;font-weight:700;letter-spacing:2.5px;line-height:1.2;color:inherit}
+#exLobby .exlTab i{font-style:normal;font-size:8.5px;letter-spacing:1.8px;color:#555c66;line-height:1.1}
+#exLobby .exlTab .ic{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.45;color:#8d949e}
+#exLobby .exlTab:hover{background:#13161a;color:#dfe3e8}
+#exLobby .exlTab:hover .ic{opacity:1;color:#ff8a33}
+#exLobby .exlTab.on{background:linear-gradient(90deg,rgba(255,106,0,.28) 0%,rgba(255,106,0,.05) 70%,transparent 100%);border-left-color:#ff6a00;color:#fff}
+#exLobby .exlTab.on i{color:#ff9d52}
+#exLobby .exlTab.on .ic{color:#ff6a00;opacity:1}
+#exLobby .exlBody{flex:1;min-height:0;overflow:auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;background:transparent;scrollbar-width:thin;scrollbar-color:#2c323a transparent}
+#exLobby .exlBody>*{flex:0 0 auto}   /* 3.96：滚动区里的卡片不许被 flex 压扁 */
+#exLobby .exlBody::-webkit-scrollbar{width:8px}
+#exLobby .exlBody::-webkit-scrollbar-thumb{background:#2c323a;border-radius:0}
+
+/* —— 卡片 / 标题 —— */
+#exLobby .exlCard{position:relative;background:linear-gradient(180deg,#16191e 0%,#121418 100%);border:1px solid #232830;border-radius:2px;padding:12px 14px}
+#exLobby .exlH{font-size:13.5px;font-weight:800;color:#f1f3f6;letter-spacing:1.6px;margin-bottom:9px;padding-left:10px;border-left:3px solid #ff6a00;line-height:1.25}
+#exLobby .exlSub{font-size:11px;color:#7a828d;font-weight:400;letter-spacing:.4px;margin-left:8px}
+#exLobby .exlNote{font-size:12.5px;color:#a3aab3;line-height:1.95}
+#exLobby .exlNote b{color:#ffb347}
+#exLobby .exlTip2{font-size:12px;color:#8a919b;line-height:1.75;padding:2px 2px 4px}
+#exLobby .exlEmpty{font-size:13px;color:#7a828d;padding:18px 6px;text-align:center}
+#exLobby .exlStats{color:#9aa1ab} #exLobby .exlStats b{color:#fff}
+
+/* —— 出击页：地图主卡 —— */
+#exLobby .exlCard.goCard{padding:14px 16px 16px;overflow:hidden;border-color:#3d2e1b;
+  background:radial-gradient(95% 170% at 100% 0%,rgba(255,106,0,.30) 0%,rgba(255,106,0,0) 56%),linear-gradient(100deg,#1c1e22 0%,#121418 64%)}
+#exLobby .exlCard.goCard::after{content:'KANGNING';position:absolute;right:16px;top:4px;font-size:46px;font-weight:900;letter-spacing:7px;color:rgba(255,255,255,.035);pointer-events:none;line-height:1;font-family:Impact,"Arial Black",sans-serif}
+#exLobby .dfHeroTags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;position:relative;z-index:1}
+#exLobby .dfTag{font-size:10.5px;letter-spacing:1.4px;color:#ffb072;border:1px solid rgba(255,106,0,.5);padding:2px 8px;border-radius:1px;background:rgba(255,106,0,.09)}
+#exLobby .dfTag.ghost{color:#8d949e;border-color:#343a43;background:transparent}
+#exLobby .dfMapName{position:relative;z-index:1;font-size:28px;font-weight:900;color:#fff;letter-spacing:5px;line-height:1.15;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;text-shadow:0 2px 18px rgba(255,106,0,.25)}
+#exLobby .dfMapName small{font-size:10px;font-weight:500;letter-spacing:3.4px;color:#6f7680;text-shadow:none}
+#exLobby .dfMapDesc{position:relative;z-index:1;font-size:12px;color:#9aa1ab;margin:6px 0 11px;letter-spacing:.4px;line-height:1.6}
+#exLobby .dfHeroStats{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+#exLobby .dfStat{display:flex;flex-direction:column;gap:2px;padding:6px 14px 6px 10px;background:rgba(9,10,12,.62);border:1px solid #2b3038;border-left:2px solid #ff6a00;min-width:78px}
+#exLobby .dfStat i{font-style:normal;font-size:9.5px;letter-spacing:1.6px;color:#6f7680}
+#exLobby .dfStat b{font-size:15.5px;color:#fff;font-weight:800;letter-spacing:.5px}
+#exLobby .exlGoRow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+#exLobby .exlGoTip{flex:1;min-width:190px;font-size:11.5px;color:#8d949e;line-height:1.75}
+#exLobby .exlGoTip b{color:#ffb347}
+
+/* —— 卡片格子（本次携带） —— */
+#exLobby .exlGrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+#exLobby .exlSlot{background:#14171c;border:1px solid #252a32;border-left:2px solid #3a4049;border-radius:2px;padding:9px 12px}
+#exLobby .exlSlot small{display:block;font-size:10.5px;color:#7a828d;letter-spacing:1px;margin-bottom:3px}
+#exLobby .exlSlot b{font-size:13px;color:#e3e7ec;font-weight:600;line-height:1.5;word-break:break-all}
+#exLobby .exlSlot.tap:hover{border-color:#3a4049;border-left-color:#ff6a00;background:#191d23}
+#exLobby .exlSlot.tap:hover b{color:#fff}
+
+/* —— 按钮 —— */
+#exLobby .exlBtn{background:#1a1e24;color:#c9cfd7;border:1px solid #303640;border-radius:2px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap;min-height:32px;letter-spacing:.4px;font-family:inherit;transition:border-color .12s,background .12s,color .12s}
+#exLobby .exlBtn:hover{border-color:#ff8a33;color:#fff}
+#exLobby .exlBtn.on{background:rgba(255,106,0,.16);border-color:#ff6a00;color:#ffd0a6}
+#exLobby .exlBtn.buy{background:rgba(255,106,0,.14);color:#ffb97f;border-color:rgba(255,106,0,.5)}
+#exLobby .exlBtn.buy:hover{background:rgba(255,106,0,.3);color:#fff}
+#exLobby .exlBtn.buy.big{font-size:15px;padding:11px 28px;font-weight:800;letter-spacing:2px;border-color:transparent;background:linear-gradient(90deg,#ff7a1a,#ff5a00);color:#fff;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+#exLobby .exlBtn.buy.big:hover{filter:brightness(1.12)}
+#exLobby .exlBtn.go{background:linear-gradient(90deg,#ff7a1a,#ff5a00);border:1px solid transparent;color:#fff;font-weight:900;font-size:14px;padding:10px 24px;letter-spacing:2px;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);box-shadow:0 4px 22px rgba(255,106,0,.4)}
+#exLobby .exlBtn.go:hover{filter:brightness(1.12);color:#fff}
+#exLobby .exlBtn.go.big{font-size:18px;padding:16px 46px;border-radius:0;font-weight:900;letter-spacing:4px;box-shadow:0 6px 26px rgba(255,106,0,.45)}
+#exLobby .exlBtn.dis,#exLobby .exlBtn:disabled{opacity:.3;cursor:not-allowed}
+#exLobby .exlPr{color:#ffb347;font-weight:700;font-size:12.5px;white-space:nowrap}
+#exLobby .exlActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+/* —— 列表行（仓库 / 黑市） —— */
+#exLobby .exlRow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#14171c;border:1px solid #22262d;border-radius:2px;margin-bottom:6px}
+#exLobby .exlRow .exlNm{flex:1;min-width:0;font-size:13px;color:#e3e7ec}
+#exLobby .exlRow .exlNm small{display:block;font-size:11px;color:#7a828d;line-height:1.5;margin-top:1px}
+#exLobby .exlBtns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+
+/* —— 底栏 —— */
+#exLobby .exlFoot{display:flex;align-items:center;gap:12px;flex:none;padding:8px 16px;background:#0a0c0f;border-top:1px solid #22262c}
+#exLobby .exlFoot .pick-tip{flex:1;font-size:10.5px;color:#636a74;text-align:left;margin:0;letter-spacing:.6px}
+#exLobby #exLobbyClose{background:#15181c;border:1px solid #2d323a;color:#b9c0c9;border-radius:2px;padding:7px 14px;font-size:12.5px;cursor:pointer;letter-spacing:.5px;white-space:nowrap}
+#exLobby #exLobbyClose:hover{border-color:#ff6a00;color:#fff}
+
+/* —— 干员页 —— */
+#exLobby .opWrap{gap:8px}
+#exLobby .opStage{position:relative;overflow:hidden;border-radius:2px;border:1px solid #262b33;padding:8px;
+  background:radial-gradient(75% 95% at 50% 34%,#221c17 0%,#0e0f12 68%),linear-gradient(180deg,#131519,#0a0b0e)}
+#exLobby .opStage::before{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(255,106,0,.07));pointer-events:none}
+#exLobby .opStage::after{content:'';position:absolute;left:50%;bottom:24px;width:62%;height:16px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,106,0,.3),transparent 70%);filter:blur(4px);pointer-events:none}
+#exLobby .opCvBox{height:clamp(236px,36vh,352px);position:relative;z-index:1;border-radius:0}
+#exLobby .opHint{position:relative;z-index:1;color:#6f7680;font-size:10.5px;letter-spacing:.5px}
+#exLobby .opDock{gap:8px}
+#exLobby .opCardsTitle{color:#9aa1ab;font-size:11.5px;letter-spacing:1.6px;text-align:left;padding-left:9px;border-left:2px solid #3a4049;font-weight:700}
+#exLobby .opCardsTitle span{color:#6f7680;font-weight:400;letter-spacing:.3px}
+#exLobby .opCards{gap:8px}
+#exLobby .opCard{background:#14171c;border:1px solid #252a32;border-radius:2px;padding:9px 6px 8px;color:#c9cfd7}
+#exLobby .opCard:hover{border-color:#6a4a2a;background:#191d23}
+#exLobby .opCard b{color:#e3e7ec;letter-spacing:1px}
+#exLobby .opCard i{color:#ff9d52}
+#exLobby .opCard small{color:#7a828d}
+#exLobby .opCard.on{border-color:#ff6a00;background:linear-gradient(180deg,rgba(255,106,0,.22),rgba(255,106,0,.04));box-shadow:0 0 0 1px rgba(255,106,0,.5) inset,0 0 20px rgba(255,106,0,.12)}
+#exLobby .opCard.on b{color:#fff} #exLobby .opCard.on i{color:#ffc08a}
+#exLobby .opRow{gap:7px}
+#exLobby .opLbl{color:#7a828d;letter-spacing:1.6px}
+#exLobby .opAct{background:#181c22;border:1px solid #2d333c;color:#d5dae0;border-radius:2px;font-size:12.5px;letter-spacing:1px}
+#exLobby .opAct:hover{border-color:#ff6a00;color:#fff;background:#221a12}
+#exLobby .opInfo2{background:#121418;border:1px solid #242932;border-radius:2px;color:#a9b0ba;text-align:left;padding:9px 12px}
+#exLobby .opInfo2 b{color:#ffb347}
+#exLobby .opDim{color:#6f7680}
+#exLobby .dfHeroDeco{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:2px;pointer-events:none;z-index:1;text-align:right}
+#exLobby .dfHeroDeco i{font-style:normal;font-size:9px;letter-spacing:3.5px;color:#a3856b}
+#exLobby .dfHeroDeco b{font-size:26px;font-weight:900;letter-spacing:7px;color:rgba(255,176,114,.52);line-height:1.15;padding-right:0;margin-right:-4px}
+#exLobby .dfHeroDeco span{font-size:9px;letter-spacing:2px;color:#8a7663}
+#exLobby .opPlate{position:absolute;left:18px;top:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px;pointer-events:none;text-align:left}
+#exLobby .opPlate i{font-style:normal;font-size:9px;letter-spacing:3.5px;color:#ff8a33}
+#exLobby .opPlate b{font-size:26px;font-weight:900;letter-spacing:5px;color:#fff;line-height:1.15;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+#exLobby .opPlate span{font-size:11px;letter-spacing:1.5px;color:#a1a8b2}
+@media (max-width:1180px){ #exLobby .dfHeroDeco{display:none} }
+
+/* —— 装备页 —— */
+#exLobby .gearSub{color:#7a828d;font-size:11px;letter-spacing:1.2px;margin:2px 0 5px}
+#exLobby .gearOpts{gap:7px}
+#exLobby .gearOpt{background:#14171c;border:1px solid #252a32;border-radius:2px;padding:9px 11px;color:#c9cfd7}
+#exLobby .gearOpt:hover{border-color:#ff8a33;background:#191d23}
+#exLobby .gearOpt b{color:#e3e7ec}
+#exLobby .gearOpt small{color:#7a828d}
+#exLobby .gearOpt.on{border-color:#ff6a00;background:linear-gradient(180deg,rgba(255,106,0,.18),rgba(255,106,0,.04));box-shadow:0 0 0 1px rgba(255,106,0,.45) inset}
+#exLobby .gearOpt.on b{color:#fff}
+#exLobby .gearOpt:disabled{opacity:.38}
+#exLobby .stepRow{gap:8px}
+#exLobby .stepBtn{background:#1b2027;border:1px solid #343b46;color:#e3e7ec;border-radius:2px;width:38px;height:34px;font-weight:800}
+#exLobby .stepBtn:hover:not(:disabled){border-color:#ff6a00;background:#2a1d10}
+#exLobby .stepV{color:#ffc45e;font-weight:800}
+
+/* —— 黑市 —— */
+#exLobby .shopTop{background:#0f1114;border:1px solid #232830;border-radius:2px;padding:8px}
+#exLobby .shopCvBox{background:radial-gradient(70% 90% at 50% 40%,#221c17 0%,#0a0b0e 76%);border-radius:2px}
+#exLobby .shopNm{color:#fff;letter-spacing:1.5px;font-size:17px}
+#exLobby .shopDesc{color:#9aa1ab}
+#exLobby .shopHint{color:#6f7680}
+#exLobby .shopCats{gap:6px;margin-bottom:8px}
+#exLobby .shopCat{background:#15181d;border:1px solid #2a2f37;border-radius:2px;color:#9aa1ab;font-size:12px;padding:7px 14px;letter-spacing:.6px}
+#exLobby .shopCat:hover{border-color:#ff8a33;color:#fff}
+#exLobby .shopCat.on{background:rgba(255,106,0,.18);border-color:#ff6a00;color:#ffd0a6}
+#exLobby .shopRow{background:#14171c;border:1px solid #22262d;border-radius:2px;padding:8px 10px;margin-bottom:6px}
+#exLobby .shopRow:hover{border-color:#3d434d;background:#191d23}
+#exLobby .shopRow.on{border-color:#ff6a00;background:linear-gradient(90deg,rgba(255,106,0,.18),rgba(255,106,0,.03));box-shadow:inset 3px 0 0 #ff6a00}
+#exLobby .shopRow .exlNm{color:#e3e7ec} #exLobby .shopRow .exlNm small{color:#7a828d}
+#exLobby .ownTag{color:#ffc08a;border-color:rgba(255,106,0,.45);border-radius:2px}
+
+/* —— 仓库：保险箱卡片 —— */
+#exLobby .safeCard{border-color:#5a4720;background:radial-gradient(85% 150% at 0% 0%,rgba(255,180,60,.13),transparent 60%),linear-gradient(180deg,#18160f,#111316)}
+#exLobby .safeCard .exlH{border-left-color:#ffc45e}
+#exLobby .safeList{gap:5px}
+#exLobby .safeItem{background:#16140f;border:1px solid #38301b;border-radius:2px;padding:8px 10px}
+#exLobby .safeItem b{color:#ffe9b0}
+#exLobby .safeItem small{color:#a39a7f}
+
+/* —— 改枪 —— */
+#exLobby .modWrap{gap:10px}
+#exLobby .modStage{background:linear-gradient(180deg,#15181d,#0e1013);border:1px solid #232830;border-radius:2px}
+#exLobby .modCvBox{background:radial-gradient(70% 95% at 50% 42%,#221c17 0%,#0a0b0e 76%);border-radius:2px;border:1px solid #1f2329}
+#exLobby .modGunName{color:#ffd9a6;letter-spacing:1px}
+#exLobby .modHint{color:#6f7680}
+#exLobby .modStat{color:#a9b0ba}
+#exLobby .modBar{background:#1e232a;border-radius:1px}
+#exLobby .modBar b{border-radius:1px}
+#exLobby .modTune{background:#12151a;border:1px solid #252a32;border-radius:2px}
+#exLobby .modTune .tn{background:#1c2128;border-color:#2f3640;border-radius:2px;color:#d5dae0}
+#exLobby .modTune .tn:hover{border-color:#ff6a00}
+#exLobby .modTune .tnV{color:#ffc45e}
+
+/* —— 窄屏 / 手机：导航改成顶部横排 —— */
+@media (max-width:760px){
+  #exLobby .exlWrap{width:98vw;height:96vh;max-height:96vh}
+  #exLobby .exlTop{height:52px;padding:0 10px;gap:8px}
+  #exLobby .exlTopInfo{display:none}
+  #exLobby .exlTitle{gap:7px}
+  #exLobby .exlTitleTxt i{display:none}
+  #exLobby .exlTitleTxt b{font-size:16px;letter-spacing:2px}
+  #exLobby .exlLogo{width:24px;height:24px;font-size:12px}
+  #exLobby .exlCoins{padding:3px 8px;gap:4px} #exLobby .exlCoins b{font-size:15px} #exLobby .exlCoins i{display:none}
+  #exLobby #exlCoop{padding:6px 9px;font-size:11.5px;min-height:30px}
+  #exLobby #dfGoQuick{padding:8px 14px;font-size:12.5px;letter-spacing:1px}
+  #exLobby .exlMain{flex-direction:column}
+  #exLobby .exlTabs{width:100%;flex:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0;border-right:none;border-bottom:1px solid #22262c}
+  #exLobby .exlTab{flex:1 0 auto;width:auto;align-items:center;padding:9px 13px 8px;border-left:none;border-bottom:2px solid transparent;text-align:center}
+  #exLobby .exlTab b{font-size:13.5px;letter-spacing:1px}
+  #exLobby .exlTab i,#exLobby .exlTab .ic{display:none}
+  #exLobby .exlTab.on{background:linear-gradient(180deg,transparent,rgba(255,106,0,.24));border-bottom-color:#ff6a00;border-left-color:transparent}
+  #exLobby .exlBody{padding:10px}
+  #exLobby .exlCard{padding:10px 11px}
+  #exLobby .exlCard.goCard{padding:11px 12px 13px}
+  #exLobby .exlCard.goCard::after{display:none}
+  #exLobby .dfMapName{font-size:21px;letter-spacing:2.5px;gap:8px}
+  #exLobby .dfStat{min-width:64px;padding:5px 10px 5px 8px}
+  #exLobby .dfStat b{font-size:14px}
+  #exLobby .exlBtn.go.big{width:100%;padding:14px 0;font-size:16px;letter-spacing:3px}
+  #exLobby .exlGrid2{grid-template-columns:1fr 1fr}
+  #exLobby .opCvBox{height:270px}
+  #exLobby .opPlate{left:10px;top:8px} #exLobby .opPlate b{font-size:19px;letter-spacing:3px} #exLobby .opPlate span{font-size:10px}
+  #exLobby .exlFoot{padding:6px 10px}
+  #exLobby .exlFoot .pick-tip{font-size:9.5px}
+  #exLobby #exLobbyClose{padding:6px 10px;font-size:11.5px}
+}
 </style>
 </head>
 <body class="in-menu">
@@ -1038,7 +1286,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.95 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.96 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1385,19 +1633,25 @@
 <div id="exLobby" class="overlay hide">
   <div class="exlWrap">
     <div class="exlTop">
-      <div class="exlTitle">🎯 搜打撤世界 · 行动基地</div>
-      <div class="exlTabs">
-        <button class="exlTab" data-tab="op">干员</button>
-        <button class="exlTab on" data-tab="deploy">出击</button>
-        <button class="exlTab" data-tab="gear">装备</button>
-        <button class="exlTab" data-tab="stash">仓库</button>
-        <button class="exlTab" data-tab="shop">黑市</button>
-        <button class="exlTab" data-tab="mod">改枪</button>
-      </div>
-      <div class="exlCoins">💰 <b id="exlCoins">0</b> 币</div>
-      <button id="exlCoop" data-act="coop">🌐 联机行动</button>
+      <div class="exlTitle"><span class="exlLogo">◢</span><span class="exlTitleTxt"><b>搜打撤</b><i>危险行动 · TACTICAL EXTRACTION</i></span></div>
+      <div class="exlTopInfo"><span class="dfDot"></span>行动基地 · 康宁街区战区 · 在线</div>
+      <div class="exlCoins"><span class="coinIco">◈</span><b id="exlCoins">0</b><i>哈夫币</i></div>
+      <button id="exlCoop" data-act="coop">◍ 联机行动</button>
+      <button id="dfGoQuick" data-act="start">▶ 出战</button>
     </div>
-    <div id="exlBody" class="exlBody"></div>
+    <div class="exlMain">
+      <nav class="exlTabs">
+        <button class="exlTab" data-tab="op"><span class="ic">◉</span><b>干员</b><i>OPERATOR</i></button>
+        <button class="exlTab on" data-tab="deploy"><span class="ic">▶</span><b>出击</b><i>DEPLOY</i></button>
+        <button class="exlTab" data-tab="gear"><span class="ic">▣</span><b>装备</b><i>LOADOUT</i></button>
+        <button class="exlTab" data-tab="mod"><span class="ic">⌗</span><b>改枪</b><i>GUNSMITH</i></button>
+        <button class="exlTab" data-tab="stash"><span class="ic">◫</span><b>仓库</b><i>STASH</i></button>
+        <button class="exlTab" data-tab="shop"><span class="ic">◈</span><b>黑市</b><i>MARKET</i></button>
+      </nav>
+      <div class="exlMainR">
+        <div id="exlBody" class="exlBody"></div>
+      </div>
+    </div>
     <div class="exlFoot">
       <span class="pick-tip">独立世界：撤离成功才入库 · 保险箱里的东西死了也带得出来 · 存档自动保存</span>
       <button id="exLobbyClose" data-act="close">⇄ 切换回主菜单</button>
@@ -1435,7 +1689,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.95";
+const VERSION="3.96";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -10641,7 +10895,7 @@ function exlMod(){
     ['枪声 '+Math.round(stt.noiseMul*100)+'%', '', stt.noiseMul<.999?1:0, cl((1.15-stt.noiseMul)/1.1,0,1)],
     ['机动 '+Math.round(stt.speedMul*100)+'%', '', stt.speedMul>1.001?1:0, cl((stt.speedMul-.8)/.6,0,1)]
   ];
-  const statHtml=bars.map(b=>`<div class="modStat"><span>${b[0]}</span><i class="modBar"><b style="width:${Math.round(b[3]*100)}%;background:${b[2]?'#4fd37a':'#5a7790'}"></b></i></div>`).join('');
+  const statHtml=bars.map(b=>`<div class="modStat"><span>${b[0]}</span><i class="modBar"><b style="width:${Math.round(b[3]*100)}%;background:${b[2]?'linear-gradient(90deg,#ff6a00,#ffc45e)':'#5d6672'}"></b></i></div>`).join('');
   const rows=EX3_SLOTS.map(slot=>{
     const v=g.mods[slot], id=ex3ModId(v), t=ex3ModT(v);
     const it=id?EX3_ITEMS[id]:null;
@@ -11020,6 +11274,7 @@ function exlOp(){
   return `
   <div class="opWrap">
     <div class="opStage">
+      <div class="opPlate"><i>OPERATOR</i><b>${CHARS[curCh].name}</b><span>${o.ico} ${o.n} · ${o.tag}</span></div>
       <div class="opCvBox" id="opCanvasWrap"></div>
       <div class="opHint">🖱 拖动可以转着看 · 点下面的卡片直接换人，换个角度也能看见他</div>
     </div>
@@ -11158,13 +11413,23 @@ function exlDeploy(){
   const safeUse=ex3SafeUsed(), safeCap=ex3SafeCapN();
   return `
   <div class="exlCard goCard">
+    <div class="dfHeroTags"><span class="dfTag">行动地图 · MAP</span><span class="dfTag ghost">高危区</span><span class="dfTag ghost">夜间行动</span></div>
+    <div class="dfMapName">康宁街区<small>KANGNING DISTRICT</small></div>
+    <div class="dfMapDesc">三栋楼 + 二楼 · ${EX_BOX_DEFS.length} 个容器 · 拉闸开启撤离点 · 活着把背包带出来才算数</div>
+    <div class="dfHeroDeco"><i>OPERATION</i><b>黑潮行动</b><span>SECTOR 07 · NIGHT 20:00 · SOLO / CO-OP</span></div>
+    <div class="dfHeroStats">
+      <div class="dfStat"><i>局时长</i><b>10:00</b></div>
+      <div class="dfStat"><i>容器</i><b>${EX_BOX_DEFS.length}</b></div>
+      <div class="dfStat"><i>撤离窗口</i><b>90s</b></div>
+      <div class="dfStat"><i>保险箱</i><b>${safeUse}/${safeCap} 格</b></div>
+    </div>
     <div class="exlGoRow">
       <button class="exlBtn go big" data-act="start">▶ 进入战区</button>
-      <div class="exlGoTip">康宁街区 · 一局 10 分钟 · 拉闸后 90 秒撤离窗口<br>🔒 <b>保险箱</b>里的东西死了也带得出来；背包里的必须活着撤出去</div>
+      <div class="exlGoTip">🔒 <b>保险箱</b>里的东西死了也带得出来；背包里的必须活着撤出去。<br>开局前在左侧「干员 / 装备 / 改枪」把配置调好。</div>
     </div>
   </div>
   <div class="exlCard">
-    <div class="exlH">📋 这次带什么 <span class="exlSub">点卡片直接去改</span></div>
+    <div class="exlH">本次携带 <span class="exlSub">LOADOUT · 点卡片直接去改</span></div>
     <div class="exlGrid2">
       <button class="exlSlot tap" data-act="jump" data-tab="op"><small>🥷 干员</small><b>${EX_CH_EMOJI[ch]||''} ${CHARS[ch].name} · ${op.ico}${op.tag} · ${op.pas}</b></button>
       <button class="exlSlot tap" data-act="jump" data-tab="gear"><small>🪖 头盔 / 🦺 护甲</small><b>${he} · ${ar}</b></button>
@@ -11174,7 +11439,7 @@ function exlDeploy(){
     </div>
   </div>
   <div class="exlCard">
-    <div class="exlH">🗺 行动情报 · 康宁街区</div>
+    <div class="exlH">行动情报 · 康宁街区 <span class="exlSub">INTEL</span></div>
     <div class="exlNote">
       · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器，走到跟前按 <b>E</b> 逐格翻（1.2 秒一格）。翻到值钱货可以点 <b>🔒 存保险</b> 直接塞进保险箱 —— 撤离失败、超时、主动退出都丢不了。<br>
       · 局内按 <b>B</b> / 点「🎒 背包」随时打开背包：用医疗包、把东西存保险、丢东西、看头甲武器。<br>
@@ -11195,7 +11460,7 @@ function exlGear(){
     let h=`<button class="gearOpt${cur?'':' on'}" data-act="${cur?'unequip':'noop'}" data-slot="${slot}"><b>不装</b><small>${defLabel}</small></button>`;
     for(const k of all){
       const it=EX3_ITEMS[k], on=k===curId, n=(st[k]||0)+(on?1:0);
-      const dur=on?(' · 耐久 '+Math.ceil(cur.dur)+'/'+ex3GearMaxDur(k)):'';
+      const dur=(on&&typeof cur.dur==='number'&&isFinite(cur.dur)&&isFinite(ex3GearMaxDur(k)))?(' · 耐久 '+Math.ceil(cur.dur)+'/'+ex3GearMaxDur(k)):'';
       h+=`<button class="gearOpt${on?' on':''}" data-act="${on?'noop':'equipGear'}" data-slot="${slot}" data-k="${k}"><b>${it.ico} ${it.n} ×${n}</b><small>${it.desc||''}${dur}</small></button>`;
     }
     return `<div class="exlCard"><div class="exlH">${label} <span class="exlSub">点一张卡片就换上</span></div><div class="gearOpts">${h}</div></div>`;
