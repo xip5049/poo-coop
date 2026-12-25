@@ -689,7 +689,7 @@
   body.keyedit .touch{outline:2px dashed rgba(255,255,255,.6);outline-offset:2px;touch-action:none;z-index:120}
   body.keyedit #crosshair,body.keyedit #hint{display:none!important}
 /* ===== 3.91 搜打撤基地 / 容器搜索 / 退出按钮 ===== */
-  #exQuitBtn{position:fixed;left:104px;top:12px;z-index:30;background:rgba(120,20,20,.62);border:1px solid #a33;color:#ffd9d9;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  #exQuitBtn{position:fixed;left:122px;top:12px;z-index:30;background:rgba(120,20,20,.62);border:1px solid #a33;color:#ffd9d9;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
   @media (max-width:900px),(max-height:480px){ #exQuitBtn{left:auto;right:8px;top:132px;padding:5px 9px;font-size:12px;border-radius:6px} }
   #exQuitPop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}
   #exQuitPop .qp{width:min(420px,92vw);background:#14161a;border:1px solid #4a2a2a;border-radius:14px;padding:18px;color:#eee;text-align:center}
@@ -733,30 +733,91 @@
   .exlFoot{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #23282e;background:#101417}
   .exlFoot .pick-tip{flex:1;font-size:11px;text-align:left;margin:0}
   #exLobbyClose{background:#222;border:1px solid #444;color:#ddd;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
-  /* 容器搜索面板 */
-  #lootUI{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;width:min(318px,92vw);max-height:86vh;overflow:auto;background:rgba(13,16,19,.96);border:1px solid #3a4652;border-radius:13px;box-shadow:0 10px 36px rgba(0,0,0,.65);padding:10px 11px 11px;color:#e6edf3;text-align:left}
-  .loTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:15px;color:#ffe08a}
-  #lootClose{width:28px;height:28px;line-height:26px;text-align:center;border-radius:7px;background:#232a31;border:1px solid #3a444e;color:#cfd8df;cursor:pointer;font-size:13px}
-  .loSlot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;background:#171c22;border:1px solid #242c34;margin-bottom:5px;min-height:42px;font-size:12.5px}
-  .loSlot.taken,.loSlot.empty{color:#6f7a84;font-size:12px;justify-content:center;min-height:32px}
-  .loSlot.found{border-color:#4a6b3a;background:#182018}
-  .loSlot .loItem{flex:1;min-width:0;font-size:12.5px;line-height:1.45}
-  .loSlot.searching{flex-direction:column;align-items:stretch;gap:5px;font-size:12px;color:#bfe8ff}
+/* ===== 3.92 全屏搜索 / 背包界面 ===== */
+  #bagUI{position:fixed;inset:0;z-index:44;background:rgba(5,7,9,.86);display:flex;align-items:center;justify-content:center;padding:14px;color:#e6edf3;text-align:left}
+  .bagWrap{width:min(880px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#0f1216;border:1px solid #2d3742;border-radius:16px;box-shadow:0 16px 60px rgba(0,0,0,.75);overflow:hidden}
+  .bagTop{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#13181d;border-bottom:1px solid #232b33;flex-wrap:wrap}
+  .bagTitle{font-size:18px;font-weight:800;color:#ffe08a;letter-spacing:1px;white-space:nowrap}
+  .bagEquip{flex:1;min-width:120px;font-size:11.5px;color:#9fb0bf;line-height:1.4}
+  .bagClose{background:#2a1f1f;border:1px solid #6a3a3a;color:#ffc9c9;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .bagBody{flex:1;overflow:auto;display:flex;gap:12px;padding:12px 14px;min-height:0}
+  .bagCol{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .bagColH{font-size:13px;color:#8fb7d9;font-weight:700;letter-spacing:.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:2px;border-bottom:1px solid #1e262e}
+  .bagColH span{font-size:12px;font-weight:600}
+  #bagCapTxt{color:#9fe6a0} #bagValTxt{color:#ffd54a}
+  .bagGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;align-content:start}
+  .bagSlot{border-radius:9px;background:#161b21;border:1px solid #242d36;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 6px;text-align:center;font-size:12px}
+  .bagSlot.unk{background:repeating-linear-gradient(45deg,#151a20,#151a20 6px,#1a2027 6px,#1a2027 12px);border-style:dashed}
+  .bagSlot.unk .qm{font-size:22px;color:#4a5763;font-weight:900;line-height:1}
+  .bagSlot.searching{align-items:stretch;gap:5px;color:#bfe8ff;font-size:11.5px}
+  .bagSlot.found{border-color:#4a6b3a;background:#172017;justify-content:space-between}
+  .bagSlot.taken,.bagSlot.empty{color:#66727c;font-size:11.5px;border-style:dashed}
+  .bagSlot .bagItm{min-width:0;width:100%}
+  .bagSlot .bagItm b{display:block;font-size:12.5px;color:#e9f1f7;line-height:1.3;word-break:break-all}
+  .bagSlot .bagItm small{display:block;font-size:10.5px;color:#ffd54a;margin-top:1px}
   .loBar{display:block;height:7px;border-radius:4px;background:#243039;overflow:hidden}
   .loBar b{display:block;height:100%;background:linear-gradient(90deg,#3fa868,#9fe6a0)}
-  .loBtn{background:#26323b;color:#bfe8ff;border:1px solid #3a5468;border-radius:7px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;min-height:34px}
+  .loBtn{background:#26323b;color:#bfe8ff;border:1px solid #3a5468;border-radius:7px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;min-height:32px}
   .loBtn.take{background:#2c3a24;color:#b6f39a;border-color:#4a6b3a;font-weight:700}
-  .loBtn.tiny{padding:4px 8px;min-height:26px;font-size:11px}
-  .loBag{display:flex;justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px dashed #2b343d;font-size:12.5px;color:#aab6c0}
-  .loBag b{color:#ffe08a}
-  #lootBagList{margin-top:5px;max-height:120px;overflow:auto}
-  .loBagRow{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;padding:3px 2px;color:#cfd8df}
-  .loBagRow small{color:#7f8892}
-  .loTip{margin-top:7px;font-size:11px;color:#7f8892;text-align:center}
+  #lootAllRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .bagItem{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:9px;background:#161b21;border:1px solid #242d36;cursor:pointer;font-size:12.5px}
+  .bagItem:hover{border-color:#3a5468}
+  .bagItem.sel{border-color:#d4a017;background:#231f12}
+  .bagItem .bagItm{min-width:0}
+  .bagItem .bagItm b{display:block;color:#e9f1f7;font-size:12.5px;line-height:1.3;word-break:break-all}
+  .bagItem .bagItm small{display:block;color:#ffd54a;font-size:10.5px}
+  .bagSz{color:#3f6a8a;font-size:10px;letter-spacing:-1px;white-space:nowrap}
+  .bagEmpty{font-size:12.5px;color:#7f8892;padding:14px 4px;text-align:center;border:1px dashed #2b343d;border-radius:9px}
+  .bagDetail{margin-top:4px;padding:9px 10px;border-radius:9px;background:#12161a;border:1px solid #232b33;font-size:12px;color:#cfd8df;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .bagDetail .bagDInfo{flex:1;min-width:130px}
+  .bagDetail .bagDInfo b{display:block;font-size:13px;color:#ffe08a}
+  .bagDetail .bagDInfo small{display:block;font-size:11px;color:#8a949e;line-height:1.5;margin-top:2px}
+  .bagDBtns{display:flex;gap:6px}
+  .bagFoot{padding:7px 14px;border-top:1px solid #232b33;background:#101418;font-size:11px;color:#7f8892;text-align:center}
+  #bagBtn{position:fixed;left:244px;top:12px;z-index:30;background:rgba(0,0,0,.55);border:1px solid #5a6a3a;color:#e6f2c8;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
   @media (max-width:900px),(max-height:480px){
-    #lootUI{right:8px;top:44px;transform:none;width:min(268px,66vw);max-height:78vh;padding:8px}
-    .loSlot{min-height:36px;padding:5px 7px;font-size:11.5px}
-    .loBtn{padding:6px 9px;font-size:11.5px;min-height:32px}
+    #bagBtn{left:auto;right:8px;top:164px;padding:5px 9px;font-size:12px;border-radius:6px}
+    #bagUI{padding:6px}
+    .bagWrap{width:98vw;max-height:96vh}
+    .bagTop{padding:7px 9px;gap:6px}
+    .bagTitle{font-size:14px}
+    .bagEquip{font-size:10.5px;order:3;flex-basis:100%}
+    .bagBody{padding:7px 8px;gap:7px;flex-direction:column}
+    .bagGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px}
+    .bagSlot{min-height:56px;padding:5px 4px}
+    .bagSlot .bagItm b{font-size:11px}
+    .loBtn{padding:5px 8px;font-size:11px;min-height:28px}
+    .bagItem{padding:5px 7px}
+  }
+
+/* ===== 3.92 搜打撤独立世界 / 改枪台 ===== */
+  #exLobby{z-index:46;background:radial-gradient(ellipse at 50% 0%,#101a12 0%,#060807 66%)}
+  #exLobby .exlWrap{width:min(960px,97vw);height:94vh;max-height:94vh}
+  #exLobby .exlTitle{font-size:18px;letter-spacing:2px}
+  #exlCoop{background:#1d2a3a;border:1px solid #3d5f86;color:#bfe0ff;border-radius:8px;padding:7px 11px;font-size:13px;cursor:pointer;white-space:nowrap;min-height:32px}
+  #exLobby .exlFoot #exLobbyClose{background:#2a1f1f;border-color:#6a3a3a;color:#ffc9c9}
+  body.exraid #panel{background:linear-gradient(180deg,rgba(10,20,14,.86),rgba(5,10,7,.86))!important;border-color:#2f5a3a!important}
+  body.exraid #hud{filter:saturate(.92)}
+  .modWrap{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .modStage{flex:1 1 300px;min-width:260px;background:#0b0f12;border:1px solid #26313a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}
+  .modCvBox{width:100%;height:220px;background:radial-gradient(ellipse at 50% 40%,#1b242c 0%,#0a0d10 75%);border-radius:10px;overflow:hidden;border:1px solid #1e2830}
+  .modHint{font-size:11px;color:#7f8892;text-align:center}
+  .modGunName{font-size:12.5px;color:#ffe08a;font-weight:700;text-align:center;word-break:break-all}
+  .modStatsCard{flex:1 1 240px;min-width:220px;margin:0}
+  .modStat{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9c6d0;margin:5px 0}
+  .modStat span{width:118px;flex:none;white-space:nowrap}
+  .modBar{flex:1;height:8px;border-radius:4px;background:#1d262d;overflow:hidden;display:block}
+  .modBar b{display:block;height:100%;border-radius:4px;transition:width .18s}
+  .modRow{flex-wrap:wrap}
+  .modRow .exlNm{flex:1 1 140px}
+  .modTune{display:flex;align-items:center;gap:3px;background:#10161b;border:1px solid #253039;border-radius:7px;padding:2px 4px}
+  .modTune .tn{padding:3px 7px;min-height:26px;font-size:12px;background:#22303c;border-color:#39556b}
+  .modTune .tnV{font-size:12px;color:#ffe08a;min-width:38px;text-align:center}
+  .modTune small{font-size:10px;color:#7f8892;white-space:nowrap;padding:0 2px}
+  @media (max-width:640px){
+    .modCvBox{height:180px}
+    .modStat span{width:96px;font-size:11px}
+    #exLobby .exlWrap{height:96vh;width:98vw}
   }
 </style>
 </head>
@@ -847,6 +908,7 @@
 <div id="siegeHud" style="display:none"></div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 <button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
+<button id="bagBtn" class="hud hide">🎒 背包 (B)</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
 
 <div id="joyMove" class="touch"><div id="joyKnob"></div></div>
@@ -868,7 +930,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.91 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.92 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -890,7 +952,7 @@
   <button class="menu-btn" id="btnStart">开始游戏</button>
   <button class="menu-btn ghost" id="settingBtn">设置</button>
   <button class="menu-btn ghost" id="coopBtn">联机房间</button>
-  <button class="menu-btn alt" id="exBankBtn" style="border-color:#d4a017;color:#ffe08a;line-height:1.25">🎒 搜打撤 · 行动基地<span style="display:block;font-size:11px;opacity:.85;font-weight:400">独立模式：仓库 · 头甲 · 改枪 · 黑市 · 进图翻容器</span></button>
+  <button class="menu-btn alt" id="exBankBtn" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">⇄ 切换世界 · 搜打撤<span style="display:block;font-size:11px;opacity:.85;font-weight:400">另一套独立界面：行动基地 / 仓库 / 改枪台 / 黑市 / 联机甲</span></button>
   <button class="menu-btn ghost" id="friendsBtn" style="position:relative">好友<span id="friendDot" style="position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e74c3c;box-shadow:0 0 7px #e74c3c;display:none"></span></button>
   <button class="menu-btn ghost" id="wallBtn">建议</button>
   <div id="xipFooter">本网页由 <a href="https://xip5049.github.io" target="_blank" rel="noopener">XIP 集团</a> 出品</div>
@@ -912,10 +974,6 @@
     <button class="menu-btn alt" id="btnEndless" style="line-height:1.25">无尽模式<span style="display:block;font-size:11px;opacity:.85">老地图 · 一直刷</span></button>
     <button class="menu-btn alt" id="btnSiege" style="border-color:#e67e22;color:#ffcf8a;line-height:1.25">机场搜集油 · 轻尸潮<span style="display:block;font-size:11px;opacity:.85">有 BOSS · 丧尸少三成</span></button>
     <button class="menu-btn alt" id="btnSiegeHeavy" style="border-color:#c0392b;color:#ff9b8a;line-height:1.25">机场搜集油 · 重尸潮<span style="display:block;font-size:11px;opacity:.85">也有 BOSS · 丧尸多五成</span></button>
-  </div>
-  <div class="modeGroup">
-    <div class="modeGroupTitle">🎒 搜打撤 · 带出卖钱</div>
-    <button class="menu-btn alt" id="btnExtract" style="border-color:#27e06a;color:#a9ffc9;line-height:1.25">🎒 搜打撤 3.0 · 行动基地<span style="display:block;font-size:11px;opacity:.85">独立界面 · 仓库/头甲/改枪/黑市 · 翻容器 · 撤离卖钱</span></button>
   </div>
   <div class="modeGroup">
     <div class="modeGroupTitle">⚔️ 玩家对战 · 要联机</div>
@@ -1126,7 +1184,7 @@
           <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
         </optgroup>
         <optgroup label="🎒 搜打撤">
-          <option value="extract">搜打撤 3.0 · 行动基地（仓库/改枪/容器搜索）</option>
+          <option value="extract" disabled>搜打撤 3.1（不在模式列表选 · 在主菜单「⇄ 切换世界 · 搜打撤」进入）</option>
         </optgroup>
         <optgroup label="⚔️ 玩家对战">
           <option value="pvp">死斗（玩家互杀）</option>
@@ -1191,18 +1249,33 @@
   </div>
 </div>
 
-<div id="lootUI" class="hide">
-  <div class="loTop"><b id="lootName">容器</b><span id="lootClose" data-close="1">✕</span></div>
-  <div id="lootSlots"></div>
-  <div class="loBag"><span>🎒 背包 <b id="lootBagN">0/4</b></span><span>估值 <b id="lootBagV">0</b> 币</span></div>
-  <div id="lootBagList"></div>
-  <div class="loTip">逐格翻找要时间，翻的时候丧尸照样会过来 · 按 E / Esc 关闭</div>
+<div id="bagUI" class="hide">
+  <div class="bagWrap">
+    <div class="bagTop">
+      <div class="bagTitle" id="bagTitle">🎒 背包</div>
+      <div class="bagEquip" id="bagEquip"></div>
+      <div class="bagClose" id="bagCloseBtn" data-close="1">✕ 关闭 (Esc)</div>
+    </div>
+    <div class="bagBody">
+      <div class="bagCol" id="bagLootCol">
+        <div class="bagColH"><span id="lootName">容器</span><small style="font-size:11px;color:#7f8892">一格一格翻，会翻空</small></div>
+        <div class="bagGrid" id="lootSlots"></div>
+        <div id="lootAllRow"></div>
+      </div>
+      <div class="bagCol">
+        <div class="bagColH">🎒 背包 <span id="bagCapTxt">0/4 格</span><span id="bagValTxt">值 0 币</span></div>
+        <div id="bagItems" style="display:flex;flex-direction:column;gap:5px"></div>
+        <div class="bagDetail" id="bagDetail"></div>
+      </div>
+    </div>
+    <div class="bagFoot" id="bagFootTip">E / Esc 关闭 · 搜索的时候丧尸照样会过来，别贪</div>
+  </div>
 </div>
 
 <div id="exLobby" class="overlay hide">
   <div class="exlWrap">
     <div class="exlTop">
-      <div class="exlTitle">🎒 搜打撤 · 行动基地</div>
+      <div class="exlTitle">🎯 搜打撤世界 · 行动基地</div>
       <div class="exlTabs">
         <button class="exlTab on" data-tab="deploy">出击</button>
         <button class="exlTab" data-tab="gear">装备</button>
@@ -1211,11 +1284,12 @@
         <button class="exlTab" data-tab="mod">改枪</button>
       </div>
       <div class="exlCoins">💰 <b id="exlCoins">0</b> 币</div>
+      <button id="exlCoop" data-act="coop">🌐 联机行动</button>
     </div>
     <div id="exlBody" class="exlBody"></div>
     <div class="exlFoot">
-      <span class="pick-tip">撤离成功才入库 · 装备/改枪只对搜打撤模式生效 · 存档自动保存</span>
-      <button id="exLobbyClose" data-act="close">返回主菜单</button>
+      <span class="pick-tip">独立世界：撤离成功才入库 · 改枪台配件会真装到枪上 · 存档自动保存</span>
+      <button id="exLobbyClose" data-act="close">⇄ 切换回主菜单</button>
     </div>
   </div>
 </div>
@@ -1250,7 +1324,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.91";
+const VERSION="3.92";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -4403,7 +4477,7 @@ function modeLabel(v){
   return v==='siege_light'?'机场搜集油 · 轻尸潮':
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
-         v==='extract'?'搜打撤 3.0 · 行动基地':
+         v==='extract'?'搜打撤 3.1 · 行动基地':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -6768,7 +6842,8 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyR') reload();
   if(e.code==='Digit1') useMed();
   if(e.code==='Digit2'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3SwapGun(); }catch(err){} }
-  if(e.code==='KeyE'){ if(typeof lootBox!=='undefined'&&lootBox) exCloseLoot(); else interact(); }
+  if(e.code==='KeyE'){ if(typeof bagOpen!=='undefined'&&bagOpen) exCloseLoot(); else interact(); }
+  if(e.code==='KeyB'&&!e.repeat&&gameState==='playing'){ if(typeof exOpenBag==='function') exOpenBag(); }
   if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); }
   if(e.code==='KeyQ') throwGrenade();
   if(e.code==='KeyX') throwPigTrap();
@@ -6776,7 +6851,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyF'&&!e.repeat) useSkill(0);
   if(e.code==='KeyG'&&!e.repeat) useSkill(1);
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
-  if(e.code==='Escape'){ if(typeof lootBox!=='undefined'&&lootBox){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
+  if(e.code==='Escape'){ if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
   if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
@@ -6789,7 +6864,7 @@ addEventListener('mousemove',e=>{
 });
 addEventListener('mousedown',e=>{
   if(isTouch||gameState!=="playing") return;
-  if(typeof lootBox!=='undefined'&&lootBox) return;
+  if(typeof bagOpen!=='undefined'&&bagOpen) return;
   if(e.button===0){ mouseDown=true; shoot(); }
   else if(e.button===2){ e.preventDefault(); pushAim=true; scopeOn(); }   /* 右键：抬枪瞄准 / 开镜 */
 });
@@ -9172,6 +9247,7 @@ function meleeStrike(w){
   playSound(hitAny?"hit":"shoot");
 }
 function shoot(){
+  if(typeof bagOpen!=='undefined'&&bagOpen) return;
   if(shieldStow>0){ if(blockMsgT<=0){ blockMsgT=1.2; message("盾还在往背后收，先别开枪"); } return; }
   if(shieldOn){ startShieldStow(); return; }
   if(player.knockT>0){ message("被撞倒了，站都站不稳"); return; }
@@ -9992,6 +10068,7 @@ function ex3Load(){
     EX3=Object.assign(ex3Default(),d);
     EX3.loadout=Object.assign({head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},EX3.loadout||{});
     if(!Array.isArray(EX3.guns)) EX3.guns=[];
+    if(typeof ex3NormMods==='function') EX3.guns.forEach(ex3NormMods);
     if(!EX3.stash||typeof EX3.stash!=='object') EX3.stash={};
     EX3.coins=Math.max(0,Math.floor(+EX3.coins||0)); EX3.uid=Math.max(1,Math.floor(+EX3.uid||1));
   }else{
@@ -10062,33 +10139,309 @@ function ex3SelGun(){
   if(!g&&EX3.guns.length){ g=EX3.guns[0]; EX3_SELGUN=g.uid; }
   return g||null;
 }
+/* ===== 3.92 改枪配件数值 / 微调 / 3D 改枪台 ===== */
+const EX3_MOD_FX={
+  m_supp:{rc:-.10,nz:.45,mv:-.02,tn:'消音深度'},
+  m_brake:{rc:-.22,mv:-.01,tn:'制退力度'},
+  m_reddot:{sp:-.22,tn:'瞄准精度'},
+  m_scope4:{sp:-.40,rc:-.08,mv:-.03,tn:'倍镜精度'},
+  m_vgrip:{rc:-.18,mv:-.02,tn:'握持稳固'},
+  m_lgrip:{rc:-.08,mv:.03,tn:'轻量增益'},
+  m_xmag:{mag:.50,rl:.15,mv:-.02,tn:'扩容幅度'},
+  m_qmag:{rl:-.30,mag:-.10,tn:'换弹提速'}
+};
+function ex3ModId(v){ if(!v) return null; if(typeof v==='string') return v; return v.id||null; }
+function ex3ModT(v){ return (v&&typeof v==='object')?(Math.max(-2,Math.min(2,Math.round(+v.t||0)))):0; }
+function ex3NormMods(g){
+  if(!g) return;
+  const md=g.mods||(g.mods={});
+  for(const slot of EX3_SLOTS){
+    const v=md[slot]; const id=ex3ModId(v);
+    if(!id||!EX3_ITEMS[id]||EX3_ITEMS[id].slot!==slot){ md[slot]=null; continue; }
+    md[slot]=(typeof v==='string')?{id:id,t:0}:{id:id,t:ex3ModT(v)};
+  }
+}
+function ex3ModEff(id,t){
+  const fx=EX3_MOD_FX[id]; if(!fx) return {};
+  const f=1+0.12*(t||0), o={};
+  if(fx.rc) o.rc=fx.rc*f;
+  if(fx.sp) o.sp=fx.sp*f;
+  if(fx.mag) o.mag=fx.mag*f;
+  if(fx.rl) o.rl=fx.rl*f;
+  if(fx.mv) o.mv=fx.mv*f;
+  if(fx.nz) o.nz=1-(1-fx.nz)*f;
+  return o;
+}
 function ex3Attach(slot,id){
   const g=ex3SelGun(); if(!g||!EX3_ITEMS[id]||EX3_ITEMS[id].slot!==slot) return;
   if(!(EX3.stash[id]>0)) return;
-  if(g.mods[slot]) ex3StashAdd(g.mods[slot],1);
-  ex3StashAdd(id,-1); g.mods[slot]=id; ex3Save();
+  const old=ex3ModId(g.mods[slot]); if(old&&EX3_ITEMS[old]) ex3StashAdd(old,1);
+  ex3StashAdd(id,-1); g.mods[slot]={id:id,t:0}; ex3Save();
 }
 function ex3Detach(slot){
-  const g=ex3SelGun(); if(!g||!g.mods[slot]) return;
-  ex3StashAdd(g.mods[slot],1); g.mods[slot]=null; ex3Save();
+  const g=ex3SelGun(); const id=ex3ModId(g&&g.mods?g.mods[slot]:null); if(!g||!id) return;
+  ex3StashAdd(id,1); g.mods[slot]=null; ex3Save();
 }
-/* 枪 + 配件 → 实际属性 */
+function ex3Tune(slot,d){
+  const g=ex3SelGun(); if(!g) return; const v=g.mods[slot]; const id=ex3ModId(v); if(!id) return;
+  const t=Math.max(-2,Math.min(2,ex3ModT(v)+d));
+  g.mods[slot]={id:id,t:t}; ex3Save();
+  message(EX3_ITEMS[id].n+' 微调 → '+(t>0?'+':'')+t+' 档');
+}
+/* 枪 + 配件（含微调档位）→ 实际属性 */
 function exGunBuildStats(g){
   const base=WEAPONS[g.k]||WEAPONS.pistol;
   const w=Object.assign({},base);
-  let recoilMul=1, spreadMul=1, magMul=1, reloadMul=1, noiseMul=1; const ml=[];
+  let rc=0, sp=0, mg=0, rl=0, mv=0, noiseMul=1; const ml=[];
   const md=g.mods||{};
-  const has=id=>id&&EX3_ITEMS[id];
-  if(has(md.muzzle)){ const n=md.muzzle; ml.push(EX3_ITEMS[n].n); if(n==='m_supp'){ recoilMul*=.90; noiseMul*=.45; } else if(n==='m_brake') recoilMul*=.78; }
-  if(has(md.sight)){ const n=md.sight; ml.push(EX3_ITEMS[n].n); if(n==='m_reddot') spreadMul*=.78; else if(n==='m_scope4'){ spreadMul*=.60; recoilMul*=.92; } }
-  if(has(md.grip)){ const n=md.grip; ml.push(EX3_ITEMS[n].n); if(n==='m_vgrip') recoilMul*=.82; else if(n==='m_lgrip') recoilMul*=.92; }
-  if(has(md.mag)){ const n=md.mag; ml.push(EX3_ITEMS[n].n); if(n==='m_xmag') magMul=1.5; else if(n==='m_qmag') reloadMul*=.70; }
-  w.spread=(base.spread||0)*spreadMul;
-  w.mag=Math.ceil(base.mag*magMul);
-  w.recoilMul=recoilMul; w.reloadMul=reloadMul; w.noiseMul=noiseMul;
+  for(const slot of EX3_SLOTS){
+    const v=md[slot]; const id=ex3ModId(v); if(!id||!EX3_ITEMS[id]) continue;
+    const t=ex3ModT(v), e=ex3ModEff(id,t);
+    ml.push(EX3_ITEMS[id].n+(t?((t>0?'+':'')+t+'档'):''));
+    if(e.rc) rc+=e.rc; if(e.sp) sp+=e.sp; if(e.mag) mg+=e.mag; if(e.rl) rl+=e.rl; if(e.mv) mv+=e.mv;
+    if(e.nz) noiseMul*=e.nz;
+  }
+  w.spread=(base.spread||0)*Math.max(.35,1+sp);
+  w.mag=Math.max(1,Math.ceil((base.mag||1)*Math.max(.5,1+mg)));
+  w.recoilMul=Math.max(.25,1+rc); w.reloadMul=Math.max(.4,1+rl); w.noiseMul=noiseMul;
+  w.speedMul=1+mv;
   w.fullName=base.name+(ml.length?' · '+ml.join(' '):'');
   w.mods=ml; w.key=g.k;
-  return {key:g.k,w:w,base:base,recoilMul:recoilMul,spreadMul:spreadMul,magMul:magMul,reloadMul:reloadMul};
+  return {key:g.k,w:w,base:base,recoilMul:w.recoilMul,spreadMul:((base.spread||0)>0?w.spread/(base.spread||1):1),magMul:w.mag/(base.mag||1),reloadMul:w.reloadMul,noiseMul:noiseMul,speedMul:w.speedMul};
+}
+
+/* ---- 可见配件模型：往枪模（第一人称 wrap 或改枪台预览）上真实挂出配件 ---- */
+function exAddModParts(host, mods, key, useMagTable){
+  for(let i=host.children.length-1;i>=0;i--){ if(host.children[i].name==='__exmods') host.remove(host.children[i]); }
+  const mg=new THREE.Group(); mg.name='__exmods';
+  host.updateMatrixWorld(true);
+  const box=new THREE.Box3(), tmp=new THREE.Box3();
+  host.children.forEach(ch=>{
+    if(!ch.isMesh||!ch.geometry||ch.name==='__exmods'||ch.visible===false) return;
+    ch.geometry.computeBoundingBox(); tmp.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrix); box.union(tmp);
+  });
+  if(box.isEmpty()){ host.add(mg); return mg; }
+  const sz=new THREE.Vector3(); box.getSize(sz);
+  const L=Math.max(.05,sz.z), yT=box.max.y, yB=box.min.y, zF=box.min.z, cx=(box.min.x+box.max.x)/2;
+  const k=L/.45;
+  const dark=new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.55,metalness:.55});
+  const gun=new THREE.MeshStandardMaterial({color:0x333a40,roughness:.5,metalness:.6});
+  const brass=new THREE.MeshStandardMaterial({color:0xb08d3c,roughness:.4,metalness:.7});
+  const lensM=new THREE.MeshStandardMaterial({color:0x66c8e8,roughness:.12,metalness:.2,emissive:0x1a4a5c});
+  const redM=new THREE.MeshBasicMaterial({color:0xff4040,transparent:true,opacity:.8,side:THREE.DoubleSide});
+  const zAt=f=>zF+L*f;
+  const add=(geo,mat,x,y,z,rx)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); if(rx) m.rotation.x=rx; m.castShadow=false; mg.add(m); return m; };
+  for(const slot of EX3_SLOTS){
+    const id=ex3ModId((mods||{})[slot]); if(!id) continue;
+    if(slot==='muzzle'){
+      if(id==='m_supp'){
+        add(new THREE.CylinderGeometry(.040*k,.044*k,.17*k,12),dark,cx,(yT+yB)/2,zF-.085*k,Math.PI/2);
+        add(new THREE.CylinderGeometry(.046*k,.046*k,.02*k,12),gun,cx,(yT+yB)/2,zF-.012*k,Math.PI/2);
+      }else{
+        add(new THREE.BoxGeometry(.09*k,.065*k,.09*k),gun,cx,(yT+yB)/2,zF-.045*k);
+        for(let i=0;i<2;i++) add(new THREE.BoxGeometry(.104*k,.014*k,.018*k),dark,cx,(yT+yB)/2,zF-.028*k-i*.036*k);
+        add(new THREE.BoxGeometry(.03*k,.05*k,.03*k),dark,cx,(yT+yB)/2,zF-.002*k);
+      }
+    }else if(slot==='sight'){
+      if(id==='m_reddot'){
+        add(new THREE.BoxGeometry(.05*k,.028*k,.08*k),dark,cx,yT+.012*k,zAt(.55));
+        add(new THREE.BoxGeometry(.008*k,.05*k,.05*k),gun,cx-.03*k,yT+.046*k,zAt(.55));
+        add(new THREE.BoxGeometry(.008*k,.05*k,.05*k),gun,cx+.03*k,yT+.046*k,zAt(.55));
+        add(new THREE.BoxGeometry(.068*k,.008*k,.05*k),dark,cx,yT+.071*k,zAt(.55));
+        add(new THREE.PlaneGeometry(.05*k,.05*k),redM,cx,yT+.046*k,zAt(.55)-.03*k);
+      }else{
+        add(new THREE.CylinderGeometry(.05*k,.056*k,.3*k,12),dark,cx,yT+.06*k,zAt(.42),Math.PI/2);
+        add(new THREE.CylinderGeometry(.062*k,.062*k,.035*k,12),gun,cx,yT+.06*k,zAt(.42)-.155*k,Math.PI/2);
+        add(new THREE.CylinderGeometry(.036*k,.042*k,.05*k,12),gun,cx,yT+.06*k,zAt(.42)+.16*k,Math.PI/2);
+        add(new THREE.CircleGeometry(.046*k,14),lensM,cx,yT+.06*k,zAt(.42)-.172*k).rotation.y=Math.PI;
+        add(new THREE.BoxGeometry(.03*k,.05*k,.02*k),dark,cx,yT+.02*k,zAt(.50));
+        add(new THREE.BoxGeometry(.03*k,.05*k,.02*k),dark,cx,yT+.02*k,zAt(.34));
+      }
+    }else if(slot==='grip'){
+      if(id==='m_vgrip'){
+        add(new THREE.BoxGeometry(.052*k,.13*k,.055*k),dark,cx,yB-.055*k,zAt(.42));
+        add(new THREE.BoxGeometry(.062*k,.022*k,.07*k),gun,cx,yB-.004*k,zAt(.42));
+        add(new THREE.BoxGeometry(.056*k,.02*k,.06*k),brass,cx,yB-.125*k,zAt(.42));
+      }else{
+        add(new THREE.BoxGeometry(.032*k,.05*k,.16*k),gun,cx,yB-.015*k,zAt(.40),.62);
+        add(new THREE.BoxGeometry(.036*k,.02*k,.06*k),brass,cx,yB-.045*k,zAt(.34),.62);
+      }
+    }else if(slot==='mag'){
+      let ms=null, mp=null;
+      if(useMagTable&&typeof GUN_MAG!=='undefined'&&GUN_MAG[key]){ ms=GUN_MAG[key]; mp=ms.p; }
+      const mz=mp?mp[2]:zAt(.40), my=mp?mp[1]:yB-.075*k, mx=mp?mp[0]:cx, mr0=ms?(ms.rx||0):0;
+      if(id==='m_xmag'){
+        const bw=(ms?ms.s[0]*1.15:.06*k), bh=(ms?ms.s[1]*1.5:.2*k), bd=(ms?ms.s[2]*1.05:.07*k);
+        add(new THREE.BoxGeometry(bw,bh,bd),dark,mx,(mp?my-ms.s[1]*.25:my-.05*k),mz,mr0);
+        add(new THREE.BoxGeometry(.066*k,.02*k,.075*k),brass,mx,(mp?my-ms.s[1]*.48:my-.14*k),mz,mr0);
+      }else{
+        add(new THREE.BoxGeometry((ms?ms.s[0]*.95:.05*k),(ms?ms.s[1]*.95:.15*k),(ms?ms.s[2]*.92:.065*k)),gun,mx,my,mz,mr0);
+        add(new THREE.BoxGeometry((ms?ms.s[0]*1.04:.057*k),.02*k,(ms?ms.s[2]*.98:.07*k)),new THREE.MeshStandardMaterial({color:0xe08a2c,roughness:.6,metalness:.2}),mx,(mp?my+ms.s[1]*.3:my+.03*k),mz,mr0);
+      }
+    }
+  }
+  host.add(mg);
+  return mg;
+}
+/* 当前第一人称枪模挂上配件（ex3GunEquipNow 里调用） */
+function exAttachViewMods(){
+  try{
+    if(!gunRoot) return;
+    const wrap=gunRoot.children[0]; if(!wrap||!wrap.isGroup) return;
+    const uid=EX_RAID&&EX_RAID[EX_RAID.cur]; const g=(EX3&&EX3.guns)?EX3.guns.find(x=>x.uid===uid):null;
+    exAddModParts(wrap, g?g.mods:null, (g&&g.k)||EXW.key||curWpn, true);
+  }catch(e){}
+}
+/* ---- 改枪台 3D 预览（独立小渲染器） ---- */
+function exBuildPvGun(kind){
+  const g=new THREE.Group();
+  const body=new THREE.MeshStandardMaterial({color:0x39413b,roughness:.55,metalness:.45});
+  const dark=new THREE.MeshStandardMaterial({color:0x1a1c1f,roughness:.6,metalness:.5});
+  const wood=new THREE.MeshStandardMaterial({color:0x5a3b22,roughness:.75,metalness:.05});
+  const steel=new THREE.MeshStandardMaterial({color:0x8b949c,roughness:.35,metalness:.75});
+  const B=(w,h,d,x,y,z,mat,rx)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||dark); m.position.set(x,y,z); if(rx) m.rotation.x=rx; g.add(m); return m; };
+  const C=(r,len,x,y,z,mat,rx)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,14),mat||dark); m.position.set(x,y,z); m.rotation.x=(rx===undefined?Math.PI/2:rx); g.add(m); return m; };
+  switch(kind){
+    case 'pistol': case 'revolver':
+      B(.16,.17,.9,0,0,-.25,body); B(.13,.5,.16,0,-.3,.1,dark); C(.055,.55,0,.06,-.72,steel);
+      if(kind==='revolver') C(.11,.22,0,-.02,-.12,steel,0); else B(.14,.13,.6,0,-.07,-.2,dark);
+      break;
+    case 'smg': case 'tommy':
+      B(.2,.26,.85,0,0,-.15,body); C(.055,.35,0,.03,-.72,steel); B(.14,.55,.16,0,-.36,-.28,dark);
+      B(.12,.2,.45,0,-.04,.55,kind==='tommy'?wood:dark); B(.16,.3,.2,0,-.16,.62,dark);
+      break;
+    case 'assault': case 'rifle':
+      B(.2,.27,.95,0,0,-.1,body); C(.05,.75,0,.04,-.95,steel); B(.13,.45,.22,0,-.32,-.05,dark,.12);
+      B(.17,.24,.7,0,-.03,.78,kind==='rifle'?wood:dark); B(.13,.4,.18,0,-.22,.95,dark); B(.15,.16,.35,0,.22,-.15,dark);
+      break;
+    case 'shotgun':
+      C(.065,1.35,-.075,.06,-1.0,steel); C(.065,1.35,.075,.06,-1.0,steel); B(.25,.28,.8,0,0,.15,wood);
+      B(.22,.18,.55,0,-.14,-.45,wood); B(.2,.4,.4,0,-.2,.75,wood,.35);
+      break;
+    case 'sniper':
+      B(.19,.26,1.0,0,0,-.1,body); C(.045,1.35,0,.04,-1.2,steel); C(.075,.22,0,.04,-1.92,dark);
+      B(.16,.24,.95,0,-.08,.85,body); B(.16,.14,.32,0,-.06,1.4,body); B(.1,.36,.12,0,-.3,.5,dark);
+      B(.05,.06,.3,0,.21,-.15,dark); C(.035,.32,-.14,-.25,-1.05,steel,.55); C(.035,.32,.14,-.25,-1.05,steel,.55);
+      break;
+    case 'nailer':
+      B(.24,.3,.9,0,0,-.1,body); C(.06,1.0,0,.05,-1.0,steel); B(.15,.3,.3,0,-.3,.05,steel);
+      B(.17,.2,.6,0,.18,.25,dark); B(.14,.45,.14,0,-.32,.55,dark);
+      break;
+    case 'crossbow':
+      B(.13,.17,1.5,0,0,-.1,wood); B(.05,.05,1.25,0,.12,-.65,steel); C(.03,.5,0,.04,-1.35,steel);
+      B(1.5,.07,.09,0,.06,-.55,dark); B(.05,.05,2.2,0,.06,-.42,steel); B(.1,.3,.3,0,-.22,.55,wood);
+      break;
+    default:
+      B(.2,.26,.9,0,0,-.1,body); C(.05,.6,0,.03,-.85,steel); B(.16,.3,.2,0,-.25,.1,dark); B(.16,.22,.6,0,-.02,.7,dark);
+  }
+  g.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(g); const c=new THREE.Vector3(); box.getCenter(c);
+  g.position.set(-c.x,-c.y,-c.z);
+  const outer=new THREE.Group(); outer.add(g);
+  return outer;
+}
+const EXPV={rend:null,scene:null,cam:null,holder:null,sig:'',rotY:.55,rotX:.12,drag:null,raf:0,w:0,h:0};
+function exPvInit(){
+  if(EXPV.rend) return;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); r.setClearColor(0x000000,0);
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,16/9,.1,60); cam.position.set(0,.4,4.7); cam.lookAt(0,0,0);
+  sc.add(new THREE.HemisphereLight(0xcfe2ff,0x22262c,1.05));
+  const d1=new THREE.DirectionalLight(0xffffff,1.3); d1.position.set(3,5,4); sc.add(d1);
+  const d2=new THREE.DirectionalLight(0x8fb4ff,.55); d2.position.set(-4,-2,-3); sc.add(d2);
+  const holder=new THREE.Group(); sc.add(holder);
+  EXPV.rend=r; EXPV.scene=sc; EXPV.cam=cam; EXPV.holder=holder;
+  const cv=r.domElement; cv.style.cssText='width:100%;height:100%;display:block;border-radius:10px;touch-action:none;cursor:grab';
+  const dn=e=>{ const p=e.touches?e.touches[0]:e; EXPV.drag={x:p.clientX,y:p.clientY}; };
+  const mv=e=>{ if(!EXPV.drag) return; const p=e.touches?e.touches[0]:e; EXPV.rotY+=(p.clientX-EXPV.drag.x)*.012; EXPV.rotX=Math.max(-.7,Math.min(.8,EXPV.rotX+(p.clientY-EXPV.drag.y)*.008)); EXPV.drag={x:p.clientX,y:p.clientY}; if(e.cancelable) e.preventDefault(); };
+  const up=()=>{ EXPV.drag=null; };
+  cv.addEventListener('mousedown',dn); window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',dn,{passive:true}); cv.addEventListener('touchmove',mv,{passive:false}); cv.addEventListener('touchend',up);
+}
+function exPvLoad(kind, mods, sig){
+  if(typeof THREE==='undefined'||!THREE.WebGLRenderer) return;
+  exPvInit();
+  EXPV.sig=sig;
+  while(EXPV.holder.children.length) EXPV.holder.remove(EXPV.holder.children[0]);
+  const pv=exBuildPvGun(kind); const inner=pv.children[0];
+  exAddModParts(inner, mods, kind, false);
+  EXPV.holder.add(pv);
+}
+function exPvSync(){
+  try{
+    if(EXL_TAB!=='mod'||typeof THREE==='undefined') return;
+    const g=ex3SelGun(); if(!g) return;
+    const sig=g.uid+'|'+g.k+'|'+EX3_SLOTS.map(s=>{ const id=ex3ModId(g.mods[s]); return id?id+':'+ex3ModT(g.mods[s]):''; }).join(',');
+    if(sig!==EXPV.sig) exPvLoad(g.k, g.mods, sig);
+    exPvKick();
+  }catch(e){}
+}
+function exPvLoop(){
+  EXPV.raf=0;
+  try{
+    if(EXL_TAB!=='mod') return;
+    const lob=document.getElementById('exLobby'); if(!lob||lob.classList.contains('hide')) return;
+    const host=document.getElementById('modCanvasWrap'); if(!host||!EXPV.rend) return;
+    if(EXPV.rend.domElement.parentNode!==host){ host.innerHTML=''; host.appendChild(EXPV.rend.domElement); }
+    const w=Math.max(120,host.clientWidth|0), h=Math.max(100,host.clientHeight|0);
+    if(w!==EXPV.w||h!==EXPV.h){ EXPV.w=w; EXPV.h=h; EXPV.rend.setSize(w,h,false); EXPV.cam.aspect=w/h; EXPV.cam.updateProjectionMatrix(); }
+    if(!EXPV.drag) EXPV.rotY+=.006;
+    EXPV.holder.rotation.set(EXPV.rotX,EXPV.rotY,0);
+    EXPV.rend.render(EXPV.scene,EXPV.cam);
+  }catch(e){}
+  if(EXL_TAB==='mod') EXPV.raf=requestAnimationFrame(exPvLoop);
+}
+function exPvKick(){ if(!EXPV.raf) EXPV.raf=requestAnimationFrame(exPvLoop); }
+function exModEffTxt(id,e){
+  const pc=x=>((x>0?'+':'')+Math.round(x*100)+'%');
+  const a=[];
+  if(e.rc) a.push('后坐力 '+pc(e.rc));
+  if(e.sp) a.push('散布 '+pc(e.sp));
+  if(e.mag) a.push('弹匣 '+pc(e.mag));
+  if(e.rl) a.push('换弹 '+pc(e.rl));
+  if(e.mv) a.push('移速 '+pc(e.mv));
+  if(e.nz) a.push('枪声 '+Math.round(e.nz*100)+'%');
+  return a.join(' · ');
+}
+/* ---- 改枪台 UI ---- */
+function exlMod(){
+  const g=ex3SelGun();
+  if(!g) return '<div class="exlEmpty">还没有枪。去「黑市」买一把，或者进战区开武器箱。</div>';
+  const stt=exGunBuildStats(g), w=stt.w, base=stt.base;
+  const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const picker=EX3.guns.map(x=>`<button class="exlBtn${x.uid===g.uid?' on':''}" data-act="selGun" data-uid="${x.uid}">${WEAPONS[x.k].name}</button>`).join('');
+  const bars=[
+    ['伤害', w.dmg+(w.pellets?'×'+w.pellets:''), w.dmg===base.dmg?0:1, .8],
+    ['后坐力 ×'+stt.recoilMul.toFixed(2), (stt.recoilMul<.999?'↓ ':'')+(stt.recoilMul>1.001?'↑ ':''), stt.recoilMul<.999?1:0, cl((1.5-stt.recoilMul)/1.1,0,1)],
+    ['散布 '+(w.spread||0).toFixed(3), '', stt.spreadMul<.999?1:0, cl((1.5-stt.spreadMul)/1.1,0,1)],
+    ['弹匣 '+w.mag, '', w.mag>base.mag?1:0, cl((w.mag/(base.mag||1)-.5)/1.2,0,1)],
+    ['换弹 '+Math.round(100/stt.reloadMul)+'%', '', stt.reloadMul<.999?1:0, cl((1.5-stt.reloadMul)/.9,0,1)],
+    ['枪声 '+Math.round(stt.noiseMul*100)+'%', '', stt.noiseMul<.999?1:0, cl((1.15-stt.noiseMul)/1.1,0,1)],
+    ['机动 '+Math.round(stt.speedMul*100)+'%', '', stt.speedMul>1.001?1:0, cl((stt.speedMul-.8)/.6,0,1)]
+  ];
+  const statHtml=bars.map(b=>`<div class="modStat"><span>${b[0]}</span><i class="modBar"><b style="width:${Math.round(b[3]*100)}%;background:${b[2]?'#4fd37a':'#5a7790'}"></b></i></div>`).join('');
+  const rows=EX3_SLOTS.map(slot=>{
+    const v=g.mods[slot], id=ex3ModId(v), t=ex3ModT(v);
+    const it=id?EX3_ITEMS[id]:null;
+    const eff=id?exModEffTxt(id,ex3ModEff(id,t)):'';
+    const opts=Object.keys(EX3.stash).filter(k=>EX3_ITEMS[k]&&EX3_ITEMS[k].slot===slot&&EX3.stash[k]>0).map(k=>`<button class="exlBtn" data-act="attach" data-slot="${slot}" data-k="${k}">装 ${EX3_ITEMS[k].n} ×${EX3.stash[k]}</button>`).join('');
+    const tune=id?`<div class="modTune"><button class="exlBtn tn" data-act="tune" data-slot="${slot}" data-d="-1"${t<=-2?' disabled':''}>◀</button><span class="tnV">${t>0?'+':''}${t} 档</span><button class="exlBtn tn" data-act="tune" data-slot="${slot}" data-d="1"${t>=2?' disabled':''}>▶</button><small>微调${EX3_MOD_FX[id]?'·'+EX3_MOD_FX[id].tn:''}</small></div>`:'';
+    return `<div class="exlRow modRow"><div class="exlNm"><b>${EX3_SLOT_N[slot]} ${it?it.ico+' '+it.n:'<span style="color:#7f8892;font-weight:400">空槽</span>'}</b><small>${id?eff:'<span style="color:#7f8892">没装配件</span>'}</small></div><div class="exlBtns">${tune}${id?`<button class="exlBtn" data-act="detach" data-slot="${slot}">拆下</button>`:''}${opts}</div></div>`;
+  }).join('');
+  const roster=EX3_SLOTS.map(slot=>{ const id=ex3ModId(g.mods[slot]); return EX3_SLOT_N[slot]+'：'+(id?EX3_ITEMS[id].n+' '+(EX3_MOD_FX[id]?EX3_MOD_FX[id].tn:'')+' '+(ex3ModT(g.mods[slot])>0?'+':'')+ex3ModT(g.mods[slot])+'档':'空'); }).join(' · ');
+  return `
+  <div class="exlCard"><div class="exlH">🛠 改枪台 · 选择要改的枪</div><div class="exlBtns" style="flex-wrap:wrap;justify-content:flex-start">${picker}</div></div>
+  <div class="modWrap">
+    <div class="modStage">
+      <div class="modCvBox" id="modCanvasWrap"></div>
+      <div class="modHint">🖱 / 手指拖动旋转 · 装什么配件，枪上就长什么</div>
+      <div class="modGunName">${w.fullName}</div>
+    </div>
+    <div class="exlCard modStatsCard"><div class="exlH">📊 实时数值（装上 / 微调马上变）</div>${statHtml}</div>
+  </div>
+  <div class="exlCard"><div class="exlH">🔧 四个配件槽（微调档位 −2 ~ +2，档位越高效果越强、代价也越大）</div>${rows}</div>
+  <div class="exlCard"><div class="pick-tip">当前配置：${roster}。拆下来的配件退回仓库；同一槽位换新的会把旧的退回仓库。</div></div>`;
 }
 function ex3SellAllVals(){
   let gain=0;
@@ -10096,13 +10449,25 @@ function ex3SellAllVals(){
   return gain;
 }
 /* ===== 独立界面渲染 ===== */
+let EX_WORLD=false;
+function exWorldSet(on){
+  EX_WORLD=!!on;
+  try{ localStorage.setItem('poo2_world',on?'ex':'main'); }catch(e){}
+  try{ document.body.classList.toggle('exworld',!!on); }catch(e){}
+}
+function exLobbyHide(){ const el=document.getElementById('exLobby'); if(el) el.classList.add('hide'); }
 function openExLobby(){
   if(!EX3) ex3Load();
   const el=document.getElementById('exLobby'); if(!el) return;
   if(EX3_SELGUN==null&&EX3.guns.length) EX3_SELGUN=EX3.guns[0].uid;
+  ['menu','charMenu','modeMenu','coop','friends','end','settings','wall','helpPanel','charPickPanel'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.add('hide'); });
+  exWorldSet(true); try{ document.body.classList.remove('exraid'); }catch(e){}
   el.classList.remove('hide'); exRenderLobby();
 }
-function closeExLobby(){ const el=document.getElementById('exLobby'); if(el) el.classList.add('hide'); }
+function closeExLobby(){
+  exLobbyHide(); exWorldSet(false);
+  const m=document.getElementById('menu'); if(m) m.classList.remove('hide');
+}
 function exRenderLobby(){
   if(!EX3) ex3Load();
   const c=document.getElementById('exlCoins'); if(c) c.textContent=EX3.coins.toLocaleString();
@@ -10113,6 +10478,7 @@ function exRenderLobby(){
   else if(EXL_TAB==='stash') body.innerHTML=exlStash();
   else if(EXL_TAB==='shop') body.innerHTML=exlShop();
   else body.innerHTML=exlMod();
+  if(EXL_TAB==='mod'&&typeof exPvSync==='function') exPvSync();
 }
 function exlDeploy(){
   const L=EX3.loadout;
@@ -10136,7 +10502,7 @@ function exlDeploy(){
   <div class="exlCard">
     <div class="exlH">行动情报 · 康宁街区</div>
     <div class="exlNote">
-      · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器（木箱/医疗柜/武器箱/保险箱/储物柜/行李箱/工具箱/弹药箱），走到跟前按 <b>E</b> 逐格翻找（1.2 秒一格，可能翻空）。<br>
+      · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器（木箱/医疗柜/武器箱/保险箱/储物柜/行李箱/工具箱/弹药箱），走到跟前按 <b>E</b> 逐格翻找（1.2 秒一格，可能翻空）；局内按 <b>B</b> / 点「🎒 背包」随时打开背包（用医疗包、丢东西、看头甲武器）。<br>
       · 丧尸<b>不会一落地就铺满街</b>：开局只有零星几只，之后每隔几秒从远处<b>一只一只</b>摸过来，越拖越多；拉闸后还会加速。它们比普通模式更耐打、更快，会听枪声、会包抄绕后。<br>
       · 枪声会引来附近丧尸 —— 装<b>消音器</b>能把引怪范围砍半。打不过就跑，别硬刚。<br>
       · 去<b>仓库北墙配电闸</b>拉闸 → 东北角撤离点亮起，<b>90 秒</b>内进圈撤走；整局 <b>10 分钟</b>。没撤出去 = 背包物资全丢。<br>
@@ -10144,7 +10510,7 @@ function exlDeploy(){
     </div>
     <div class="exlActions">
       <button class="exlBtn go" data-act="start">▶ 进入战区</button>
-      <span class="pick-tip">带什么进去自己定 —— 「装备」页换头甲枪和补给，「黑市」页买，「改枪」页装配件</span>
+      <span class="pick-tip">带什么进去自己定 —— 「装备」页换头甲枪和补给，「黑市」页买，「改枪」页上改枪台：配件装上枪上就长出来，还能微调档位</span>
     </div>
   </div>`;
 }
@@ -10231,29 +10597,6 @@ function exlShop(){
     sec('🎒 背包',['bp1','bp2','bp3'])+
     sec('💊 补给 / 弹药',['med','ammo','stim']);
 }
-function exlMod(){
-  const g=ex3SelGun();
-  if(!g) return '<div class="exlEmpty">还没有枪。去「黑市」买一把，或者进战区开武器箱。</div>';
-  const stt=exGunBuildStats(g);
-  const picker=EX3.guns.map(x=>`<button class="exlBtn${x.uid===g.uid?' on':''}" data-act="selGun" data-uid="${x.uid}">${WEAPONS[x.k].name}</button>`).join('');
-  const rows=EX3_SLOTS.map(slot=>{
-    const cur=g.mods[slot];
-    const opts=Object.keys(EX3.stash).filter(k=>EX3_ITEMS[k].slot===slot&&EX3.stash[k]>0).map(k=>`<button class="exlBtn" data-act="attach" data-slot="${slot}" data-k="${k}">装 ${EX3_ITEMS[k].n} ×${EX3.stash[k]}</button>`).join('');
-    return `<div class="exlRow"><div class="exlNm"><b>${EX3_SLOT_N[slot]}</b><small>${cur?EX3_ITEMS[cur].n+' · '+EX3_ITEMS[cur].desc:'<span style="color:#7f8892">空槽</span>'}</small></div><div class="exlBtns">${cur?`<button class="exlBtn" data-act="detach" data-slot="${slot}">拆下</button>`:''}${opts||'<span class="pick-tip">仓库没有该配件</span>'}</div></div>`;
-  }).join('');
-  const w=stt.w;
-  const dps=((w.dmg||0)*(w.pellets||1)*(w.rpm||0)/60).toFixed(1);
-  return `
-  <div class="exlCard"><div class="exlH">选择要改的枪</div><div class="exlBtns" style="flex-wrap:wrap">${picker}</div></div>
-  <div class="exlCard"><div class="exlH">${w.fullName}</div>
-    <div class="exlStats">
-      <span>伤害 <b>${w.dmg}${w.pellets?'×'+w.pellets:''}</b></span><span>弹匣 <b>${w.mag}</b></span><span>备弹 <b>${w.reserve}</b></span>
-      <span>射速 <b>${w.rpm}/分</b></span><span>理论秒伤 <b>${dps}</b></span><span>散布 <b>${(w.spread||0).toFixed(3)}</b></span><span>后坐力 <b>×${stt.recoilMul.toFixed(2)}</b></span>${stt.reloadMul<1?'<span>换弹 <b>+'+Math.round((1/stt.reloadMul-1)*100)+'%</b></span>':''}
-    </div>
-    ${rows}
-  </div>
-  <div class="exlCard"><div class="pick-tip">配件是装上就拆不坏的东西：想在别的枪上用，拆下来再装。同槽位换新的会把旧的退回仓库。</div></div>`;
-}
 /* ===== 出击装备生效 ===== */
 function ex3GunEquipNow(which, reset){
   const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
@@ -10261,7 +10604,7 @@ function ex3GunEquipNow(which, reset){
   EX_RAID.cur=which;
   const st=exGunBuildStats(g); EXW.key=g.k; EXW.stats=st;
   curWpn=g.k;
-  try{ scopeOff(); buildGunModel(g.k); fitViewModel(); applyGrip(g.k); }catch(e){}
+  try{ scopeOff(); buildGunModel(g.k); fitViewModel(); applyGrip(g.k); if(typeof exAttachViewMods==='function') exAttachViewMods(); }catch(e){}
   if(reset||!EX_RAID.ammo[which]) EX_RAID.ammo[which]={mag:st.w.mag, reserve:st.w.reserve};
   player.ammo=EX_RAID.ammo[which].mag; player.reserve=EX_RAID.ammo[which].reserve;
   player.reloading=false;
@@ -10305,6 +10648,7 @@ function ex3ApplyLoadout(){
   let sp=1;
   if(player.exArmor) sp*=EX3_ITEMS[player.exArmor.k].val===2?0.91:0.96;
   if(player.exHead) sp*=EX3_ITEMS[player.exHead.k].val===2?0.94:0.98;
+  { const gm=(EXW.stats&&EXW.stats.w&&EXW.stats.w.speedMul)||1; sp*=Math.max(.7,gm); }
   player.exSpeedMul=sp; player.speed=5*sp;
   if(player.exHead) parts.push(EX3_ITEMS[player.exHead.k].n);
   if(player.exArmor) parts.push(EX3_ITEMS[player.exArmor.k].n);
@@ -10356,7 +10700,7 @@ const EX_BOX_DEFS=[
   ['case',-2,12,0],['crate',44,26,0],['ammo',-48,10,0],['weapon',16,40,0],
   ['crate',-42,-42,0],['safe',44,4,0],['safe',8,-50,0],['locker',-8,-46,0],['case',46,20,0]
 ];
-let exBoxGroup=null, EX_BOXES=[], EX_BOX_SEED=-1, exSeed=0, lootBox=null, exLootRerenderT=0;
+let exBoxGroup=null, EX_BOXES=[], EX_BOX_SEED=-1, exSeed=0, lootBox=null, exLootRerenderT=0, bagOpen=false, bagSel=-1;
 function exRng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function exBoxRoll(type,rng){
   const T=EX_BOX_TYPES[type]; if(rng()<T.empty) return null;
@@ -10421,55 +10765,122 @@ function exNearBox(){
 function ex3ItemLine(meta,price){
   return `${meta.ico||'📦'} <b>${meta.n}</b> <span style="color:#ffd54a">${price} 币</span> <span style="color:#7f8892">· 占 ${meta.sz||1} 格</span>`;
 }
+function exUIBlock(){ return (typeof lootBox!=='undefined'&&lootBox)||(typeof bagOpen!=='undefined'&&bagOpen); }
+function exShowBagUI(){ const el=document.getElementById('bagUI'); if(el) el.classList.remove('hide'); }
 function exOpenLoot(box){
   if(!box) return;
-  lootBox=box; exLootRerenderT=0;
+  lootBox=box; bagOpen=true; bagSel=-1; exLootRerenderT=0;
   try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
   playSound('pick');
   renderLootUI();
-  const el=document.getElementById('lootUI'); if(el) el.classList.remove('hide');
+  exShowBagUI();
+}
+function exOpenBag(){
+  if(gameState!=='playing'||player.dead||player.won) return;
+  if(gameMode!=='extract'){ message('只有搜打撤模式才有背包'); return; }
+  if(bagOpen&&!lootBox){ exCloseLoot(); return; }
+  if(bagOpen&&lootBox){ lootBox=null; bagSel=-1; renderLootUI(); return; }
+  lootBox=null; bagOpen=true; bagSel=-1; exLootRerenderT=0;
+  try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
+  playSound('pick'); renderLootUI(); exShowBagUI();
 }
 function exCloseLoot(silent){
-  if(!lootBox) { const el=document.getElementById('lootUI'); if(el) el.classList.add('hide'); return; }
-  lootBox=null;
-  const el=document.getElementById('lootUI'); if(el) el.classList.add('hide');
-  if(!silent) playSound('pick');
+  const wasOpen=bagOpen||lootBox;
+  lootBox=null; bagOpen=false; bagSel=-1;
+  const el=document.getElementById('bagUI'); if(el) el.classList.add('hide');
+  if(!silent&&wasOpen) playSound('pick');
 }
 function exDropBagItem(i){
   if(i<0||i>=exBag.length) return;
   const it=exBag.splice(i,1)[0];
   message('丢掉了 '+(it?it.name:'东西'));
-  updateWaveUI(); renderLootUI();
+  bagSel=-1; updateWaveUI(); renderLootUI();
+}
+function exUseBagItem(i){
+  const it=exBag[i]; if(!it) return;
+  if(it.k==='med'){
+    if(player.hp>=100){ message('血是满的，先别浪费'); return; }
+    exBag.splice(i,1); player.hp=Math.min(100,player.hp+50); sanity=Math.min(100,sanity+9);
+    playSound('heal'); message('用掉医疗包，回血 +50');
+  }else if(it.k==='stim'){
+    exBag.splice(i,1); player.stim=Math.max(player.stim||0,12);
+    playSound('pick'); message('兴奋剂生效：12 秒无敌加速');
+  }else{ message(it.name+' 不能直接用，撤离回基地卖钱'); return; }
+  bagSel=-1; updateHud(); updateWaveUI(); renderLootUI();
 }
 function renderLootUI(){
-  const box=lootBox; if(!box) return;
-  const nm=document.getElementById('lootName'); if(nm) nm.textContent=(box.y>1?'二楼 · ':'')+box.name;
-  const wrap=document.getElementById('lootSlots'); if(!wrap) return;
-  let html='';
-  for(let i=0;i<box.slots.length;i++){
-    const s=box.slots[i];
-    if(s.taken){ html+=`<div class="loSlot taken"><span>已拿走</span></div>`; continue; }
-    if(s.found){
-      if(!s.k||!s.meta){ html+=`<div class="loSlot empty"><span>空的…</span></div>`; continue; }
-      html+=`<div class="loSlot found"><div class="loItem">${ex3ItemLine(s.meta, s.meta.p)}</div><button class="loBtn take" data-act="take" data-si="${i}">拿取</button></div>`;
-      continue;
-    }
-    if(s.prog>=0){
-      const pc=Math.min(100,Math.round(s.prog*100));
-      html+=`<div class="loSlot searching"><span>翻找中… ${pc}%</span><i class="loBar"><b style="width:${pc}%"></b></i></div>`;
-      continue;
-    }
-    html+=`<div class="loSlot"><button class="loBtn" data-act="search" data-si="${i}">🔍 搜索</button></div>`;
+  const ui=document.getElementById('bagUI'); if(!ui) return;
+  if(!bagOpen&&!lootBox) return;
+  const box=lootBox;
+  const title=document.getElementById('bagTitle');
+  if(title) title.textContent=box?(box.y>1?'📦 二楼 · '+box.name:'📦 '+box.name):'🎒 背包';
+  const eq=document.getElementById('bagEquip');
+  if(eq){
+    let e='';
+    if(player.exHead&&player.exHead.dur>0) e+='🪖 '+EX3_ITEMS[player.exHead.k].n+' '+Math.ceil(player.exHead.dur)+'/'+ex3GearMaxDur(player.exHead.k);
+    else e+='🪖 无头盔';
+    if(player.exArmor&&player.exArmor.dur>0) e+=' · 🦺 '+EX3_ITEMS[player.exArmor.k].n+' '+Math.ceil(player.exArmor.dur)+'/'+ex3GearMaxDur(player.exArmor.k);
+    else e+=' · 🦺 无护甲';
+    const wn=(EXW.stats&&EXW.stats.w.fullName)||WEAPONS[curWpn].name;
+    e+=' · 🔫 '+wn+' '+player.ammo+'/'+(isFinite(player.reserve)?player.reserve:'∞');
+    eq.textContent=e;
   }
-  wrap.innerHTML=html;
+  const lc=document.getElementById('bagLootCol');
+  if(lc){
+    if(!box){ lc.style.display='none'; }
+    else{
+      lc.style.display='';
+      const nm=document.getElementById('lootName'); if(nm) nm.textContent=(box.y>1?'二楼 · ':'')+box.name;
+      const wrap=document.getElementById('lootSlots');
+      let html='';
+      for(let i=0;i<box.slots.length;i++){
+        const s=box.slots[i];
+        if(s.taken){ html+=`<div class="bagSlot taken"><span>已拿走</span></div>`; continue; }
+        if(s.found){
+          if(!s.k||!s.meta){ html+=`<div class="bagSlot empty"><span>空的…</span></div>`; continue; }
+          html+=`<div class="bagSlot found"><div class="bagItm"><b>${s.meta.ico||'📦'} ${s.meta.n}</b><small>${s.meta.p} 币 · 占 ${s.meta.sz||1} 格</small></div><button class="loBtn take" data-act="take" data-si="${i}">拿取</button></div>`;
+          continue;
+        }
+        if(s.prog>=0){
+          const pc=Math.min(100,Math.round(s.prog*100));
+          html+=`<div class="bagSlot searching"><span>翻找中… ${pc}%</span><i class="loBar"><b style="width:${pc}%"></b></i></div>`;
+          continue;
+        }
+        html+=`<div class="bagSlot unk"><span class="qm">？</span><button class="loBtn" data-act="search" data-si="${i}">🔍 搜索</button></div>`;
+      }
+      wrap.innerHTML=html;
+      const ar=document.getElementById('lootAllRow');
+      if(ar){
+        const anyFound=box.slots.some(s=>s.found&&!s.taken&&s.k);
+        const anyUnk=box.slots.some(s=>!s.found&&s.prog<0);
+        ar.innerHTML=(anyFound?`<button class="loBtn take" data-act="takeAll">📥 全部拿取</button>`:'')+
+          (anyUnk?`<button class="loBtn" data-act="searchAll">🔍 全部搜开（花时间，会招怪）</button>`:'');
+      }
+    }
+  }
   const used=exBagUsed(), cap=exBagCap();
-  const bn=document.getElementById('lootBagN'); if(bn){ bn.textContent=used+'/'+cap; bn.style.color=used>=cap?'#ff8a8a':'#9fe6a0'; }
-  const bv=document.getElementById('lootBagV'); if(bv) bv.textContent=exBagValue().toLocaleString();
-  const bl=document.getElementById('lootBagList');
+  const ct=document.getElementById('bagCapTxt'); if(ct){ ct.textContent=used+'/'+cap+' 格'; ct.style.color=used>=cap?'#ff8a8a':'#9fe6a0'; }
+  const vt=document.getElementById('bagValTxt'); if(vt) vt.textContent='值 '+exBagValue().toLocaleString()+' 币';
+  const bl=document.getElementById('bagItems');
   if(bl){
-    if(!exBag.length) bl.innerHTML='<div class="pick-tip">背包是空的</div>';
-    else bl.innerHTML=exBag.map((it,i)=>`<div class="loBagRow"><span>${it.ico||'📦'} ${it.name} <small>${it.price}币 · ${it.sz||1}格</small></span><button class="loBtn tiny" data-act="drop" data-i="${i}">丢</button></div>`).join('');
+    if(!exBag.length) bl.innerHTML='<div class="bagEmpty">背包是空的，去翻容器吧。</div>';
+    else bl.innerHTML=exBag.map((it,i)=>{
+      const sz=it.sz||1;
+      return `<div class="bagItem${bagSel===i?' sel':''}" data-act="sel" data-i="${i}"><div class="bagItm"><b>${it.ico||'📦'} ${it.name}</b><small>${it.price} 币 · ${sz} 格</small></div><span class="bagSz">${'▮'.repeat(Math.min(sz,4))}</span></div>`;
+    }).join('');
   }
+  const bd=document.getElementById('bagDetail');
+  if(bd){
+    if(bagSel<0||!exBag[bagSel]) bd.innerHTML='<span class="pick-tip">点背包里的东西：看详情 / 使用 / 丢弃</span>';
+    else{
+      const it=exBag[bagSel]; const meta=ex3Meta(it.k);
+      const usable=(it.k==='med'||it.k==='stim');
+      bd.innerHTML=`<div class="bagDInfo"><b>${it.ico||'📦'} ${it.name}</b><small>${(meta&&meta.desc)||'战利品，撤离回基地能卖钱'} · 卖价 ${it.price} 币</small></div>
+        <div class="bagDBtns">${usable?`<button class="loBtn take" data-act="use" data-i="${bagSel}">使用</button>`:''}<button class="loBtn" data-act="drop" data-i="${bagSel}">丢弃</button></div>`;
+    }
+  }
+  const ft=document.getElementById('bagFootTip');
+  if(ft) ft.textContent=box?'E / Esc 关闭 · 搜索和翻找的时候丧尸照样会过来，别贪':'B / Esc 关闭 · 开着背包不能开枪';
 }
 function exBagCap(){ return player.exCap||4; }
 function exBagUsed(){ let n=0; for(const it of exBag) n+=(it&&it.sz)||1; return n; }
@@ -10477,10 +10888,15 @@ function exBoxSearchSlot(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||s.taken||s.found||s.prog>=0) return;
   s.prog=0; playSound('pick'); renderLootUI();
 }
+function exBoxSearchAll(){
+  const box=lootBox; if(!box) return;
+  for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(!s.found&&s.prog<0&&!s.taken){ s.prog=0.001+i*0.001; } }
+  playSound('pick'); renderLootUI();
+}
 function exBoxTakeSlot(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||!s.found||s.taken||!s.k||!s.meta) return;
   const sz=s.meta.sz||1;
-  if(exBagUsed()+sz>exBagCap()){ message('背包满了（'+exBagUsed()+'/'+exBagCap()+' 格）—— 先丢掉点便宜的腾位置',true); return; }
+  if(exBagUsed()+sz>exBagCap()){ message('背包满了（'+exBagUsed()+'/'+exBagCap()+' 格）—— 丢掉点便宜的腾位置',true); return; }
   s.taken=true;
   exBag.push({k:s.k, name:s.meta.n, price:s.meta.p, sz:sz, ico:s.meta.ico});
   playSound('pick'); message('装进背包：'+s.meta.n+'（+'+s.meta.p+' 币）');
@@ -10488,11 +10904,22 @@ function exBoxTakeSlot(si){
   try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'cbox',ci:box.i,si:si,act:'take'})); }catch(e){}
   renderLootUI(); updateWaveUI(); updateHud();
 }
+function exBoxTakeAll(){
+  const box=lootBox; if(!box) return;
+  let n=0;
+  for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(s.found&&!s.taken&&s.k&&s.meta&&exBagUsed()+(s.meta.sz||1)<=exBagCap()){ exBoxTakeSlot(i); n++; } }
+  if(!n) message('背包塞不下了，先丢东西');
+}
 function exLootTick(dt){
-  if(!lootBox||gameState!=='playing') return;
+  if(!bagOpen&&!lootBox) return;
+  if(gameState!=='playing'){ exCloseLoot(true); return; }
   if(player.dead||player.won){ exCloseLoot(true); return; }
-  const p=player.pos, b=lootBox;
-  if(Math.hypot(p.x-b.x,p.z-b.z)>3.8||Math.abs((p.y-1.7)-b.y)>2.0){ exCloseLoot(true); return; }
+  const b=lootBox;
+  if(b){
+    const p=player.pos;
+    if(Math.hypot(p.x-b.x,p.z-b.z)>3.8||Math.abs((p.y-1.7)-b.y)>2.0){ exCloseLoot(true); return; }
+  }
+  if(!b) return;
   let need=false, done=false;
   for(const s of b.slots){
     if(s.prog>=0&&s.prog<1){
@@ -10503,8 +10930,7 @@ function exLootTick(dt){
   if(done){
     for(const s of b.slots){
       if(s.found&&s.prog===1&&s._p!==2){ s._p=2;
-        if(s.k){ playSound('pick'); }
-        else { message('空的…'); }
+        if(s.k){ playSound('pick'); } else { message('空的…'); }
         try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN&&s.k) coopWs.send(JSON.stringify({type:'cbox',ci:b.i,si:b.slots.indexOf(s),act:'found',k:s.k})); }catch(e){}
       }
     }
@@ -10608,7 +11034,8 @@ function exQuitRaid(){
     if(tab&&t.classList.contains('exlTab')){ EXL_TAB=tab; exRenderLobby(); return; }
     const act=t.getAttribute('data-act'); if(!act) return;
     if(act==='close'){ closeExLobby(); return; }
-    if(act==='start'){ closeExLobby(); startGame('extract'); return; }
+    if(act==='start'){ exLobbyHide(); startGame('extract'); return; }
+    if(act==='coop'&&typeof exOpenExCoop==='function'){ exOpenExCoop(); return; }
     if(act==='equipGear') ex3EquipGear(t.getAttribute('data-slot'),t.getAttribute('data-k'));
     else if(act==='unequip') ex3Unequip(t.getAttribute('data-slot'));
     else if(act==='equipGun') ex3EquipGun(t.getAttribute('data-which'),+t.getAttribute('data-uid'));
@@ -10626,22 +11053,29 @@ function exQuitRaid(){
     else if(act==='selGun'){ EX3_SELGUN=+t.getAttribute('data-uid'); }
     else if(act==='attach') ex3Attach(t.getAttribute('data-slot'),t.getAttribute('data-k'));
     else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
+    else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
     exRenderLobby();
   });
 })();
-/* 搜尸体…不对，搜容器面板事件 */
+/* 3.92 全屏背包 / 容器搜索面板事件 */
 (function(){
-  const el=document.getElementById('lootUI'); if(!el) return;
+  const el=document.getElementById('bagUI'); if(!el) return;
   el.addEventListener('click',function(e){
     const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-close]'):null; if(!t) return;
-    if(t.getAttribute('data-close')!==null||t.id==='lootClose'){ exCloseLoot(); return; }
+    if(t.getAttribute('data-close')!==null){ exCloseLoot(); return; }
     const act=t.getAttribute('data-act');
     if(act==='search') exBoxSearchSlot(+t.getAttribute('data-si'));
+    else if(act==='searchAll') exBoxSearchAll();
     else if(act==='take') exBoxTakeSlot(+t.getAttribute('data-si'));
+    else if(act==='takeAll') exBoxTakeAll();
+    else if(act==='sel'){ const i=+t.getAttribute('data-i'); bagSel=(bagSel===i)?-1:i; renderLootUI(); }
+    else if(act==='use') exUseBagItem(+t.getAttribute('data-i'));
     else if(act==='drop') exDropBagItem(+t.getAttribute('data-i'));
   });
+  const bb=document.getElementById('bagBtn'); if(bb) bb.addEventListener('click',function(){ exOpenBag(); });
 })();
 ex3Load();
+try{ if(localStorage.getItem('poo2_world')==='ex'){ setTimeout(function(){ try{ if(typeof openExLobby==='function'&&gameState==='menu') openExLobby(); }catch(e){} },60); } }catch(e){}
 /* 3.91 退出本局 / 基地按钮绑定 */
 (function(){
   const b=document.getElementById('exQuitBtn'); if(b) b.onclick=exQuitAsk;
@@ -12743,8 +13177,9 @@ animate();
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);   /* 菜单里 HUD 全隐身 */
   if(!on){ try{ clearAllMarks(); }catch(e){} }     /* 3.90：回菜单把 3D 标记全清掉，别留着光柱在菜单背景里 */
-  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause','exQuitBtn'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); });
+  ['panel','minimap','weapon','waveTag','waveSub','hint','btnPause','exQuitBtn','bagBtn'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); });
   { const eq=document.getElementById('exQuitBtn'); if(eq){ if(!on||gameMode!=='extract') eq.classList.add('hide'); }
+    const bb=document.getElementById('bagBtn'); if(bb){ if(!on||gameMode!=='extract') bb.classList.add('hide'); }
     if(!on){ try{ if(typeof exCloseLoot==='function') exCloseLoot(true); }catch(e){} try{ const qp=document.getElementById('exQuitPop'); if(qp) qp.classList.add('hide'); }catch(e){} } }
   if(!on&&voiceOn) try{ toggleVoice(true); }catch(e){}
   try{ voiceRefreshBtn(); }catch(e){}
@@ -12839,6 +13274,7 @@ function startGame(mode,assign,horde,guns,cfg){
   if(myChar==='reddog'){ enterVoiceTry(); setTimeout(function(){ if(!enterVoiceDone&&!enterVoicePending&&gameState==='playing'&&myChar==='reddog') enterVoicePending=true; },900); }   /* 入局语音：点击开局同帧直接播，手机不拦 */
   requestAnimationFrame(fitViewModel);   /* 按当前真实比例再把武器塞进画面 */ bgmMode=""; coopBgm.mode=""; coopBgm.idx=0; stopFailBgm(); stopWinBgm();
   gameMode=mode; endless=(mode==="endless"||mode==="siege");
+  try{ document.body.classList.toggle('exraid',mode==='extract'); }catch(e){}
   siegeReset(mode==="siege");
   if(mode!=='pvp'){
     pvpZoneClear(); clearArena(); pvpGuns=null;
@@ -12952,9 +13388,9 @@ document.getElementById('btnPvp').onclick=()=>{
   toast("死斗是玩家互杀，得先<b>创建/加入房间</b>，人齐了在房间里选“死斗”再开始");
 };
 document.getElementById('btnRange').onclick=()=>startGame('range');
-document.getElementById('btnExtract').onclick=()=>{ if(typeof openExLobby==='function') openExLobby(); else startGame('extract'); };
+(function(){ const _bx=document.getElementById('btnExtract'); if(_bx) _bx.onclick=()=>{ if(typeof openExLobby==='function') openExLobby(); else startGame('extract'); }; })();
 /* ===== 3.90 黑市 · 仓库：入口、关闭、出售/购买 ===== */
-document.getElementById('exBankBtn').onclick=()=>openExBank();
+document.getElementById('exBankBtn').onclick=()=>{ if(typeof openExLobby==='function') openExLobby(); else openExBank(); };
 document.getElementById('exBankClose').onclick=()=>closeExBank();
 document.getElementById('endBankBtn').onclick=()=>{
   clearLiveMatch(); stopFailBgm(); stopWinBgm();
@@ -13513,6 +13949,8 @@ if('serviceWorker' in navigator){
   addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
 }
 document.getElementById('coopBtn').onclick=()=>{
+  if(typeof coopFromEx!=='undefined') coopFromEx=false;
+  try{ const s0=document.getElementById('coopMode'); if(s0&&s0.value==='extract') s0.value='standard'; }catch(e){}
   document.getElementById('menu').classList.add('hide');
   document.getElementById('coop').classList.remove('hide');
   coopPane('home');
@@ -13957,9 +14395,37 @@ document.getElementById('coopStart').onclick=()=>{
 };
 document.getElementById('coopBack').onclick=()=>{
   document.getElementById('coop').classList.add('hide');
+  if(typeof coopFromEx!=='undefined'&&coopFromEx){ coopFromEx=false; if(typeof openExLobby==='function'){ openExLobby(); return; } }
   document.getElementById('menu').classList.remove('hide');
   try{ checkAnnounce(false); }catch(e){}   /* 3.86：回菜单顺手刷新公告栏 */
 };
+let coopFromEx=false;
+function exOpenExCoop(){
+  const lob=document.getElementById('exLobby'); if(lob) lob.classList.add('hide');
+  coopFromEx=true;
+  const el=document.getElementById('coop'); if(el) el.classList.remove('hide');
+  coopPane('home');
+  try{
+    const nm=document.getElementById('coopName'); if(nm&&!nm.value.trim()) nm.value=localStorage.getItem('poo2_nick')||'';
+    const hEl=document.getElementById('coopHost'); if(hEl&&!hEl.value.trim()) hEl.value=localStorage.getItem('poo2_host')||'';
+    if(coopLinePref()==='auto'){ try{ autoPickHost(false); }catch(e){} }
+  }catch(e){}
+  renderRecentRooms(); renderCoopRoster();
+  const sel=document.getElementById('coopMode');
+  if(sel){ sel.value='extract'; hostModeVal='extract'; renderCoopRoster(); }
+  try{
+    if(!window._exCoopHooked){
+      window._exCoopHooked=true;
+      const gc=document.getElementById('goCreate');
+      if(gc) gc.addEventListener('click',function(){
+        setTimeout(function(){
+          try{ const s2=document.getElementById('coopMode'); if(s2) s2.value='extract'; if(typeof coopWs!=='undefined'&&coopWs&&coopWs.readyState===WebSocket.OPEN){ coopWs.send(JSON.stringify({type:'mode',mode:'extract'})); } }catch(e){}
+        },1100);
+      });
+    }
+  }catch(e){}
+  try{ ensureAcct(); setTimeout(function(){ acctSend({type:'social'}); },700); }catch(e){}
+}
 /* 操作说明已改为独立面板 #helpPanel */
 document.getElementById('restartBtn').onclick=()=>{
   if(inCoop()&&myRole==='guest'){ message("这局由房主开，等他点“再来一局”",true); return; }
@@ -13983,6 +14449,7 @@ document.getElementById('menuBtn').onclick=()=>{
   document.getElementById('end').classList.add('hide');
   showGameUI(false);
   gameState='menu';
+  if(typeof EX_WORLD!=='undefined'&&EX_WORLD&&typeof openExLobby==='function'){ openExLobby(); return; }
   document.getElementById('menu').classList.remove('hide');
   try{ checkAnnounce(false); }catch(e){}   /* 3.86：回菜单顺手刷新公告栏 */
 };
