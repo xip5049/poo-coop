@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.96 -->
+<!-- 版本编号：3.97 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1172,6 +1172,84 @@
   #exLobby .exlFoot .pick-tip{font-size:9.5px}
   #exLobby #exLobbyClose{padding:6px 10px;font-size:11.5px}
 }
+/* ===== 3.97 ADS 准星层（机瞄 / 红点） + 大地图 + 三角洲风仓库 ===== */
+#adsLayer{position:fixed;inset:0;z-index:21;pointer-events:none;opacity:0;transition:opacity .05s linear}
+#adsLayer #adsVig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 44%,rgba(0,0,0,.55) 100%)}
+#adsDot{position:absolute;left:50%;top:50%;width:0;height:0}
+#adsDot::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px rgba(255,59,48,.95),0 0 2px #000}
+#adsDot::after{content:"";position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,70,60,.30);box-shadow:inset 0 0 22px rgba(0,0,0,.35)}
+#adsIron{display:none;position:absolute;left:50%;top:50%;width:0;height:0}
+#adsIron i{position:absolute;display:block;background:rgba(16,18,20,.92);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 4px rgba(0,0,0,.6)}
+#adsIron i:nth-child(1){left:-46px;top:-15px;width:5px;height:30px;border-radius:2px}
+#adsIron i:nth-child(2){left:41px;top:-15px;width:5px;height:30px;border-radius:2px}
+#adsIron i:nth-child(3){left:-2px;top:-9px;width:4px;height:18px;border-radius:2px}
+#adsIron i:nth-child(4){left:-46px;top:13px;width:92px;height:3px;border-radius:1px;background:rgba(16,18,20,.85)}
+body.adsOn #crosshair,body.adsOn #chTicks{opacity:0!important}
+/* —— 3.97 搜打撤大地图（M 打开 / 点地图标点） —— */
+#exMapBtn{position:fixed;right:12px;top:168px;z-index:23;display:none;padding:5px 9px;font-size:12px;border-radius:6px;background:rgba(12,14,17,.78);color:#ffb347;border:1px solid #3a3025;font-weight:700}
+body.exRaidPlaying #exMapBtn{display:block}
+@media (max-width:760px){ #exMapBtn{right:8px;top:98px;font-size:11px;padding:4px 7px} }
+#exBigMap{position:fixed;inset:0;z-index:70;background:rgba(4,6,8,.86);display:flex;align-items:center;justify-content:center;padding:10px}
+#exBigMap.hide{display:none}
+#exBigMap .bmBox{width:min(96vw,1080px);height:min(94vh,780px);display:flex;flex-direction:column;background:#0d0f12;border:1px solid #2b3038;box-shadow:0 12px 60px rgba(0,0,0,.7);position:relative}
+#exBigMap .bmBox::before,#exBigMap .bmBox::after{content:"";position:absolute;width:22px;height:22px;border:2px solid #ff6a00;pointer-events:none}
+#exBigMap .bmBox::before{left:-1px;top:-1px;border-right:none;border-bottom:none}
+#exBigMap .bmBox::after{right:-1px;bottom:-1px;border-left:none;border-top:none}
+#exBigMap .bmTop{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #22262c;flex:0 0 auto}
+#exBigMap .bmTop b{font-size:15px;color:#fff;letter-spacing:2px}
+#exBigMap .bmTop small{font-size:10px;color:#6f7680;letter-spacing:2px}
+#exBigMap .bmLeg{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#9aa1ab}
+#exBigMap .bmLeg span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#exBigMap .bmLeg i{display:inline-block;width:9px;height:9px;border-radius:50%}
+#exBigMap #bmClose{background:#1a1e24;color:#c9cfd7;border:1px solid #303640;border-radius:2px;padding:5px 10px;font-size:12px;cursor:pointer}
+#exBigMap #bmClose:hover{border-color:#ff6a00;color:#fff}
+#exBigMap .bmWrap{flex:1;min-height:0;position:relative;background:#0a0c0f}
+#exBigMap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:manipulation}
+#exBigMap .bmFoot{flex:0 0 auto;padding:6px 12px;font-size:11px;color:#8a919b;border-top:1px solid #22262c;display:flex;gap:14px;flex-wrap:wrap}
+#exBigMap .bmFoot b{color:#ffb347}
+/* —— 3.97 仓库改成三角洲行动风格：左侧物品格子 + 右侧详情 —— */
+#exLobby .dfStTabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+#exLobby .dfStSum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#exLobby .dfStBody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:10px;align-items:start}
+#exLobby .dfStGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+#exLobby .dfCell{position:relative;background:linear-gradient(180deg,#1b1f25 0%,#14171b 100%);border:1px solid #262b33;border-radius:2px;padding:7px 7px 6px;cursor:pointer;min-height:86px;display:flex;flex-direction:column;gap:3px;transition:border-color .1s,box-shadow .1s}
+#exLobby .dfCell:hover{border-color:#5d6672}
+#exLobby .dfCell.sel{border-color:#ff6a00;box-shadow:0 0 0 1px rgba(255,106,0,.45),0 0 16px rgba(255,106,0,.18)}
+#exLobby .dfCell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#3a4049}
+#exLobby .dfCell.r1::after{background:#5d6672}
+#exLobby .dfCell.r2::after{background:#3aa0ff}
+#exLobby .dfCell.r3::after{background:#b46bff}
+#exLobby .dfCell.r4::after{background:#ff6a00}
+#exLobby .dfCell .ic{font-size:24px;line-height:1.1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#exLobby .dfCell .nm{font-size:11.5px;color:#e3e7ec;font-weight:700;line-height:1.3;word-break:break-all}
+#exLobby .dfCell .ct{position:absolute;right:5px;top:5px;font-size:10.5px;color:#ffb347;font-weight:800;background:rgba(9,10,12,.75);padding:0 4px;border-radius:2px}
+#exLobby .dfCell .pr{font-size:10px;color:#8a919b;margin-top:auto}
+#exLobby .dfCell .tg{position:absolute;left:0;top:0;font-size:9px;color:#0b0c0e;background:#ff9f43;padding:0 4px;border-radius:0 0 2px 0;font-weight:800}
+#exLobby .dfCell.gun .ic{font-size:22px}
+#exLobby .dfCell.empty{opacity:.62}
+#exLobby .dfDetail{background:linear-gradient(180deg,#171a1f 0%,#111317 100%);border:1px solid #262b33;border-top:2px solid #ff6a00;border-radius:2px;padding:11px 12px;position:sticky;top:0}
+#exLobby .dfDetail .dIco{font-size:40px;line-height:1.1;margin-bottom:4px}
+#exLobby .dfDetail .dNm{font-size:15px;font-weight:900;color:#fff;letter-spacing:1px;line-height:1.35}
+#exLobby .dfDetail .dTag{display:inline-block;font-size:10px;letter-spacing:1px;padding:1px 6px;border:1px solid #3a4049;color:#a9b1bb;margin:5px 4px 0 0;border-radius:1px}
+#exLobby .dfDetail .dTag.o{color:#ffb072;border-color:rgba(255,106,0,.55)}
+#exLobby .dfDetail .dDesc{font-size:12px;color:#9aa1ab;line-height:1.75;margin:8px 0 6px;min-height:34px}
+#exLobby .dfDetail .dVal{font-size:12px;color:#8a919b;margin-bottom:2px} #exLobby .dfDetail .dVal b{color:#ffb347;font-size:15px}
+#exLobby .dfDetail .dActs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#exLobby .dfDetail .dEmpty{font-size:12px;color:#7a828d;line-height:1.8;padding:14px 2px}
+#exLobby .dfSafeStrip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#exLobby .dfSafeSlot{width:74px;min-height:70px;border:1px dashed #333941;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(9,10,12,.45);cursor:pointer;position:relative;padding:4px}
+#exLobby .dfSafeSlot.on{border-style:solid;border-color:#ff6a00;background:rgba(255,106,0,.08)}
+#exLobby .dfSafeSlot.sel{border-color:#ffc45e;box-shadow:0 0 0 1px rgba(255,196,94,.5)}
+#exLobby .dfSafeSlot .ic{font-size:21px} #exLobby .dfSafeSlot .nm{font-size:9.5px;color:#c9cfd7;line-height:1.25;text-align:center;word-break:break-all}
+#exLobby .dfSafeSlot.empty{opacity:.5;cursor:default}
+@media (max-width:760px){
+  #exLobby .dfStBody{grid-template-columns:1fr}
+  #exLobby .dfDetail{position:static}
+  #exLobby .dfStGrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  #exLobby .dfCell{min-height:76px;padding:5px 5px 5px}
+  #exLobby .dfCell .ic{font-size:20px}
+  #exLobby .dfCell .nm{font-size:10.5px}
+}
 </style>
 </head>
 <body class="in-menu">
@@ -1215,6 +1293,7 @@
 <div id="allyHud"></div>
 <div id="crosshair" class="hud"></div>
 <div id="chTicks" class="hud"><i></i><i></i><i></i><i></i></div>
+<div id="adsLayer"><div id="adsVig"></div><div id="adsDot"></div><div id="adsIron"><i></i><i></i><i></i><i></i></div></div>
 <div id="hitmark" class="hud"></div>
 
 <div id="panel" class="hud hide">
@@ -1255,15 +1334,17 @@
 <div id="scopeMask"><div class="scV"></div><div class="scH"></div><div class="scDot"></div>
   <div class="scTick" style="margin-top:8vmin"></div><div class="scTick" style="margin-top:-8vmin"></div>
   <div class="scMag">2.2×</div></div>
+<div id="exBigMap" class="hide"><div class="bmBox"><div class="bmTop"><b>康宁街区 · 战术地图</b><small>KANGNING TACTICAL MAP</small><div class="bmLeg"><span><i style="background:#3ddc84"></i>撤离点</span><span><i style="background:#ff9f43"></i>配电闸</span><span><i style="background:#5ad8ff"></i>容器</span><span><i style="background:#ffd54a"></i>我的标记</span><span><i style="background:#b06bff"></i>尸王</span></div><button id="bmClose">关闭 (M)</button></div><div class="bmWrap"><canvas id="bmCanvas"></canvas></div><div class="bmFoot"><span>📍 <b>点地图任意位置</b> = 在脚下打标记（再点一次 / 点自己的标记取消）</span><span>🧭 三角 = 你的位置与朝向</span><span>🟩 绿圈 = 东北角撤离点（先到仓库拉下配电闸通电）</span></div></div></div>
 <div id="deathFade"></div>
 <div id="fpsTag">-- FPS</div>
-<div id="hint" class="hud hide">WASD 移动 · 左键射击 · <b>右键 开镜</b>（带镜的枪）· 空格 跳 · R 换弹 · E 交互 · 1 打药 · Q 手雷 · X 屎雷 · F/G/H 技能 · Shift 冲刺 · C 滑铲（肥企鹅）</div>
+<div id="hint" class="hud hide">WASD 移动 · 左键射击 · <b>右键 开镜 / 机瞄</b>（带镜开镜，红点·机瞄端枪）· M 大地图 · F 检视 · 空格 跳 · R 换弹 · E 交互 · 1 打药 · Q 手雷 · X 屎雷 · Shift 冲刺 · C 滑铲</div>
 <div id="useTip" style="display:none"></div>
 <div id="siegeHud" style="display:none"></div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 <button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
 <button id="bagBtn" class="hud hide">🎒 背包 (B)</button>
 <button id="exInspBtn" class="hud hide">🔍 检视 (F)</button>
+<button id="exMapBtn" class="hud">🗺 地图 (M)</button>
 <button id="exSkillBtn" class="hud hide">⚡ 技能 (G)</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
 
@@ -1286,7 +1367,7 @@
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.96 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.97 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1689,7 +1770,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.96";
+const VERSION="3.97";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -3100,9 +3181,10 @@ const grid=new THREE.GridHelper(150,30,0x33383b,0x282c2e); grid.position.y=.012;
 const evacPos=new THREE.Vector3(-24,0,-20);
 /* 3.88：老图/机场的撤离点保持原位；搜打撤 2.0 用自己地图的西南出生点 / 东北撤离点（约 100 米） */
 const OLD_EVAC_POS={x:-24,z:-20};
-const EXTRACT_EVAC_POS={x:46,z:-46};
-const EXTRACT_SPAWN_POS={x:-46,z:44};
-const EX_MATCH_TIME=600;   /* 3.89 搜打撤：一局总时长 10 分钟 */
+const EXTRACT_EVAC_POS={x:68,z:-68};
+const EXTRACT_SPAWN_POS={x:-70,z:68};
+const EX_WORLD_R=82;       /* 3.97：街区扩大一圈，可玩半径 ±82（原 ±54），出生点在西南、撤离点在东北，直线约 200 米 */
+const EX_MATCH_TIME=720;   /* 3.89 搜打撤：一局总时长（3.97 地图变大 → 12 分钟） */
 const EX_WINDOW=90;        /* 3.89 搜打撤：拉闸后撤离窗口只有 90 秒 */
 /* ===== 2.96 两张图：普通/无尽跑 2.07 那张老图，机场搜集油跑现在的机场图 ===== */
 const airportCols=[], oldCols=[];      /* 两套碰撞盒，切图时换引用 */
@@ -3738,21 +3820,22 @@ function buildExtractMap(){
   };
 
   /* —— 地面 + 十字主路 —— */
-  const ground1=new THREE.Mesh(new THREE.PlaneGeometry(128,128),new THREE.MeshStandardMaterial({color:0x22252a,roughness:.97}));
+  const ground1=new THREE.Mesh(new THREE.PlaneGeometry(208,208),new THREE.MeshStandardMaterial({color:0x22252a,roughness:.97}));
   ground1.rotation.x=-Math.PI/2; ground1.position.set(0,.018,0); ground1.receiveShadow=true; G.add(ground1);
   const roadMat=new THREE.MeshStandardMaterial({color:0x2f3338,roughness:.95});
   const mkRoad=(x,z,w,d)=>{ const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat); r.rotation.x=-Math.PI/2; r.position.set(x,.04,z); r.receiveShadow=true; G.add(r); };
-  mkRoad(0,0,10,116); mkRoad(0,0,116,10);
+  mkRoad(0,0,10,196); mkRoad(0,0,196,10);
   const lineMat=new THREE.MeshBasicMaterial({color:0xb9a45a});
-  for(let t=-54;t<=54;t+=6){ if(Math.abs(t)<7) continue; mesh(new THREE.BoxGeometry(.18,.02,2.6),0,.06,t,lineMat); mesh(new THREE.BoxGeometry(2.6,.02,.18),t,.06,0,lineMat); }
+  for(let t=-93;t<=93;t+=6){ if(Math.abs(t)<7) continue; mesh(new THREE.BoxGeometry(.18,.02,2.6),0,.06,t,lineMat); mesh(new THREE.BoxGeometry(2.6,.02,.18),t,.06,0,lineMat); }
 
   /* —— 四周边界：一圈高楼封边（挡住出界，内沿约 ±56.5） —— */
   const edgeMat=new THREE.MeshStandardMaterial({color:0x31353a,roughness:.95});
-  box(0,-59.5,128,16,6,edgeMat); box(0,59.5,128,16,6,edgeMat);
-  box(-59.5,0,6,16,116,edgeMat); box(59.5,0,6,16,116,edgeMat);
+  box(0,-85.5,208,16,6,edgeMat); box(0,85.5,208,16,6,edgeMat);
+  box(-85.5,0,6,16,196,edgeMat); box(85.5,0,6,16,196,edgeMat);
   const skyMat=new THREE.MeshStandardMaterial({color:0x2b2f35,roughness:.98});
-  [[-68,-40,14,24,14],[-68,-10,16,18,12],[-68,24,15,28,16],[68,-36,15,22,13],[68,2,14,30,15],[68,38,16,20,12],
-   [-36,-68,18,20,12],[8,-68,16,26,14],[42,-68,18,22,13],[-38,68,17,24,13],[4,68,15,20,12],[42,68,18,28,15]].forEach(q=>{
+  [[-96,-44,14,24,14],[-96,-10,16,18,12],[-96,24,15,28,16],[-96,60,15,22,12],[96,-72,15,22,12],[96,-36,15,22,13],[96,2,14,30,15],[96,38,16,20,12],[96,72,16,24,13],
+   [-72,-96,18,20,12],[-36,-96,18,20,12],[8,-96,16,26,14],[42,-96,18,22,13],[74,-96,17,24,13],
+   [-72,96,17,24,13],[-38,96,17,24,13],[4,96,15,20,12],[42,96,18,28,15],[74,96,16,24,12]].forEach(q=>{
     const m=mesh(new THREE.BoxGeometry(q[2],q[3],q[4]),q[0],q[3]/2,q[1],skyMat); m.castShadow=false;
   });
 
@@ -3866,6 +3949,89 @@ function buildExtractMap(){
     mesh(new THREE.BoxGeometry(.78,.1,.34),q[0]+.45,7.16,q[1],new THREE.MeshBasicMaterial({color:0xffe3b0}));
     const pl=new THREE.PointLight(0xffdcA4,.5,22,2); pl.position.set(q[0]+.45,6.9,q[1]); G.add(pl);
   }
+  /* ================= 3.97 外环新街区（地图整体扩到 ±82） ================= */
+  /* —— 7 号配电箱/路灯补充 —— */
+  for(const q of [[0,-58],[0,58],[-58,0],[58,0],[-44,62],[62,-44],[-64,-42],[40,62],[62,40],[-62,38]]){
+    mesh(new THREE.CylinderGeometry(.11,.14,7.4,6),q[0],3.7,q[1],matMetal);
+    mesh(new THREE.BoxGeometry(.9,.14,.2),q[0]+.45,7.3,q[1],matMetal);
+    mesh(new THREE.BoxGeometry(.78,.1,.34),q[0]+.45,7.16,q[1],new THREE.MeshBasicMaterial({color:0xffe3b0}));
+    const pl=new THREE.PointLight(0xffdcA4,.5,22,2); pl.position.set(q[0]+.45,6.9,q[1]); G.add(pl);
+  }
+
+  /* —— 西南 · 登车点（出生区 x -80..-50, z 50..80） —— */
+  { box(-62,62,6.4,1.15,.8,matWall); box(-74.5,57,.8,1.15,5.2,matWall);
+    box(-76,52,3.0,2.5,6.4,matMetal2); mesh(new THREE.BoxGeometry(2.8,.9,2.2),-76,2.95,50.2,matMetal2);   /* 军用卡车 */
+    box(-58,73,2.6,1.3,2.6,matWood); box(-59.6,73,1.2,2.4,1.2,matWood,1.3);
+    box(-67,78,5.0,1.1,.8,matWall);
+    signPlate('登车点 · 往东北撤离',6.4,1.25,-64,3.4,60.5,Math.PI/4,'#9fe6ff');
+  }
+  /* —— 西北 · 宏发废车场（x -80..-44, z -80..-44）+ 单层修车棚 —— */
+  { const x0=-79,x1=-67,z0=-71,z1=-62,BH=3.0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+    wallLine(true,z0,x0,x1,0,BH,[],matWall2);
+    wallLine(true,z1,x0,x1,0,BH,[{at:-73,w:2.8}],matWall2);
+    wallLine(false,x0,z0,z1,0,BH,[],matWall2);
+    wallLine(false,x1,z0,z1,0,BH,[{at:-66.5,w:2.8}],matWall2);
+    mesh(new THREE.BoxGeometry(x1-x0+.5,.3,z1-z0+.5),cx,BH+.15,cz,matRoof);
+    box(-76,-68.2,1.8,1.2,1.3,matWood); box(-69.6,-63.6,2.2,.9,1.4,matShelf);
+    const sl=new THREE.PointLight(0xffdca8,.6,18,2); sl.position.set(-73,2.7,-66.5); G.add(sl);
+    signPlate('宏发废车场',5.4,1.35,cx,BH+1.15,z1+.23,0,'#ffe9a8');
+    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
+    mkCar(-56,-52,0,matCar); mkCar(-49,-64,1,matCar2); mkCar(-64,-50,1,matCar); mkCar(-44.5,-74,0,matCar2); mkCar(-72,-48,0,matCar); mkCar(-47,-47,1,matCar2);
+    box(-44,-56,6.4,2.6,2.6,matMetal); box(-58,-80,2.6,2.6,6.4,matMetal2);
+    box(-66,-46,0.7,1.1,7.0,matWall);
+    signPlate('废车场 · 小心游荡者',4.2,1.1,-49,3.0,-56.8,Math.PI/2,'#ffb347');
+  }
+  /* —— 东南 · 康宁加油站（x 46..80, z 46..80）：便利店 + 加油棚 + 油泵 —— */
+  { const x0=60,x1=71,z0=62,z1=71,BH=3.2,cx=(x0+x1)/2,cz=(z0+z1)/2;
+    wallLine(true,z0,x0,x1,0,BH,[{at:65.2,w:2.6}],matWall);
+    wallLine(true,z1,x0,x1,0,BH,[],matWall);
+    wallLine(false,x0,z0,z1,0,BH,[],matWall);
+    wallLine(false,x1,z0,z1,0,BH,[],matWall);
+    mesh(new THREE.BoxGeometry(x1-x0+.5,.3,z1-z0+.5),cx,BH+.15,cz,matRoof);
+    box(63.5,67.6,3.4,1.05,1.1,matShelf); box(69.3,64.6,1.4,1.7,2.2,matWood);
+    const shl=new THREE.PointLight(0xdff0ff,.7,20,2); shl.position.set(cx,2.7,cz); G.add(shl);
+    signPlate('康宁便利店',5.0,1.25,cx,BH+1.15,z1+.23,0,'#d9f2ff');
+    exMinimapRects.push({x:cx,z:cz,w:x1-x0,d:z1-z0});
+    /* 加油棚：四根立柱 + 顶棚 */
+    box(73.0,51.5,.55,4.3,.55,matMetal); box(81.0,51.5,.55,4.3,.55,matMetal); box(73.0,60.5,.55,4.3,.55,matMetal); box(81.0,60.5,.55,4.3,.55,matMetal);
+    mesh(new THREE.BoxGeometry(9.4,.32,10.4),77,4.45,56,matRoof);
+    mesh(new THREE.BoxGeometry(9.4,.16,10.4),77,4.22,56,matMetal2);
+    box(75.6,56,1.0,1.75,.72,matMetal); box(78.6,56,1.0,1.75,.72,matMetal);
+    const cl=new THREE.PointLight(0xfff2c8,.7,20,2); cl.position.set(77,4.0,56); G.add(cl);
+    signPlate('康 宁 加 油 站',5.2,1.3,77,5.0,51.2,0,'#ffe066');
+    mkCar(52,58,0,matCar2); mkCar(55,78,1,matCar); box(50,68,2.6,2.6,6.4,matMetal);
+    signPlate('加油站 →',3.6,1.0,48,3.0,50.5,Math.PI/4,'#ffb347');
+  }
+  /* —— 东北 · 撤离广场（x 44..82, z -82..-44）：掩体 + 灯柱 + 停机坪涂装 —— */
+  { const pad=new THREE.Mesh(new THREE.CircleGeometry(7.2,30),new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));
+    pad.rotation.x=-Math.PI/2; pad.position.set(EXTRACT_EVAC_POS.x,.052,EXTRACT_EVAC_POS.z); G.add(pad);
+    const ringP=new THREE.Mesh(new THREE.RingGeometry(6.6,7.2,30),new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
+    ringP.rotation.x=-Math.PI/2; ringP.position.set(EXTRACT_EVAC_POS.x,.056,EXTRACT_EVAC_POS.z); G.add(ringP);
+    box(58,-72,5.0,1.15,.8,matWall); box(76,-62,.8,1.15,5.0,matWall); box(68,-56,6.0,1.15,.8,matWall); box(60,-64,.8,1.15,4.2,matWall);
+    box(58,-78,2.6,2.6,6.4,matMetal2); box(79,-74,6.4,2.6,2.6,matMetal);
+    mkCar(74,-78,0,matCar); mkCar(50,-52,1,matCar2);
+    signPlate('撤 离 点 · 拉闸通电后开启',6.6,1.3,68,3.2,-57,0,'#7dffb0');
+  }
+  /* —— 北中 · 康宁集装箱堆场（x -22..30, z -82..-56） —— */
+  { box(-14,-74,2.6,2.6,6.4,matMetal); box(-14,-74,2.6,2.6,6.4,matCnt,2.6);
+    box(-4,-62,6.4,2.6,2.6,matMetal2); box(8,-74,6.4,2.6,2.6,matMetal); box(8,-74,6.4,2.6,2.6,matMetal2,2.6);
+    box(22,-64,2.6,2.6,6.4,matCnt); box(24,-78,6.4,2.6,2.6,matMetal); box(-20,-58,2.6,2.6,6.4,matMetal2);
+    box(14,-60,.7,1.1,6.0,matWall); box(-8,-66,.7,1.1,5.0,matWall);
+    signPlate('康宁集装箱堆场',5.6,1.3,2,3.3,-56.5,0,'#ffe9a8');
+  }
+  /* —— 南中 · 露天停车场（x -30..34, z 54..82） —— */
+  { mkCar(-20,62,0,matCar); mkCar(-6,60,1,matCar2); mkCar(10,66,0,matCar); mkCar(25,60,1,matCar2); mkCar(-26,76,1,matCar); mkCar(20,80,0,matCar2);
+    box(-8,78,.55,3.0,.55,matMetal); box(8,78,.55,3.0,.55,matMetal); box(-8,72.5,.55,3.0,.55,matMetal); box(8,72.5,.55,3.0,.55,matMetal);
+    mesh(new THREE.BoxGeometry(18,.3,7.6),0,3.15,75.2,matRoof);
+    box(-30,66,5.0,1.15,.8,matWall); box(32,70,.8,1.15,6.0,matWall);
+    signPlate('康宁露天停车场',5.4,1.3,0,4.0,70.6,0,'#cfe3ee');
+  }
+  /* —— 东段 / 西段中区掩体 —— */
+  { box(70,-20,6.4,2.6,2.6,matMetal); box(72,10,2.6,2.6,6.4,matCnt); mkCar(66,30,0,matCar); mkCar(78,-8,1,matCar2); box(58,-32,.8,1.15,6.0,matWall); box(60,36,5.0,1.15,.8,matWall);
+    mkCar(-68,12,0,matCar2); box(-70,-10,6.4,2.6,2.6,matMetal2); box(-62,30,.8,1.15,8.0,matWall); box(-66,-30,2.6,2.6,6.4,matMetal); mkCar(-76,-22,1,matCar); mkCar(-60,-12,0,matCar2);
+    box(-80,-2,.8,1.15,6.0,matWall); box(80,22,.8,1.15,6.0,matWall);
+  }
+
   /* 撤离点光柱：开局是熄的，拉闸后才亮（exSetBeam 控制） */
   { const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.0,2.0,34,16,1,true),
       new THREE.MeshBasicMaterial({color:0x2fe07a,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false}));
@@ -5624,7 +5790,7 @@ function coopHandleMessage(ev){
       const d=new THREE.Vector3(msg.dx,msg.dy,msg.dz);
       spawnProj(o,d,msg.wpn||"pistol",true);
       /* 队友开枪：远处也得听见响，不然像在打无声枪 */
-      if(Math.hypot(o.x-player.pos.x,o.z-player.pos.z)<60) playSound('shoot');
+      if(Math.hypot(o.x-player.pos.x,o.z-player.pos.z)<60) playSound(msg.supp?'shoot_supp':'shoot');
     }
     else if(msg.type==='swing'){
       remoteSwing(msg.x,msg.y,msg.z,msg.yaw,msg.r||2.3);
@@ -6033,11 +6199,11 @@ function sendKill(byId){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'kill', by:byId}));
 }
-function sendProj(origin,dir,wpnKey){
+function sendProj(origin,dir,wpnKey,supp){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'proj',
     x:+origin.x.toFixed(2),y:+origin.y.toFixed(2),z:+origin.z.toFixed(2),
-    dx:+dir.x.toFixed(3),dy:+dir.y.toFixed(3),dz:+dir.z.toFixed(3),wpn:wpnKey}));
+    dx:+dir.x.toFixed(3),dy:+dir.y.toFixed(3),dz:+dir.z.toFixed(3),wpn:wpnKey,supp:supp?1:0}));
 }
 function sendShieldHit(targetId){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
@@ -6104,7 +6270,7 @@ function doMark(){
   let tx=player.pos.x+fx*4, tz=player.pos.z+fz*4;
   for(let d=4;d<=64;d+=0.8){
     const x=player.pos.x+fx*d, z=player.pos.z+fz*d;
-    if(Math.abs(x)>54||Math.abs(z)>54) break;
+    if(Math.abs(x)>80||Math.abs(z)>80) break;
     if(collide(x,z,feetY)){ tx=player.pos.x+fx*(d-0.7); tz=player.pos.z+fz*(d-0.7); break; }
     tx=x; tz=z;
   }
@@ -7120,13 +7286,40 @@ function playIkunMelody(){
     o.connect(g); g.connect(audioCtx.destination); o.start(t0+i*.26); o.stop(t0+i*.26+.15);
   }
 }
+let _exNoiseBuf=null;
+function exNoiseBuffer(){
+  if(_exNoiseBuf&&_exNoiseBuf.sampleRate===audioCtx.sampleRate) return _exNoiseBuf;
+  const n=Math.floor(audioCtx.sampleRate*0.35), b=audioCtx.createBuffer(1,n,audioCtx.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  _exNoiseBuf=b; return b;
+}
+/* 3.97 装了消音器的枪声：短促闷响「噗」，高频全被滤掉，音量只有原来的三成不到 */
+function exSuppShot(){
+  if(!settings.sound||!audioCtx) return;
+  const t=audioCtx.currentTime;
+  try{
+    const src=audioCtx.createBufferSource(); src.buffer=exNoiseBuffer();
+    const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(900,t); lp.frequency.exponentialRampToValueAtTime(240,t+.09); lp.Q.value=1.0;
+    const g=audioCtx.createGain(); g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.0008,t+.085);
+    src.connect(lp); lp.connect(g); g.connect(audioCtx.destination); src.start(t); src.stop(t+.1);
+  }catch(e){}
+  const o=audioCtx.createOscillator(), og=audioCtx.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(50,t+.06);
+  og.gain.setValueAtTime(.06,t); og.gain.exponentialRampToValueAtTime(.0008,t+.075);
+  o.connect(og); og.connect(audioCtx.destination); o.start(t); o.stop(t+.08);
+}
+function exGunshotSfx(){
+  if(gameMode==='extract'&&EXW&&EXW.stats&&EXW.stats.w&&(EXW.stats.w.noiseMul||1)<0.8){ playSound('shoot_supp'); return; }
+  playSound('shoot');
+}
 function playSound(kind){
-  const vibMap={shoot:10,hit:15,hurt:[60,40,60],boom:90,pick:20,heal:20,wave:20};
+  const vibMap={shoot:10,shoot_supp:5,hit:15,hurt:[60,40,60],boom:90,pick:20,heal:20,wave:20};
   if(vibMap[kind]) vibrate(vibMap[kind]);
   if(playFileSfx(kind)) return;            /* 有音频文件就放文件 */
   /* 3.69 去掉所有「滴」声：滑铲/切枪/开盾/拾取/回血/开场提示都不再响合成提示音 */
   if(kind==='pick'||kind==='reload'||kind==='heal'||kind==='wave'||kind==='shot') return;
   if(kind==='ikun'){ playIkunMelody(); return; }
+  if(kind==='shoot_supp'){ exSuppShot(); return; }
   if(!settings.sound||!audioCtx) return;
   const t=audioCtx.currentTime;
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
@@ -7164,35 +7357,73 @@ if(isTouch) document.body.classList.add('touch-mode');
 let scoped=false, scopeK=0, pushAim=false;
 function scopeEl(){ return document.getElementById('scopeMask'); }
 function scopeBtnEl(){ return document.getElementById('btnScope'); }
-function canScope(){
-  const w=wpn();
-  return !!(w&&w.scope)&&gameState==='playing'&&!player.dead&&!player.downed&&!player.won&&player.slideT<=0;
+/* ===== 3.97 机瞄 / 红点 / 4 倍镜：搜打撤里每把枪按「瞄具槽」决定怎么瞄 ===== */
+const EX_ADS={held:false,touch:false,k:0};
+function exSightKind(){
+  const w=wpn(); if(!w) return 'iron';
+  if(gameMode==='extract'&&EXW&&EXW.stats&&EXW.key===curWpn){
+    try{
+      const g=(EX3&&EX3.guns)?EX3.guns.find(x=>x.uid===EX_RAID[EX_RAID.cur]):null;
+      const sid=(g&&g.mods&&typeof ex3ModId==='function')?ex3ModId(g.mods.sight):null;
+      if(sid==='m_reddot') return 'reddot';
+      if(sid==='m_scope4') return 'scope4';
+    }catch(e){}
+  }
+  return w.scope?'scope':'iron';
 }
+function exScopeMag(){
+  const k=exSightKind();
+  if(k==='scope4') return 4;
+  const w=wpn(); return (w&&w.scope)||1;
+}
+function exCanZoom(){
+  const w=wpn(); if(!w||w.melee) return false;
+  const k=exSightKind();
+  const ok=(k==='scope'||k==='scope4'||(k==='iron'&&!!w.scope));
+  return ok&&gameState==='playing'&&!player.dead&&!player.downed&&!player.won&&player.slideT<=0;
+}
+function exCanAds(){
+  const w=wpn();
+  return !!(w&&!w.melee&&!w.laser&&gameMode==='extract'&&gameState==='playing'&&!player.dead&&!player.downed&&!player.won&&player.slideT<=0);
+}
+function exAdsReset(){ EX_ADS.held=false; EX_ADS.touch=false; EX_ADS.k=0; pushAim=false; }
+function exAdsOn(){ if(scoped||!exCanAds()) return; EX_ADS.held=true; pushAim=true; }
+function exAdsOff(){ EX_ADS.held=false; pushAim=false; }
+function exAdsToggle(){ if(scoped||!exCanAds()) return; EX_ADS.touch=!EX_ADS.touch; pushAim=EX_ADS.touch; }
+function canScope(){ return exCanZoom(); }
 function scopeOn(){
   if(scoped||!canScope()) return;
-  scoped=true;
+  scoped=true; EX_ADS.held=false; EX_ADS.touch=false;
   if(typeof viewModel!=='undefined') viewModel.visible=false;
-  const m=scopeEl(); if(m){ m.style.opacity='1'; const mg=m.querySelector('.scMag'); if(mg) mg.textContent=wpn().scope+'×'; }
+  const m=scopeEl(); if(m){ m.style.opacity='1'; const mg=m.querySelector('.scMag'); if(mg) mg.textContent=exScopeMag()+'×'; }
   const b=scopeBtnEl(); if(b) b.classList.add('act');
   playSound('pick');
 }
 function scopeOff(){
+  if(typeof EX_ADS!=='undefined'){ EX_ADS.held=false; EX_ADS.touch=false; EX_ADS.k=0; pushAim=false; }
+  const b0=scopeBtnEl(); if(b0) b0.classList.remove('act');
   if(!scoped) return;
   scoped=false;
   if(typeof viewModel!=='undefined') viewModel.visible=true;
   const m=scopeEl(); if(m) m.style.opacity='0';
-  const b=scopeBtnEl(); if(b) b.classList.remove('act');
 }
-function scopeToggle(){ if(canScope()&&!scoped) scopeOn(); else scopeOff(); }
+function scopeToggle(){
+  if(scoped){ scopeOff(); return; }
+  if(exCanZoom()){ scopeOn(); return; }
+  if(exCanAds()){ exAdsToggle(); const b=scopeBtnEl(); if(b) b.classList.toggle('act', EX_ADS.touch); }
+}
 function refreshScopeBtn(){
   const b=scopeBtnEl(); if(!b) return;
   const w=wpn();
-  b.classList.toggle('noScope', !(w&&w.scope));
-  if(!(w&&w.scope)) scopeOff();
+  const ok=(w&&w.scope)||(gameMode==='extract'&&w&&!w.melee&&!w.laser);
+  b.classList.toggle('noScope', !ok);
+  const k=exSightKind();
+  b.textContent=(k==='scope'||k==='scope4')?'镜':(k==='reddot'?'红点':'机瞄');
+  if(!ok) scopeOff();
 }
 function applyLook(dx,dy){
   const sx=settings.invX?-1:1, sy=settings.invY?-1:1;
-  const sensK=1-0.62*scopeK;    /* 开镜灵敏度降下来，狙才甩得稳 */
+  const sensK=(1-0.62*scopeK)*(1-0.26*((typeof EX_ADS!=='undefined'?EX_ADS.k:0)||0));    /* 开镜/机瞄灵敏度降下来，才甩得稳 */
   player.yaw-=dx*settings.sens*0.0022*sx*sensK;
   player.pitch-=dy*settings.sens*0.0022*sy*sensK;
   player.pitch=Math.max(-1.4,Math.min(1.4,player.pitch));
@@ -7217,8 +7448,9 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyF'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exInspectStart==='function') exInspectStart(); else useSkill(0); }
   if(e.code==='KeyG'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exOpSkill==='function') exOpSkill(); else useSkill(1); }
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
-  if(e.code==='Escape'){ if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
+  if(e.code==='Escape'){ if(typeof exBigMapOpen!=='undefined'&&exBigMapOpen()){ exBigMapClose(); return; } if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
   if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
+  if(e.code==='KeyM'&&!e.repeat&&gameMode==='extract'&&gameState==='playing'){ if(typeof exBigMapToggle==='function') exBigMapToggle(); }
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -7231,10 +7463,11 @@ addEventListener('mousemove',e=>{
 addEventListener('mousedown',e=>{
   if(isTouch||gameState!=="playing") return;
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
+  if(typeof EX_MAP_OPEN!=='undefined'&&EX_MAP_OPEN) return;
   if(e.button===0){ mouseDown=true; shoot(); }
-  else if(e.button===2){ e.preventDefault(); pushAim=true; scopeOn(); }   /* 右键：抬枪瞄准 / 开镜 */
+  else if(e.button===2){ e.preventDefault(); if(exCanZoom()){ pushAim=true; scopeOn(); } else exAdsOn(); }   /* 右键：带镜的枪开镜；没镜就是机瞄 / 红点 ADS */
 });
-addEventListener('mouseup',e=>{ mouseDown=false; if(e.button===2){ pushAim=false; scopeOff(); } });
+addEventListener('mouseup',e=>{ mouseDown=false; if(e.button===2){ if(scoped) scopeOff(); else exAdsOff(); } });
 addEventListener('contextmenu',e=>{ if(!isTouch&&gameState==="playing") e.preventDefault(); });
 
 let locked=false;
@@ -9668,15 +9901,16 @@ function shoot(){
   player.shots+=pellets;
   for(let k=0;k<pellets;k++){
     const d=dir.clone();
-    const spr=w.spread*(scoped?0.22:1)*((gameMode==='extract'&&typeof exShotSpread==='function')?exShotSpread():1);   /* 开镜几乎不飘；搜打撤叠加动态扩散 */
+    const spr=(gameMode==='extract'&&typeof exBulletSpread==='function')?exBulletSpread(w):(w.spread*(scoped?0.22:1));   /* 3.97：搜打撤直接吃同一套弹道扩散（与准星刻度联动） */
     d.x+=(Math.random()-.5)*spr; d.y+=(Math.random()-.5)*spr; d.z+=(Math.random()-.5)*spr;
     spawnProj(origin,d,curWpn,false);
   }
-  sendProj(origin,dir,curWpn);
+  const _supp=(gameMode==='extract'&&EXW&&EXW.stats&&EXW.stats.w&&(EXW.stats.w.noiseMul||1)<0.8);
+  sendProj(origin,dir,curWpn,_supp);
   if(gameMode==='extract'&&typeof exNoise==='function') exNoise(player.pos.x,player.pos.z,26);
   const _kick=weaponKick(curWpn,w);
   if(gameMode==='extract'&&typeof exApplyRecoil==='function') exApplyRecoil(w);
-  playSound("shoot"); recoil=_kick; recoilKick=_kick; flashT=1; updateHud();
+  (typeof exGunshotSfx==='function'?exGunshotSfx():playSound("shoot")); recoil=_kick; recoilKick=_kick; flashT=1; updateHud();
   const pose=(curGrip&&curGrip.pose)||'mag';
   if(pose==='bolt') vmBoltT=1;         /* 栓动：拉一下栓 */
   else if(pose==='pump') vmPumpT=1;    /* 泵动：推拉一下 */
@@ -10585,6 +10819,7 @@ function exGunBuildStats(g){
 /* ---- 可见配件模型：往枪模（第一人称 wrap 或改枪台预览）上真实挂出配件 ---- */
 function exAddModParts(host, mods, key, useMagTable){
   for(let i=host.children.length-1;i>=0;i--){ if(host.children[i].name==='__exmods') host.remove(host.children[i]); }
+  try{ delete host.userData.adsAnchor; }catch(e){}
   const mg=new THREE.Group(); mg.name='__exmods';
   host.updateMatrixWorld(true);
   const box=new THREE.Box3(), tmp=new THREE.Box3();
@@ -10620,12 +10855,15 @@ function exAddModParts(host, mods, key, useMagTable){
         add(new THREE.BoxGeometry(.008*k,.05*k,.05*k),gun,cx-.03*k,yT+.046*k,zAt(.55));
         add(new THREE.BoxGeometry(.008*k,.05*k,.05*k),gun,cx+.03*k,yT+.046*k,zAt(.55));
         add(new THREE.BoxGeometry(.068*k,.008*k,.05*k),dark,cx,yT+.071*k,zAt(.55));
-        add(new THREE.PlaneGeometry(.05*k,.05*k),redM,cx,yT+.046*k,zAt(.55)-.03*k);
+        const glsM=new THREE.MeshBasicMaterial({color:0x16242c,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
+        add(new THREE.PlaneGeometry(.05*k,.05*k),glsM,cx,yT+.046*k,zAt(.55)+.004*k);
+        const rdotM=new THREE.MeshBasicMaterial({color:0xff2a1c});
+        const _rd=add(new THREE.CircleGeometry(.0075*k,12),rdotM,cx,yT+.046*k,zAt(.55)+.009*k); _rd.name='adsAnchor';   /* 3.97：红点镜片中心 = ADS 对准点 */
       }else{
         add(new THREE.CylinderGeometry(.05*k,.056*k,.3*k,12),dark,cx,yT+.06*k,zAt(.42),Math.PI/2);
         add(new THREE.CylinderGeometry(.062*k,.062*k,.035*k,12),gun,cx,yT+.06*k,zAt(.42)-.155*k,Math.PI/2);
         add(new THREE.CylinderGeometry(.036*k,.042*k,.05*k,12),gun,cx,yT+.06*k,zAt(.42)+.16*k,Math.PI/2);
-        add(new THREE.CircleGeometry(.046*k,14),lensM,cx,yT+.06*k,zAt(.42)-.172*k).rotation.y=Math.PI;
+        const _sl=add(new THREE.CircleGeometry(.046*k,14),lensM,cx,yT+.06*k,zAt(.42)-.172*k); _sl.rotation.y=Math.PI; _sl.name='adsAnchor';   /* 3.97：4 倍镜后镜片中心 */
         add(new THREE.BoxGeometry(.03*k,.05*k,.02*k),dark,cx,yT+.02*k,zAt(.50));
         add(new THREE.BoxGeometry(.03*k,.05*k,.02*k),dark,cx,yT+.02*k,zAt(.34));
       }
@@ -10663,6 +10901,32 @@ function exAttachViewMods(){
     const uid=EX_RAID&&EX_RAID[EX_RAID.cur]; const g=(EX3&&EX3.guns)?EX3.guns.find(x=>x.uid===uid):null;
     exAddModParts(wrap, g?g.mods:null, (g&&g.k)||EXW.key||curWpn, true);
   }catch(e){}
+}
+/* 3.97：ADS 对准点（红点/镜片中心自带 adsAnchor；没装瞄具就用机瞄 = 枪身最高处靠后的照门位置） */
+function exAdsAnchorWorld(){
+  const wrap=gunRoot&&gunRoot.children&&gunRoot.children[0]; if(!wrap) return null;
+  let anc=wrap.userData&&wrap.userData.adsAnchor;
+  if(!anc){
+    wrap.updateMatrixWorld(true);
+    anc=wrap.getObjectByName?wrap.getObjectByName('adsAnchor'):null;
+    if(!anc){
+      const box=new THREE.Box3(), tmp=new THREE.Box3(), inv=new THREE.Matrix4().copy(wrap.matrixWorld).invert();
+      wrap.traverse(o=>{
+        if(!o.isMesh||!o.geometry) return;
+        let p=o, skip=false; while(p&&p!==wrap){ p=p.parent; if(p&&p.name==='__exmods'){ skip=true; break; } }
+        if(skip) return;
+        if(!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        box.union(tmp);
+      });
+      if(box.isEmpty()) return null;
+      anc=new THREE.Object3D();
+      anc.position.set((box.min.x+box.max.x)*0.5, box.max.y+0.004, box.min.z+(box.max.z-box.min.z)*0.70);
+      wrap.add(anc);
+    }
+    wrap.userData.adsAnchor=anc;
+  }
+  return anc.getWorldPosition(new THREE.Vector3());
 }
 /* ---- 改枪台 3D 预览（独立小渲染器） ---- */
 function exBuildPvGun(kind){
@@ -10940,15 +11204,21 @@ function ex3ApplyOp(){
 /* ===== 准星扩散 + 后坐力（仅搜打撤） ===== */
 const EX_REC={bloom:0,shots:0,lastShot:0};
 function exResetRec(){ EX_REC.bloom=0; EX_REC.shots=0; EX_REC.lastShot=0; }
+/* 3.97：动态扩散倍率（走/跳/滑铲/连射/换弹 → 变大；开 4 倍镜 / 红点 / 机瞄 → 变小）；准星刻度和子弹弹道都用它 */
+function exAimSpreadMul(){
+  if(typeof scoped!=='undefined'&&scoped) return 0.30;
+  return 1-0.42*((typeof EX_ADS!=='undefined'?EX_ADS.k:0)||0);
+}
 function exShotSpread(){
   let d=1+EX_REC.bloom;
   if(typeof playerMoving!=='undefined'&&playerMoving) d+=0.45;
   if(typeof onGround!=='undefined'&&!onGround) d+=1.1;
   if(player.slideT>0) d+=0.9;
   if(player.reloading) d+=0.35;
-  if(typeof scoped!=='undefined'&&scoped) d*=0.32;
-  return Math.max(.2,d);
+  return Math.max(.12,d*exAimSpreadMul());
 }
+/* 真实弹道锥半角（弧度）：子弹的随机偏移直接用它，准星刻度也按它换算像素 —— 准星张多大，子弹就散多远 */
+function exBulletSpread(w){ const ww=w||wpn(); return Math.max(0.0001,(ww&&ww.spread)||0.02)*exShotSpread(); }
 function exApplyRecoil(w){
   const op=exOpDef();
   let k=weaponKick(curWpn,w);
@@ -10969,10 +11239,12 @@ function exApplyRecoil(w){
 function exInspectStart(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won||player.downed) return;
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
+  if(EX_INS.on){ EX_INS.on=false; EX_INS.t=0; return; }   /* 检视中再按一次：直接收起 */
   if(player.reloading) return;
-  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=2.4;
-  try{ if(player.exOp==='scout'){} }catch(e){}
-  playSound('pick'); message('检视武器');
+  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=2.8;
+  if(typeof EX_ADS!=='undefined'){ EX_ADS.held=false; EX_ADS.touch=false; pushAim=false; }
+  playSound('pick');
+  const w=wpn(); message('检视武器：'+((w&&w.fullName)||(w&&w.name)||''),false);
 }
 function exOpSkill(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won||player.downed) return;
@@ -11020,10 +11292,12 @@ function exTick92(dt){
     if(!show){ if(ch.style.display!=='none') ch.style.display='none'; }
     else{
       if(ch.style.display==='none'||!ch.style.display) ch.style.display='block';
-      const w=wpn(); const base=(w.spread||0.02);
-      let gap=5+base*exShotSpread()*420;
-      if(typeof scoped!=='undefined'&&scoped) gap=Math.max(2,gap*.25);
-      gap=Math.max(3,Math.min(52,gap));
+      const w=wpn();
+      /* 3.97：准星刻度按真实弹道锥角换算像素 —— 准星张多大，子弹就散多远 */
+      const spr=(typeof exBulletSpread==='function')?exBulletSpread(w):((w.spread||0.02)*exShotSpread());
+      const ppr=(window.innerHeight/2)/Math.max(.15,Math.tan(camera.fov*Math.PI/360));
+      let gap=3+(spr*0.5)*ppr*1.35;
+      gap=Math.max(3,Math.min(84,gap));
       const ns=ch.children; if(ns.length===4){
         const len=8, col=(EX_REC.bloom>0.9||gap>30)?'#ff8a5a':(EX_REC.bloom>0.35?'#ffd66a':'#e8ffe8');
         ns[0].style.cssText='position:absolute;left:-1px;top:'+(-(gap+len))+'px;width:2px;height:'+len+'px;background:'+col+';box-shadow:0 0 2px #000';
@@ -11033,6 +11307,23 @@ function exTick92(dt){
       }
     }
   }
+  /* 3.97 ADS 准星层（机瞄 / 红点） */
+  {
+    const al=document.getElementById('adsLayer');
+    const k=(typeof EX_ADS!=='undefined')?(EX_ADS.k||0):0;
+    if(al){
+      const kind=(typeof exSightKind==='function')?exSightKind():'iron';
+      const on=k>0.02&&(kind==='reddot'||kind==='iron')&&!(typeof scoped!=='undefined'&&scoped)&&gameState==='playing'&&!player.dead&&!player.won;
+      al.style.opacity=on?Math.min(1,k*1.2).toFixed(2):'0';
+      const ig=document.getElementById('adsIron'), dd=document.getElementById('adsDot');
+      if(ig) ig.style.display=(kind==='iron')?'block':'none';
+      if(dd) dd.style.display=(kind==='reddot')?'block':'none';
+    }
+    if(document.body) document.body.classList.toggle('adsOn', k>0.45&&!(typeof scoped!=='undefined'&&scoped));
+  }
+  if(document.body) document.body.classList.toggle('exRaidPlaying', gameMode==='extract'&&gameState==='playing');
+  /* 大地图开着：每 0.25 秒刷新一次（玩家/丧尸位置在动） */
+  if(EX_MAP_OPEN){ EX_MAP_ACC+=dt; if(EX_MAP_ACC>0.25){ EX_MAP_ACC=0; try{ exBigMapDraw(); }catch(e){} } }
 }
 
 /* ===== 3.95 干员页（重做）：原版角色 3D 展示台 + 像样的动作 ===== */
@@ -11495,39 +11786,86 @@ function exlGear(){
     <div class="gearOpts">${supCard('meds','med','医疗包',3,'💊','局内按 1 回血')}${supCard('ammoBoxes','ammo','弹药盒',6,'📦','开局备弹 +1 弹匣')}</div>
   </div>`;
 }
+/* ===== 3.97 仓库（三角洲行动风格）：左侧物品格子 + 右侧详情面板；保险箱放顶上 ===== */
+let EX_ST_SEL='';
+function exStRar(p){ p=p||0; return p>=1200?'r4':(p>=500?'r3':(p>=200?'r2':'r1')); }
 function exlStash(){
   const st=EX3.stash;
   const ks=Object.keys(st).filter(k=>st[k]>0&&EX3_ITEMS[k]).sort((a,b)=>EX3_ITEMS[b].p-EX3_ITEMS[a].p);
-  let html='';
-  /* 3.95 保险箱卡片：活撤失败也保得住的东西，回基地在这里取出 / 直接卖 */
+  const guns=EX3.guns||[];
   const safe=Array.isArray(EX3.safe)?EX3.safe:[], sUsed=ex3SafeUsed(), sCap=ex3SafeCapN();
-  html+=`<div class="exlCard safeCard"><div class="exlH">🔒 保险箱 <span class="exlSub">${sUsed}/${sCap} 格 · 局内存进去的东西死了也带得出来，打完一局自动回这里</span></div>`;
-  if(!safe.length){
-    html+='<div class="exlTip2">保险箱是空的。局内翻开容器（或背包里点选物品）→ 点「🔒 存保险」把值钱货放进来：撤离失败、超时、主动退出都丢不了。回基地后在这里点「取出」放仓库，或直接「卖掉」换金币。</div>';
-  }else{
-    html+='<div class="safeList">'+safe.map((it,i)=>{ const m=ex3Meta(it.k)||{n:it.k,p:0,ico:'📦',sz:1}; return `<div class="safeItem"><div class="safeItm"><b>${m.ico||'📦'} ${m.n}</b><small>卖价 ${m.p} 币 · ${m.sz||1} 格 · 死亡也保得住</small></div><div class="exlBtns"><button class="exlBtn" data-act="safeTake" data-i="${i}">取出</button><button class="exlBtn buy" data-act="safeSell" data-i="${i}">卖掉 +${m.p}</button></div></div>`; }).join('')+'</div>';
-  }
+  const sel=String(EX_ST_SEL||''), sT=sel.split('|')[0]||'', sK=sel.slice(sT.length+1);
+  let totVal=0, totN=0;
+  for(const k of ks){ totVal+=st[k]*EX3_ITEMS[k].p; totN+=st[k]; }
+  for(const g of guns) totVal+=(EX3_GUNS[g.k]||{p:0}).p;
   const nx=exSafeNextUp();
-  html+=`<div class="exlActions"><button class="exlBtn" data-act="jump" data-tab="shop" data-cat="safe">🔒 去黑市扩容保险箱${nx?'（→ '+nx.cap+' 格 · '+nx.price+' 币）':'（已满级）'}</button></div></div>`;
-  if(!ks.length&&!EX3.guns.length&&!safe.length) html+='<div class="exlCard"><div class="exlEmpty">仓库是空的 —— 进战区翻容器，活着撤出来东西就入库了。</div></div>';
-  if(ks.length){
-    html+='<div class="exlCard"><div class="exlH">战利品 / 物资 <span class="exlSub">点「卖」换金币</span></div>';
-    for(const k of ks){
-      const it=EX3_ITEMS[k], n=st[k];
-      html+=`<div class="exlRow"><div class="exlNm">${it.ico} <b>${it.n}</b> ×${n}<small>${it.desc||('卖价 '+it.p+' 币/件')} · 这堆值 ${(n*it.p).toLocaleString()} 币</small></div><div class="exlBtns"><span class="exlPr">${it.p}</span><button class="exlBtn" data-act="sell" data-k="${k}">卖 1</button>${n>1?`<button class="exlBtn" data-act="sellAll" data-k="${k}">全卖</button>`:''}</div></div>`;
-    }
-    const vals=ks.some(k=>EX3_ITEMS[k].kind==='val');
-    html+='<div class="exlActions">'+(vals?'<button class="exlBtn go" data-act="sellVals">💰 一键卖掉所有贵重品</button>':'')+'</div></div>';
+  let html='';
+  /* —— 顶部统计（三角洲仓库顶栏） —— */
+  html+=`<div class="exlCard"><div class="exlH">仓库 STASH <span class="exlSub">点格子看详情 → 右边直接卖 / 取 / 装备</span></div>
+    <div class="dfStSum">
+      <div class="dfStat"><i>仓库总估值</i><b>${totVal.toLocaleString()} ◈</b></div>
+      <div class="dfStat"><i>物资</i><b>${ks.length} 种 · ${totN} 件</b></div>
+      <div class="dfStat"><i>武器</i><b>${guns.length} 把</b></div>
+      <div class="dfStat"><i>保险箱</i><b>${sUsed}/${sCap} 格</b></div>
+    </div>
+    <div class="exlActions" style="margin-top:2px">
+      <button class="exlBtn" data-act="jump" data-tab="shop" data-cat="safe">🔒 去黑市扩容保险箱${nx?'（→ '+nx.cap+' 格 · '+nx.price+' 币）':'（已满级）'}</button>
+      ${ks.some(k=>EX3_ITEMS[k].kind==='val')?'<button class="exlBtn buy" data-act="sellVals">💰 一键卖掉所有贵重品</button>':''}
+    </div></div>`;
+  /* —— 保险箱格子条 —— */
+  html+=`<div class="exlCard safeCard"><div class="exlH">🔒 保险箱 SAFE BOX <span class="exlSub">${sUsed}/${sCap} 格 · 局内存进去的东西死了也带得出来，打完一局自动回这里</span></div><div class="dfSafeStrip">`;
+  for(let i=0;i<sCap;i++){
+    const it=safe[i];
+    if(it){
+      const m=ex3Meta(it.k)||EX3_ITEMS[it.k]||{n:it.k,p:0,ico:'📦'};
+      const isSel=(sT==='safe'&&sK===String(i));
+      html+=`<div class="dfSafeSlot on${isSel?' sel':''}" data-act="stSel" data-t="safe" data-k="${i}"><span class="ic">${m.ico||'📦'}</span><span class="nm">${m.n}</span></div>`;
+    }else html+=`<div class="dfSafeSlot empty"><span class="ic" style="opacity:.4">🔓</span><span class="nm">空</span></div>`;
   }
-  if(EX3.guns.length){
-    html+='<div class="exlCard"><div class="exlH">武器库</div>';
-    for(const g of EX3.guns){
-      const stt=exGunBuildStats(g);
-      const tag=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid)?' · <span style="color:#9fe6a0">已装备</span>':'';
-      html+=`<div class="exlRow"><div class="exlNm">🔫 <b>${stt.w.fullName}</b>${tag}<small>伤害 ${stt.w.dmg} · 弹匣 ${stt.w.mag} · 射速 ${stt.w.rpm}/分 · 散布 ${stt.w.spread.toFixed(3)} · 后坐力 ×${stt.recoilMul.toFixed(2)}</small></div><div class="exlBtns"><span class="exlPr">${EX3_GUNS[g.k].p}</span><button class="exlBtn" data-act="sellGun" data-uid="${g.uid}">卖枪</button></div></div>`;
-    }
-    html+='</div>';
+  html+=`</div><div class="exlTip2">局内翻开容器（或背包里点选物品）→ 点「🔒 存保险」把值钱货放进来：撤离失败、超时、主动退出都丢不了。这里点格子 → 右边「取出 / 卖掉」。</div></div>`;
+
+  /* —— 主区：左边格子，右边详情 —— */
+  const itemCells=ks.map(k=>{
+    const it=EX3_ITEMS[k], n=st[k], isSel=(sT==='item'&&sK===k);
+    return `<div class="dfCell ${exStRar(it.p)}${isSel?' sel':''}" data-act="stSel" data-t="item" data-k="${k}"><span class="ic">${it.ico||'📦'}</span><span class="nm">${it.n}</span><span class="pr">${it.p} 币</span>${n>1?`<span class="ct">×${n}</span>`:''}</div>`;
+  }).join('');
+  const gunCells=guns.map(g=>{
+    const stt=exGunBuildStats(g), isSel=(sT==='gun'&&sK===String(g.uid));
+    const eq=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid);
+    const gp=(EX3_GUNS[g.k]||{p:0}).p;
+    return `<div class="dfCell gun ${exStRar(gp)}${isSel?' sel':''}" data-act="stSel" data-t="gun" data-k="${g.uid}">${eq?'<span class="tg">已装备</span>':''}<span class="ic">🔫</span><span class="nm">${stt.w.fullName}</span><span class="pr">${gp} 币</span></div>`;
+  }).join('');
+  let dS='';
+  if(sT==='item'&&EX3_ITEMS[sK]&&st[sK]>0){
+    const it=EX3_ITEMS[sK], n=st[sK];
+    const kindTxt={val:'贵重品',use:'补给 / 消耗',helmet:'头盔',armor:'护甲',bp:'背包',mod:'枪械配件'}[it.kind]||'物资';
+    dS+=`<div class="dIco">${it.ico||'📦'}</div><div class="dNm">${it.n}${n>1?` ×${n}`:''}</div>
+      <div><span class="dTag o">${kindTxt}</span>${it.slot?`<span class="dTag">${EX3_SLOT_N[it.slot]||it.slot}</span>`:''}<span class="dTag">${it.sz||1} 格</span></div>
+      <div class="dDesc">${it.desc||'值钱的战利品，带回基地就能卖。'}</div>
+      <div class="dVal">单价 <b>${it.p}</b> 币 · 这一堆值 <b>${(it.p*n).toLocaleString()}</b> 币</div>
+      <div class="dActs"><button class="exlBtn" data-act="sell" data-k="${sK}">卖 1 个 (+${it.p})</button>${n>1?`<button class="exlBtn buy" data-act="sellAll" data-k="${sK}">全卖 ×${n} (+${it.p*n})</button>`:''}</div>`;
+  }else if(sT==='gun'&&guns.some(g=>String(g.uid)===sK)){
+    const g=guns.find(x=>String(x.uid)===sK), stt=exGunBuildStats(g), gp=(EX3_GUNS[g.k]||{p:0}).p;
+    const eq=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid);
+    dS+=`<div class="dIco">🔫</div><div class="dNm">${stt.w.fullName}</div>
+      <div><span class="dTag o">武器</span>${eq?'<span class="dTag">已装备</span>':''}<span class="dTag">${(EX3_GUNS[g.k]&&EX3_GUNS[g.k].t==='sec')?'副武器':'主武器'}</span></div>
+      <div class="dDesc">伤害 ${stt.w.dmg} · 弹匣 ${stt.w.mag} · 射速 ${stt.w.rpm}/分 · 散布 ${stt.w.spread.toFixed(3)} · 后坐力 ×${stt.recoilMul.toFixed(2)} · 换弹 ×${(stt.reloadMul||1).toFixed(2)}</div>
+      <div class="dVal">回收价 <b>${gp}</b> 币</div>
+      <div class="dActs"><button class="exlBtn buy" data-act="equipGun" data-which="primary" data-uid="${g.uid}">装为主武器</button><button class="exlBtn" data-act="equipGun" data-which="secondary" data-uid="${g.uid}">装为副武器</button><button class="exlBtn" data-act="sellGun" data-uid="${g.uid}">卖枪 +${gp}</button></div>`;
+  }else if(sT==='safe'&&safe[+sK]){
+    const it=safe[+sK], m=ex3Meta(it.k)||EX3_ITEMS[it.k]||{n:it.k,p:0,ico:'📦'};
+    dS+=`<div class="dIco">🔒</div><div class="dNm">${m.ico||'📦'} ${m.n}</div>
+      <div><span class="dTag o">保险箱物品</span><span class="dTag">死亡也保得住</span></div>
+      <div class="dDesc">${m.desc||'存放在保险箱里的战利品，取出会放回仓库。'}</div>
+      <div class="dVal">卖价 <b>${m.p||0}</b> 币</div>
+      <div class="dActs"><button class="exlBtn" data-act="safeTake" data-i="${sK}">取出到仓库</button><button class="exlBtn buy" data-act="safeSell" data-i="${sK}">卖掉 +${m.p||0}</button></div>`;
+  }else{
+    dS=`<div class="dEmpty">👈 点左边的格子看详情。<br>· 物资：可以卖 1 个 / 全卖<br>· 武器：可以装主武器 / 装副武器 / 卖枪<br>· 保险箱格子：可以取出 / 卖掉</div>`;
   }
+  html+=`<div class="dfStBody"><div class="exlCard"><div class="exlH">物资 / 武器 <span class="exlSub">${ks.length} 种物资 · ${guns.length} 把枪（按价值从高到低）</span></div>`;
+  if(!ks.length&&!guns.length) html+='<div class="exlEmpty">仓库是空的 —— 进战区翻容器，活着撤出来东西就入库了。</div>';
+  else html+=`<div class="dfStGrid">${itemCells}${gunCells}</div>`;
+  html+=`</div><div class="dfDetail">${dS}</div></div>`;
   return html;
 }
 function exlShop(){
@@ -11658,7 +11996,15 @@ const EX_BOX_DEFS=[
   ['med',12,-18,0],['weapon',31,-33,0],['ammo',31,-18.5,0],
   ['safe',20,-32.5,3.4],['locker',31.5,-25,3.4],['med',12,-15.5,3.4],
   ['case',-2,12,0],['crate',44,26,0],['ammo',-48,10,0],['weapon',16,40,0],
-  ['crate',-42,-42,0],['safe',44,4,0],['safe',8,-50,0],['locker',-8,-46,0],['case',46,20,0]
+  ['crate',-42,-42,0],['safe',44,4,0],['safe',8,-50,0],['locker',-8,-46,0],['case',46,20,0],
+  /* 3.97 外环新街区的容器（废车场 / 集装箱堆场 / 撤离广场 / 加油站 / 停车场 / 东西中段） */
+  ['crate',-73.5,-66,0],['tool',-70,-63.5,0],['ammo',-58,-73,0],
+  ['locker',-51,-55,0],['case',-72,-50,0],['safe',-56,-77,0],
+  ['crate',0,-73,0],['ammo',-12,-68,0],['weapon',9,-70,0],['tool',21,-72,0],['locker',23,-60,0],['case',-18,-77,0],
+  ['med',69,-64,0],['ammo',55,-61,0],['safe',79,-72,0],['weapon',61,-78,0],
+  ['med',65.5,66.5,0],['crate',79,62,0],['tool',52,53,0],['locker',70,69,0],['case',55,76,0],['safe',80,49,0],
+  ['crate',-14,68,0],['locker',-4,80,0],['case',7,78,0],['med',24,68,0],['ammo',30,80,0],['tool',-26,80,0],
+  ['weapon',67,-23,0],['crate',-69,16,0],['ammo',-69,-15,0],['med',73,19,0]
 ];
 let exBoxGroup=null, EX_BOXES=[], EX_BOX_SEED=-1, exSeed=0, lootBox=null, exLootRerenderT=0, bagOpen=false, bagSel=-1;
 function exRng(seed){ let a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
@@ -11938,12 +12284,12 @@ function ex3PeerBox(msg){
   if(lootBox===b) renderLootUI();
 }
 /* ===== 3.91 丧尸：逐个刷新 + 加强（听到枪声、包抄） ===== */
-const EX_Z={total:0,spawnT:3,el:0,winT:0};
+const EX_Z={total:0,spawnT:3,el:0,winT:0,boss:0,kingT:0,kingNext:125,kills:0};   /* 3.97：+尸王状态（开局约 2 分钟出来，被打死后 170 秒再刷一只更强的） */
 function exZPlayerList(){ const a=[{x:player.pos.x,z:player.pos.z}]; for(const r of remote.values()){ if(!r.dead&&!r.gone) a.push({x:r.mesh.position.x,z:r.mesh.position.z}); } return a; }
 function exZFindSpot(minD){
   const pls=exZPlayerList();
   for(let k=0;k<180;k++){
-    const x=(Math.random()*2-1)*50, z=(Math.random()*2-1)*50;
+    const x=(Math.random()*2-1)*77, z=(Math.random()*2-1)*77;
     if(collide(x,z,0)) continue;
     let ok=true; for(const p of pls){ if(Math.hypot(p.x-x,p.z-z)<minD){ ok=false; break; } }
     if(!ok) continue;
@@ -11953,10 +12299,12 @@ function exZFindSpot(minD){
   return null;
 }
 function exPickZType(el){
-  const w=[['normal',42],['runner',20],['crawler',12]];
-  if(el>45) w.push(['exploder',7]);
-  if(el>75) w.push(['brute',6],['spitter',5],['screamer',4]);
-  if(el>190) w.push(['brute',5],['exploder',5],['spitter',4]);
+  /* 3.97：丧尸更凶——跑尸/爬尸更多，30 秒后就开始混自爆和大块头，2 分钟后精英扎堆 */
+  const w=[['normal',30],['runner',24],['crawler',14]];
+  if(el>30) w.push(['exploder',8]);
+  if(el>55) w.push(['brute',8],['spitter',7],['screamer',5]);
+  if(el>130) w.push(['brute',11],['exploder',10],['spitter',6],['screamer',4]);
+  if(el>300) w.push(['brute',12],['exploder',12],['spitter',8],['screamer',5]);
   let tot=0; for(const [,x] of w) tot+=x;
   let r=Math.random()*tot;
   for(const [k,x] of w){ r-=x; if(r<=0) return k; }
@@ -11964,16 +12312,29 @@ function exPickZType(el){
 }
 function exSpawnOne(){
   const el=EX_MATCH_TIME-exMatchLeft;
-  const t=exPickZType(el), p=exZFindSpot(22);
+  const t=exPickZType(el), p=exZFindSpot(20);
   if(!p) return null;
   const z=makeZombie(p[0],p[1],t);
   if(z&&z.mesh){
     z.ex=true;
-    z.hp=Math.round(z.hp*1.5); z.maxHp=z.hp;
-    z.dmg=Math.round(z.dmg*1.35);
-    z.speed=z.speed*1.15;
+    z.hp=Math.round(z.hp*1.45); z.maxHp=z.hp;
+    z.dmg=Math.round(z.dmg*1.28);
+    z.speed=z.speed*1.12;
     z.alertT=0;
   }
+  return z;
+}
+/* 3.97 尸王：搜打撤专属 Boss（精英屎王模型），血厚、会弹幕/冲撞/震地；打死掉大件战利品并再刷一只更强的 */
+function exSpawnKing(){
+  const p=exZFindSpot(26); if(!p) return null;
+  const k=EX_Z.kills||0;
+  const z=makeZombie(p[0],p[1],'boss',undefined,0);
+  if(!z||!z.mesh) return null;
+  z.ex=true; z.king=true;
+  z.hp=Math.round((420+k*260)*1.0); z.maxHp=z.hp;
+  z.dmg=Math.round(24+k*8); z.speed=z.speed*1.04;
+  z.bossName='尸王'+(k?(' Lv.'+(k+1)):''); z.alertT=0;
+  message('⚠ 尸王现身！'+z.maxHp+' 血 · 打死掉高级战利品 + 弹药补给',true); playSound('wave'); vibrate([120,60,120]);
   return z;
 }
 function exZTick(dt){
@@ -11981,18 +12342,28 @@ function exZTick(dt){
   EX_Z.el+=dt;
   const alive=zombies.filter(z=>z.hp>0&&z.type!=='dummy').length;
   const el=EX_MATCH_TIME-exMatchLeft;
-  const cap=Math.min(12,3+Math.floor(el/35));
+  /* 3.97：上限从 12 拉到 30（随时间上涨），不再有总数封顶——打死一只过几秒就补一只，永远打不完 */
+  const cap=Math.min(30,9+Math.floor(el/20));
   EX_Z.spawnT-=dt;
   if(EX_Z.spawnT<=0){
-    if(alive<cap&&EX_Z.total<70){
+    if(alive<cap){
       const z=exSpawnOne();
-      if(z){ EX_Z.total++; EX_Z.spawnT=Math.max(4.5,11-el/80); if(exPower) EX_Z.spawnT=Math.min(EX_Z.spawnT,5.5); }
-      else EX_Z.spawnT=1.2;
-    }else EX_Z.spawnT=2;
+      if(z){ EX_Z.total++; EX_Z.spawnT=Math.max(1.0,4.0-el/260); if(exPower) EX_Z.spawnT=Math.min(EX_Z.spawnT,2.0); }
+      else EX_Z.spawnT=0.8;
+    }else EX_Z.spawnT=1.4;
   }
+  /* 拉闸后全城尸潮狂暴：隔 4 秒额外再塞一只 */
   if(exPower){
     EX_Z.winT=(EX_Z.winT||0)+dt;
-    if(EX_Z.winT>12){ EX_Z.winT=0; if(alive<cap+4&&EX_Z.total<90){ if(exSpawnOne()) EX_Z.total++; } }
+    if(EX_Z.winT>4){ EX_Z.winT=0; if(alive<cap+6){ if(exSpawnOne()) EX_Z.total++; } }
+  }
+  /* 尸王计时：开局 125 秒（约 2 分钟）登场；被打死后 170 秒再刷下一只（每只更强） */
+  if(!EX_Z.boss){
+    EX_Z.kingT=(EX_Z.kingT||0)+dt;
+    if(EX_Z.kingT>=EX_Z.kingNext){
+      if(exSpawnKing()){ EX_Z.boss=1; EX_Z.kingT=0; }
+      else EX_Z.kingT=EX_Z.kingNext-3;
+    }
   }
 }
 function exNoise(x,z,r){
@@ -12064,6 +12435,7 @@ function exQuitRaid(){
     else if(act==='attach') ex3Attach(t.getAttribute('data-slot'),t.getAttribute('data-k'));
     else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
     else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
+    else if(act==='stSel'){ EX_ST_SEL=t.getAttribute('data-t')+'|'+t.getAttribute('data-k'); }
     else if(act==='opAnim'&&typeof exOpvAnimSet==='function') exOpvAnimSet(+t.getAttribute('data-a'));
     else if(act==='pickChar'&&typeof pickChar==='function'){ pickChar(t.getAttribute('data-k')); }
     exRenderLobby();
@@ -12122,7 +12494,7 @@ function exNotePick(o){
 function exFitSpot(x,z,y){
   y=y||0;
   const ok=(tx,tz)=>{
-    if(tx<-52||tx>52||tz<-52||tz>52) return false;
+    if(tx<-80||tx>80||tz<-80||tz>80) return false;
     if(collide(tx,tz,y)) return false;
     if(y>0.5){
       if(groundH(tx,tz,y-0.6)<y-0.1) return false;
@@ -12222,8 +12594,8 @@ function startExtract(){
   evac.material.color.set(0x555555); evac.material.opacity=.22; evacLight.intensity=0;
   exSetBeam(false); exSetSwitchVisual(false);
   /* 3.91：丧尸重置 —— 房主每几秒从远处逐个刷一只（exZTick），客人等 zstate */
-  EX_Z.total=0; EX_Z.spawnT=3; EX_Z.el=0; EX_Z.winT=0;
-  message("搜打撤 3.0：翻容器（E 搜索）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸一只只摸过来，枪声会招怪"+(loadTxt?("｜携带："+loadTxt):""),true);
+  EX_Z.total=0; EX_Z.spawnT=3; EX_Z.el=0; EX_Z.winT=0; EX_Z.boss=0; EX_Z.kingT=0; EX_Z.kingNext=125; EX_Z.kills=0;
+  message("搜打撤 3.0：翻容器（E 搜索）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸越刷越多、会持续补位，还有尸王出没（按 M 打开大地图）"+(loadTxt?("｜携带："+loadTxt):""),true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -12560,9 +12932,170 @@ function updateAllyHud(){
   for(let i=list.length;i<allyArrows.length;i++) allyArrows[i].style.display='none';
 }
 
+/* ===== 3.97 搜打撤大地图（M 键 / 手机 🗺 按钮）：全图俯视 + 玩家朝向 + 容器/配电闸/撤离点 + 点击标点 ===== */
+let EX_MAP_OPEN=false, EX_MAP_ACC=0;
+function exBigMapOpen(){ return EX_MAP_OPEN; }
+function exMapWorldR(){ return (typeof EX_WORLD_R!=='undefined')?EX_WORLD_R:60; }
+function exMyMarkKeyNow(){
+  if(myMarkKey&&marks.has(myMarkKey)) return myMarkKey;
+  if(myId&&marks.has(myId)) return myId;
+  if(marks.has('me')) return 'me';
+  return null;
+}
+function exBigMapToggle(){
+  if(gameMode!=='extract'||gameState!=='playing') return;
+  if(EX_MAP_OPEN) exBigMapClose(); else exBigMapShow();
+}
+function exBigMapShow(){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won) return;
+  const el=document.getElementById('exBigMap'); if(!el) return;
+  EX_MAP_OPEN=true; el.classList.remove('hide');
+  try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
+  playSound('pick'); exBigMapDraw();
+}
+function exBigMapClose(){
+  const el=document.getElementById('exBigMap'); if(el) el.classList.add('hide');
+  EX_MAP_OPEN=false;
+}
+function exMapSetMyMark(wx,wz){
+  const R=exMapWorldR();
+  wx=Math.max(-R+2,Math.min(R-2,wx)); wz=Math.max(-R+2,Math.min(R-2,wz));
+  const own=exMyMarkKeyNow();
+  if(own){   /* 已经有自己的标记 → 再点一次地图就取消 */
+    removeMark(own); myMarkKey=null;
+    try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'mark',on:false})); }catch(e){}
+    updateMarkTip(); playSound('pick'); toast('标记已取消'); exBigMapDraw(); return;
+  }
+  const key=myId||'me';
+  let ty=0; try{ ty=groundH(wx,wz,0); }catch(e){}
+  if(!isFinite(ty)) ty=0;
+  let nm=''; try{ nm=(coopNickNow()||'').trim(); }catch(e){}
+  nm=nm||(myRole==='host'?'房主':(myRole==='guest'?'队友':'我'));
+  myMarkKey=key; setMark(key,wx,wz,ty,nm);
+  try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'mark',on:true,x:wx,z:wz,y:ty,name:nm})); }catch(e){}
+  playSound('pick'); toast('已标记 · 距你 '+Math.round(Math.hypot(player.pos.x-wx,player.pos.z-wz))+'m（再点一次地图取消）');
+  updateMarkTip(); exBigMapDraw();
+}
+function exBigMapDraw(){
+  const cv=document.getElementById('bmCanvas'); if(!cv) return;
+  const wrap=cv.parentElement;
+  const W=Math.max(280,(wrap&&wrap.clientWidth)||640), H=Math.max(220,(wrap&&wrap.clientHeight)||480);
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  const g=cv.getContext('2d'); if(!g) return;
+  g.setTransform(dpr,0,0,dpr,0,0);
+  const R=exMapWorldR()+6, sc=Math.min(W,H)/(R*2), cx=W/2, cy=H/2;
+  const X=x=>cx+x*sc, Z=z=>cy+z*sc;
+  g.clearRect(0,0,W,H); g.fillStyle='#0b0e11'; g.fillRect(0,0,W,H);
+  /* 10 米网格 */
+  g.strokeStyle='rgba(70,80,92,.28)'; g.lineWidth=1;
+  for(let t=-80;t<=80;t+=10){ g.beginPath(); g.moveTo(X(t),Z(-80)); g.lineTo(X(t),Z(80)); g.stroke(); g.beginPath(); g.moveTo(X(-80),Z(t)); g.lineTo(X(80),Z(t)); g.stroke(); }
+  /* 十字主路 */
+  g.fillStyle='rgba(58,64,72,.9)';
+  g.fillRect(X(-5),Z(-98),10*sc,196*sc); g.fillRect(X(-98),Z(-5),196*sc,10*sc);
+  /* 老场地淡块 */
+  g.fillStyle='rgba(40,46,52,.55)';
+  for(const q of [[-43,19,47,41],[-44,0,44,16],[-32,-43,32,-27]]) g.fillRect(X(q[0]),Z(q[1]),(q[2]-q[0])*sc,(q[3]-q[1])*sc);
+  /* 建筑/货柜/掩体 */
+  g.fillStyle='rgba(104,112,122,.75)';
+  for(const c of extractCols){
+    if(c.hw*c.hd<2.0||(c.h||0)<0.9) continue;
+    g.fillRect(X(c.x-c.hw),Z(c.z-c.hd),c.hw*2*sc,c.hd*2*sc);
+  }
+  /* 能进去的楼 / 棚屋 / 便利店：亮一些 */
+  g.fillStyle='rgba(140,152,166,.9)';
+  for(const r of exMinimapRects){ g.fillRect(X(r.x-r.w/2),Z(r.z-r.d/2),r.w*sc,r.d*sc); }
+  g.strokeStyle='rgba(190,205,220,.7)'; g.lineWidth=1;
+  for(const r of exMinimapRects) g.strokeRect(X(r.x-r.w/2),Z(r.z-r.d/2),r.w*sc,r.d*sc);
+  /* 容器（搜过的变暗） */
+  for(const b of EX_BOXES){
+    const used=b.slots&&b.slots.length&&b.slots.every(s=>s.taken);
+    g.fillStyle=used?'rgba(90,216,255,.25)':'#5ad8ff';
+    g.fillRect(X(b.x)-3,Z(b.z)-3,6,6);
+  }
+  /* 出生点 */
+  { const sx=X(EXTRACT_SPAWN_POS.x), sz=Z(EXTRACT_SPAWN_POS.z);
+    g.strokeStyle='#9fe6ff'; g.lineWidth=1.5; g.strokeRect(sx-7,sz-7,14,14);
+    g.fillStyle='#9fe6ff'; g.font='700 10px sans-serif'; g.textAlign='center'; g.fillText('登车点',sx,sz+21); }
+  /* 撤离点 */
+  { const ex=X(EXTRACT_EVAC_POS.x), ez=Z(EXTRACT_EVAC_POS.z);
+    g.strokeStyle=evacOpen?'#3ddc84':'#6b7a70'; g.lineWidth=2.5; g.beginPath(); g.arc(ex,ez,11,0,7); g.stroke();
+    g.fillStyle=evacOpen?'#3ddc84':'#6b7a70'; g.beginPath(); g.arc(ex,ez,4,0,7); g.fill();
+    g.fillStyle=evacOpen?'#7dffb0':'#8a9a90'; g.font='700 11px sans-serif'; g.textAlign='center'; g.fillText(evacOpen?'撤离点 · 已通电':'撤离点 · 未通电',ex,ez+27); }
+  /* 配电闸（拉闸点标记） */
+  if(typeof EX_SWITCH_POS!=='undefined'){
+    const swx=X(EX_SWITCH_POS.x), swz=Z(EX_SWITCH_POS.z);
+    g.fillStyle=exPower?'#3ddc84':'#ff9f43';
+    g.beginPath(); g.moveTo(swx,swz-9); g.lineTo(swx+8,swz); g.lineTo(swx,swz+9); g.lineTo(swx-8,swz); g.closePath(); g.fill();
+    g.strokeStyle='#0b0c0e'; g.lineWidth=1.2; g.stroke();
+    g.fillStyle=exPower?'#3ddc84':'#ffb347'; g.font='700 10.5px sans-serif'; g.textAlign='center';
+    g.fillText(exPower?'配电闸 · 已拉下':'配电闸 · 拉闸点',swx,swz-15);
+  }
+  /* 空投 */
+  if(typeof airdrops!=='undefined') for(const a of airdrops){ if(a.taken) continue; g.fillStyle='#4aa3ff'; g.fillRect(X(a.x)-5,Z(a.z)-5,10,10); }
+  /* 丧尸：30 米内红点；尸王紫色全图带名字 */
+  for(const z of zombies){
+    if(z.hp<=0) continue;
+    const isBoss=(z.type==='boss');
+    if(!isBoss&&Math.hypot(z.x-player.pos.x,z.z-player.pos.z)>30) continue;
+    const bx=X(z.x), bz=Z(z.z);
+    g.fillStyle=isBoss?'#b06bff':'rgba(224,88,72,.95)';
+    const rr=isBoss?8:2.6;
+    g.beginPath(); g.arc(bx,bz,rr,0,7); g.fill();
+    if(isBoss){ g.strokeStyle='#f0d8ff'; g.lineWidth=2; g.beginPath(); g.arc(bx,bz,rr,0,7); g.stroke(); g.fillStyle='#e2c6ff'; g.font='700 11px sans-serif'; g.textAlign='center'; g.fillText(z.bossName||'尸王',bx,bz-13); }
+  }
+  /* 队友 */
+  if(typeof remote!=='undefined') for(const r of remote.values()){
+    try{
+      if(!r||!r.mesh||r.dead) continue;
+      const px=X(r.mesh.position.x), pz=Z(r.mesh.position.z);
+      g.fillStyle='#58c8ff'; g.beginPath(); g.arc(px,pz,4.5,0,7); g.fill();
+      g.fillStyle='#bfe9ff'; g.font='700 10px sans-serif'; g.textAlign='center'; g.fillText(r.name||'队友',px,pz-8);
+    }catch(e){}
+  }
+  /* 标记点 */
+  for(const [id,m] of marks){
+    const mx=X(m.x), mz=Z(m.z);
+    g.fillStyle=m.color||'#ffd54a';
+    g.beginPath(); g.moveTo(mx,mz-8); g.lineTo(mx+8,mz); g.lineTo(mx,mz+8); g.lineTo(mx-8,mz); g.closePath(); g.fill();
+    g.strokeStyle='#111'; g.lineWidth=1.4; g.stroke();
+    if(m.name){ g.fillStyle=m.color||'#ffd54a'; g.font='700 10px sans-serif'; g.textAlign='center'; g.fillText(m.name,mx,mz-12); }
+  }
+  /* 玩家：橙色三角箭头（朝向 yaw；前进方向 = (-sin yaw, -cos yaw)）+ 视野扇形 */
+  { const px=X(player.pos.x), pz=Z(player.pos.z);
+    const fx=-Math.sin(player.yaw), fz=-Math.cos(player.yaw);
+    const rxv=-fz, rzv=fx;
+    g.save(); g.globalAlpha=.12; g.fillStyle='#ff8a33'; g.beginPath(); g.moveTo(px,pz); g.arc(px,pz,48*sc,Math.atan2(fz,fx)-.55,Math.atan2(fz,fx)+.55); g.closePath(); g.fill(); g.restore();
+    g.fillStyle='#ff6a00'; g.strokeStyle='#fff'; g.lineWidth=1.6;
+    g.beginPath();
+    g.moveTo(px+fx*11,pz+fz*11);
+    g.lineTo(px-fx*7+rxv*6.5,pz-fz*7+rzv*6.5);
+    g.lineTo(px-fx*3,pz-fz*3);
+    g.lineTo(px-fx*7-rxv*6.5,pz-fz*7-rzv*6.5);
+    g.closePath(); g.fill(); g.stroke();
+  }
+  g.fillStyle='rgba(255,255,255,.62)'; g.font='700 10px sans-serif'; g.textAlign='left';
+  g.fillText('N ↑  1 格 = 10 米', 10, H-10);
+  g.textAlign='right'; g.fillText('单击地图标点 / 再点取消', W-10, H-10);
+}
+(function(){
+  const cv=document.getElementById('bmCanvas'); if(!cv) return;
+  cv.addEventListener('click',function(e){
+    if(!EX_MAP_OPEN) return;
+    e.stopPropagation(); e.preventDefault();
+    const r=cv.getBoundingClientRect(); if(!r.width||!r.height) return;
+    const R=exMapWorldR()+6, sc=Math.min(r.width,r.height)/(R*2);
+    const wx=(e.clientX-r.left-r.width/2)/sc, wz=(e.clientY-r.top-r.height/2)/sc;
+    exMapSetMyMark(+wx.toFixed(2),+wz.toFixed(2));
+  });
+  const cb=document.getElementById('bmClose'); if(cb) cb.addEventListener('click',function(e){ e.stopPropagation(); exBigMapClose(); });
+  const mb=document.getElementById('exMapBtn'); if(mb) mb.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); exBigMapToggle(); });
+})();
+
 function drawMinimap(){
   if(pvpMode()){ drawPvpMinimap(); return; }
-  const S=150,scale=S/(WORLD*2+8);
+  const _mwr=(gameMode==='extract'&&typeof EX_WORLD_R!=='undefined')?EX_WORLD_R:WORLD;
+  const S=150,scale=S/(_mwr*2+8);
   const cx=S/2, cz=S/2;
   mm.clearRect(0,0,S,S); mm.fillStyle="rgba(15,16,17,.9)"; mm.fillRect(0,0,S,S);
   const toMM=(x,z)=>[cx+x*scale,cz+z*scale];
@@ -12589,6 +13122,13 @@ function drawMinimap(){
     mm.beginPath(); mm.arc(ex,ez,7,0,7); mm.stroke();
     mm.fillStyle=evacOpen?"#3ddc84":"#5d6b62"; mm.beginPath(); mm.arc(ex,ez,2.6,0,7); mm.fill();
     mm.lineWidth=1; }
+  /* 3.97 配电闸（拉闸点）+ 出生点：小地图也标出来 */
+  if(typeof EX_SWITCH_POS!=='undefined'){
+    const [swx,swz]=toMM(EX_SWITCH_POS.x,EX_SWITCH_POS.z);
+    mm.fillStyle=exPower?"#3ddc84":"#ff9f43";
+    mm.beginPath(); mm.moveTo(swx,swz-4); mm.lineTo(swx+4,swz); mm.lineTo(swx,swz+4); mm.lineTo(swx-4,swz); mm.closePath(); mm.fill();
+    mm.strokeStyle='#111'; mm.lineWidth=1; mm.stroke();
+  }
   /* 3.89 标记点：小菱形 */
   if(marks.size){
     for(const m of marks.values()){
@@ -12675,6 +13215,9 @@ function drawMinimap(){
 /* ============ 13. 结算 ============ */
 function endGame(won){
   scopeOff();
+  try{ if(typeof EX_MAP_OPEN!=='undefined'&&EX_MAP_OPEN&&typeof exBigMapClose==='function') exBigMapClose(); }catch(e){}
+  try{ document.body.classList.remove('exRaidPlaying'); }catch(e){}
+  try{ const _bb=document.getElementById('bossBar'); if(_bb) _bb.classList.add('hide'); }catch(e){}
   { const df=document.getElementById('deathFade'); if(df){ df.style.opacity='0'; } deathK=0; }
   if(player.dead||player.won) return;  /* 已经结算过就不重复弹 */
   clearLiveMatch();                    /* 打完这一局就没有"未完成"了 */
@@ -12706,7 +13249,7 @@ function endGame(won){
   { const exE=document.getElementById('extract'); if(exE){ exE.classList.add('hide'); exE.textContent=''; } }
   document.getElementById('endTitle').textContent=pvpMode()
     ? (pvpDrawn?'平局！':(won?"这场单挑你赢了！":"这场单挑你输了"))
-    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":(player.deathCause==="extractfail"?"撤离失败！窗口关了，没跑出去":(player.deathCause==="timeout"?"时间到！没在时限内撤离":(player.deathCause==="quit"?"已退出本局":"被屎尸淹没了"))))));
+    : (won?(gameMode==='extract'?"成功撤离！":"成功突围！"):(player.deathCause==='hostgone'?"房主解散了房间":(player.deathCause==="explode"?"你被炸死了":(player.deathCause==="extractfail"?"迷失！撤离窗口关了，没跑出去":(player.deathCause==="timeout"?"迷失！时间到了，没能撤出去":(player.deathCause==="quit"?"已退出本局":"被屎尸淹没了"))))));
   const acc=player.shots>0?Math.round(player.hits/player.shots*100):0;
   document.getElementById('endText').innerHTML= pvpMode()
     ? `比分 <b>${pvpWinMe} : ${pvpWinFoe}</b> · 打了 <b>${Math.min(pvpRound,PVP_MAX_ROUND)}</b> 轮<br>`+
@@ -12717,7 +13260,7 @@ function endGame(won){
         ? `📦 搜过的容器 <b>${(typeof exBoxesProgress==='function'?exBoxesProgress().done:0)}/${(typeof exBoxesProgress==='function'?exBoxesProgress().total:0)}</b> 格 · 击杀 <b>${player.kill}</b>`+
           (player.endBag&&player.endBag.n?`<br>背包 <b>${player.endBag.n}</b> 件 · 估值 <b>${player.endBag.val.toLocaleString()}</b> 币`+(won?` · <span style="color:#9fe6a0">已存入基地仓库</span>（基地金币现有 <b>${(typeof EX3!=='undefined'&&EX3?EX3.coins:0).toLocaleString()}</b> 币，去「行动基地」卖东西/改枪）`:` · <span style="color:#ff8a8a">全丢了</span>`):`<br>背包是空的，这趟白跑`)+
           (player.endSafe&&player.endSafe.n?`<br>🔒 保险箱保住 <b>${player.endSafe.n}</b> 件 · 估值 <b>${player.endSafe.val.toLocaleString()}</b> 币 · <span style="color:#ffe08a">已存入基地仓库</span>`:'')+
-          (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"撤离窗口关了还没跑出去，物资全丢了":(player.deathCause==='timeout'?"整局超时没撤走，物资全丢了":(player.deathCause==='quit'?"你主动退出了本局，背包物资全丢了":"没撤出去，物资全丢了")))))
+          (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"⌛ 撤离窗口关了还没跑出去 —— 你迷失在康宁街区，背包物资全丢了":(player.deathCause==='timeout'?"⌛ 时间耗尽没撤出去 —— 你迷失在康宁街区，背包物资全丢了":(player.deathCause==='quit'?"你主动退出了本局，背包物资全丢了":"没撤出去，物资全丢了")))))
         : `撑过 <b>${wave}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
@@ -13024,8 +13567,9 @@ function animate(){
       const pdx=player.pos.x-PVP_ARENA.x, pdz=player.pos.z-PVP_ARENA.z, pd=Math.hypot(pdx,pdz), PR=PVP_ARENA.r-2;
       if(pd>PR&&pd>0.001){ player.pos.x=PVP_ARENA.x+pdx/pd*PR; player.pos.z=PVP_ARENA.z+pdz/pd*PR; }
     }else{
-      player.pos.x=Math.max(-WORLD,Math.min(WORLD,player.pos.x));
-      player.pos.z=Math.max(-WORLD,Math.min(WORLD,player.pos.z));
+      const _wr=(gameMode==='extract'&&typeof EX_WORLD_R!=='undefined')?EX_WORLD_R:WORLD;
+      player.pos.x=Math.max(-_wr,Math.min(_wr,player.pos.x));
+      player.pos.z=Math.max(-_wr,Math.min(_wr,player.pos.z));
     }
     /* 举着盾往前拱 → 撞人（丧尸撞倒、队友撞倒 0.5 秒）；侧盾只挡伤害，不肘倒 */
     if(shieldOn&&!shieldSide&&shieldStow<=0&&!player.downed&&(Math.abs(mx)+Math.abs(mz))>0.1){
@@ -13044,9 +13588,10 @@ function animate(){
     }else{
       /* 跑动时视野稍微拉开一点；开镜直接拉到 scope 倍数的窄视野 */
       const wSc=wpn();
-      if(scoped&&(!(wSc&&wSc.scope)||player.dead||player.downed||gameState!=='playing')) scopeOff();
+      if(scoped&&(!exCanZoom()||player.dead||player.downed||gameState!=='playing')) scopeOff();
       let wantFov=baseFovVal()+((playerSprint||stimOn||rageOn)&&playerMoving?3.5:0);
-      if(scoped&&wSc&&wSc.scope) wantFov=Math.max(14,baseFovVal()/wSc.scope);
+      if(scoped) wantFov=Math.max(14,baseFovVal()/Math.max(1.05,exScopeMag()));
+      else if(typeof EX_ADS!=='undefined'&&EX_ADS.k>0.01) wantFov=baseFovVal()/(1+0.22*EX_ADS.k);   /* 3.97 机瞄/红点：轻微拉近 */
       scopeK+=((scoped?1:0)-scopeK)*Math.min(1,dt*12);
       if(Math.abs(camera.fov-wantFov)>0.2){
         camera.fov+=(wantFov-camera.fov)*Math.min(1,dt*16);
@@ -13152,19 +13697,35 @@ function animate(){
     viewModel.rotation.x=recoil*0.12+mrx+0.10*vmRunK-0.02*vmAimK;
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
-    /* 3.93 武器检视：举起来翻个面，看得到枪身和配件 */
+    /* 3.97 机瞄 / 红点 ADS：整把枪端到屏幕正中，照门（红点镜片）精确对在准心上 */
+    if(typeof EX_ADS!=='undefined'){
+      const kd=(typeof exSightKind==='function')?exSightKind():'iron';
+      const wantAds=(EX_ADS.held||EX_ADS.touch)&&!scoped&&gameMode==='extract'&&(kd==='iron'||kd==='reddot')&&!player.reloading&&!player.downed&&!player.won&&meleeT<=0&&!(typeof EX_INS!=='undefined'&&EX_INS.on);
+      EX_ADS.k+=((wantAds?1:0)-EX_ADS.k)*Math.min(1,dt*(wantAds?15:11));
+      if(EX_ADS.k>0.004){
+        const ad=vmSmooth(Math.min(1,EX_ADS.k));
+        viewModel.rotation.x*=1-ad; viewModel.rotation.y*=1-ad; viewModel.rotation.z*=1-ad;
+        viewModel.position.z+=0.05*ad;
+        try{
+          const av=(typeof exAdsAnchorWorld==='function')?exAdsAnchorWorld():null;
+          if(av){ viewModel.updateMatrixWorld(true); const vv=av.clone(); camera.worldToLocal(vv); viewModel.position.x-=vv.x*ad; viewModel.position.y-=vv.y*ad; }
+        }catch(e){}
+      }
+    }
+    /* 3.97 武器检视（重做）：整体抬起、绕枪身中段转一圈亮给镜头看，不再甩进镜头里；再按 F 可提前收起 */
     if(typeof EX_INS!=='undefined'&&EX_INS.on){
       EX_INS.t+=dt;
       const it=EX_INS.t/EX_INS.dur;
-      if(it>=1){ EX_INS.on=false; }
+      if(it>=1||(typeof bagOpen!=='undefined'&&bagOpen)||player.reloading||scoped){ EX_INS.on=false; EX_INS.t=0; }
       else{
-        const kk=Math.sin(Math.PI*it), kk2=Math.sin(Math.PI*Math.min(1,it*1.35));
-        viewModel.rotation.y+=kk*1.15+kk2*.35;
-        viewModel.rotation.z+=kk*.42;
-        viewModel.rotation.x+=-kk*.22;
-        viewModel.position.y+=kk*.055;
-        viewModel.position.x-=kk*.035;
-        viewModel.position.z+=kk*.03;
+        const up=vmSmooth(Math.min(1,it/0.16))*(1-vmSmooth(Math.max(0,(it-0.84)/0.16)));
+        const sw=Math.sin(Math.PI*Math.min(1,Math.max(0,(it-0.10)/0.80)));
+        viewModel.position.x-=0.085*up;
+        viewModel.position.y+=0.048*up;
+        viewModel.position.z+=0.070*up;
+        viewModel.rotation.x+=-0.10*up+0.05*sw;
+        viewModel.rotation.y+=0.62*sw*up;
+        viewModel.rotation.z+=0.30*up+0.10*sw;
       }
     }
     /* 3.72 长矛突刺：捅到最前面时，矛尖必须正好落在屏幕正中央的准星上（平移整个视图模型把矛尖对到准心） */
@@ -13493,7 +14054,17 @@ function animate(){
           if(z.lastBy&&z.lastBy!==myId) sendKill(z.lastBy);
           else if(killer===myId) onMyKill();   /* 自己打死的：算垂死挣扎进度 */
           killStreak++; streakTimer=3;
-          if(z.type==="boss"){
+          if(z.type==="boss"&&gameMode==='extract'){
+            /* 3.97 搜打撤尸王：掉高级战利品（直接塞背包，背包满就折成金币券）+ 弹药补给；并重新开始下一只尸王计时 */
+            const pool=['diamond','diamond','goldwatch','goldwatch','necklace','necklace','chip','porkcan','dogtag'];
+            const kk=pool[Math.floor(Math.random()*pool.length)], mm=ex3Meta(kk)||EX3_ITEMS[kk];
+            try{ exBag.push({k:kk,name:mm.n,price:mm.p,sz:1,ico:mm.ico}); }catch(e){}
+            try{ player.grenades=Math.min(6,(player.grenades||0)+1); }catch(e){}
+            try{ EX_Z.boss=0; EX_Z.kingT=0; EX_Z.kingNext=170; }catch(e){}
+            addDrop(z.x+0.6,z.z); addDrop(z.x-0.6,z.z); addAmmoDrop(z.x,z.z);
+            message("击杀"+(z.bossName||'尸王')+"！战利品【"+(mm?mm.n:'')+"】已塞进背包，弹药补给掉一地 · 过 170 秒还会再来一只更强的",true);
+            playSound('wave');
+          }else if(z.type==="boss"){
             /* Boss 掉的必是高级货：一半史诗、一半传说；每人各抽各的，不是人人一把同款 */
             const who=[...(z.hitBy||new Set())];
             if(!who.length) who.push(myId||'me');
@@ -14307,7 +14878,7 @@ function startGame(mode,assign,horde,guns,cfg){
   /* 3.88 搜打撤 2.0 街区太大（100 米），雾拉远才看得见东北角的撤离光柱 */
   if(mode==='extract'){
     if(!exFogSaved) exFogSaved={n:scene.fog.near,f:scene.fog.far};
-    scene.fog.near=22; scene.fog.far=185;
+    scene.fog.near=26; scene.fog.far=265;
   }else if(exFogSaved){ scene.fog.near=exFogSaved.n; scene.fog.far=exFogSaved.f; exFogSaved=null; }
   hideVoicePanel();
   enterVoiceDone=false; enterVoicePending=false;
