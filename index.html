@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.98 -->
+<!-- 版本编号：3.99 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1258,6 +1258,59 @@ body.exRaidPlaying #exMapBtn{display:block}
   #inspTag span{display:block;height:3px;margin-top:6px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
   #inspTag span u{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a3c,#ffd76a);border-radius:2px}
   body.inspecting #crosshair,body.inspecting #chTicks{opacity:0!important}
+  /* ===== 3.99 军需抽奖（刀皮 / 干员皮肤） ===== */
+  .gcTabs{display:flex;gap:8px;margin-bottom:10px}
+  .gcTab{flex:1;padding:10px 12px;border-radius:8px;border:1px solid #2b333c;background:#181d23;color:#9aa6b2;font-size:14px;cursor:pointer;font-weight:700;letter-spacing:1px}
+  .gcTab i{font-style:normal;font-size:9px;color:#5c6670;margin-left:6px;letter-spacing:1.5px}
+  .gcTab.on{background:linear-gradient(180deg,rgba(255,106,0,.28),rgba(255,106,0,.08));border-color:#ff8a33;color:#fff}
+  .gcTab.on i{color:#ffb070}
+  .gcBanner{position:relative;overflow:hidden;border-radius:10px;border:1px solid #3a2f22;background:radial-gradient(120% 140% at 12% 0%,rgba(255,140,40,.22),transparent 55%),linear-gradient(135deg,#1d1710,#12161b);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .gcBanner.char{background:radial-gradient(120% 140% at 12% 0%,rgba(130,90,255,.26),transparent 55%),linear-gradient(135deg,#161326,#12161b)}
+  .gcBHead{flex:1 1 240px;min-width:220px}
+  .gcBTitle{font-size:19px;font-weight:800;color:#ffe2c2;letter-spacing:1px}
+  .gcBanner.char .gcBTitle{color:#e2d6ff}
+  .gcBSub{font-size:12px;color:#9aa6b2;margin-top:3px;line-height:1.65}
+  .gcPity{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:#ffd27a;flex-wrap:wrap}
+  .gcDots{display:flex;gap:5px}
+  .gcDots i{width:16px;height:8px;border-radius:4px;background:#2c333c;display:block}
+  .gcDots i.on{background:linear-gradient(90deg,#ff6a00,#ffd76a)}
+  .gcDots i.max{background:linear-gradient(90deg,#ff3b30,#ffd76a);box-shadow:0 0 8px rgba(255,180,60,.8)}
+  .gcBuy{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:190px}
+  .gcBtn{padding:13px 18px;border-radius:9px;border:1px solid #ffb066;background:linear-gradient(180deg,#ff8a2a,#e0560a);color:#fff;font-size:16px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 14px rgba(255,110,20,.35)}
+  .gcBtn:disabled{filter:grayscale(.7);opacity:.55;cursor:not-allowed;box-shadow:none}
+  .gcBtn small{display:block;font-size:11px;font-weight:500;opacity:.9}
+  .gcNext{font-size:11.5px;color:#8d949e;text-align:center}
+  .gcLast{display:flex;align-items:center;gap:12px;border-radius:9px;padding:9px 12px;margin-bottom:10px;border:1px solid #2b333c;background:#141a20}
+  .gcLast.r4{border-color:#ffc233;background:linear-gradient(90deg,rgba(255,194,51,.22),rgba(20,26,32,.9));box-shadow:0 0 18px rgba(255,194,51,.25)}
+  .gcLast.r3{border-color:#9d6bff;background:linear-gradient(90deg,rgba(157,107,255,.22),rgba(20,26,32,.9))}
+  .gcLast b{font-size:15px}
+  .gcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:9px}
+  .gcCard{position:relative;border-radius:10px;padding:11px 11px 10px;background:#171c22;border:1px solid #2b333c;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+  .gcCard.r2{border-color:#3f7fbf;background:linear-gradient(160deg,rgba(63,127,191,.20),#171c22 60%)}
+  .gcCard.r3{border-color:#8a5cd6;background:linear-gradient(160deg,rgba(138,92,214,.24),#171c22 60%)}
+  .gcCard.r4{border-color:#ffc233;background:linear-gradient(160deg,rgba(255,194,51,.26),#1c1810 62%);box-shadow:0 0 14px rgba(255,194,51,.16)}
+  .gcCard.lock{filter:saturate(.55) brightness(.8)}
+  .gcCard.eq{outline:2px solid #5fe08a;outline-offset:-2px}
+  .gcTop{display:flex;align-items:center;gap:8px}
+  .gcIco{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(0,0,0,.35);flex:none}
+  .gcCard.r4 .gcIco{text-shadow:0 0 10px #ffd76a}
+  .gcNm{font-size:14px;font-weight:800;color:#eef2f6;line-height:1.25}
+  .gcRar{font-size:10px;font-weight:700;letter-spacing:1px;padding:1px 6px;border-radius:4px;display:inline-block;margin-top:2px}
+  .r1 .gcRar{background:#3a434e;color:#c3ccd6}.r2 .gcRar{background:#1f4a75;color:#9fd0ff}.r3 .gcRar{background:#4a2a80;color:#d9c2ff}.r4 .gcRar{background:linear-gradient(90deg,#b47a00,#ffc233);color:#2a1c00}
+  .gcStyle{font-size:11px;color:#ffb070;font-weight:700;margin-top:3px}
+  .gcCard.char .gcStyle{color:#b9a6ff}
+  .gcDesc{font-size:11.5px;color:#9aa6b2;line-height:1.55;flex:1}
+  .gcFx{font-size:11px;color:#7fd8a0;line-height:1.45}
+  .gcAct{margin-top:6px;display:flex;gap:6px}
+  .gcAct button{flex:1;padding:6px 0;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #3a434e;background:#20262e;color:#cfd8e0}
+  .gcAct button.eq{background:#1f3a2a;border-color:#3f8a5c;color:#9fffc0;cursor:default}
+  .gcAct button.go{border-color:#ff8a33;background:rgba(255,110,20,.2);color:#ffc89a}
+  .gcLock{font-size:11px;color:#6c7580;margin-top:6px}
+  @media (max-width:760px){ .gcGrid{grid-template-columns:repeat(2,minmax(0,1fr))} .gcBuy{min-width:0;flex:1 1 100%} .gcBTitle{font-size:17px} .gcTab i{display:none} }
+  /* 3.99 搜打撤手机端：拔刀键（仅局内显示） */
+  #btnKnife{right:24px;bottom:252px;width:58px;height:58px;border-radius:50%;background:rgba(110,70,200,.5);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:24px}
+  body.touch-mode.exRaidPlaying #btnKnife{display:flex}
+  @media (max-width:760px){ #btnKnife{right:14px;bottom:264px;width:52px;height:52px;font-size:21px} }
 </style>
 </head>
 <body class="in-menu">
@@ -1366,6 +1419,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 <div id="btnMark" class="touch">📍标点</div>
 <div id="btnGrenade" class="touch">手雷</div>
 <div id="btnScope" class="touch">镜</div>
+<div id="btnKnife" class="touch">🔪</div>
 <div id="btnTrap" class="touch">屎雷</div>
 <div id="btnSlide" class="touch">滑铲</div>
 <div id="btnRun" class="touch">跑</div>
@@ -1376,7 +1430,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.98 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.99 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1737,6 +1791,7 @@ body.exRaidPlaying #exMapBtn{display:block}
         <button class="exlTab" data-tab="mod"><span class="ic">⌗</span><b>改枪</b><i>GUNSMITH</i></button>
         <button class="exlTab" data-tab="stash"><span class="ic">◫</span><b>仓库</b><i>STASH</i></button>
         <button class="exlTab" data-tab="shop"><span class="ic">◈</span><b>黑市</b><i>MARKET</i></button>
+        <button class="exlTab" data-tab="gacha"><span class="ic">✦</span><b>军需</b><i>ARMORY</i></button>
       </nav>
       <div class="exlMainR">
         <div id="exlBody" class="exlBody"></div>
@@ -1779,7 +1834,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.98";
+const VERSION="3.99";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2006,6 +2061,16 @@ function fitViewModel(){
   normGunDist();
 }
 let meleeT=0, meleeKind='swing', meleeHidden=0;   /* 近战动作：挥砍 / 突刺 */
+/* 3.99 战术刀皮特效：刀身粒子 / 刀光弧 / 命中爆环 */
+let KNIFE_FX={root:null,parts:null,color:0xdfe8f2,r:1};
+let KFX_TRAIL=null; const KFX_BURSTS=[]; const _kfxV=new THREE.Vector3();
+function kfxBurst(x,y,z,color,size,dur){
+  try{
+    const m=new THREE.Mesh(new THREE.TorusGeometry(.42,.055,6,24),new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+    m.position.set(x,y,z); m.rotation.x=Math.PI/2; scene.add(m);
+    KFX_BURSTS.push({m:m,t:0,dur:dur||0.5,grow:size||1.5,spin:5});
+  }catch(e){}
+}
 /* 全队倒地的垂死挣扎：倒计时内打死几只就能原地爬起 */
 /* 倒地后 20 秒内没人救就彻底阵亡（本局出局，只能下一局） */
 const DOWN_BLEED=20;
@@ -2468,14 +2533,14 @@ function buildMeleeModel(key){
   /* 握持：刀身斜向前上方（约 35°），护手落在掌心，刀柄顺着小臂往后走 */
   root.rotation.set(1.24,-.22,.10);   /* 竖着拿：刀身立起来指向上方，护手在拳头上方 */
   root.position.set(0,0,-.12);        /* 刀柄中点压在掌心 */
-  const sc={knife:.92,mace:.74,pike:.72,katana:.95,scythe:.78,flail:.82,greatsword:.66,pipe:.95,pike:.95}[key]||1;
+  const sc={knife:.92,tknife:.90,mace:.74,pike:.72,katana:.95,scythe:.78,flail:.82,greatsword:.66,pipe:.95}[key]||1;
   root.scale.setScalar(sc*.60);
   /* 3.63：大锤/长矛按真实比例放大，之前小得跟玩具一样，抡起来只有一拃长 */
   if(key==='pike'){ root.rotation.set(0.09,0.02,0.0); root.scale.setScalar(sc*.62); }   /* 长矛：横着端平，矛尖朝前 */
   {
     /* 握把中点算出来：模型绕原点立起来之后，握柄会甩到下面去（刀就“浮”在手下面了）。
        把“握把中点”换算到旋转后的位置，再把根节点所以平移回去，握柄中点就落在掌心（gunRoot 原点） */
-    let GRIP_Z={knife:.208,katana:.17,pipe:.215,mace:.13,pike:.235,scythe:.13}[key]||.13;
+    let GRIP_Z={knife:.208,tknife:.19,katana:.17,pipe:.215,mace:.13,pike:.235,scythe:.13}[key]||.13;
     const gv=new THREE.Vector3(0,0,GRIP_Z*root.scale.x).applyEuler(root.rotation);
     root.position.copy(gv).multiplyScalar(-1);
   }
@@ -2500,6 +2565,36 @@ function buildMeleeModel(key){
     const tip=M(new THREE.ConeGeometry(.070,.16,4),steel,0,.012,-.53);
     tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.24,1,1);
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
+  }
+  else if(key==='tknife'){                  /* 3.99 战术刀：修长刀身 + 锯齿刀背 + 护手 + 缠绳握把 + 尾锤；材质读刀皮 */
+    const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
+    const glowC=new THREE.Color(KS?KS.glow:0x000000);
+    const bladeM=new THREE.MeshStandardMaterial({color:KS?KS.blade:0x2b3038,metalness:.55,roughness:.28,emissive:glowC,emissiveIntensity:KS?KS.eInt:0});
+    const edgeM=new THREE.MeshStandardMaterial({color:KS?KS.edge:0xcfd6de,metalness:.4,roughness:.18,emissive:glowC,emissiveIntensity:KS?KS.eInt*1.3:0});
+    const goldM=new THREE.MeshStandardMaterial({color:KS?KS.accent:0x39424c,metalness:.7,roughness:.3,emissive:glowC,emissiveIntensity:KS?KS.eInt*.45:0});
+    const gripM=new THREE.MeshStandardMaterial({color:KS?KS.grip:0x1a1d22,roughness:.88});
+    const g=M(cyl(.026,.030,.20,10),gripM,0,0,.115); g.rotation.x=Math.PI/2;
+    for(let i=0;i<5;i++){ M(new THREE.TorusGeometry(.032,.006,6,12),gripM,0,0,.045+i*.034).rotation.y=Math.PI/2; }
+    M(new THREE.BoxGeometry(.05,.058,.03),goldM,0,0,.222);
+    M(new THREE.BoxGeometry(.115,.022,.034),goldM,0,0,.022);
+    M(new THREE.BoxGeometry(.048,.018,.50),bladeM,0,0,-.27);
+    M(new THREE.BoxGeometry(.052,.022,.42),bladeM,0,.018,-.25);
+    M(new THREE.BoxGeometry(.009,.012,.45),edgeM,0,-.013,-.27);
+    for(let i=0;i<7;i++){ const a=M(new THREE.BoxGeometry(.030,.016,.018),bladeM,0,.030,-.085-i*.046); a.rotation.x=.55; }
+    const tip=M(new THREE.ConeGeometry(.030,.15,4),bladeM,0,0,-.585); tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.92,1,.34);
+    M(new THREE.BoxGeometry(.028,.012,.05),goldM,0,.031,-.44);
+    if(KS&&KS.eInt>0){
+      const gl=M(new THREE.BoxGeometry(.030,.006,.46),new THREE.MeshBasicMaterial({color:KS.glow,transparent:true,opacity:.9}),0,-.024,-.275);
+      const gl2=M(new THREE.BoxGeometry(.018,.006,.36),new THREE.MeshBasicMaterial({color:KS.edge,transparent:true,opacity:.55}),0,.030,-.27);
+    }
+    try{
+      KNIFE_FX.root=root; KNIFE_FX.color=(KS&&KS.trail)||0xdfe8f2; KNIFE_FX.r=KS?KS.r:1; KNIFE_FX.parts=null;
+      if(KS&&KS.r>=3){
+        const pg=new THREE.Group(); const pm=new THREE.MeshBasicMaterial({color:KS.glow,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});
+        for(let i=0;i<7;i++){ const sp=new THREE.Mesh(new THREE.SphereGeometry(.016,6,6),pm); sp.userData.a=i/7*Math.PI*2; sp.userData.r=.085+(i%3)*.02; sp.userData.y=-.06-i*.065; pg.add(sp); }
+        root.add(pg); KNIFE_FX.parts=pg;
+      }
+    }catch(e){}
   }
   else if(key==='mace'){                    /* 钉锤：短柄 + 带刺铁球 */
     const h=M(cyl(.022,.025,.30,10),wood,0,0,.11); h.rotation.x=Math.PI/2;
@@ -4412,6 +4507,7 @@ const WEAPONS={
   flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
   sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:620,scope:4},
   knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
+  tknife:{name:"暗刃战术刀",dmg:38,rpm:185,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2b3038,scale:1.05,melee:true,sweep:2.3,knock:.2},
   revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:155},
   grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
   mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
@@ -5292,7 +5388,9 @@ function buildRemote(id,name){
     bodyY0:.9,headY0:1.65,hp:100,downed:false,knockT:0,wpn:"pistol",gun,shieldM,footRing};
 }
 /* 按角色换外观：肥企鹅换成企鹅+骷髅面具，其他角色用普通人形（身体涂角色色） */
-function applyRemoteLook(r,ch){
+function applyRemoteLook(r,ch,sk){
+  if(sk!==undefined) r.sk=sk||'c0';
+  try{ if(typeof exRemoteSkinApply==='function') exRemoteSkinApply(r); }catch(e){}
   const pen=ch==='reddog';
   const kun=ch==='sixseven';
   if(r.peng) r.peng.visible=pen;
@@ -5302,6 +5400,7 @@ function applyRemoteLook(r,ch){
     r.body=r.kunTorso; r.head=r.kunHead; r.bodyY0=.95; r.headY0=1.72;
     if(r.gun){ r.gun.position.set(.42,.95,.15); r.gun.scale.set(1,1,1); updateRemoteGun(r); }
     setRemotePose(r, r.downed?'down':((r.knockT||0)>0?'knock':'up'));
+    try{ if(typeof exRemoteSkinApply==='function') exRemoteSkinApply(r); }catch(e){}
     return;
   }
   /* 企鹅身子太胖，枪塞在身体里就没人看得出它朝哪；把它端到翅膀前面 */
@@ -5312,9 +5411,11 @@ function applyRemoteLook(r,ch){
   if(pen){ r.body=r.bodyP; r.head=r.headG; r.bodyY0=.68; r.headY0=1.30; }
   else{
     r.body=r.humanBody; r.head=r.humanHead; r.bodyY0=.9; r.headY0=1.65;
-    if(r.body.material) r.body.material.color.setHex(CHARS[ch]?CHARS[ch].color:0x2c5e80);
+    if(r.body.material){ const _sk=exCharSkinById(sk!==undefined?sk:(r.sk||'c0')); r.body.material.color.setHex((_sk&&_sk.r>1&&_sk.body!=null)?_sk.body:(CHARS[ch]?CHARS[ch].color:0x2c5e80)); }
   }
   setRemotePose(r, r.downed?'down':((r.knockT||0)>0?'knock':'up'));
+  /* 3.99：原版逻辑会在末尾把身体颜色改回 CHARS 色，这里最后再套一次皮肤（幂等，会先清掉旧挂件） */
+  try{ if(typeof exRemoteSkinApply==='function') exRemoteSkinApply(r); }catch(e){}
 }
 function setRemotePose(r,mode){
   const by=r.bodyY0||.9, hy=r.headY0||1.65;
@@ -5365,7 +5466,8 @@ function upsertRemote(id,data){
     r.hp=data.hp;
   }
   if(data.wpn&&data.wpn!==r.wpn){ r.wpn=data.wpn; updateRemoteGun(r); }
-  if(data.ch&&data.ch!==r.ch&&CHARS[data.ch]){ r.ch=data.ch; applyRemoteLook(r,data.ch); }
+  if(data.ch&&data.ch!==r.ch&&CHARS[data.ch]){ r.ch=data.ch; if(data.sk!==undefined) r.sk=data.sk; applyRemoteLook(r,data.ch,data.sk); }
+  else if(data.sk&&data.sk!==r.sk){ r.sk=data.sk; try{ if(typeof exRemoteSkinApply==='function') exRemoteSkinApply(r); }catch(e){} }
   if(data.dead!==undefined) r.dead=!!data.dead;
   const wasDown=r.downed;
   const shBefore=r.sh|0;
@@ -5614,7 +5716,7 @@ function coopHandleMessage(ev){
       renderCoopRoster(); updateCoopPingUI();
       setCoopStatus('已重新连上房间 '+msg.code);
       message('网络恢复，已重新连上房间',true);
-      try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){}
+      try{ ws.send(JSON.stringify({type:'ch',ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0')})); }catch(e){}
     }
     else if(msg.type==='hostResumeFail'){
       /* 宽限期过了房间没了：别死等，退回主界面 */
@@ -5631,7 +5733,7 @@ function coopHandleMessage(ev){
       coopIntent={action:'create', host:window.__lastCoopHost||'', code:msg.code, name:document.getElementById('coopName').value.trim()||'机长'};
       setCoopStatus('房间已创建，房间码：'+msg.code+'（发给朋友让他们加入）'); coopPane('room'); renderCoopRoster(); showInviteBtn(msg.code);
       updateCoopPingUI();
-      try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){} }
+      try{ ws.send(JSON.stringify({type:'ch',ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0')})); }catch(e){} }
     else if(msg.type==='joined'){
       const wasRejoin=!!msg.rejoin;
       myId=msg.id; myRole='guest'; myRoomCode=msg.code; try{ clearAllMarks(); }catch(e){}
@@ -5643,7 +5745,7 @@ function coopHandleMessage(ev){
         renderCoopRoster(); updateCoopPingUI();
         setCoopStatus('已重新连上房间 '+msg.code);
         message('网络恢复，已重新连上房间',true);
-        try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); }catch(e){}
+        try{ ws.send(JSON.stringify({type:'ch',ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0')})); }catch(e){}
         return;
       }
       setCoopStatus('已进房间 '+msg.code+' —— 已经准备，等房主点开始'); coopPane('room');
@@ -5653,7 +5755,7 @@ function coopHandleMessage(ev){
       { let hostName=''; (msg.members||[]).forEach(function(m){ if(!hostName&&m.id!==msg.id) hostName=m.name; }); rememberRoom(msg.code,hostName||'朋友'); }
       (msg.members||[]).forEach(m=>upsertRemote(m.id,{id:m.id,name:m.name})); renderCoopRoster();
       try{ voiceSync(); }catch(e){}
-      try{ ws.send(JSON.stringify({type:'ch',ch:myChar})); ws.send(JSON.stringify({type:'askmode'})); }catch(e){}
+      try{ ws.send(JSON.stringify({type:'ch',ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0')})); ws.send(JSON.stringify({type:'askmode'})); }catch(e){}
       if(msg.hostOn===false){ message('房主掉线了，正在等他重连…',true); }
       clearTimeout(window.__hostWait);
       window.__hostWait=setTimeout(function(){
@@ -5802,7 +5904,8 @@ function coopHandleMessage(ev){
       if(Math.hypot(o.x-player.pos.x,o.z-player.pos.z)<60) playSound(msg.supp?'shoot_supp':'shoot');
     }
     else if(msg.type==='swing'){
-      remoteSwing(msg.x,msg.y,msg.z,msg.yaw,msg.r||2.3);
+      const _ksk=(msg.kn&&typeof EX_KNIFE_SKINS!=='undefined')?EX_KNIFE_SKINS.find(s=>s.id===msg.ks):null;
+      remoteSwing(msg.x,msg.y,msg.z,msg.yaw,msg.r||2.3,_ksk?_ksk.trail:0xffeaa0);
       if(Math.hypot(msg.x-player.pos.x,msg.z-player.pos.z)<22) playSound('hit');
     }
     else if(msg.type==='pvpRound'){
@@ -5914,7 +6017,7 @@ function coopHandleMessage(ev){
       if(msg.id===myId) hitShieldGlass();
     }
     else if(msg.type==='ch'){
-      if(msg._from){ const r=remote.get(msg._from); if(r&&CHARS[msg.ch]){ r.ch=msg.ch; applyRemoteLook(r,msg.ch); renderCoopRoster(); } }
+      if(msg._from){ const r=remote.get(msg._from); if(r&&CHARS[msg.ch]){ r.ch=msg.ch; if(msg.sk!==undefined) r.sk=msg.sk; applyRemoteLook(r,msg.ch,msg.sk); renderCoopRoster(); } }
     }
     else if(msg.type==='bgm'){
       if(msg.mode==='stim') return;              /* 别人的兴奋剂/超载音乐跟我无关 */
@@ -6018,7 +6121,7 @@ function coopOnClose(){
 function sendCoopState(){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
   coopWs.send(JSON.stringify({type:'state',name:coopNickNow(),
-    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,dead:player.dead?1:0,wpn:curWpn,ch:myChar,sh:shieldOn?1:(shieldBack?2:0),sg:(shieldOn&&shieldSide)?1:0,
+    x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),yaw:+player.yaw.toFixed(3),hp:Math.round(player.hp),downed:player.downed,dead:player.dead?1:0,wpn:curWpn,ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0'),sh:shieldOn?1:(shieldBack?2:0),sg:(shieldOn&&shieldSide)?1:0,
     gb:(shieldGlassHits>=GLASS_HITS)?1:0}));
 }
 
@@ -6838,19 +6941,19 @@ function drawBeam(a,b,color){
   const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color||0x33d1ff,transparent:true,opacity:.95}));
   scene.add(line); setTimeout(()=>scene.remove(line),90);
 }
-function remoteSwing(x,y,z,yaw,reach){
+function remoteSwing(x,y,z,yaw,reach,col){
   const pts=[];
   for(let i=-2;i<=2;i++){
     const a=yaw+i*.42;
     pts.push(new THREE.Vector3(x-Math.sin(a)*reach,(y||1.35)+Math.abs(i)*-.16,z-Math.cos(a)*reach));
   }
   const geo=new THREE.BufferGeometry().setFromPoints(pts);
-  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffeaa0,transparent:true,opacity:.85}));
+  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col||0xffeaa0,transparent:true,opacity:.9}));
   scene.add(line); setTimeout(function(){ scene.remove(line); line.geometry.dispose(); },150);
 }
 function sendSwing(x,y,z,yaw,reach){
   if(!coopWs||coopWs.readyState!==WebSocket.OPEN) return;
-  coopWs.send(JSON.stringify({type:'swing',x:+x.toFixed(2),y:+y.toFixed(2),z:+z.toFixed(2),yaw:+yaw.toFixed(3),r:+(reach||2.3).toFixed(1)}));
+  coopWs.send(JSON.stringify({type:'swing',x:+x.toFixed(2),y:+y.toFixed(2),z:+z.toFixed(2),yaw:+yaw.toFixed(3),r:+(reach||2.3).toFixed(1),kn:(curWpn==='tknife')?1:0,ks:(typeof exKnifeSkinId==='function'?exKnifeSkinId():'k0')}));
 }
 function chainFx(z,n,baseDmg){
   const pts=zombies.filter(o=>o.hp>0&&o!==z)
@@ -7448,6 +7551,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyR') reload();
   if(e.code==='Digit1') useMed();
   if(e.code==='Digit2'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3SwapGun(); }catch(err){} }
+  if(e.code==='Digit3'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3MeleeToggle(); }catch(err){} }
   if(e.code==='KeyE'){ if(typeof bagOpen!=='undefined'&&bagOpen) exCloseLoot(); else interact(); }
   if(e.code==='KeyB'&&!e.repeat&&gameState==='playing'){ if(typeof exOpenBag==='function') exOpenBag(); }
   if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); }
@@ -7560,6 +7664,7 @@ bindBtn('btnRescue',()=>doRescue());
 bindBtn('btnMark',()=>doMark());
 bindBtn('btnGrenade',()=>throwGrenade());
 bindBtn('btnScope',()=>scopeToggle());
+bindBtn('btnKnife',()=>{ try{ if(typeof ex3MeleeToggle==='function') ex3MeleeToggle(); }catch(e){} });
 bindBtn('btnTrap',()=>throwPigTrap());
 bindBtn('btnSlide',()=>startSlide());
 bindBtn('btnSkill1',()=>{skillDown[0]=true;useSkill(0);},()=>{skillDown[0]=false;});
@@ -9813,7 +9918,7 @@ function hurtPlayer(dmg,cause,ax,az){
   updateHud();
 }
 /* 近战攻击距离：整体加长，单锤/长矛/大剑各自特殊 */
-const MELEE_REACH={knife:2.8,mace:2.9,pike:4.5,katana:3.2,pipe:3.1,scythe:3.7,flail:3.1,greatsword:4.1};
+const MELEE_REACH={knife:2.8,tknife:3.0,mace:2.9,pike:4.5,katana:3.2,pipe:3.1,scythe:3.7,flail:3.1,greatsword:4.1};
 function meleeReach(w){ const k=curWpn; return MELEE_REACH[k]||(w&&w.sweep?w.sweep*1.15:3.0); }
 /* 近战结算：挥到砍下去那一下才调用 */
 function meleeStrike(w){
@@ -9832,6 +9937,7 @@ function meleeStrike(w){
         if(z.hp<=0){ if(z.type==='boss'){ z.hp=1; } else if(z.type==='dummy'){ z.hp=0; } else { z.dying=true; z.hp=0; guestLocalDead.set(z.id,performance.now()); } } }
       else{ z.hp-=dmg; markHit(z,myId||'me'); }
       applyWeaponFx(z,w,dmg);
+      if(curWpn==='tknife'&&typeof exKnifeSkin==='function'){ const _s=exKnifeSkin(); const _c=(_s&&_s.trail)||0xdfe8f2; const _dead=(z.hp<=0); kfxBurst(z.x,1.05,z.z,_c,_dead?1.9:1.0,_dead?0.55:0.32); if(_dead&&_s&&_s.r>=4) kfxBurst(z.x,0.35,z.z,0xffffff,2.8,0.75); }
       floatDamage(dmg,z);
       hitAny=true;
     }
@@ -10654,9 +10760,184 @@ const EX3_GUNS={
 };
 const EX3_SLOTS=['muzzle','sight','grip','mag'];
 const EX3_SLOT_N={muzzle:'枪口',sight:'瞄具',grip:'握把',mag:'弹匣'};
+/* ===== 3.99 军需抽奖：刀皮 / 干员皮肤（用局内赚的哈夫币抽，越抽越贵，带保底） ===== */
+const EX_KNIFE_SKINS=[
+ {id:'k0',n:'暗刃·原版',r:1,ico:'🗡',tag:'普通',style:'战术哑黑',desc:'出厂的哑光黑战术刀，低调但够锋利。',fx:'无专属特效',blade:0x2b3038,edge:0xc9d2dc,accent:0x39424c,grip:0x1a1d22,glow:0x000000,eInt:0,trail:0xdfe8f2},
+ {id:'k1',n:'赤焰·獠牙',r:2,ico:'🔥',tag:'稀有',style:'烈焰红',desc:'烧红的刀身，挥砍拉出火焰刀光。',fx:'火焰刀光 · 灼热余烬',blade:0x7a1c10,edge:0xff8a3c,accent:0x3a1208,grip:0x24100a,glow:0xff4a1c,eInt:1.5,trail:0xff5a1c},
+ {id:'k6',n:'毒液·蝰蛇',r:2,ico:'🧪',tag:'稀有',style:'荧光毒绿',desc:'刀槽里像灌了荧光毒液，刀光泛绿。',fx:'毒绿刀光 · 蚀骨微光',blade:0x14331e,edge:0x9dff5a,accent:0x0f2415,grip:0x0b1a10,glow:0x5dff3a,eInt:1.8,trail:0x5dff3a},
+ {id:'k2',n:'极光·寒刃',r:3,ico:'❄',tag:'史诗',style:'冰蓝极光',desc:'冰晶刀身泛着极光，斩击留下冰蓝残影。',fx:'极光残影 · 寒气粒子环',blade:0x1d5a7a,edge:0xbff4ff,accent:0x1a3a4a,grip:0x0e1a24,glow:0x4fd8ff,eInt:2.2,trail:0x4fd8ff},
+ {id:'k4',n:'霓虹脉冲',r:3,ico:'⚡',tag:'史诗',style:'赛博霓虹',desc:'紫粉电路刀身，斩击带脉冲电弧。',fx:'霓虹电弧刀光 · 脉冲粒子环',blade:0x2a1048,edge:0xff7ae6,accent:0x3a1a66,grip:0x120a1c,glow:0xff2fd0,eInt:2.4,trail:0xff2fd0},
+ {id:'k7',n:'圣光·裁决',r:3,ico:'✝',tag:'史诗',style:'白银圣光',desc:'白银刀身镀着晨曦般的圣光。',fx:'圣白刀光 · 光粒环绕',blade:0xd9d2bd,edge:0xffffff,accent:0xe8c66a,grip:0x2a2418,glow:0xfff2b0,eInt:2.0,trail:0xfff0b0},
+ {id:'k8',n:'熔岩·裂地',r:3,ico:'🌋',tag:'史诗',style:'熔岩赤橙',desc:'刀身是冷却的黑岩，裂缝里透出熔岩。',fx:'熔岩刀光 · 火星粒子环',blade:0x2a1208,edge:0xffa63c,accent:0x1a0c06,grip:0x140a06,glow:0xff7a1c,eInt:2.6,trail:0xff8c2a},
+ {id:'k3',n:'暗金龙牙',r:4,ico:'👑',tag:'传说',style:'黑金奢华',desc:'黑曜刀身镶真金纹，挥刀洒出金粉。',fx:'鎏金刀光 · 金粉粒子环 · 击杀金环爆闪',blade:0x14110c,edge:0xffd76a,accent:0xc9982a,grip:0x1a1408,glow:0xffc233,eInt:2.6,trail:0xffc233},
+ {id:'k5',n:'虚空裂刃',r:4,ico:'🌌',tag:'传说',style:'虚空黑紫',desc:'刀身像撕开的虚空裂隙，刀光吞噬光线。',fx:'虚空裂斩 · 星尘粒子环 · 击杀双重爆环',blade:0x0c0618,edge:0x9d6bff,accent:0x5a2fd0,grip:0x08040f,glow:0x8a4dff,eInt:3.0,trail:0x9d6bff},
+];
+const EX_CHAR_SKINS=[
+ {id:'c0',n:'原版干员',r:1,ico:'🙂',tag:'普通',style:'默认装束',desc:'原本的干员样子，没有额外特效。',fx:'无',body:null,head:null,aura:0x000000},
+ {id:'c6',n:'荒野游侠',r:2,ico:'🤠',tag:'稀有',style:'卡其战术',desc:'一身风沙卡其装束，脚踩草绿光圈。',fx:'草绿光环',body:0x6a5632,head:0xd9b07a,cuff:0x3a2e1c,sleeve:0x2a2216,aura:0x9fd06a},
+ {id:'c7',n:'极地雪狼',r:2,ico:'🐺',tag:'稀有',style:'雪地白蓝',desc:'雪地伪装配色，冷蓝光环护身。',fx:'冰蓝光环',body:0xdfe9f2,head:0xd8c8b0,cuff:0x6fb6ff,sleeve:0x9fb8cc,aura:0x9fd8ff},
+ {id:'c1',n:'黄金大亨',r:3,ico:'👑',tag:'史诗',style:'黑金奢华',desc:'一身鎏金，头顶小金冠，脚下金色光环。',fx:'金色光环 · 金粉粒子环 · 金冠',body:0xc9982a,head:0xffd76a,cuff:0xffe08a,sleeve:0x241a08,aura:0xffc233,part:1,crown:1},
+ {id:'c2',n:'暗夜幽灵',r:3,ico:'👻',tag:'史诗',style:'幽蓝半透明',desc:'身体半透明泛着幽蓝，鬼火绕身。',fx:'半透明残影 · 幽蓝粒子环',body:0x1a3a5a,head:0x2a5a8a,cuff:0x9fe8ff,sleeve:0x0e2238,aura:0x5fd0ff,part:2,ghost:1},
+ {id:'c3',n:'赤焰战神',r:3,ico:'🔥',tag:'史诗',style:'烈焰战甲',desc:'赤红战甲，身边火星不断升腾。',fx:'烈焰光环 · 火星粒子环',body:0x7a1a10,head:0xff7a4a,cuff:0xff5a1c,sleeve:0x2a0a06,aura:0xff5a1c,part:3},
+ {id:'c8',n:'圣殿骑士',r:3,ico:'⚔',tag:'史诗',style:'白银圣辉',desc:'白银甲胄配鎏金饰边，头顶圣光轮。',fx:'圣光光环 · 圣光轮 · 光粒环',body:0xd8d2c0,head:0xe8e2d0,cuff:0xffd76a,sleeve:0x8a8474,aura:0xffe08a,part:4,halo:1},
+ {id:'c4',n:'赛博机甲',r:4,ico:'🤖',tag:'传说',style:'赛博朋克',desc:'深蓝装甲 + 青色霓虹条，全息面罩。',fx:'霓虹光环 · 全息面罩 · 青紫粒子环',body:0x16203a,head:0x1e2c4a,cuff:0x39e6ff,sleeve:0x0c1424,aura:0x39e6ff,part:4,visor:1},
+ {id:'c5',n:'虚空帝王',r:4,ico:'🌌',tag:'传说',style:'黑紫帝皇',desc:'紫金王冠加身，暗紫气场托着星尘，背披虚空披风。',fx:'紫金粒子环 · 王者光环 · 虚空披风 · 紫金王冠',body:0x261a44,head:0x3a2a66,cuff:0xd4af37,sleeve:0x100a1e,aura:0x9a5cff,part:5,crown:2,cape:1},
+];
+let EX_GACHA_TAB='knife', EX_GACHA_LAST={knife:null,char:null};
+function exKnifeSkinId(){ return (typeof EX3!=='undefined'&&EX3&&EX3.kSkin&&EX_KNIFE_SKINS.some(function(s){return s.id===EX3.kSkin;}))?EX3.kSkin:'k0'; }
+function exKnifeSkin(){ return EX_KNIFE_SKINS.find(function(s){return s.id===exKnifeSkinId();})||EX_KNIFE_SKINS[0]; }
+function exCharSkinId(){ return (typeof EX3!=='undefined'&&EX3&&EX3.cSkin&&EX_CHAR_SKINS.some(function(s){return s.id===EX3.cSkin;}))?EX3.cSkin:'c0'; }
+function exCharSkin(){ return EX_CHAR_SKINS.find(function(s){return s.id===exCharSkinId();})||EX_CHAR_SKINS[0]; }
+function exCharSkinById(id){ return EX_CHAR_SKINS.find(function(s){return s.id===id;})||EX_CHAR_SKINS[0]; }
+/* 皮肤专属挂件：脚下光环 + 王冠/圣光轮/全息面罩/披风 + 环绕粒子（大厅预览和联机远端共用） */
+function exSkinFxGroup(s, headY){
+  const g=new THREE.Group(); g.userData.spin=null;
+  if(!s||s.r<=1||!s.aura) return g;
+  headY=headY||1.66;
+  const col=s.aura;
+  const B=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:(o===undefined?1:o),depthWrite:false,fog:false});
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.46,.66,30),B(col,.7)); ring.rotation.x=-Math.PI/2; ring.position.y=.055; g.add(ring);
+  const ring2=new THREE.Mesh(new THREE.RingGeometry(.70,.745,30),B(col,.36)); ring2.rotation.x=-Math.PI/2; ring2.position.y=.06; g.add(ring2);
+  if(s.crown){
+    const cg=new THREE.Group();
+    const gm=new THREE.MeshStandardMaterial({color:s.crown===2?0xffd34d:0xffcf4a,metalness:.75,roughness:.25,emissive:new THREE.Color(0x6a4500),emissiveIntensity:.6});
+    cg.add(new THREE.Mesh(new THREE.CylinderGeometry(.21,.22,.075,10),gm));
+    const n=s.crown===2?5:3;
+    for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; const sp=new THREE.Mesh(new THREE.ConeGeometry(.042,.16,6),gm); sp.position.set(Math.cos(a)*.17,.10,Math.sin(a)*.17); cg.add(sp); }
+    if(s.crown===2){ const gm2=new THREE.Mesh(new THREE.OctahedronGeometry(.05,0),new THREE.MeshBasicMaterial({color:0xa45cff})); gm2.position.set(0,.125,.21); cg.add(gm2); }
+    cg.position.y=headY+.25; g.add(cg);
+  }
+  if(s.halo){ const hm=new THREE.Mesh(new THREE.TorusGeometry(.27,.022,8,26),B(0xfff2b0,.95)); hm.rotation.x=Math.PI/2; hm.position.y=headY+.34; g.add(hm); }
+  if(s.visor){
+    const vm=new THREE.Mesh(new THREE.BoxGeometry(.44,.11,.06),B(0x39e6ff,.95)); vm.position.set(0,headY+.03,.24); g.add(vm);
+    const vm2=new THREE.Mesh(new THREE.BoxGeometry(.5,.035,.05),B(0x9ff4ff,.7)); vm2.position.set(0,headY-.1,.24); g.add(vm2);
+  }
+  if(s.cape){ const cm=new THREE.Mesh(new THREE.PlaneGeometry(.86,1.25),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false,fog:false})); cm.position.set(0,.95,-.32); cm.rotation.x=.08; g.add(cm); }
+  const spin=new THREE.Group(); const pm=B(col,.9);
+  for(let i=0;i<8;i++){ const geo=(s.part>=4)?new THREE.BoxGeometry(.07,.07,.07):new THREE.SphereGeometry(.045,6,6); const m=new THREE.Mesh(geo,pm); const a=i/8*Math.PI*2; m.position.set(Math.cos(a)*.62,.45+(i%4)*.38,Math.sin(a)*.62); spin.add(m); }
+  g.add(spin); g.userData.spin=spin;
+  return g;
+}
+/* 联机/单机里的他人（远端男/企鹅/宗主）套皮肤：换色 + 挂件特效 */
+function exRemoteSkinApply(r){
+  if(!r||!r.mesh) return;
+  if(r.skinFx){ try{ r.mesh.remove(r.skinFx); }catch(e){} r.skinFx=null; r.skinSpin=null; }
+  const s=exCharSkinById(r.sk||'c0');
+  const pen=!!(r.peng&&r.peng.visible), kun=!!(r.kun&&r.kun.visible);
+  if(!pen&&!kun){
+    const bm=r.humanBody&&r.humanBody.material, hm=r.humanHead&&r.humanHead.material;
+    const base=(typeof CHARS!=='undefined'&&CHARS[r.ch]&&CHARS[r.ch].color)||0x2c5e80;
+    if(bm){ bm.transparent=false; bm.opacity=1; bm.color.setHex(s.body!=null?s.body:base); }
+    if(hm){ hm.transparent=false; hm.opacity=1; hm.color.setHex(s.head!=null?s.head:0xe0ac69); }
+    if(s.ghost){ if(bm){ bm.transparent=true; bm.opacity=.5; } if(hm){ hm.transparent=true; hm.opacity=.62; } }
+  }
+  const hy=pen?1.34:(kun?1.72:1.66);
+  const fx=exSkinFxGroup(s,hy);
+  if(fx.children.length){ r.mesh.add(fx); r.skinFx=fx; r.skinSpin=fx.userData.spin; }
+}
+/* 第一人称手臂换皮肤配色（只改原版手部那几块材质） */
+function exApplyCharSkinHands(){
+  if(typeof handL==='undefined'||typeof handR==='undefined') return;
+  const s=(typeof exCharSkin==='function')?exCharSkin():null; if(!s) return;
+  const MAP={0xc79a72:'skin',0xb1865f:'skin',0x3c4c5b:'cuff',0x2b3540:'sleeve'};
+  [handL,handR].forEach(function(h){ if(!h) return;
+    h.traverse(function(o){ if(!o.isMesh||!o.material||!o.material.color) return;
+      if(o.userData._sc===undefined) o.userData._sc=o.material.color.getHex();
+      const role=MAP[o.userData._sc]; if(!role) return;
+      const m=o.material;
+      if(!s.body){ m.color.setHex(o.userData._sc); m.transparent=false; m.opacity=1; return; }
+      let c=s.body; if(role==='skin') c=(s.head!=null?s.head:s.body); else if(role==='cuff') c=(s.cuff!=null?s.cuff:s.body); else c=(s.sleeve!=null?s.sleeve:s.body);
+      m.color.setHex(c); m.transparent=!!s.ghost; m.opacity=s.ghost?(role==='skin'?.62:.55):1;
+    });
+  });
+}
+function exGachaPool(p){
+  if(p==='char') return {list:EX_CHAR_SKINS, own:function(){return EX3.cs;}, name:'干员皮肤', eqFlag:'cSkin', pity:5};
+  return {list:EX_KNIFE_SKINS, own:function(){return EX3.ks;}, name:'刀皮', eqFlag:'kSkin', pity:5};
+}
+function exGachaRemain(p){ const P=exGachaPool(p); const own=P.own()||[]; return P.list.filter(function(s){ return own.indexOf(s.id)<0; }); }
+function exGachaCost(p){ const n=(EX3&&EX3.gacha&&EX3.gacha[p]&&EX3.gacha[p].n)|0; return 50*(n+1)*(n+2); }
+function exGachaDraw(p){
+  if(!EX3) ex3Load(); const P=exGachaPool(p); if(!P) return;
+  const remain=exGachaRemain(p);
+  if(!remain.length){ toast('🎉 这个军需已经全部集齐了，去抽另一个吧'); return; }
+  const cost=exGachaCost(p);
+  if(EX3.coins<cost){ toast('金币不够：这一抽要 '+cost+' 币'); return; }
+  EX3.coins-=cost; const st=EX3.gacha[p]; st.n++;
+  const legend=remain.filter(function(s){return s.r===4;});
+  let pick=null;
+  if(st.pity>=P.pity-1&&legend.length){ pick=legend[(Math.random()*legend.length)|0]; }   /* 保底：最后一抽必出传说 */
+  else{
+    const WT={2:32,3:34,4:9}; let tot=0; const arr=remain.map(function(s){ const w=WT[s.r]||0; tot+=w; return {s:s,w:w}; });
+    if(tot<=0) pick=legend.length?legend[0]:remain[(Math.random()*remain.length)|0];
+    else{ let r=Math.random()*tot; for(const a of arr){ if(a.w<=0) continue; r-=a.w; if(r<=0){ pick=a.s; break; } } if(!pick) pick=remain[remain.length-1]; }
+  }
+  if(pick.r===4) st.pity=0; else st.pity++;
+  P.own().push(pick.id); EX3[P.eqFlag]=pick.id;
+  EX_GACHA_LAST[p]={id:pick.id,r:pick.r,n:st.n,cost:cost,auto:1};
+  ex3Save();
+  if(pick.r>=4) toast('🌟 传说降临！抽到「'+pick.n+'」，已自动装备');
+  else if(pick.r===3) toast('✨ 史诗！抽到「'+pick.n+'」，已自动装备');
+  else toast('抽到「'+pick.n+'」，已自动装备');
+}
+function exGachaEquip(p,id){
+  const P=exGachaPool(p); if(!P) return;
+  if(P.own().indexOf(id)<0) return;
+  EX3[P.eqFlag]=id; ex3Save();
+  const s=P.list.find(function(x){return x.id===id;})||{n:id};
+  toast('已装备「'+s.n+'」');
+  if(p==='char'&&typeof EXOPV!=='undefined'){ EXOPV.op=''; try{ if(EXL_TAB==='op'&&typeof exOpvSync==='function') exOpvSync(); }catch(e){} }
+}
+function exlGacha(){
+  const p=(EX_GACHA_TAB==='char')?'char':'knife';
+  const P=exGachaPool(p), list=P.list, own=P.own()||[], eq=EX3[P.eqFlag];
+  const st=EX3.gacha[p], cost=exGachaCost(p), remain=exGachaRemain(p);
+  const done=!remain.length, can=!done&&EX3.coins>=cost;
+  const RN={1:'普通',2:'稀有',3:'史诗',4:'传说'};
+  const last=EX_GACHA_LAST[p];
+  let dots=''; for(let i=0;i<P.pity;i++){ dots+='<i class="'+(i<st.pity?(i===P.pity-1?'on max':'on'):'')+'"></i>'; }
+  const left=Math.max(1,P.pity-st.pity);
+  let html='<div class="gcTabs">'
+    +'<button class="gcTab'+(p==='knife'?' on':'')+'" data-act="gachaTab" data-p="knife">🗡 刀皮军需 <i>KNIFE SKINS</i></button>'
+    +'<button class="gcTab'+(p==='char'?' on':'')+'" data-act="gachaTab" data-p="char">🧍 干员皮肤军需 <i>OPERATOR SKINS</i></button>'
+    +'</div>';
+  html+='<div class="gcBanner '+p+'"><div class="gcBHead">'
+    +'<div class="gcBTitle">'+(p==='knife'?'🗡 刀皮军需 · 利刃典藏':'🧍 干员皮肤军需 · 战地风尚')+'</div>'
+    +'<div class="gcBSub">'+(p==='knife'
+      ?'用局内赚的哈夫币抽战术刀皮肤：抽到直接装备，局内按 <b>3</b> 拔刀、<b>F</b> 检视，挥砍自带专属刀光。<br>'
+      :'抽干员皮肤：抽到直接穿上，<b>联机时队友也能看到</b>，大厅干员页可 3D 预览。<br>')
+    +'价格逐抽递增：100 → 300 → 600 → 1000 → 1500 → … · 不会抽到重复 · '+(done?'<b style="color:#7fd8a0">已全部集齐</b>':'已拥有 '+own.length+'/'+list.length)+'</div>'
+    +'<div class="gcPity"><span>保底进度</span><span class="gcDots">'+dots+'</span><span>'+st.pity+'/'+P.pity+'</span><span style="color:#9aa6b2">· '+(done?'—':'再抽 '+left+' 次内必出【传说】')+'</span></div>'
+    +'</div><div class="gcBuy">'
+    +(done?'<button class="gcBtn" disabled>🎉 已全部集齐</button>'
+      :'<button class="gcBtn" data-act="gachaDraw" data-p="'+p+'"'+(can?'':' disabled')+'>🎲 抽一次 · '+cost+' 币<small>'+(can?'抽到直接装备':('金币不够，还差 '+(cost-EX3.coins)+' 币'))+'</small></button>')
+    +'<div class="gcNext">'+(done?'':'下一抽：'+(50*(st.n+2)*(st.n+3))+' 币')+'</div></div></div>';
+  if(last){
+    const ls=list.find(function(x){return x.id===last.id;})||{n:last.id,ico:'🎁'};
+    html+='<div class="gcLast r'+last.r+'"><div class="gcIco">'+ls.ico+'</div><div style="flex:1"><b>'+ls.n+'</b> <span class="gcRar" style="margin-left:4px">'+RN[last.r]+'</span><div style="font-size:11.5px;color:#9aa6b2;margin-top:2px">上一抽 · 第 '+last.n+' 抽 · 花费 '+last.cost+' 币'+(last.auto?' · 已自动装备':'')+'</div></div>'+(last.r>=4?'<div style="font-size:28px">🌟</div>':(last.r===3?'<div style="font-size:26px">✨</div>':''))+'</div>';
+  }
+  html+='<div class="gcGrid">';
+  for(const s of list){
+    const has=own.indexOf(s.id)>=0, isEq=(eq===s.id);
+    const hex=(s.aura||s.trail||0x888888).toString(16).padStart(6,'0');
+    html+='<div class="gcCard r'+s.r+' '+p+(has?'':' lock')+(isEq?' eq':'')+'">'
+      +'<div class="gcTop"><div class="gcIco" style="box-shadow:inset 0 0 0 1px #'+hex+'66">'+s.ico+'</div><div><div class="gcNm">'+s.n+'</div><span class="gcRar">'+s.tag+'</span></div></div>'
+      +'<div class="gcStyle">风格：'+s.style+'</div>'
+      +'<div class="gcDesc">'+s.desc+'</div>'
+      +'<div class="gcFx">✦ 特效：'+(s.fx||'无')+'</div>'
+      +(has
+        ? (isEq ? '<div class="gcAct"><button class="eq" disabled>✓ 已装备</button></div>'
+                : '<div class="gcAct"><button class="go" data-act="gachaEquip" data-p="'+p+'" data-id="'+s.id+'">装备</button></div>')
+        : '<div class="gcLock">🔒 未拥有 · 抽奖获得</div>')
+      +'</div>';
+  }
+  html+='</div>';
+  return html;
+}
+
 let EX3=null, EXL_TAB='op', EX3_SELGUN=null;   /* 3.94：一进基地就是干员页——人物站在正中间 */
-let EX_RAID={pri:null,sec:null,cur:'pri',ammo:{}};
-function ex3Default(){ return {coins:0,op:'assault',stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1,safe:[],safeCap:2}; }
+let EX_RAID={pri:null,sec:null,cur:'pri',prev:'pri',ammo:{}};
+function ex3Default(){ return {coins:0,op:'assault',stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1,safe:[],safeCap:2,gacha:{knife:{n:0,pity:0},char:{n:0,pity:0}},ks:['k0'],cs:['c0'],kSkin:'k0',cSkin:'c0'}; }
 function ex3Migrate(){
   const st={}; let coins=0;
   try{
@@ -10686,6 +10967,15 @@ function ex3Load(){
     if(!Array.isArray(EX3.safe)) EX3.safe=[];
     EX3.safeCap=Math.max(2,Math.min(4,Math.floor(+EX3.safeCap||2)));
     { let su=0; EX3.safe=EX3.safe.filter(it=>{ const m=it&&typeof ex3Meta==='function'?ex3Meta(it.k):null; if(!m) return false; su+=(m.sz||1); return su<=EX3.safeCap; }); }
+    /* 3.99 军需抽奖存档兜底 */
+    if(!EX3.gacha||typeof EX3.gacha!=='object') EX3.gacha={};
+    ['knife','char'].forEach(function(p){ const g=EX3.gacha[p]||{}; EX3.gacha[p]={n:Math.max(0,Math.floor(+g.n||0)),pity:Math.max(0,Math.floor(+g.pity||0))}; });
+    if(!Array.isArray(EX3.ks)) EX3.ks=['k0']; if(EX3.ks.indexOf('k0')<0) EX3.ks.unshift('k0');
+    if(!Array.isArray(EX3.cs)) EX3.cs=['c0']; if(EX3.cs.indexOf('c0')<0) EX3.cs.unshift('c0');
+    EX3.ks=EX3.ks.filter(function(id){ return EX_KNIFE_SKINS.some(function(s){return s.id===id;}); });
+    EX3.cs=EX3.cs.filter(function(id){ return EX_CHAR_SKINS.some(function(s){return s.id===id;}); });
+    if(!EX3.kSkin||EX3.ks.indexOf(EX3.kSkin)<0) EX3.kSkin='k0';
+    if(!EX3.cSkin||EX3.cs.indexOf(EX3.cSkin)<0) EX3.cSkin='c0';
   }else{
     const m=ex3Migrate();
     EX3=ex3Default(); EX3.coins=m.coins; EX3.stash=m.stash;
@@ -11342,9 +11632,10 @@ const EX_CH_OP={captain:'assault',hog:'engineer',reddog:'support',sixseven:'scou
 const EX_CH_ROLE_TAG={captain:'突击干员',hog:'工程干员',reddog:'支援干员',sixseven:'侦察干员'};
 const EX_ACT_LIST=[[1,'👋 挥手'],[2,'🫡 敬礼'],[3,'🔄 转一圈'],[4,'⏫ 蹦一下']];
 const EX_A_DOWN=new THREE.Vector3(0,-1,0);
-function exBuildOpModel(chKey){
+function exBuildOpModel(chKey, skId){
   const key=(typeof CHARS!=='undefined'&&CHARS[chKey])?chKey:'captain';
   const root=new THREE.Group();
+  const _csk=(typeof exCharSkinById==='function')?exCharSkinById(skId||'c0'):null;
   const rig={type:'human',key:key};
   if(key==='reddog'){
     const pg=makePenguin(1.16); pg.group.position.y=.02; root.add(pg.group);
@@ -11367,6 +11658,7 @@ function exBuildOpModel(chKey){
     const colM=new THREE.MeshStandardMaterial({color:c.color,roughness:.7});
     const dark=new THREE.MeshStandardMaterial({color:0x23282e,roughness:.82});
     const skin=new THREE.MeshStandardMaterial({color:0xd39a63,roughness:.85});
+    if(_csk&&_csk.r>1&&_csk.body!=null){ colM.color.setHex(_csk.body); skin.color.setHex(_csk.head!=null?_csk.head:0xd39a63); if(_csk.ghost){ colM.transparent=true; colM.opacity=.55; skin.transparent=true; skin.opacity=.62; } }
     const metal=new THREE.MeshStandardMaterial({color:0x3a424c,roughness:.45,metalness:.5});
     const woodM=new THREE.MeshStandardMaterial({color:0x6b4a2a,roughness:.7});
     const B=(w,h,d,m,x,y,z,p)=>{ const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); q.position.set(x,y,z); (p||root).add(q); return q; };
@@ -11420,10 +11712,11 @@ function exBuildOpModel(chKey){
     rig.armL=armL; rig.armR=armR; rig.gun=gun; rig.gunPos=gun.position.clone(); rig.gunQ=gun.quaternion.clone(); rig.gunDown={p:gdP,q:gdQ};
     rig.headMesh=head;
   }
+  if(_csk&&_csk.r>1&&typeof exSkinFxGroup==='function'){ const _fx=exSkinFxGroup(_csk, key==='reddog'?1.34:(key==='sixseven'?1.72:1.66)); root.add(_fx); root.userData.skinSpin=_fx.userData.spin||null; }
   root.userData.rig=rig; root.userData.ch=key;
   return root;
 }
-const EXOPV={rend:null,scene:null,cam:null,holder:null,model:null,op:'',anim:0,t:0,rotY:.5,drag:null,raf:0,w:0,h:0,lastT:0};
+const EXOPV={rend:null,scene:null,cam:null,holder:null,model:null,op:'',sk:'',anim:0,t:0,rotY:.5,drag:null,raf:0,w:0,h:0,lastT:0};
 function exOpvInit(){
   if(EXOPV.rend) return;
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -11449,15 +11742,16 @@ function exOpvInit(){
 function exOpvLoad(chKey){
   if(typeof THREE==='undefined'||!THREE.WebGLRenderer) return;
   exOpvInit();
-  EXOPV.op=chKey;
+  EXOPV.op=chKey; EXOPV.sk=(typeof exCharSkinId==='function')?exCharSkinId():'c0';
   while(EXOPV.holder.children.length) EXOPV.holder.remove(EXOPV.holder.children[0]);
-  const m=exBuildOpModel(chKey); EXOPV.holder.add(m); EXOPV.model=m; EXOPV.t=0; EXOPV.anim=0;
+  const m=exBuildOpModel(chKey,EXOPV.sk); EXOPV.holder.add(m); EXOPV.model=m; EXOPV.t=0; EXOPV.anim=0;
 }
 function exOpvSync(){
   try{
     if(EXL_TAB!=='op'||typeof THREE==='undefined') return;
     const k=(typeof myChar!=='undefined'&&CHARS[myChar])?myChar:'captain';
-    if(EXOPV.op!==k) exOpvLoad(k);
+    const sk=(typeof exCharSkinId==='function')?exCharSkinId():'c0';
+    if(EXOPV.op!==k||EXOPV.sk!==sk) exOpvLoad(k);
     const hs=document.getElementById('opCanvasWrap'); if(hs&&EXOPV.rend&&EXOPV.rend.domElement.parentNode!==hs){ hs.innerHTML=''; hs.appendChild(EXOPV.rend.domElement); }
     exOpvKick();
   }catch(e){}
@@ -11556,6 +11850,7 @@ function exOpvLoop(){
     }else if(!EXOPV.drag){ EXOPV.rotY+=.30*dt; }
     EXOPV.holder.rotation.y=EXOPV.rotY;
     exOpvAnimTick(dt);
+    if(EXOPV.model&&EXOPV.model.userData.skinSpin) EXOPV.model.userData.skinSpin.rotation.y+=dt*1.9;
     EXOPV.rend.render(EXOPV.scene,EXOPV.cam);
   }catch(e){}
   if(EXL_TAB==='op') EXOPV.raf=requestAnimationFrame(exOpvLoop);
@@ -11574,7 +11869,7 @@ function exlOp(){
   return `
   <div class="opWrap">
     <div class="opStage">
-      <div class="opPlate"><i>OPERATOR</i><b>${CHARS[curCh].name}</b><span>${o.ico} ${o.n} · ${o.tag}</span></div>
+      <div class="opPlate"><i>OPERATOR</i><b>${CHARS[curCh].name}</b><span>${o.ico} ${o.n} · ${o.tag}</span><span style="color:#c9b3ff;margin-left:8px">✦ 皮肤：${exCharSkin().n}</span></div>
       <div class="opCvBox" id="opCanvasWrap"></div>
       <div class="opHint">🖱 拖动可以转着看 · 点下面的卡片直接换人，换个角度也能看见他</div>
     </div>
@@ -11640,6 +11935,7 @@ function exRenderLobby(){
   else if(EXL_TAB==='gear') body.innerHTML=exlGear();
   else if(EXL_TAB==='stash') body.innerHTML=exlStash();
   else if(EXL_TAB==='shop') body.innerHTML=exlShop();
+  else if(EXL_TAB==='gacha') body.innerHTML=exlGacha();
   else if(EXL_TAB==='op') body.innerHTML=exlOp();
   else body.innerHTML=exlMod();
   if((EXL_TAB==='mod'||EXL_TAB==='shop')&&typeof exPvSync==='function') exPvSync();
@@ -11916,7 +12212,7 @@ function ex3GunEquipNow(which, reset){
   try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; document.body.classList.remove('inspecting'); const _tgx=document.getElementById('inspTag'); if(_tgx) _tgx.classList.remove('on'); }catch(e){}
   const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
   if(!g) return false;
-  EX_RAID.cur=which;
+  EX_RAID.cur=which; if(which!=='mel') EX_RAID.prev=which;
   const st=exGunBuildStats(g); EXW.key=g.k; EXW.stats=st;
   curWpn=g.k;
   try{ scopeOff(); buildGunModel(g.k); fitViewModel(); applyGrip(g.k); if(typeof exAttachViewMods==='function') exAttachViewMods(); }catch(e){}
@@ -11929,10 +12225,27 @@ function ex3GunEquipNow(which, reset){
 }
 function ex3SwapGun(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead) return;
+  if(EX_RAID.cur==='mel'){ const back=(EX_RAID.prev==='sec'&&EX_RAID.sec)?'sec':(EX_RAID.pri?'pri':(EX_RAID.sec?'sec':'pri')); if(ex3GunEquipNow(back,false)) message('切到 '+(EXW.stats&&EXW.stats.w.fullName||WEAPONS[curWpn].name)); return; }
   const other=EX_RAID.cur==='pri'?'sec':'pri';
-  if(!EX_RAID[other]){ message('没有副武器'); return; }
+  if(!EX_RAID[other]){ message('没有副武器 · 按 3 拔战术刀'); return; }
   EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve};
   if(ex3GunEquipNow(other,false)) message('切到 '+(EXW.stats&&EXW.stats.w.fullName||WEAPONS[curWpn].name));
+}
+/* 3.99 搜打撤自带近战：暗刃战术刀（按 3 / 手机点 🔪 拔出或收回） */
+function ex3MeleeEquip(){
+  if(!EX3) ex3Load();
+  if(EX_RAID.cur!=='mel') EX_RAID.prev=EX_RAID.cur;
+  EX_RAID.cur='mel';
+  EXW.key='tknife'; EXW.stats=null; curWpn='tknife';
+  try{ if(typeof EX_INS!=='undefined'){ EX_INS.on=false; EX_INS.t=0; } document.body.classList.remove('inspecting'); }catch(e){}
+  try{ scopeOff(); if(typeof exAdsReset==='function') exAdsReset(); buildGunModel('tknife'); fitViewModel(); applyGrip('tknife'); if(typeof refreshScopeBtn==='function') refreshScopeBtn(); sendWeapon('tknife'); }catch(e){}
+  player.reloading=false; updateHud();
+  message('拔刀：'+(typeof exKnifeSkin==='function'?exKnifeSkin().n:'暗刃战术刀')+'（左键挥砍 · F 检视）');
+}
+function ex3MeleeToggle(){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won) return;
+  if(EX_RAID.cur==='mel'){ ex3SwapGun(); }
+  else ex3MeleeEquip();
 }
 function ex3ApplyLoadout(){
   if(!EX3) ex3Load();
@@ -11944,11 +12257,12 @@ function ex3ApplyLoadout(){
     EX3.guns.push({uid:EX3.uid++,k:'pistol',mods:{muzzle:null,sight:null,grip:null,mag:null}});
     pri=EX3.guns[EX3.guns.length-1]; L.primary=pri.uid; parts.push('配发手枪');
   }
-  EX_RAID={pri:pri?pri.uid:null, sec:sec?sec.uid:null, cur:pri?'pri':'sec', ammo:{}};
+  EX_RAID={pri:pri?pri.uid:null, sec:sec?sec.uid:null, cur:pri?'pri':'sec', prev:'pri', ammo:{}};
   player.exHead=(L.head&&L.head.dur>0&&EX3_ITEMS[L.head.k])?{k:L.head.k,dur:L.head.dur}:null;
   player.exArmor=(L.armor&&L.armor.dur>0&&EX3_ITEMS[L.armor.k])?{k:L.armor.k,dur:L.armor.dur}:null;
   const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCap=(bpi&&bpi.cap)?bpi.cap:4;
   ex3GunEquipNow(EX_RAID.cur,true);
+  try{ if(typeof exApplyCharSkinHands==='function') exApplyCharSkinHands(); }catch(e){}
   const st=EX3.stash||{};
   let na=Math.min(6,Math.floor(L.ammoBoxes||0),Math.floor(st.ammo||0));
   if(na>0){
@@ -12458,6 +12772,9 @@ function exQuitRaid(){
     else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
     else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
     else if(act==='stSel'){ EX_ST_SEL=t.getAttribute('data-t')+'|'+t.getAttribute('data-k'); }
+    else if(act==='gachaTab'){ EX_GACHA_TAB=(t.getAttribute('data-p')==='char')?'char':'knife'; }
+    else if(act==='gachaDraw') exGachaDraw(t.getAttribute('data-p')==='char'?'char':'knife');
+    else if(act==='gachaEquip') exGachaEquip(t.getAttribute('data-p')==='char'?'char':'knife',t.getAttribute('data-id'));
     else if(act==='opAnim'&&typeof exOpvAnimSet==='function') exOpvAnimSet(+t.getAttribute('data-a'));
     else if(act==='pickChar'&&typeof pickChar==='function'){ pickChar(t.getAttribute('data-k')); }
     exRenderLobby();
@@ -12617,7 +12934,7 @@ function startExtract(){
   exSetBeam(false); exSetSwitchVisual(false);
   /* 3.91：丧尸重置 —— 房主每几秒从远处逐个刷一只（exZTick），客人等 zstate */
   EX_Z.total=0; EX_Z.spawnT=3; EX_Z.el=0; EX_Z.winT=0; EX_Z.boss=0; EX_Z.kingT=0; EX_Z.kingNext=125; EX_Z.kills=0;
-  message("搜打撤 3.0：翻容器（E 搜索）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸越刷越多、会持续补位，还有尸王出没（按 M 打开大地图）"+(loadTxt?("｜携带："+loadTxt):""),true);
+  message("搜打撤 3.0：翻容器（E 搜索，自动翻找）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸持续补位还有尸王出没（按 M 大地图 · 按 3 拔战术刀）"+(loadTxt?("｜携带："+loadTxt):""),true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -13747,6 +14064,26 @@ function animate(){
         if(_ph!==EX_INS.ph){ EX_INS.ph=_ph; if(_ph>1) playSound('pick'); }
       }
     }
+    /* 3.99 皮肤逐帧：第一人称手部 / 刀身粒子 / 刀光弧 / 命中爆环 */
+    try{
+      if(typeof exApplyCharSkinHands==='function'&&player._cskinD!==exCharSkinId()){ player._cskinD=exCharSkinId(); exApplyCharSkinHands(); }
+      if(KNIFE_FX.parts&&!KNIFE_FX.parts.parent) KNIFE_FX.parts=null;
+      if(KNIFE_FX.parts){ const tt=performance.now(); KNIFE_FX.parts.children.forEach((m,i)=>{ const a=m.userData.a+tt*0.0024; m.position.set(Math.cos(a)*m.userData.r,m.userData.y+Math.sin(tt*0.004+i)*0.022,Math.sin(a)*m.userData.r*0.45); }); }
+      if(curWpn==='tknife'&&meleeT>0&&gameMode==='extract'&&!scoped){
+        if(!KFX_TRAIL){
+          KFX_TRAIL=new THREE.Mesh(new THREE.RingGeometry(.55,1.42,30,1,-0.95,1.9),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,fog:false}));
+          KFX_TRAIL.renderOrder=990; KFX_TRAIL.frustumCulled=false; scene.add(KFX_TRAIL);
+        }
+        const kk=1-meleeT; const sK=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
+        camera.getWorldDirection(_kfxV);
+        KFX_TRAIL.visible=true; KFX_TRAIL.material.color.setHex((sK&&sK.trail)||0xdfe8f2);
+        KFX_TRAIL.material.opacity=Math.sin(Math.min(1,kk*1.2)*Math.PI)*0.85;
+        KFX_TRAIL.position.copy(camera.position).addScaledVector(_kfxV,0.95);
+        KFX_TRAIL.quaternion.copy(camera.quaternion);
+        KFX_TRAIL.rotateZ(-1.35+kk*2.7); KFX_TRAIL.rotateX(-0.12);
+      } else if(KFX_TRAIL&&KFX_TRAIL.visible){ KFX_TRAIL.visible=false; }
+      for(let i=KFX_BURSTS.length-1;i>=0;i--){ const b=KFX_BURSTS[i]; b.t+=dt; const u=b.t/b.dur; if(u>=1){ scene.remove(b.m); b.m.geometry.dispose(); b.m.material.dispose(); KFX_BURSTS.splice(i,1); continue; } b.m.scale.setScalar(1+u*b.grow); b.m.material.opacity=(1-u)*0.92; b.m.rotation.z+=dt*(b.spin||4); }
+    }catch(e){}
     if(typeof EX_INS!=='undefined'){
       const _on=EX_INS.on&&gameMode==='extract';
       document.body.classList.toggle('inspecting',_on);
@@ -14520,6 +14857,7 @@ function animate(){
         while(d<-Math.PI)d+=Math.PI*2;
         r.mesh.rotation.y+=d*Math.min(1,dt*11);
       }
+      if(r.skinSpin) r.skinSpin.rotation.y+=dt*2.0;
     }
 
     /* 客人端：按快照缓冲做时间插值播放（等于把房主的画面延后 120ms 重放） */
@@ -15224,7 +15562,7 @@ function pickChar(k){
   if(typeof refreshHandLook==='function') refreshHandLook();
   renderCharPick(); updateSkillUI();
   /* 联机房里换角色也要让队友看到 */
-  if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'ch',ch:myChar}));
+  if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'ch',ch:myChar,sk:(typeof exCharSkinId==='function'?exCharSkinId():'c0')}));
 }
 document.getElementById('setCross').onchange=e=>{ settings.cross=e.target.value; document.documentElement.style.setProperty('--cross',settings.cross); saveSettings(); };
 
