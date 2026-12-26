@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.103 -->
+<!-- 版本编号：3.104 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1461,7 +1461,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.103 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.104 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1865,7 +1865,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.103";
+const VERSION="3.104";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2094,14 +2094,19 @@ function fitViewModel(){
   normGunDist();
 }
 let meleeT=0, meleeKind='swing', meleeHidden=0;   /* 近战动作：挥砍 / 突刺 */
+const _kRestV=new THREE.Vector3(), _kDirV=new THREE.Vector3(), _kDirV2=new THREE.Vector3(0,0,1), _kQ=new THREE.Quaternion(), _kQ2=new THREE.Quaternion(), _kQa=new THREE.Quaternion();
 /* 3.99 战术刀皮特效：刀身粒子 / 刀光弧 / 命中爆环 */
 let KNIFE_FX={root:null,parts:null,color:0xdfe8f2,r:1,hand:'light'};
 let KFX_TRAIL=null; const KFX_BURSTS=[]; const _kfxV=new THREE.Vector3();
 function kfxBurst(x,y,z,color,size,dur){
+  /* 3.104：命中反馈改成星芒爆点（不再用圆环/环形刀光） */
   try{
-    const m=new THREE.Mesh(new THREE.TorusGeometry(.42,.055,6,24),new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
-    m.position.set(x,y,z); m.rotation.x=Math.PI/2; scene.add(m);
-    KFX_BURSTS.push({m:m,t:0,dur:dur||0.5,grow:size||1.5,spin:5});
+    const g=new THREE.Group();
+    const mat=new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+    const core=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),mat); g.add(core);
+    for(let i=0;i<5;i++){ const a=i/5*Math.PI*2+.35; const sp=new THREE.Mesh(new THREE.ConeGeometry(.055,.46,5),mat); sp.position.set(Math.cos(a)*.34,Math.sin(a)*.34,0); sp.rotation.z=a-Math.PI/2; g.add(sp); }
+    g.position.set(x,y,z); g.rotation.z=Math.random()*3; scene.add(g);
+    KFX_BURSTS.push({m:g,mat:mat,t:0,dur:dur||0.5,grow:size||1.5,spin:3});
   }catch(e){}
 }
 /* 全队倒地的垂死挣扎：倒计时内打死几只就能原地爬起 */
@@ -2111,22 +2116,22 @@ let EX_HITSTOP=0, meleeRate=1.9, meleeAmp=1; const KCOMBO={step:0,id:'',at:0};
 const KF_K1=[[0,0,0,0,0,0,0],[.14,.12,.075,.02,-.05,-.22,.62],[.28,.15,.085,.02,-.05,-.27,.70],[.42,-.24,-.02,-.06,.05,.27,-.85],[.56,-.30,-.06,-.02,.09,.37,-.92],[.74,-.30,-.06,-.02,.09,.37,-.92],[1,0,0,0,0,0,0]];
 const KF_K2=[[0,0,0,0,0,0,0],[.14,-.15,-.15,.02,.13,.30,-.55],[.28,-.17,-.165,.02,.15,.34,-.62],[.42,.16,.13,-.05,-.24,-.30,.55],[.56,.20,.18,-.05,-.30,-.40,.62],[.74,.20,.18,-.05,-.30,-.40,.62],[1,0,0,0,0,0,0]];
 const KF_K3=[[0,0,0,0,0,0,0],[.22,.05,.26,.06,-.52,-.05,.05],[.34,.06,.30,.07,-.60,-.05,.05],[.50,-.03,-.30,-.14,.78,.10,-.10],[.60,-.04,-.36,-.16,.86,.12,-.12],[.80,-.04,-.36,-.16,.86,.12,-.12],[1,0,0,0,0,0,0]];
-/* 3.103 突刺（小刀/重刀各一套）：刀身转平朝前 → 往后一收蓄力 → 直着捅向准星 → 停住 → 收回 */
-const KF_KTH=[[0,0,0,0,0,0,0],[.17,.045,.020,.060,.14,-.30,.20],[.27,.036,.016,.046,.12,-.26,.17],[.42,-.130,-.066,-.285,-.68,.12,-.18],[.56,-.150,-.074,-.315,-.76,.14,-.22],[.74,-.150,-.074,-.315,-.76,.14,-.22],[1,0,0,0,0,0,0]];
-const KF_KTHH=[[0,0,0,0,0,0,0],[.19,.060,.010,.085,.18,-.26,.18],[.31,.050,.008,.070,.16,-.22,.15],[.46,-.136,-.085,-.340,-.78,.14,-.24],[.60,-.155,-.096,-.375,-.84,.16,-.28],[.78,-.155,-.096,-.375,-.84,.16,-.28],[1,0,0,0,0,0,0]];
+/* 3.104 突刺（小刀/重刀各一套）：刀身转平朝前 → 往后一收蓄力 → 直着捅向准星 → 停住 → 收回 */
+const KF_KTH=[[0,0,0,0,0,0,0],[.14,.015,.050,.030,-.35,.55,-.80],[.25,-.010,.095,.065,-.42,.62,-.80],[.36,.000,-.040,-.180,-.88,.30,-.68],[.50,-.010,-.050,-.215,-.90,.28,-.68],[.64,-.004,-.046,-.200,-.88,.29,-.68],[.82,.000,-.010,-.080,-.35,.45,-.95],[1,0,0,0,0,0,0]];
+const KF_KTHH=[[0,0,0,0,0,0,0],[.17,.015,.050,.040,-.35,.55,-.80],[.28,-.010,.095,.080,-.42,.62,-.80],[.39,.008,-.050,-.200,-.66,.27,-.78],[.54,-.004,-.060,-.245,-.68,.25,-.78],[.70,.002,-.055,-.230,-.66,.26,-.78],[.86,.000,-.015,-.085,-.32,.45,-.95],[1,0,0,0,0,0,0]];
 /* 单手小刀：出手快、范围短、伤害低；双手重刀：挥得慢、范围长、伤害高、击退强、顿帧重 */
 const EX_KNIFE_COMBO_LIGHT=[
- {name:'横斩',kind:'k1',dmg:19,reach:2.65,arc:.20,kb:.16,shake:.32,stop:.026,cd:.42,rate:2.15,delay:132,size:.9,burst:.26},
- {name:'突刺',kind:'kth',dmg:25,reach:3.30,arc:.86,kb:.26,shake:.38,stop:.036,cd:.48,rate:1.95,delay:152,size:.85,burst:.22},
- {name:'反撩',kind:'k2',dmg:32,reach:2.75,arc:.26,kb:.62,shake:.72,stop:.064,cd:.64,rate:1.55,delay:208,size:1.55,burst:.44}
+ {name:'横斩',kind:'k1',dmg:19,reach:2.65,arc:.20,kb:.16,shake:.32,stop:.026,cd:.42,rate:2.15,delay:175,size:.9,burst:.26},
+ {name:'突刺',kind:'kth',dmg:25,reach:3.30,arc:.86,kb:.26,shake:.38,stop:.036,cd:.48,rate:1.95,delay:190,size:.85,burst:.22},
+ {name:'反撩',kind:'k2',dmg:32,reach:2.75,arc:.26,kb:.62,shake:.72,stop:.064,cd:.64,rate:1.55,delay:235,size:1.55,burst:.44}
 ];
 const EX_KNIFE_COMBO_HEAVY=[
- {name:'重横斩',kind:'k1',dmg:46,reach:3.75,arc:.16,kb:.55,shake:.72,stop:.070,cd:1.15,rate:1.05,delay:252,size:1.35,burst:.40},
- {name:'重突刺',kind:'kthh',dmg:64,reach:4.55,arc:.86,kb:1.05,shake:.86,stop:.085,cd:1.25,rate:.95,delay:282,size:1.25,burst:.36},
- {name:'崩山劈',kind:'k3',dmg:104,reach:4.1,arc:.16,kb:1.9,shake:1.35,stop:.15,cd:1.95,rate:.70,delay:452,size:3.0,burst:.85}
+ {name:'重横斩',kind:'k1',dmg:46,reach:3.75,arc:.16,kb:.55,shake:.72,stop:.070,cd:1.15,rate:1.05,delay:345,size:1.35,burst:.40},
+ {name:'重突刺',kind:'kthh',dmg:64,reach:4.55,arc:.86,kb:1.05,shake:.86,stop:.085,cd:1.25,rate:.95,delay:415,size:1.25,burst:.36},
+ {name:'崩山劈',kind:'k3',dmg:104,reach:4.1,arc:.16,kb:1.9,shake:1.35,stop:.15,cd:1.95,rate:.70,delay:720,size:3.0,burst:.85}
 ];
 const EX_KNIFE_COMBO=EX_KNIFE_COMBO_LIGHT;
-const EX_KNIFE_ORIG={name:'慢挥',kind:'swing',dmg:22,reach:2.1,arc:.58,kb:.04,shake:0,stop:0,cd:.86,rate:1.4,delay:180,size:0,burst:0};
+const EX_KNIFE_ORIG={name:'慢挥',kind:'swing',dmg:22,reach:2.1,arc:.58,kb:.04,shake:0,stop:0,cd:.86,rate:1.4,delay:320,size:0,burst:0};
 function exKnifeSeg(kind,step){ return (kind==='heavy'?EX_KNIFE_COMBO_HEAVY:EX_KNIFE_COMBO_LIGHT)[step]||EX_KNIFE_COMBO_LIGHT[0]; }
 function exKnifeTierMul(KS){ return KS&&KS.r>=4?1.15:(KS&&KS.r===3?1.0:.88); }
 /* 合成刀声：挥空=破风；命中=闷响+碎骨 */
@@ -2161,7 +2166,7 @@ function exKnifeAttack(){
     P=EX_KNIFE_ORIG; meleeKind='swing'; meleeRate=P.rate; player.fireCd=P.cd; meleeAmp=1;
   }else{
     const now=performance.now();
-    const _kwin=heavy?2350:1350;      /* 3.103 出手放慢后连段窗口跟着放宽 */
+    const _kwin=heavy?2350:1350;      /* 3.104 出手放慢后连段窗口跟着放宽 */
     stepIdx=(KCOMBO.id===KS.id&&now-KCOMBO.at<_kwin)?((KCOMBO.step+1)%3):0;
     P=exKnifeSeg(kind,stepIdx);
     meleeKind=P.kind; meleeRate=P.rate; player.fireCd=P.cd; meleeAmp=heavy?1.28:.92;
@@ -2622,7 +2627,7 @@ function applyGrip(key){
     else if(key==='tknife'&&_ktHeavy){ aimAtCrosshair(.30, 1.62, -.32); shiftViewLocal(-.040,-.030); }   /* 重刀：更沉、更居中 */
     else { aimAtCrosshair(.34, 2.10, -.35);     /* 刀立在准星右侧，不挡准星 */
     shiftViewLocal(-.060,-.026); }
-    /* 3.103 刀握持校准：拳头掌心必须压在刀柄上（之前整个手偏到护手/刀刃根上了） */
+    /* 3.104 刀握持校准：拳头掌心必须压在刀柄上（之前整个手偏到护手/刀刃根上了） */
     if(key==='tknife'&&typeof KNIFE_FX!=='undefined'&&KNIFE_FX.root){
       try{
         gunRoot.updateWorldMatrix(true,true); handR.updateWorldMatrix(true,true); KNIFE_FX.root.updateWorldMatrix(true,true);
@@ -2664,7 +2669,7 @@ function applyGrip(key){
         handL.position.copy(_ptH.sub(_palmOff));
         handL.userData.base={p:handL.position.clone(), q:handL.quaternion.clone()};
       } else if(key==='tknife'){
-        /* 3.103 重刀左手：掌心压在刀柄后段（柄尾方向），跟右手一前一后握在柄上 */
+        /* 3.104 重刀左手：掌心压在刀柄后段（柄尾方向），跟右手一前一后握在柄上 */
         gunRoot.updateWorldMatrix(true,true); KNIFE_FX.root.updateWorldMatrix(true,true);
         handL.visible=true; handL.scale.setScalar(hs*.92);
         const _ld=new THREE.Vector3(-.78,-.62,.04).normalize();
@@ -2747,6 +2752,19 @@ function buildMeleeModel(key){
   const wrap=new THREE.MeshStandardMaterial({color:0x2b2119,roughness:.85});
   const accent=new THREE.MeshStandardMaterial({color:w.color||0x888888,roughness:.5});
   const cyl=(r1,r2,h,seg)=>new THREE.CylinderGeometry(r1,r2,h,seg||10);
+  /* 3.104 三棱军刺刀身：三棱柱平直刀体 + 针状尖 + 三面血槽（有发光皮肤时血槽发光）；不再是片状刀 */
+  const sanlengBlade=(len,rBase,bladeMat,darkMat,glowMat,z0)=>{
+    const g=new THREE.Group();
+    const flat=bladeMat.clone(); flat.flatShading=true;
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.0018,rBase,len,3,1,false),flat);
+    body.rotation.x=-Math.PI/2; body.position.z=-(z0+len/2); g.add(body);
+    for(let i=0;i<3;i++){
+      const a=i*Math.PI*2/3+Math.PI/2, rr=rBase*.205;
+      const gm=new THREE.Mesh(new THREE.BoxGeometry(.016,.005,len*.50),glowMat||darkMat);
+      gm.position.set(Math.cos(a)*rr,Math.sin(a)*rr,-(z0+len*.255)); gm.rotation.z=a-Math.PI/2; g.add(gm);
+    }
+    return g;
+  };
 
   if(key==='knife'){                        /* 砍刀：按真实比例做长做宽（原来太像水果刀） */
     const g=M(cyl(.030,.034,.21,10),wrap,0,0,.115); g.rotation.x=Math.PI/2;
@@ -2782,26 +2800,18 @@ function buildMeleeModel(key){
     const gemM=(ei>0&&KS)?new THREE.MeshStandardMaterial({color:KS.glow,metalness:.3,roughness:.15,emissive:new THREE.Color(KS.glow),emissiveIntensity:2.0}):goldM;
     const gem=M(new THREE.OctahedronGeometry(.034,0),gemM,0,0,.002); gem.rotation.x=Math.PI/4;
     const g1=M(new THREE.OctahedronGeometry(.016,0),gemM,.085,0,.002); const g2=M(new THREE.OctahedronGeometry(.016,0),gemM,-.085,0,.002);
-    /* 大刀身：主刃 .88 + 上斜面 + 加厚刀背 + 血槽 + 刃口 + 锯齿×10 + 大空刀尖 + 金饰 */
-    M(new THREE.BoxGeometry(.086,.030,.88),bladeM,0,-.006,-.46);
-    M(new THREE.BoxGeometry(.092,.028,.72),bladeM,0,.020,-.40);
-    M(new THREE.BoxGeometry(.098,.022,.76),darkM,0,.050,-.42);
-    for(let i=0;i<10;i++){ const a=M(new THREE.BoxGeometry(.052,.026,.032),darkM,0,.068,-.10-i*.074); a.rotation.x=.62; }
-    M(new THREE.BoxGeometry(.018,.024,.84),edgeM,0,-.03,-.46);
-    const tip=M(new THREE.ConeGeometry(.050,.26,4),bladeM,0,.008,-1.02); tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.98,1,.40);
-    const tipE=M(new THREE.ConeGeometry(.02,.20,4),edgeM,0,-.024,-1.02); tipE.rotation.x=-Math.PI/2; tipE.rotation.y=Math.PI/4; tipE.scale.set(.9,1,.32);
-    M(new THREE.BoxGeometry(.096,.018,.09),goldM,0,.052,-.19);
-    M(new THREE.BoxGeometry(.054,.014,.08),goldM,0,.056,-.82);
+    /* 3.104 三棱军刺（双手重刀）：加粗六棱刺座 + 一米长三棱重刺（三面血槽 + 金箍 + 针状尖） */
+    const sock=M(cyl(.050,.066,.20,6),darkM,0,0,-.100); sock.rotation.x=Math.PI/2;
+    M(cyl(.074,.074,.032,12),goldM,0,0,-.020).rotation.x=Math.PI/2;
+    M(cyl(.064,.064,.026,12),goldM,0,0,-.202).rotation.x=Math.PI/2;
+    M(cyl(.044,.052,.05,12),goldM,0,0,-.700).rotation.x=Math.PI/2;
+    root.add(sanlengBlade(.93,.062,bladeM,darkM,glowMat,.215));
     if(ei>0&&glowMat){
-      M(new THREE.BoxGeometry(.009,.006,.68),glowMat,.047,.012,-.48);
-      M(new THREE.BoxGeometry(.009,.006,.68),glowMat,-.047,.012,-.48);
-      M(new THREE.BoxGeometry(.016,.006,.78),glowMat,.041,-.034,-.46);
-      M(new THREE.BoxGeometry(.016,.006,.78),glowMat,-.041,-.034,-.46);
-      M(new THREE.SphereGeometry(.022,8,8),glowMat,0,.006,-1.156);
+      M(new THREE.SphereGeometry(.022,8,8),glowMat,0,0,-1.158);
     }
     if(rr>=4&&glowMat){
-      const aura=new THREE.Mesh(new THREE.BoxGeometry(.14,.16,1.10),new THREE.MeshBasicMaterial({color:KS.trail,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
-      aura.position.set(0,.02,-.50); root.add(aura);
+      const aura=new THREE.Mesh(new THREE.CylinderGeometry(.006,.088,1.05,3,1,true),new THREE.MeshBasicMaterial({color:KS.trail,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      aura.rotation.x=-Math.PI/2; aura.position.set(0,0,-.66); root.add(aura);
       const aura2=new THREE.Mesh(new THREE.OctahedronGeometry(.075,0),new THREE.MeshBasicMaterial({color:KS.glow,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
       aura2.position.set(0,.02,.002); aura2.scale.set(1.3,.6,1.3); root.add(aura2);
     }
@@ -2837,28 +2847,19 @@ function buildMeleeModel(key){
     const gemM=(ei>0&&KS)?new THREE.MeshStandardMaterial({color:KS.glow,metalness:.3,roughness:.15,emissive:new THREE.Color(KS.glow),emissiveIntensity:1.8}):goldM;
     const gem=M(new THREE.OctahedronGeometry(rr>=4?.026:.02,0),gemM,0,0,.018); gem.rotation.x=Math.PI/4;
     if(rr>=3){ const g1=M(new THREE.OctahedronGeometry(.011,0),gemM,.052,0,.018); const g2=M(new THREE.OctahedronGeometry(.011,0),gemM,-.052,0,.018); }
-    /* 刀身：主刃 + 上斜面 + 加厚刀脊 + 血槽 + 刃口 + 锯齿×9 + 刀尖 + 刀背金饰 */
-    M(new THREE.BoxGeometry(.048,.020,.52),bladeM,0,-.004,-.272);
-    M(new THREE.BoxGeometry(.052,.020,.42),bladeM,0,.014,-.226);
-    M(new THREE.BoxGeometry(.056,.014,.46),darkM,0,.034,-.236);
-    for(let i=0;i<9;i++){ const a=M(new THREE.BoxGeometry(.030,.016,.020),darkM,0,.046,-.072-i*.043); a.rotation.x=.6; }
-    M(new THREE.BoxGeometry(.010,.014,.49),edgeM,0,-.017,-.272);
-    const tip=M(new THREE.ConeGeometry(.030,.17,4),bladeM,0,.006,-.60); tip.rotation.x=-Math.PI/2; tip.rotation.y=Math.PI/4; tip.scale.set(.95,1,.40);
-    const tipE=M(new THREE.ConeGeometry(.012,.13,4),edgeM,0,-.014,-.60); tipE.rotation.x=-Math.PI/2; tipE.rotation.y=Math.PI/4; tipE.scale.set(.9,1,.32);
-    M(new THREE.BoxGeometry(.054,.012,.058),goldM,0,.038,-.128);
-    M(new THREE.BoxGeometry(.030,.010,.052),goldM,0,.041,-.47);
+    /* 3.104 三棱军刺（单手小刀）：六棱军刺座 + 一条修长三棱尖刺，三面血槽，针状尖 */
+    const sock=M(cyl(.042,.054,.13,6),darkM,0,0,-.072); sock.rotation.x=Math.PI/2;
+    M(cyl(.060,.060,.022,12),goldM,0,0,-.014).rotation.x=Math.PI/2;
+    M(cyl(.052,.052,.014,12),goldM,0,0,-.138).rotation.x=Math.PI/2;
+    root.add(sanlengBlade(.56,.054,bladeM,darkM,glowMat,.140));
     if(ei>0&&glowMat){
-      /* 血槽发光条（两面）+ 刃口流光 + 尖端点光 */
-      M(new THREE.BoxGeometry(.006,.004,.40),glowMat,.0265,.008,-.29);
-      M(new THREE.BoxGeometry(.006,.004,.40),glowMat,-.0265,.008,-.29);
-      M(new THREE.BoxGeometry(.009,.004,.455),glowMat,.0225,-.019,-.272);
-      M(new THREE.BoxGeometry(.009,.004,.455),glowMat,-.0225,-.019,-.272);
-      M(new THREE.SphereGeometry(.014,8,8),glowMat,0,.004,-.675);
+      /* 发光皮肤：尖端一颗流光点（血槽在 sanlengBlade 里已经发光） */
+      M(new THREE.SphereGeometry(.015,8,8),glowMat,0,0,-.700);
     }
     if(rr>=4&&glowMat){
       /* 传说刀皮：整把刀裹一层半透明能量刃（加性混合） */
-      const aura=new THREE.Mesh(new THREE.BoxGeometry(.082,.092,.66),new THREE.MeshBasicMaterial({color:KS.trail,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
-      aura.position.set(0,.012,-.30); root.add(aura);
+      const aura=new THREE.Mesh(new THREE.CylinderGeometry(.004,.060,.70,3,1,true),new THREE.MeshBasicMaterial({color:KS.trail,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      aura.rotation.x=-Math.PI/2; aura.position.set(0,0,-.42); root.add(aura);
       const aura2=new THREE.Mesh(new THREE.OctahedronGeometry(.05,0),new THREE.MeshBasicMaterial({color:KS.glow,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
       aura2.position.set(0,.018,.018); aura2.scale.set(1.2,.6,1.2); root.add(aura2);
     }
@@ -4819,6 +4820,14 @@ const WEAPONS={
   split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:95,split:3},
   vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
 };
+/* 3.104：靶场军火库的等级表（之前 buildRangeGunList 引用了未定义的 WPN_TIERS 直接报错） */
+const WPN_TIERS={
+  common:[['pistol',1],['knife',1],['smg',1],['tommy',1],['revolver',1],['mace',1],['pipe',1],['crossbow',1],['tknife',1]],
+  rare:[['shotgun',1],['assault',1],['rifle',1],['slug',1],['dual',1],['taser',1],['nailer',1],['flame',1],['pike',1],['katana',1],['boomerang',1],['marker',1]],
+  epic:[['minigun',1],['sniper',1],['grenade',1],['cryo',1],['toxin',1],['ricochet',1],['scythe',1],['flail',1],['sticky',1],['bowling',1],['homing',1],['split',1],['sonic',1]],
+  legend:[['rocket',1],['railgun',1],['laser',1],['greatsword',1],['vortex',1]]
+};
+
 let curWpn="pistol";
 function wpn(){ if(EXW&&EXW.key&&EXW.stats&&EXW.key===curWpn&&gameMode==='extract') return EXW.stats.w; return WEAPONS[curWpn]; }
 /* 每把枪的后坐力（枪口上跳/枪身回弹的幅度）不一样：手枪最轻，霰弹/狙/火箭最重 */
@@ -6886,10 +6895,10 @@ function bossSlam(z,rIn,mul){
     new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.30}));
   ring.position.set(z.x,.5,z.z); scene.add(ring);
   setTimeout(()=>scene.remove(ring),260);
-  if(!player.dead&&!player.won&&Math.abs((z.mesh?z.mesh.position.y:0)-feetY)<2.2&&Math.hypot(player.pos.x-z.x,player.pos.z-z.z)<r) hurtPlayer(dm,"zombie",z.x,z.z);
+  if(!player.dead&&!player.won&&Math.abs((z.mesh?z.mesh.position.y:0)-feetY)<2.2&&Math.hypot(player.pos.x-z.x,player.pos.z-z.z)<r&&hasLine(z.x,z.z,player.pos.x,player.pos.z)) hurtPlayer(dm,"zombie",z.x,z.z);
   for(const rr of remote.values()){
     if(rr.downed||rr.dead) continue;
-    if(Math.hypot(rr.mesh.position.x-z.x,rr.mesh.position.z-z.z)<r) sendHurt(rr.id,dm,z.x,z.z);
+    if(Math.hypot(rr.mesh.position.x-z.x,rr.mesh.position.z-z.z)<r&&hasLine(z.x,z.z,rr.mesh.position.x,rr.mesh.position.z)) sendHurt(rr.id,dm,z.x,z.z);
   }
   if(coopWs&&coopWs.readyState===WebSocket.OPEN)
     coopWs.send(JSON.stringify({type:'slam',x:+z.x.toFixed(2),z:+z.z.toFixed(2),r}));
@@ -8534,6 +8543,32 @@ function zflowDir(x,z){
   return {x:dx/d, z:dz/d, dist:cur};
 }
 
+/* 3.104 丧尸跨层寻路：目标在另一层时，先走到最近的斜坡/楼梯入口，再沿坡上去/下来 */
+function zRampGoal(zx,zz,zFeet,tFeet){
+  if(!ramps.length||Math.abs(tFeet-zFeet)<1.05) return null;
+  const up=tFeet>zFeet+0.5;
+  let best=null,bd=1e9;
+  for(const r of ramps){
+    const loY=Math.min(r.y0,r.y1), hiY=Math.max(r.y0,r.y1);
+    if(hiY-loY<1.0) continue;
+    const loAtA=(r.y0<r.y1);
+    const lo={x:r.axis==='x'?(loAtA?r.x-r.hw:r.x+r.hw):r.x, z:r.axis==='z'?(loAtA?r.z-r.hd:r.z+r.hd):r.z};
+    const hi={x:r.axis==='x'?(loAtA?r.x+r.hw:r.x-r.hw):r.x, z:r.axis==='z'?(loAtA?r.z+r.hd:r.z-r.hd):r.z};
+    const onRamp=(Math.abs(zx-r.x)<=r.hw+0.5&&Math.abs(zz-r.z)<=r.hd+0.5&&zFeet>=loY-0.6&&zFeet<=hiY+0.6);
+    let goal=null;
+    if(up){
+      if(onRamp) goal=hi;
+      else if(Math.abs(loY-zFeet)<1.0) goal=lo;        /* 去这个坡的坡脚 */
+    }else{
+      if(onRamp) goal=lo;
+      else if(Math.abs(hiY-zFeet)<1.0) goal=hi;        /* 从二楼下去：去坡顶 */
+    }
+    if(!goal) continue;
+    const d=Math.hypot(goal.x-zx,goal.z-zz);
+    if(d<bd){ bd=d; best=goal; }
+  }
+  return best;
+}
 /* ============ 夯爆了：夯 / 爆 实体玩法 ============ */
 function numCanvasTex(ch,col){
   const c=document.createElement('canvas'); c.width=128; c.height=128;
@@ -14457,7 +14492,7 @@ function animate(){
     if(meleeT>0){ meleeT=Math.max(0,meleeT-dt*meleeRate); if(meleeT<=0){ meleeRate=1.9; meleeAmp=1; } }
     const mt=1-meleeT;                            /* 0→1 挥动进度 */
     if(meleeT<=0&&meleeHidden){ viewModel.visible=true; meleeHidden=0; }
-    let mvx=0,mvy=0,mvz=0,mrx=0,mry=0,mrz=0;
+    let mvx=0,mvy=0,mvz=0,mrx=0,mry=0,mrz=0,_kThrustQ=null;
     if(meleeT>0){
       if(meleeKind==='thrust'){
         /* 长矛：先回抽蓄力 → 猛地前捅 → 慢慢收回 */
@@ -14466,14 +14501,29 @@ function animate(){
                : 1.20*(1-vmSmooth((mt-0.46)/0.54));
         mvz=-0.30*k; mvx=0.045*k; mrx=0.12*k; mrz=-0.05*k;
       }else if(meleeKind==='k1'||meleeKind==='k2'||meleeKind==='k3'||meleeKind==='kth'||meleeKind==='kthh'){
-        /* 3.103 战术刀三段：小刀 横斩(k1) → 突刺(kth) → 反撩(k2)；重刀 重横斩(k1) → 重突刺(kthh) → 崩山劈(k3) */
+        /* 3.104 战术刀三段：小刀 横斩(k1) → 突刺(kth) → 反撩(k2)；重刀 重横斩(k1) → 重突刺(kthh) → 崩山劈(k3) */
         const K=(meleeKind==='k1')?KF_K1:(meleeKind==='k2')?KF_K2:(meleeKind==='k3')?KF_K3:(meleeKind==='kth')?KF_KTH:KF_KTHH;
         let u=1, i=0;
         if(mt>=1) i=K.length-1;
         else { while(i<K.length-2&&mt>=K[i+1][0]) i++; u=vmSmooth((mt-K[i][0])/Math.max(1e-4,K[i+1][0]-K[i][0])); }
         const A=K[i], B=K[Math.min(i+1,K.length-1)];
         const Lk=k=>A[k]+(B[k]-A[k])*u;
-        mvx=Lk(1)*meleeAmp; mvy=Lk(2)*meleeAmp; mvz=Lk(3)*meleeAmp; mrx=Lk(4)*meleeAmp; mry=Lk(5)*meleeAmp; mrz=Lk(6)*meleeAmp;
+        mvx=Lk(1)*meleeAmp; mvy=Lk(2)*meleeAmp; mvz=Lk(3)*meleeAmp;
+        if((meleeKind==='kth'||meleeKind==='kthh')&&typeof KNIFE_FX!=='undefined'&&KNIFE_FX.root){
+          /* 3.104 突刺专用：后三列是“刀身指向”的相机空间方向向量，直接算四元数把三棱刺平着指向准星（不再被欧拉角耦合拧歪） */
+          _kDirV.set(Lk(4),Lk(5),Lk(6)); const _dl=_kDirV.length();
+          if(_dl>0.02){
+            _kDirV.multiplyScalar(1/_dl);
+            /* 用世界矩阵反推刀身静止方向（刀根和 viewModel 之间还隔着握持中间层，直接读矩阵最稳） */
+            KNIFE_FX.root.updateWorldMatrix(true,false);
+            _kRestV.set(0,0,-1).transformDirection(KNIFE_FX.root.matrixWorld);
+            viewModel.getWorldQuaternion(_kQ2).invert(); _kRestV.applyQuaternion(_kQ2).normalize();
+            _kQ2.setFromUnitVectors(_kRestV,_kDirV);
+            _kQ.copy(_kQa.identity()).slerp(_kQ2,Math.min(1,_dl));
+            _kQa.setFromAxisAngle(_kDirV,-0.42); _kQ.premultiply(_kQa);   /* 绕刺身轴线滚一点，三棱的棱角对着镜头（必须左乘，才不会把指向拧偏） */
+            _kThrustQ=_kQ;
+          }else _kThrustQ=null;
+        }else{ mrx=Lk(4)*meleeAmp; mry=Lk(5)*meleeAmp; mrz=Lk(6)*meleeAmp; _kThrustQ=null; }
       }else{
         /* 大幅挥砍（MC/罗布乐思味）：右上角举起来蓄力 → 斜劈到左下角 → 撇出画面 → 在画面外归位 */
         const K=[
@@ -14501,6 +14551,7 @@ function animate(){
     viewModel.rotation.x=recoil*0.12+mrx+0.10*vmRunK-0.02*vmAimK;
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
+    if(_kThrustQ) viewModel.quaternion.copy(_kThrustQ);   /* 3.104 突刺：三棱刺指向准星 */
     /* 3.97 机瞄 / 红点 ADS：整把枪端到屏幕正中，照门（红点镜片）精确对在准心上 */
     if(typeof EX_ADS!=='undefined'){
       const kd=(typeof exSightKind==='function')?exSightKind():'iron';
@@ -14542,23 +14593,8 @@ function animate(){
       if(typeof exApplyCharSkinHands==='function'&&player._cskinD!==exCharSkinId()){ player._cskinD=exCharSkinId(); exApplyCharSkinHands(); }
       if(KNIFE_FX.parts&&!KNIFE_FX.parts.parent) KNIFE_FX.parts=null;
       if(KNIFE_FX.parts){ const tt=performance.now(); KNIFE_FX.parts.children.forEach((m,i)=>{ const a=m.userData.a+tt*0.0024; m.position.set(Math.cos(a)*m.userData.r,m.userData.y+Math.sin(tt*0.004+i)*0.022,Math.sin(a)*m.userData.r*0.45); }); }
-      if(curWpn==='tknife'&&meleeT>0&&gameMode==='extract'&&!scoped&&KNIFE_FX.r>1&&meleeKind!=='kth'&&meleeKind!=='kthh'){
-        if(!KFX_TRAIL){
-          KFX_TRAIL=new THREE.Mesh(new THREE.RingGeometry(.55,1.42,30,1,-0.95,1.9),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false,fog:false}));
-          KFX_TRAIL.renderOrder=990; KFX_TRAIL.frustumCulled=false; scene.add(KFX_TRAIL);
-        }
-        const kk=1-meleeT; const sK=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
-        camera.getWorldDirection(_kfxV);
-        KFX_TRAIL.visible=true; KFX_TRAIL.material.color.setHex((sK&&sK.trail)||0xdfe8f2);
-        KFX_TRAIL.material.opacity=Math.sin(Math.min(1,kk*1.2)*Math.PI)*0.85;
-        KFX_TRAIL.position.copy(camera.position).addScaledVector(_kfxV,0.95);
-        KFX_TRAIL.quaternion.copy(camera.quaternion);
-        const _vh=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
-        const _dz=(meleeKind==='k2')?-1:1, _ts=(meleeKind==='k3')?(_vh?1.75:1.3):(meleeKind==='k2'?(_vh?1.3:1.06):(_vh?1.2:1.0));
-        KFX_TRAIL.scale.setScalar(_ts);
-        KFX_TRAIL.rotateZ(_dz*(-1.35+kk*2.7)); KFX_TRAIL.rotateX(-0.12);
-      } else if(KFX_TRAIL&&KFX_TRAIL.visible){ KFX_TRAIL.visible=false; }
-      for(let i=KFX_BURSTS.length-1;i>=0;i--){ const b=KFX_BURSTS[i]; b.t+=dt; const u=b.t/b.dur; if(u>=1){ scene.remove(b.m); b.m.geometry.dispose(); b.m.material.dispose(); KFX_BURSTS.splice(i,1); continue; } b.m.scale.setScalar(1+u*b.grow); b.m.material.opacity=(1-u)*0.92; b.m.rotation.z+=dt*(b.spin||4); }
+      if(KFX_TRAIL&&KFX_TRAIL.visible) KFX_TRAIL.visible=false;   /* 3.104：环形刀光彻底去掉 */
+      for(let i=KFX_BURSTS.length-1;i>=0;i--){ const b=KFX_BURSTS[i]; b.t+=dt; const u=b.t/b.dur; if(u>=1){ scene.remove(b.m); if(b.m.geometry)b.m.geometry.dispose(); if(b.m.material&&b.m.material.dispose)b.m.material.dispose(); if(b.mat&&b.mat.dispose)b.mat.dispose(); KFX_BURSTS.splice(i,1); continue; } b.m.scale.setScalar(1+u*b.grow); const _mm=b.mat||b.m.material; if(_mm) _mm.opacity=(1-u)*0.92; b.m.rotation.z+=dt*(b.spin||4); }
     }catch(e){}
     if(typeof EX_INS!=='undefined'){
       const _on=EX_INS.on&&gameMode==='extract';
@@ -14945,8 +14981,8 @@ function animate(){
       ZFLOW.age+=dt; ZFLOW.timer-=dt;
       if(!ZFLOW.dist || ZFLOW.timer<=0){ ZFLOW.timer=0.45; ZFLOW.busy=false; zflowRebuild(player.pos.x,player.pos.z); }
       const targets=[];
-      if(!(player.downed&&inCoop())) targets.push({id:myId||'me',x:player.pos.x,z:player.pos.z,self:true});
-      for(const r of remote.values()){ if(!r.downed&&!r.dead) targets.push({id:r.id,x:r.mesh.position.x,z:r.mesh.position.z,self:false}); }
+      if(!(player.downed&&inCoop())) targets.push({id:myId||'me',x:player.pos.x,z:player.pos.z,self:true,feet:feetY});
+      for(const r of remote.values()){ if(!r.downed&&!r.dead){ const _rf=Math.max(0,((r.mesh.position.y||1.7)-1.7)); targets.push({id:r.id,x:r.mesh.position.x,z:r.mesh.position.z,self:false,feet:groundH(r.mesh.position.x,r.mesh.position.z,_rf)}); } }
       for(const z of zombies){
         if(z.type==='dummy'){
           if(z.downT>0){
@@ -15212,14 +15248,49 @@ function animate(){
             z.hp=0; z.mesh.visible=false; scene.remove(z.mesh);
             continue;
           }
+          /* 3.104：丧尸咬人必须“同一层 + 中间没墙 + 贴脸”三样全满足，杜绝一楼隔墙/隔楼板咬到二楼；并且要抬手蓄力 0.5 秒才有伤害（有进程、能躲） */
+          z.mesh.rotation.x=0;
+          const _zFeet=(z.feet==null?0:z.feet);
+          const _tFeet=(best.feet==null)?_zFeet:best.feet;
+          const _floorGap=Math.abs(_tFeet-_zFeet);
+          const _sameFloor=_floorGap<1.05;
+          const _canBite=(function(){ if(!_sameFloor||bd>z.range) return false; return hasLine(z.x,z.z,best.x,best.z); })();
           let mdx=0,mdz=0;
-          if(bd>z.range){
+          if(z.atkW>0){
+            /* 蓄力前摇：站定、身体后仰、双爪高举；蓄满那一下再检查还在不在攻击范围内 */
+            z.atkW-=dt;
+            const wp=1-Math.max(0,z.atkW)/Math.max(.1,z.atkDur||.5);
+            z.mesh.rotation.x=-0.17*Math.sin(Math.min(1,wp)*Math.PI*.72);
+            z.armL.rotation.x=-1.45-1.15*wp; z.armR.rotation.x=-1.4-1.1*wp;
+            if(z.atkW<=0){
+              z.atkW=0; z.mesh.rotation.x=0;
+              if(z.hp>0&&z.confuseT<=0&&z.stunT<=0){
+                const _t2=(best.feet==null)?_zFeet:best.feet;
+                if(Math.hypot(best.x-z.x,best.z-z.z)<=z.range+0.28&&Math.abs(_t2-_zFeet)<1.05&&hasLine(z.x,z.z,best.x,best.z)){
+                  if(best.self) hurtPlayer(z.dmg,"zombie",z.x,z.z); else sendHurt(best.id,z.dmg,z.x,z.z);
+                  z.attackCd=(z.type==='runner')?.85:1.05;
+                }else{ z.attackCd=.35; }
+              }
+            }
+          }
+          if(z.atkW>0){
+            /* 蓄力中：原地不动，朝向锁定的玩家（面向在下面统一处理） */
+          }else if(bd>z.range||!_canBite){
             /* 朝锁定的最近玩家迈一步（带墙体碰撞）
-               3.48：更聪明的走位 —— 扇形探测绕障 + 互相让位不叠罗汉 + 个体包围角度 */
+               3.48：更聪明的走位 —— 扇形探测绕障 + 互相让位不叠罗汉 + 个体包围角度
+               3.104：玩家在另一层时先导航去最近斜坡/楼梯口，再顺着坡上来，不再站在楼下原地发呆 */
             const px=z.x, pz=z.z;
             let tx=dx/bd, tz=dz/bd;
+            let _onRampPath=false;
+            if(!_sameFloor&&Math.abs(_floorGap)>1.0&&typeof zRampGoal==='function'){
+              const rg=zRampGoal(z.x,z.z,_zFeet,_tFeet);
+              if(rg){
+                const rdx=rg.x-z.x, rdz=rg.z-z.z, rl=Math.hypot(rdx,rdz);
+                if(rl>0.25){ tx=rdx/rl; tz=rdz/rl; _onRampPath=true; }
+              }
+            }
             /* 预判：朝着“你将要到的地方”截过去（跑动中拐弯也甩不掉） */
-            if(best.self&&bd>2.2){
+            if(best.self&&bd>2.2&&!_onRampPath){
               const lead=Math.min(1.15, bd/Math.max(.8,zspd)*.58);
               const lxp=best.x+zTrack.vx*lead-z.x, lzp=best.z+zTrack.vz*lead-z.z;
               const ll=Math.hypot(lxp,lzp)||1;
@@ -15227,7 +15298,7 @@ function animate(){
               const nn=Math.hypot(tx,tz)||1; tx/=nn; tz/=nn;
             }
             /* 看不到你就走流场：沿着 BFS 距离场绕楼、绕墙、绕箱子找你，不再贴墙打转 */
-            if(best.self&&bd>2.0&&!hasLine(z.x,z.z,best.x,best.z)){
+            if(best.self&&!_onRampPath&&!hasLine(z.x,z.z,best.x,best.z)&&(bd>2.0||!_sameFloor||!_canBite)){
               const fd=zflowDir(z.x,z.z);
               if(fd){
                 tx=fd.x*.88+tx*.12; tz=fd.z*.88+tz*.12;
@@ -15243,7 +15314,7 @@ function animate(){
               const rx=tx*ca-tz*sa, rz=tx*sa+tz*ca; tx=rx; tz=rz;
             }
             /* 前面挡墙/挡箱子？左右扇形探路，选“能走得更远 + 最接近目标方向”的角度，并记住偏好方向防抖 */
-            if((best.self?hasLine(z.x,z.z,best.x,best.z):true)&&(collide(z.x+tx*.95, z.z+tz*.95) || collide(z.x+tx*zspd*dt*3.6, z.z+tz*zspd*dt*3.6))){
+            if((_onRampPath||!best.self||(hasLine(z.x,z.z,best.x,best.z)&&_sameFloor))&&(collide(z.x+tx*.95, z.z+tz*.95) || collide(z.x+tx*zspd*dt*3.6, z.z+tz*zspd*dt*3.6))){
               const base=Math.atan2(tx,tz);
               let bestOff=0, bestScore=-1e9;
               const pref=z.avoidDir||0;
@@ -15302,8 +15373,9 @@ function animate(){
                 z.aimX=best.x; z.aimZ=best.z; z.aimSelf=best.self; z.aimId=best.id;
                 setAimGlow(z,true);
               }else{
-                z.attackCd=1;
-                if(best.self) hurtPlayer(z.dmg,"zombie",z.x,z.z); else sendHurt(best.id,z.dmg,z.x,z.z);
+                /* 3.104：先起手蓄力（跑步者是 0.36 秒，其余 0.5 秒），蓄满才真正咬下来 */
+                z.atkDur=(z.type==='runner')?.36:.5;
+                z.atkW=z.atkDur;
               }
             }
           }
