@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.101 -->
+<!-- 版本编号：3.102 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1461,7 +1461,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.101 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.102 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1865,7 +1865,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.101";
+const VERSION="3.102";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -2085,6 +2085,8 @@ function fitViewModel(){
   /* 短枪（手枪之类）在竖屏里别塞满屏幕，不然就是一整块砖糊在手上 */
   if((box.max.z-box.min.z)<.38&&!wide) pickS*=.74;
   pickS*=1.02;                    /* 已经贴脸了，再乘 1.38 会糊满屏 */
+  /* 3.102 单手小刀真的小一号：之前自适应会把刀重新放大到占半个屏，不像“小刀” */
+  if(curWpn==='tknife'&&typeof exKnifeKind==='function'&&exKnifeKind()==='light'){ pickS*=.64; pickX=Math.min(.40,pickX+.06); }
   viewModel.scale.setScalar(pickS);
   vmBaseX=wide?(pickX*.9+.02):(pickX*.82+.10);   /* 横屏别太靠右，手要留在画面里 */
   vmBaseY=wide?-.06:-.19;   /* 横屏：整把枪往上抬一点，手才不会被屏幕底边切掉 */
@@ -2697,6 +2699,7 @@ function buildMeleeModel(key){
   const _KT0=(key==='tknife'&&typeof exKnifeKind==='function')?exKnifeKind():'light';
   const _HV0=(key==='tknife'&&_KT0==='heavy');
   if(_HV0){ root.rotation.set(1.16,-.17,.09); root.scale.setScalar(sc*.74*.60); }
+  else if(key==='tknife'){ root.scale.setScalar(sc*.60*.64); }   /* 3.102 单手小刀缩小：之前太大不像小刀 */
   /* 3.63：大锤/长矛按真实比例放大，之前小得跟玩具一样，抡起来只有一拃长 */
   if(key==='pike'){ root.rotation.set(0.09,0.02,0.0); root.scale.setScalar(sc*.62); }   /* 长矛：横着端平，矛尖朝前 */
   {
@@ -5673,7 +5676,7 @@ function updateRemoteGun(r){
     r.gun.material.color.set(s.edge||w.color);
     if(s.glow!==undefined&&r.gun.material.emissive) r.gun.material.emissive.set(s.glow);
     if(s.hand==='heavy'){ r.gun.scale.set(1.9,1.7,2.2); r.gun.position.set(.42,.98,.15); }
-    else { r.gun.scale.set(.9,.9,1.25); r.gun.position.set(.42,.95,.15); }
+    else { r.gun.scale.set(.72,.72,1.05); r.gun.position.set(.42,.95,.15); }
     return;
   }
   if(r.gun.material.emissive) r.gun.material.emissive.set(0x000000);
@@ -11814,10 +11817,135 @@ function exInspectStart(){
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
   if(EX_INS.on){ EX_INS.on=false; EX_INS.t=0; return; }   /* 检视中再按一次：直接收起 */
   if(player.reloading) return;
-  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=4.6; EX_INS.ph=0;
+  EX_INS.on=true; EX_INS.t=0; EX_INS.ph=0;
+  let _inm='';
+  if(curWpn==='tknife'&&typeof exKnifeInspectBegin==='function'){
+    exKnifeInspectBegin();
+    const _ks=exKnifeSkin(), _hv=exKnifeKind()==='heavy';
+    EX_INS.dur=_ks.id==='k0'?3.2:(_hv?(_ks.r>=4?5.2:4.8):(_ks.r>=4?4.8:(_ks.r>=3?4.4:4.0)));
+    _inm=_ks.n+' · '+(_hv?'双手重刀':'单手小刀')+'（'+(_ks.id==='k0'?'抛空翻转':'专属花式检视')+'）';
+  }else{
+    EX_INS.dur=4.6;
+    if(typeof exKnifeInspectRestore==='function') exKnifeInspectRestore();
+    const w=wpn(); _inm=(w&&w.fullName)||(w&&w.name)||'';
+  }
   if(typeof EX_ADS!=='undefined'){ EX_ADS.held=false; EX_ADS.touch=false; pushAim=false; }
   playSound('pick');
-  const w=wpn(); message('检视武器：'+((w&&w.fullName)||(w&&w.name)||''),false);
+  message('检视武器：'+_inm,false);
+}
+/* ===== 3.102 战术刀专属检视 =====
+   原版小刀 k0：抬到中间 → 往上一抛 → 空中翻两圈 → 落回手里 → 翻面展示 → 收回
+   付费刀皮：按稀有度做转刀（绕握把平面转）→ 翻腕（前后翻）→ 左右翻面看细节；传说再爆一圈刀光
+   单手小刀转得快、抛得高；双手重刀转得慢、更沉、幅度大 */
+const EX_KINS={root:null,px:0,py:0,pz:0,rx:0,ry:0,rz:0};
+function exKnifeInspectBegin(){
+  const r=(typeof KNIFE_FX!=='undefined')?KNIFE_FX.root:null;
+  EX_KINS.root=r||null;
+  if(r){ EX_KINS.px=r.position.x; EX_KINS.py=r.position.y; EX_KINS.pz=r.position.z; EX_KINS.rx=r.rotation.x; EX_KINS.ry=r.rotation.y; EX_KINS.rz=r.rotation.z; }
+}
+function exKnifeInspectRestore(){
+  const r=EX_KINS.root;
+  if(r&&r.position&&r.rotation){ try{ r.position.set(EX_KINS.px,EX_KINS.py,EX_KINS.pz); r.rotation.set(EX_KINS.rx,EX_KINS.ry,EX_KINS.rz); }catch(e){} }
+  EX_KINS.root=null;
+}
+function exKnifePivotOff(e){
+  /* 绕刀身中点转：返回“保持中点不动”的根节点平移补偿（根节点本地坐标） */
+  const pc=new THREE.Vector3(0,0,-0.206);
+  const rp=pc.clone().applyEuler(e);
+  return {x:pc.x-rp.x, y:pc.y-rp.y, z:pc.z-rp.z};
+}
+function exKnifeInspectPose(it){
+  const S=vmSmooth, cl=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+  const K=(t,a)=>{ if(t<=a[0][0]) return a[0][1]; for(let i=1;i<a.length;i++){ if(t<=a[i][0]){ const d=a[i][0]-a[i-1][0]; const u=S(d>1e-6?(t-a[i-1][0])/d:1); return a[i-1][1]+(a[i][1]-a[i-1][1])*u; } } return a[a.length-1][1]; };
+  const up=S(cl(it,0,0.08))*(1-S(cl(it,0.90,1)));
+  const ks=(typeof exKnifeSkin==='function')?exKnifeSkin():{id:'k0',r:1};
+  const hv=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
+  let o={x:0,y:0,z:0,rx:0,ry:0,rz:0,kx:0,ky:0,kz:0,krx:0,kry:0,krz:0,ph:1};
+  if(ks.id==='k0'){
+    /* ——— 原版小刀：抛到半空绕刀身中点翻转两圈 → 落回手里 → 正反翻面展示 ——— */
+    const dip=-0.030*Math.sin(Math.PI*cl(it,0.05,0.13));
+    const cdip=-0.042*Math.sin(Math.PI*cl(it,0.64,0.74));
+    const u=cl(it,0.13,0.67), fly=u>0&&u<1?4*u*(1-u):0;
+    o.x=-0.200*up; o.y=-0.085*up+dip+cdip; o.z=0.015*up;
+    o.krx=Math.PI*2*2*u;                          /* 空中翻两整圈 */
+    o.kry=0.26*Math.sin(Math.PI*u);
+    if(fly>0){
+      const e=new THREE.Euler(EX_KINS.rx+o.krx, EX_KINS.ry+o.kry, EX_KINS.rz,'XYZ');
+      const po=exKnifePivotOff(e);
+      o.kx=po.x; o.ky=po.y+0.24*fly; o.kz=po.z;
+    }
+    const sw=cl(it,0.67,0.90), show=Math.sin(sw*Math.PI*2), env=Math.sin(Math.PI*sw);
+    o.ry=0.70*show; o.rz=0.42*show; o.rx=-0.42*env;      /* 接住后翻面看正反 */
+    o.ph=it<0.13?1:(it<0.40?2:(it<0.67?3:(it<0.90?4:5)));
+    return o;
+  }
+  if(!hv){
+    /* ——— 付费单手小刀：快节奏转刀 → 翻腕 → 翻面亮细节 ——— */
+    const turns=ks.r>=4?4:(ks.r>=3?3:2), lift=ks.r>=3?0.15:0.08;
+    const a1=0.10, b1=0.36, b2=0.54;
+    const p1=cl(it,a1,b1), p2=cl(it,b1,b2), sw=cl(it,b2,0.88);
+    o.x=-0.212*up; o.y=0.038*up; o.z=0.015*up;
+    if(it>=a1&&it<=b1){
+      o.krz=Math.PI*2*turns*p1;                   /* 绕握把在屏幕平面里转刀 */
+      o.krx=-0.32*Math.sin(Math.PI*p1);
+      o.ky=0.07*Math.sin(Math.PI*p1);
+    }else if(it>b1&&it<=b2){
+      const e=S(p2);
+      o.krx=Math.PI*2*e;                          /* 抬起来前后翻滚 */
+      o.ky=lift*Math.sin(Math.PI*p2);
+      o.kry=0.25*Math.sin(Math.PI*p2);
+    }else if(it>b2&&it<0.88){
+      o.ry=K(sw,[[0,0],[0.20,0.98],[0.42,0.90],[0.58,0.08],[0.78,-0.88],[0.92,-0.78],[1,0]]);
+      o.rx=K(sw,[[0,0],[0.20,-0.44],[0.42,-0.70],[0.58,-0.40],[0.78,-0.54],[1,0]]);
+      o.rz=K(sw,[[0,0],[0.20,0.42],[0.42,0.20],[0.58,0.02],[0.78,-0.36],[1,0]]);
+      o.z+=K(sw,[[0,0],[0.30,0.02],[0.48,0.05],[0.62,0.02],[0.80,0.045],[1,0]])*0.55;
+    }
+    o.ph=it<a1?1:(it<b1?2:(it<b2?3:(it<0.88?4:5)));
+    return o;
+  }
+  /* ——— 付费双手重刀：慢慢转一整圈 → 沉腕翻转 → 翻面亮细节（带重量下沉） ——— */
+  const turns=ks.r>=4?2:1, flips=ks.r>=4?2:1;
+  const a1=0.12, b1=0.44, b2=0.62;
+  const p1=cl(it,a1,b1), p2=cl(it,b1,b2), sw=cl(it,b2,0.90);
+  o.x=-0.222*up; o.y=0.048*up-0.022*Math.sin(Math.PI*cl(it,0.03,0.12))+0.018*Math.sin(Math.PI*cl(it,0.44,0.62)); o.z=0.016*up;
+  if(it>=a1&&it<=b1){
+    o.krz=Math.PI*2*turns*S(p1);
+    o.krx=-0.22*Math.sin(Math.PI*p1);
+    o.ky=0.05*Math.sin(Math.PI*p1);
+  }else if(it>b1&&it<=b2){
+    const e=S(p2);
+    o.krx=Math.PI*2*flips*e;
+    o.ky=0.10*Math.sin(Math.PI*p2)-0.05*Math.sin(Math.PI*e);
+    o.kry=0.20*Math.sin(Math.PI*p2);
+    o.y-=0.030*Math.sin(Math.PI*e);
+  }else if(it>b2&&it<0.90){
+    o.ry=K(sw,[[0,0],[0.22,0.86],[0.44,0.80],[0.60,0.10],[0.78,-0.80],[0.92,-0.72],[1,0]]);
+    o.rx=K(sw,[[0,0],[0.22,-0.46],[0.46,-0.74],[0.62,-0.42],[0.80,-0.56],[1,0]]);
+    o.rz=K(sw,[[0,0],[0.22,0.38],[0.46,0.16],[0.62,0.0],[0.80,-0.32],[1,0]]);
+    o.z+=K(sw,[[0,0],[0.32,0.025],[0.50,0.055],[0.64,0.025],[0.80,0.05],[1,0]])*0.55;
+  }
+  o.ph=it<a1?1:(it<b1?2:(it<b2?3:(it<0.90?4:5)));
+  return o;
+}
+function exKnifeInspectCue(ph){
+  try{
+    if(curWpn!=='tknife'||typeof exKnifeSkin!=='function'){ if(ph>1) playSound('pick'); return; }
+    const ks=exKnifeSkin(), hv=exKnifeKind()==='heavy';
+    if(ks.id==='k0'){
+      if(ph===2&&typeof exKnifeSfx==='function') exKnifeSfx('swing',0,false);
+      else if(ph===4) playSound('pick');
+    }else{
+      if(ph===2&&typeof exKnifeSfx==='function') exKnifeSfx('swing',hv?2:0,hv);
+      else if(ph===3&&typeof exKnifeSfx==='function') exKnifeSfx('swing',hv?2:1,hv);
+      else if(ph===4){
+        playSound('pick');
+        if(ks.r>=4&&typeof kfxBurst==='function'){
+          camera.getWorldDirection(_kfxV);
+          kfxBurst(camera.position.x+_kfxV.x*1.1,camera.position.y+_kfxV.y*1.1-0.05,camera.position.z+_kfxV.z*1.1,(ks.trail!==undefined?ks.trail:ks.glow)||0xffffff,hv?1.9:1.3,.6);
+        }
+      }
+    }
+  }catch(e){}
 }
 function exOpSkill(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won||player.downed) return;
@@ -12483,7 +12611,7 @@ function exlShop(){
 }
 /* ===== 出击装备生效 ===== */
 function ex3GunEquipNow(which, reset){
-  try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; document.body.classList.remove('inspecting'); const _tgx=document.getElementById('inspTag'); if(_tgx) _tgx.classList.remove('on'); }catch(e){}
+  try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; if(typeof exKnifeInspectRestore==='function') exKnifeInspectRestore(); document.body.classList.remove('inspecting'); const _tgx=document.getElementById('inspTag'); if(_tgx) _tgx.classList.remove('on'); }catch(e){}
   const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
   if(!g) return false;
   EX_RAID.cur=which; if(which!=='mel') EX_RAID.prev=which;
@@ -14365,13 +14493,21 @@ function animate(){
       const it=EX_INS.t/EX_INS.dur;
       if(it>=1||(typeof bagOpen!=='undefined'&&bagOpen)||player.reloading||scoped){ EX_INS.on=false; EX_INS.t=0; }
       else{
-        const ps=exInspectPose(it);
+        const _isk=(curWpn==='tknife'&&typeof exKnifeInspectPose==='function'&&typeof KNIFE_FX!=='undefined'&&KNIFE_FX.root);
+        let ps,_ph;
+        if(_isk){
+          if(!EX_KINS.root) exKnifeInspectBegin();
+          ps=exKnifeInspectPose(it);
+          const _kr=EX_KINS.root;
+          if(_kr){ _kr.position.set(EX_KINS.px+ps.kx,EX_KINS.py+ps.ky,EX_KINS.pz+ps.kz); _kr.rotation.set(EX_KINS.rx+ps.krx,EX_KINS.ry+ps.kry,EX_KINS.rz+ps.krz); }
+          _ph=ps.ph;
+        }else{ ps=exInspectPose(it); _ph=it<0.28?1:(it<0.50?2:(it<0.72?3:4)); }
         viewModel.position.x+=ps.x; viewModel.position.y+=ps.y; viewModel.position.z+=ps.z;
         viewModel.rotation.x+=ps.rx; viewModel.rotation.y+=ps.ry; viewModel.rotation.z+=ps.rz;
-        const _ph=it<0.28?1:(it<0.50?2:(it<0.72?3:4));
-        if(_ph!==EX_INS.ph){ EX_INS.ph=_ph; if(_ph>1) playSound('pick'); }
+        if(_ph!==EX_INS.ph){ EX_INS.ph=_ph; if(_isk&&typeof exKnifeInspectCue==='function') exKnifeInspectCue(_ph); else if(_ph>1) playSound('pick'); }
       }
     }
+    if(typeof EX_KINS!=='undefined'&&EX_KINS.root&&!(typeof EX_INS!=='undefined'&&EX_INS.on&&curWpn==='tknife')) exKnifeInspectRestore();
     /* 3.99 皮肤逐帧：第一人称手部 / 刀身粒子 / 刀光弧 / 命中爆环 */
     try{
       if(typeof exApplyCharSkinHands==='function'&&player._cskinD!==exCharSkinId()){ player._cskinD=exCharSkinId(); exApplyCharSkinHands(); }
@@ -14401,7 +14537,8 @@ function animate(){
       const _tg=document.getElementById('inspTag');
       if(_tg){ _tg.classList.toggle('on',_on);
         if(_on){
-          const _fn=(typeof EXW!=='undefined'&&EXW.stats&&EXW.stats.w&&EXW.stats.w.fullName)||(wpn()&&wpn().name)||'';
+          let _fn=(typeof EXW!=='undefined'&&EXW.stats&&EXW.stats.w&&EXW.stats.w.fullName)||(wpn()&&wpn().name)||'';
+          if(curWpn==='tknife'&&typeof exKnifeSkin==='function'){ try{ const _iks=exKnifeSkin(); _fn=_iks.n+' · '+(exKnifeKind()==='heavy'?'双手重刀':'单手小刀'); }catch(e){} }
           const _nm=document.getElementById('inspName'); if(_nm&&_nm.textContent!==_fn) _nm.textContent=_fn;
           const _u=document.getElementById('inspBarU'); if(_u) _u.style.width=Math.min(100,Math.round(EX_INS.t/EX_INS.dur*100))+'%';
         }
