@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.108 -->
+<!-- 版本编号：3.109 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.108]</title>
+<title>屎命召唤：机长突围 2 [3.109]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@
   #bossBar.rage{border-color:rgba(255,120,40,.9);box-shadow:0 0 22px rgba(255,80,20,.55),inset 0 0 12px rgba(0,0,0,.6)}
   #extract{left:50%;top:64px;transform:translateX(-50%);font-size:14px;font-weight:bold;color:#7dffb0;text-align:center;text-shadow:0 0 8px #000}
   #msg{left:50%;top:22%;transform:translateX(-50%);font-size:19px;color:#f5d76e;text-align:center;white-space:nowrap;max-width:90vw;white-space:normal}
-  #hint{left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;opacity:.75;text-align:center}
+  #hint{left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;opacity:.72;text-align:center;max-width:96vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
   .dmg-pop{position:fixed;left:50%;top:42%;transform:translateX(-50%);color:#ffd24a;font-weight:bold;font-size:20px;pointer-events:none;z-index:20;text-shadow:0 0 6px #000;animation:dmgUp .6s ease-out forwards}
   .dmg-pop.head{color:#ff5a5a;font-size:24px}
   @keyframes dmgUp{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-34px}}
@@ -1343,6 +1343,11 @@ body.exRaidPlaying #exMapBtn{display:block}
     #exLobby .dfStGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
   }
 
+  /* ===== 3.109 备用武器槽「换枪」键：只在备用槽有枪时出现在手机端 ===== */
+  #btnSwap{display:none;position:fixed;right:24px;bottom:320px;width:58px;height:58px;border-radius:50%;background:rgba(50,120,160,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;align-items:center;justify-content:center;z-index:12;user-select:none}
+  body.touch-mode.hasAlt #btnSwap{display:flex}
+  @media (orientation: landscape) and (max-width: 900px){ #btnSwap{right:auto;left:644px;bottom:auto;top:118px;width:48px;height:48px;font-size:12px} }
+  @media (orientation: portrait){ #btnSwap{left:8px;right:auto;top:234px;bottom:auto;width:56px;height:56px;font-size:13px} }
   /* ===== 3.108 HUD 布局修正：设置按钮不再压状态面板；刀键/检视键不压小地图；竖屏按钮不互压 ===== */
   @media (orientation: landscape) and (min-width: 761px){
     #btnPause{left:auto;right:172px;top:12px;bottom:auto}
@@ -1390,7 +1395,7 @@ body.exRaidPlaying #exMapBtn{display:block}
       <button onclick="resetRangeCfg()">恢复默认</button>
       <button class="rcSave" onclick="applyRangeCfgFromUI()">保存并重摆</button>
     </div>
-    <div class="rcTip">距离 3～44 米（从你出生点往前算），血量 10～9999。保存后会立刻按新设置重摆人偶，打空了照样倒、过两秒自己起来满血。</div>
+    <div class="rcTip">距离 3～88 米（从你出生点往前算），血量 10～9999。保存后会立刻按新设置重摆人偶，打空了照样倒、过两秒自己起来满血。</div>
   </div>
 </div>
 <div id="sanFx"></div>
@@ -1466,6 +1471,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 <div id="btnGrenade" class="touch">手雷</div>
 <div id="btnScope" class="touch">镜</div>
 <div id="btnKnife" class="touch">🔪</div>
+<div id="btnSwap" class="touch">换枪</div>
 <div id="btnTrap" class="touch">屎雷</div>
 <div id="btnSlide" class="touch">滑铲</div>
 <div id="btnRun" class="touch">跑</div>
@@ -1476,7 +1482,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.108</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.109</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1572,8 +1578,8 @@ body.exRaidPlaying #exMapBtn{display:block}
       <p>举盾时想开枪：按开火会自动收盾，要 0.75 秒；被盾撞倒的人 0.5 秒才能爬起来。</p>
       <h3>机场搜打撤（主要玩法）</h3>
       <p>开局选尸潮档位：<b>轻尸潮</b>（丧尸少三成，第 3 波照出 BOSS）、<b>重尸潮</b>（丧尸多五成）。北边是开放营区，三间棚屋（配电房 / 油料间 / 军械间）加一个四面敞开的<b>军械棚</b>。</p>
-      <p><b>总电闸在配电房</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。木箱 45 零件抽一次、能连抽，约 13% 出<b>小丑</b>（箱子消失、3 秒后换位置）。升级台 70 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。</p>
-      <p>油料间 / 军械间卷帘门 20 零件开，各两桶油。军械棚背墙有普通枪架，22~26 零件买（强枪只能开箱）。</p>
+      <p><b>总电闸在配电房</b>，拉闸通电后军械棚里的<b>长方形木箱</b>和<b>枪械升级台</b>才能用。木箱 22 零件抽一次、能连抽，约 13% 出<b>小丑</b>（箱子消失、3 秒后换位置）。升级台 35 零件把当前枪伤害 +55%、弹匣变大（每把枪一次）。</p>
+      <p>卷帘门 10 零件开、两桶油；军械棚背墙普通枪架 11~13 零件（强枪只能开箱）。全图油桶只有 8 桶，都在发电机附近；杀一只丧尸给 2 零件。</p>
       <p>目标：16 桶油里 <b>14 桶锁在 7 间锁房</b>，外面只散 2 桶。扛 <b>6 桶</b>到西南角的<b>撤离发电机</b>倒进去（扛着油跑得慢）。加满油也走不了：飞机会<b>紧急故障</b>，刷出 <b>3 个维修件</b>，装齐才开撤离圈，进绿圈守满时间起飞。</p>
       <h3>搜打撤 2.2 · 黑市经济</h3>
       <p>局内除了 28 件普通物资，三栋楼和街区里还散着 <b>14 件发光贵重战利品</b>（金表 1500、钻石 3200、金项链 1100、猪屎肉罐头 888…）。捡到的都算进<b>背包价值</b>，成功撤离才带得出来 → 自动进<b>仓库</b> → 主菜单「<b>黑市 · 仓库</b>」里卖成<b>金币</b>（存币，自动保存在本机）。撤离失败 / 窗口超时 / 整局超时，背包里的东西全丢，已存的金币不受影响。金币可以在黑市买装备：医疗包 300、弹药箱 250、防弹护甲 500、兴奋剂 450，下一局搜打撤开局自动带上（用掉就没）。</p>
@@ -1869,18 +1875,20 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* 3.108：cdnjs 放第一（实测最快），挂了再依次换 jsdelivr / unpkg，避免整页黑屏 */
+/* 3.109：备用源改成「串行同步拉取 + 只执行一次」，不会再出现 document.write 同时注入三份 three.js 报 Multiple instances */
 if(typeof THREE==='undefined'){
-  document.write('<script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');
-}
-if(typeof THREE==='undefined'){
-  document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
+  var __THREE_FALLBACK=['https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'];
+  for(var __ti=0;__ti<__THREE_FALLBACK.length&&typeof THREE==='undefined';__ti++){
+    try{ var __xhr=new XMLHttpRequest(); __xhr.open('GET',__THREE_FALLBACK[__ti],false); __xhr.send();
+      if(__xhr.status===200 && __xhr.responseText && __xhr.responseText.length>100000){ (0,eval)(__xhr.responseText); }
+    }catch(__e){}
+  }
 }
 </script>
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.108";
+const VERSION="3.109";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2137,17 +2145,17 @@ const KF_KTH=[[0,0,0,0,0,0,0],[.14,.015,.050,.030,-.35,.55,-.80],[.25,-.010,.095
 const KF_KTHH=[[0,0,0,0,0,0,0],[.17,.015,.050,.040,-.35,.55,-.80],[.28,-.010,.095,.080,-.42,.62,-.80],[.39,.008,-.050,-.200,-.66,.27,-.78],[.54,-.004,-.060,-.245,-.68,.25,-.78],[.70,.002,-.055,-.230,-.66,.26,-.78],[.86,.000,-.015,-.085,-.32,.45,-.95],[1,0,0,0,0,0,0]];
 /* 单手小刀：出手快、范围短、伤害低；双手重刀：挥得慢、范围长、伤害高、击退强、顿帧重 */
 const EX_KNIFE_COMBO_LIGHT=[
- {name:'横斩',kind:'k1',dmg:19,reach:2.65,arc:.20,kb:.16,shake:.32,stop:.026,cd:.42,rate:2.15,delay:175,size:.9,burst:.26},
- {name:'突刺',kind:'kth',dmg:25,reach:3.30,arc:.86,kb:.26,shake:.38,stop:.036,cd:.48,rate:1.95,delay:190,size:.85,burst:.22},
- {name:'反撩',kind:'k2',dmg:32,reach:2.75,arc:.26,kb:.62,shake:.72,stop:.064,cd:.64,rate:1.55,delay:235,size:1.55,burst:.44}
+ {name:'横斩',kind:'k1',dmg:12,reach:2.65,arc:.20,kb:.16,shake:.32,stop:.026,cd:.42,rate:2.15,delay:175,size:.9,burst:.26},
+ {name:'突刺',kind:'kth',dmg:16,reach:3.30,arc:.86,kb:.26,shake:.38,stop:.036,cd:.48,rate:1.95,delay:190,size:.85,burst:.22},
+ {name:'反撩',kind:'k2',dmg:20,reach:2.75,arc:.26,kb:.62,shake:.72,stop:.064,cd:.64,rate:1.55,delay:235,size:1.55,burst:.44}
 ];
 const EX_KNIFE_COMBO_HEAVY=[
- {name:'重横斩',kind:'k1',dmg:46,reach:3.75,arc:.16,kb:.55,shake:.72,stop:.070,cd:1.15,rate:1.05,delay:345,size:1.35,burst:.40},
- {name:'重突刺',kind:'kthh',dmg:64,reach:4.55,arc:.86,kb:1.05,shake:.86,stop:.085,cd:1.25,rate:.95,delay:415,size:1.25,burst:.36},
- {name:'崩山劈',kind:'k3',dmg:104,reach:4.1,arc:.16,kb:1.9,shake:1.35,stop:.15,cd:1.95,rate:.70,delay:720,size:3.0,burst:.85}
+ {name:'重横斩',kind:'k1',dmg:28,reach:3.75,arc:.16,kb:.55,shake:.72,stop:.070,cd:1.15,rate:1.05,delay:345,size:1.35,burst:.40},
+ {name:'重突刺',kind:'kthh',dmg:38,reach:4.55,arc:.86,kb:1.05,shake:.86,stop:.085,cd:1.25,rate:.95,delay:415,size:1.25,burst:.36},
+ {name:'崩山劈',kind:'k3',dmg:58,reach:4.1,arc:.16,kb:1.9,shake:1.35,stop:.15,cd:1.95,rate:.70,delay:720,size:3.0,burst:.85}
 ];
 const EX_KNIFE_COMBO=EX_KNIFE_COMBO_LIGHT;
-const EX_KNIFE_ORIG={name:'慢挥',kind:'swing',dmg:22,reach:2.1,arc:.58,kb:.04,shake:0,stop:0,cd:.86,rate:1.4,delay:320,size:0,burst:0};
+const EX_KNIFE_ORIG={name:'慢挥',kind:'swing',dmg:14,reach:2.1,arc:.58,kb:.04,shake:0,stop:0,cd:.86,rate:1.4,delay:320,size:0,burst:0};
 function exKnifeSeg(kind,step){ return (kind==='heavy'?EX_KNIFE_COMBO_HEAVY:EX_KNIFE_COMBO_LIGHT)[step]||EX_KNIFE_COMBO_LIGHT[0]; }
 function exKnifeTierMul(KS){ return KS&&KS.r>=4?1.15:(KS&&KS.r===3?1.0:.88); }
 /* 合成刀声：挥空=破风；命中=闷响+碎骨 */
@@ -2176,6 +2184,9 @@ function exKnifeSfx(kind,step,heavy){
   }catch(e){}
 }
 function exKnifeAttack(){
+  /* 3.109：挥刀消耗体力，没法无限站撸 */
+  if(player.stamina<9&&!player.stim&&!(player.rage>0)){ message("没力气挥刀了，喘口气再砍"); return; }
+  player.stamina=Math.max(0,player.stamina-9);
   const KS=exKnifeSkin(), orig=(!KS||KS.id==='k0'||KS.r<=1), kind=exKnifeKind(), heavy=(kind==='heavy');
   let stepIdx=0, P;
   if(orig){
@@ -3690,7 +3701,7 @@ const OLD_EVAC_POS={x:-24,z:-20};
 const EXTRACT_EVAC_POS={x:68,z:-68};
 const EXTRACT_SPAWN_POS={x:-70,z:68};
 const EX_WORLD_R=82;       /* 3.97：街区扩大一圈，可玩半径 ±82（原 ±54），出生点在西南、撤离点在东北，直线约 200 米 */
-const EX_MATCH_TIME=720;   /* 3.89 搜打撤：一局总时长（3.97 地图变大 → 12 分钟） */
+const EX_MATCH_TIME=600;   /* 3.109：一局总时长 10:00，和出击面板写的「局时长 10:00」对齐（原来 720 秒但 UI 写 10:00） */
 const EX_WINDOW=90;        /* 3.89 搜打撤：拉闸后撤离窗口只有 90 秒 */
 /* ===== 2.96 两张图：普通/无尽跑 2.07 那张老图，机场搜集油跑现在的机场图 ===== */
 const airportCols=[], oldCols=[];      /* 两套碰撞盒，切图时换引用 */
@@ -4546,9 +4557,9 @@ function buildExtractMap(){
     ring2.rotation.x=-Math.PI/2; ring2.position.set(EXTRACT_EVAC_POS.x,.08,EXTRACT_EVAC_POS.z); ring2.visible=false; G.add(ring2); exRing2=ring2;
   }
   signPlate('拾荒街区 · 撤离点 → 东北角',6.8,1.3,-42.5,3.1,41.5,Math.PI/4,'#9fe6ff');
-  G.add(new THREE.AmbientLight(0x9fb0c4,.6));
-  G.add(new THREE.HemisphereLight(0x9db4cc,0x2b2620,.45));
-  const sun2=new THREE.DirectionalLight(0xffd9a8,.55); sun2.position.set(-24,40,-16); G.add(sun2);
+  G.add(new THREE.AmbientLight(0xa9bdd2,.95));   /* 3.109：夜间亮度调高，地面/建筑不再一片深灰黑 */
+  G.add(new THREE.HemisphereLight(0xb4cbe6,0x3a342c,.8));
+  const sun2=new THREE.DirectionalLight(0xffd9a8,.9); sun2.position.set(-24,40,-16); G.add(sun2);
 }
 /* 配电闸/光柱外观切换（3.89） */
 function exSetSwitchVisual(on){
@@ -4901,49 +4912,49 @@ let extractProg=0, extractTold=false, evacSpawnT=0;
 let joinGuardT=0;   /* 从房间中途拉进局的客人，给 3 秒保护，别一进门就被啃 */
 
 const WEAPONS={
-  pistol:{name:"屎糊手枪",dmg:2,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x4e5a26,scale:1,speed:125},
-  shotgun:{name:"粪叉喷子",dmg:1,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,speed:105,pellets:5},
-  rocket:{name:"猪屎火箭筒",dmg:12,rpm:55,mag:1,reserve:4,spread:.005,auto:false,color:0x5d4037,scale:1.7,speed:46},
-  crossbow:{name:"屎叉弩",dmg:6,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:130},
-  minigun:{name:"屎转轮机枪",dmg:1,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3,speed:145},
-  flame:{name:"喷屎火枪",dmg:2,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
-  sniper:{name:"竹竿狙击枪",dmg:10,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:620,scope:4},
-  knife:{name:"屎棒砍刀",dmg:35,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
-  tknife:{name:"暗刃战术刀",dmg:38,rpm:185,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2b3038,scale:1.05,melee:true,sweep:2.3,knock:.2},
-  revolver:{name:"屎管左轮",dmg:9,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:155},
-  grenade:{name:"粪浆榴弹枪",dmg:7,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
-  mace:{name:"铁球屎锤",dmg:30,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
-  pike:{name:"屎叉长矛",dmg:28,rpm:150,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6b7a3a,scale:1.3,melee:true,thrust:true},
-  katana:{name:"屎光太刀",dmg:22,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
+  pistol:{name:"屎糊手枪",dmg:6,rpm:300,mag:12,reserve:48,spread:.02,auto:false,color:0x4e5a26,scale:1,speed:125},
+  shotgun:{name:"粪叉喷子",dmg:3,rpm:90,mag:6,reserve:18,spread:.09,auto:false,color:0xb0563a,scale:1.1,speed:105,pellets:5},
+  rocket:{name:"猪屎火箭筒",dmg:36,rpm:55,mag:1,reserve:4,spread:.005,auto:false,color:0x5d4037,scale:1.7,speed:46},
+  crossbow:{name:"屎叉弩",dmg:18,rpm:120,mag:5,reserve:20,spread:.008,auto:false,color:0x6b4a2a,scale:1.1,speed:130},
+  minigun:{name:"屎转轮机枪",dmg:3,rpm:1200,mag:60,reserve:180,spread:.06,auto:true,color:0x777777,scale:1.3,speed:145},
+  flame:{name:"喷屎火枪",dmg:6,rpm:300,mag:25,reserve:75,spread:.12,auto:true,color:0xd35400,scale:1.2,speed:38},
+  sniper:{name:"竹竿狙击枪",dmg:30,rpm:60,mag:4,reserve:12,spread:.002,auto:false,color:0x34495e,scale:1.4,speed:620,scope:4},
+  knife:{name:"屎棒砍刀",dmg:20,rpm:130,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b5a2b,scale:1.1,melee:true},
+  tknife:{name:"暗刃战术刀",dmg:22,rpm:185,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2b3038,scale:1.05,melee:true,sweep:2.3,knock:.2},
+  revolver:{name:"屎管左轮",dmg:27,rpm:100,mag:6,reserve:18,spread:.01,auto:false,color:0x4a3b2a,scale:1,pierce:1,speed:155},
+  grenade:{name:"粪浆榴弹枪",dmg:21,rpm:70,mag:4,reserve:12,spread:.01,auto:false,color:0x7a4a2a,scale:1.4,speed:58,rocket:true},
+  mace:{name:"铁球屎锤",dmg:18,rpm:170,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.05,melee:true},
+  pike:{name:"屎叉长矛",dmg:17,rpm:150,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x6b7a3a,scale:1.3,melee:true,thrust:true},
+  katana:{name:"屎光太刀",dmg:14,rpm:210,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x9b59b6,scale:1.15,melee:true},
   /* ===== 普通档常见枪（2.21 加）：都是常规射击，但定位不重叠 ===== */
-  smg:{name:"屎风冲锋枪",dmg:1,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1,speed:135},
-  assault:{name:"突击屎步枪",dmg:2,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15,speed:155},
-  tommy:{name:"坨子冲锋枪",dmg:3,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05,speed:130},
-  rifle:{name:"半自动屎步枪",dmg:5,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:175,scope:2.2},
-  slug:{name:"铅屎滑膛枪",dmg:9,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:145},
-  dual:{name:"双管粪喷",dmg:1,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,speed:105,pellets:4},
+  smg:{name:"屎风冲锋枪",dmg:3,rpm:900,mag:30,reserve:120,spread:.055,auto:true,color:0x3c4a5a,scale:1,speed:135},
+  assault:{name:"突击屎步枪",dmg:6,rpm:480,mag:25,reserve:100,spread:.03,auto:true,color:0x4a5a3c,scale:1.15,speed:155},
+  tommy:{name:"坨子冲锋枪",dmg:9,rpm:380,mag:20,reserve:80,spread:.045,auto:true,color:0x6b4a2a,scale:1.05,speed:130},
+  rifle:{name:"半自动屎步枪",dmg:15,rpm:200,mag:10,reserve:50,spread:.012,auto:false,color:0x5a4a3c,scale:1.2,speed:175,scope:2.2},
+  slug:{name:"铅屎滑膛枪",dmg:27,rpm:70,mag:1,reserve:12,spread:.02,auto:false,color:0x4a3d34,scale:1.25,speed:145},
+  dual:{name:"双管粪喷",dmg:3,rpm:120,mag:2,reserve:16,spread:.11,auto:false,color:0x8a5a3a,scale:1.15,speed:105,pellets:4},
   /* ===== 特殊机制武器（不是换皮，命中效果都不同）===== */
-  taser:{name:"电击屎枪",dmg:3,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,speed:135,chain:2,stun:.8},
-  cryo:{name:"冻屎喷射枪",dmg:1,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3,speed:40},
-  railgun:{name:"磁轨屎炮",dmg:14,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:320,scope:3.2},
-  toxin:{name:"毒屎喷枪",dmg:1,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true,speed:40},
-  sonic:{name:"音波屎炮",dmg:2,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,speed:135,pierce:2,knock:1.1},
-  nailer:{name:"射钉屎枪",dmg:2,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,speed:155,pierce:2},
-  pipe:{name:"工地钢管",dmg:26,rpm:180,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b8b8b,scale:1.1,melee:true,knock:1.0,sweep:2.4},
+  taser:{name:"电击屎枪",dmg:9,rpm:210,mag:8,reserve:32,spread:.02,auto:false,color:0x00a3c4,scale:1,speed:135,chain:2,stun:.8},
+  cryo:{name:"冻屎喷射枪",dmg:3,rpm:420,mag:40,reserve:120,spread:.11,auto:true,color:0x8fd6ff,scale:1.15,freeze:3,speed:40},
+  railgun:{name:"磁轨屎炮",dmg:42,rpm:40,mag:2,reserve:8,spread:0,auto:false,color:0x3d5a80,scale:1.5,pierce:4,speed:320,scope:3.2},
+  toxin:{name:"毒屎喷枪",dmg:3,rpm:360,mag:35,reserve:105,spread:.1,auto:true,color:0x6b8e23,scale:1.15,poison:true,speed:40},
+  sonic:{name:"音波屎炮",dmg:6,rpm:150,mag:10,reserve:30,spread:.04,auto:false,color:0x9b59b6,scale:1.3,speed:135,pierce:2,knock:1.1},
+  nailer:{name:"射钉屎枪",dmg:6,rpm:560,mag:20,reserve:100,spread:.03,auto:true,color:0x6b705c,scale:1,speed:155,pierce:2},
+  pipe:{name:"工地钢管",dmg:16,rpm:180,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x8b8b8b,scale:1.1,melee:true,knock:1.0,sweep:2.4},
   /* ===== 新机制武器 ===== */
-  ricochet:{name:"跳弹屎枪",dmg:5,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,speed:145,ricochet:true},
-  marker:{name:"标记屎枪",dmg:2,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,speed:145,mark:true},
-  laser:{name:"过热屎激光",dmg:2,rpm:600,mag:Infinity,reserve:Infinity,spread:0,auto:true,color:0x2b3a45,scale:1,speed:200,laser:true},
-  scythe:{name:"死神屎镰",dmg:34,rpm:120,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2c3e50,scale:1.3,melee:true,lifesteal:.5,sweep:2.7},
-  flail:{name:"屎链连枷",dmg:26,rpm:95,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.25,melee:true,knock:1.3,sweep:3.0},
-  greatsword:{name:"巨屎大剑",dmg:72,rpm:52,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x455a64,scale:1.5,melee:true,sweep:3.2,knock:.5,lifesteal:.2},
+  ricochet:{name:"跳弹屎枪",dmg:15,rpm:140,mag:6,reserve:24,spread:.01,auto:false,color:0x6b5a2a,scale:1,speed:145,ricochet:true},
+  marker:{name:"标记屎枪",dmg:6,rpm:200,mag:10,reserve:40,spread:.015,auto:false,color:0x2f6b4f,scale:1,speed:145,mark:true},
+  laser:{name:"过热屎激光",dmg:6,rpm:600,mag:Infinity,reserve:Infinity,spread:0,auto:true,color:0x2b3a45,scale:1,speed:200,laser:true},
+  scythe:{name:"死神屎镰",dmg:22,rpm:120,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x2c3e50,scale:1.3,melee:true,lifesteal:.5,sweep:2.7},
+  flail:{name:"屎链连枷",dmg:16,rpm:95,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x555555,scale:1.25,melee:true,knock:1.3,sweep:3.0},
+  greatsword:{name:"巨屎大剑",dmg:32,rpm:52,mag:Infinity,reserve:Infinity,spread:0,auto:false,color:0x455a64,scale:1.5,melee:true,sweep:3.2,knock:.5,lifesteal:.2},
   /* ===== 2.08+：新机制武器，不是换皮 ===== */
   sticky:{name:"黏屎贴雷枪",dmg:0,rpm:75,mag:4,reserve:12,spread:.02,auto:false,color:0xc8b07a,scale:1.2,speed:70,sticky:true,blast:26},
-  boomerang:{name:"回旋粪镖",dmg:9,rpm:170,mag:3,reserve:12,spread:.01,auto:false,color:0xb07a3a,scale:1,speed:40,boomerang:true},
-  bowling:{name:"屎球保龄炮",dmg:6,rpm:52,mag:3,reserve:9,spread:.008,auto:false,color:0x6b4a2a,scale:1.6,bowling:true,speed:18,pierce:9},
-  homing:{name:"追踪屎飞弹",dmg:9,rpm:70,mag:3,reserve:9,spread:.02,auto:false,color:0x8e44ad,scale:1.25,rocket:true,homing:true,speed:26},
-  split:{name:"分裂屎弹炮",dmg:8,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:95,split:3},
-  vortex:{name:"黑洞屎弹",dmg:2,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
+  boomerang:{name:"回旋粪镖",dmg:27,rpm:170,mag:3,reserve:12,spread:.01,auto:false,color:0xb07a3a,scale:1,speed:40,boomerang:true},
+  bowling:{name:"屎球保龄炮",dmg:18,rpm:52,mag:3,reserve:9,spread:.008,auto:false,color:0x6b4a2a,scale:1.6,bowling:true,speed:18,pierce:9},
+  homing:{name:"追踪屎飞弹",dmg:27,rpm:70,mag:3,reserve:9,spread:.02,auto:false,color:0x8e44ad,scale:1.25,rocket:true,homing:true,speed:26},
+  split:{name:"分裂屎弹炮",dmg:24,rpm:80,mag:4,reserve:12,spread:.01,auto:false,color:0x27ae60,scale:1.25,speed:95,split:3},
+  vortex:{name:"黑洞屎弹",dmg:6,rpm:45,mag:2,reserve:6,spread:.01,auto:false,color:0x6c3483,scale:1.3,speed:42,vortex:true},
 };
 /* 出枪分级表（从 3.90 恢复：3.91~3.103 期间 WPN_TIERS / WPN_TIER_ROLL / rollWeapon 被误删，开箱子直接 ReferenceError） */
 const WPN_TIERS={
@@ -5077,15 +5088,15 @@ let zombieSeq=0, zSpark=null;
 const SKIN={normal:0x6b8e4e,runner:0x8e6e4e,brute:0x4e5e3e,spitter:0x7a4e6e,boss:0x8e1f1f,exploder:0xd35400,crawler:0x9aa86a,screamer:0xe0d04a};
 /* 四种精英：颜色、血量、打法都不一样，别再每波都是同一只红尸王 */
 const BOSS_KINDS=[
-  {key:'king',  name:'精英尸王', color:0x8e1f1f, eye:0xff2b2b, dark:0x5c1515, hp:660, speed:1.06, dmg:46, tip:'三段弹幕 + 冲撞 + 震地'},
-  {key:'toxic', name:'毒脓王',   color:0x2f7d4f, eye:0x8bffb0, dark:0x14361f, hp:620, speed:1.14, dmg:40, tip:'成片毒弹 + 毒爆圈'},
-  {key:'ram',   name:'钢头冲王', color:0x5b2f9e, eye:0xc98bff, dark:0x2a1450, hp:600, speed:1.34, dmg:46, tip:'不停冲撞，撞完还震一下'},
-  {key:'hive',  name:'孵尸女王', color:0x8a6b12, eye:0xffe066, dark:0x463606, hp:640, speed:1.0,  dmg:38, tip:'不跟你打，一直叫小怪'}
+  {key:'king',  name:'精英尸王', color:0x8e1f1f, eye:0xff2b2b, dark:0x5c1515, hp:200, speed:1.06, dmg:46, tip:'三段弹幕 + 冲撞 + 震地'},
+  {key:'toxic', name:'毒脓王',   color:0x2f7d4f, eye:0x8bffb0, dark:0x14361f, hp:190, speed:1.14, dmg:40, tip:'成片毒弹 + 毒爆圈'},
+  {key:'ram',   name:'钢头冲王', color:0x5b2f9e, eye:0xc98bff, dark:0x2a1450, hp:180, speed:1.34, dmg:46, tip:'不停冲撞，撞完还震一下'},
+  {key:'hive',  name:'孵尸女王', color:0x8a6b12, eye:0xffe066, dark:0x463606, hp:190, speed:1.0,  dmg:38, tip:'不跟你打，一直叫小怪'}
 ];
 /* 3.61 靶场人偶：木桩靶子，不会动不会打人；打空血就当胸往后倒，躺一会儿自动弹起来满血 */
 const DUMMY_HP=120;
 /* 3.62 每个靶可单独设距离(米)和血量；存本地，下次进靶场还在 */
-const RANGE_DEF=[{d:5,hp:120},{d:10,hp:120},{d:15,hp:150},{d:25,hp:200},{d:40,hp:300},{d:55,hp:400},{d:75,hp:500}];
+const RANGE_DEF=[{d:6,hp:120},{d:12,hp:120},{d:18,hp:150},{d:8,hp:120},{d:18,hp:150},{d:30,hp:250},{d:45,hp:400}];   /* 3.109：4 号靶就在出生点正前方 8 米，其余左右对称散开 */
 const RANGE_LANE=[-9,-6,-3,0,3,6,9];   /* 7 条标准靶道，从左到右 1~7 号 */
 const RANGE_MAX_D=88;
 let rangeCfg=RANGE_DEF.map(o=>({d:o.d,hp:o.hp}));
@@ -5143,6 +5154,7 @@ function spawnRangeDummies(){
   }
   for(let i=0;i<rangeCfg.length;i++){
     const c=rangeCfg[i], px=RANGE_LANE[i]||0, pz=-c.d;
+    if(px===0){ if(!collide(0,pz)&&!collide(0,pz-1.2)&&!collide(0,pz+1.2)){ makeDummy(0,pz,undefined,c.hp); continue; } }   /* 正前方那一个必须留在 0 米线上 */
     let fx=px,fz=pz,ok=false;
     for(let t=0;t<24;t++){
       if(!collide(fx,fz)&&!collide(fx,fz-1.2)&&!collide(fx,fz+1.2)){ ok=true; break; }
@@ -5205,19 +5217,24 @@ function makeZombie(x,z,type,id,bossKind){
   }
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;}); scene.add(g);
   const stats={
-    normal:{hp:5,speed:1.7,dmg:12,range:1.2},
-    runner:{hp:3,speed:3.0,dmg:8,range:1.1},
-    brute:{hp:14,speed:1.1,dmg:24,range:1.5},
-    spitter:{hp:7,speed:1.6,dmg:14,range:8},
-    exploder:{hp:14,speed:1.8,dmg:25,range:2.6},
-    crawler:{hp:4,speed:2.8,dmg:6,range:1.0},
-    screamer:{hp:9,speed:1.05,dmg:7,range:1.3},
+    normal:{hp:10,speed:1.7,dmg:12,range:1.2},
+    runner:{hp:6,speed:3.0,dmg:8,range:1.1},
+    brute:{hp:26,speed:1.1,dmg:24,range:1.5},
+    spitter:{hp:14,speed:1.6,dmg:14,range:8},
+    exploder:{hp:26,speed:1.8,dmg:25,range:2.6},
+    crawler:{hp:9,speed:2.8,dmg:6,range:1.0},
+    screamer:{hp:16,speed:1.05,dmg:7,range:1.3},
     boss:{hp:BK.hp,speed:BK.speed,dmg:BK.dmg,range:2.0}
   }[type];
   /* 3.61 自定义房间难度：丧尸血量/伤害按倍率缩放 */
   if(type!=='dummy'){
     stats.hp=Math.max(1,Math.round(stats.hp*ROOM_CFG.diff));
     stats.dmg=Math.round(stats.dmg*ROOM_CFG.diff);
+    /* 3.109 无尽模式：波次越高丧尸越硬（每波 +8% 血），和普通 5 波区分开 */
+    if(endless&&gameMode==='endless'&&wave>1){
+      const ek=1+Math.min(2.2,(wave-1)*0.08);
+      stats.hp=Math.max(1,Math.round(stats.hp*ek));
+    }
   }
   let tag=null;
   if(type==="boss"){
@@ -7961,7 +7978,7 @@ function scopeToggle(){
 function refreshScopeBtn(){
   const b=scopeBtnEl(); if(!b) return;
   const w=wpn();
-  const ok=(w&&w.scope)||(gameMode==='extract'&&w&&!w.melee&&!w.laser);
+  const ok=(w&&!w.melee&&!w.laser)||false;   /* 3.109：所有模式非近战枪都能机瞄/开镜，按钮不再被 noScope 藏掉 */
   b.classList.toggle('noScope', !ok);
   const k=exSightKind();
   b.textContent=(k==='scope'||k==='scope4')?'镜':(k==='reddot'?'红点':'机瞄');
@@ -7997,6 +8014,7 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyH'&&!e.repeat) useSkill(2);
   if(e.code==='Escape'){ if(typeof exBigMapOpen!=='undefined'&&exBigMapOpen()){ exBigMapClose(); return; } if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
   if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
+  if(e.code==='KeyB'&&!e.repeat&&gameState==='playing') swapAltWeapon();
   if(e.code==='KeyM'&&!e.repeat&&gameMode==='extract'&&gameState==='playing'){ if(typeof exBigMapToggle==='function') exBigMapToggle(); }
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
 });
@@ -8100,6 +8118,7 @@ bindBtn('btnMark',()=>doMark());
 bindBtn('btnGrenade',()=>throwGrenade());
 bindBtn('btnScope',()=>scopeToggle());
 bindBtn('btnKnife',()=>{ try{ stdKnifeToggle(); }catch(e){} });
+bindBtn('btnSwap',()=>{ try{ swapAltWeapon(); }catch(e){} });
 bindBtn('btnTrap',()=>throwPigTrap());
 bindBtn('btnSlide',()=>startSlide());
 bindBtn('btnSkill1',()=>{skillDown[0]=true;useSkill(0);},()=>{skillDown[0]=false;});
@@ -9609,12 +9628,12 @@ function buildShutter(cx,cz,rotY,price){
   const d={x:cx,z:cz,y:0,price:price,mesh:g,col:col,open:false,lift:0};
   SIEGE.doors.push(d); return d;
 }
-buildShutter(-15.5,-37.8,0,20);
-buildShutter(15.5,-37.8,0,20);
+buildShutter(-15.5,-37.8,0,10);
+buildShutter(15.5,-37.8,0,10);
 /* --- 散在全图的锁房：卷帘门 20 零件，里面放油 --- */
 function lockRoom(cx,cz,w,d,name,col){
   shed(cx,cz,w,d,4.0,MAT.wall,'z+',3.9);
-  buildShutter(cx,cz+d/2+.06,0,20);
+  buildShutter(cx,cz+d/2+.06,0,10);
   sign(name,3.0,.76,cx,3.35,cz+d/2+.3,0,col);
   const L=new THREE.PointLight(0xffdca8,.72,9,2); L.position.set(cx,3.2,cz); scene.add(L);
 }
@@ -9663,30 +9682,17 @@ function buildOilBarrel(x,z,room,yFloor,alt){
   const o={x:x,z:z,y:fy,room:!!room,mesh:g,carried:false,done:false};
   SIEGE.barrels.push(o); return o;
 }
-/* 外面只放 2 桶，剩下全锁在房里——想拿油就得花零件开门 */
-buildOilBarrel(-5.6,-36.2,false);
+/* 3.109：全图油桶 16 → 8 桶，而且都挪到发电机（西南角 -29.2,-19）附近，不用横穿整张地图搬油 */
+buildOilBarrel(-26.0,-24.6,false);          /* 发电机旁空地 */
+buildOilBarrel(-33.4,-13.8,false,0,true);   /* 发电机另一侧 */
+buildOilBarrel(-5.6,-36.2,false);           /* 跑道边 */
 buildOilBarrel(6.2,-33.2,false,0,true);
-/* 营区 油料间（20 零件） */
+/* 营区 油料间（10 零件） */
 buildOilBarrel(-17.4,-41.4,true);
 buildOilBarrel(-13.6,-41.6,true,0,true);
-/* 营区 军械间（20 零件） */
-buildOilBarrel(17.4,-41.4,true);
-buildOilBarrel(13.6,-41.6,true,0,true);
-/* 停机坪 补给仓（20 零件） */
+/* 停机坪 补给仓（10 零件）—— 离发电机最近 */
 buildOilBarrel(-17.4,-14.0,true);
 buildOilBarrel(-14.6,-11.8,true,0,true);
-/* 出生点北边 工具仓（20 零件） */
-buildOilBarrel(1.4,5.4,true);
-buildOilBarrel(-1.4,2.6,true,0,true);
-/* 油罐区 泵房（20 零件） */
-buildOilBarrel(-35.4,21.4,true);
-buildOilBarrel(-32.6,18.8,true,0,true);
-/* 跑道边 机务仓（20 零件） */
-buildOilBarrel(4.6,25.4,true);
-buildOilBarrel(7.4,22.8,true,0,true);
-/* 货运区 货仓（20 零件） */
-buildOilBarrel(29.6,-26.4,true);
-buildOilBarrel(32.4,-23.8,true,0,true);
 
 /* --- 撤离点发电机：必须把油倒进去才起飞 ---
    注意：这些是「机场搜集油」专属的东西，全部挂在 airportProps 里，
@@ -9764,8 +9770,8 @@ function buildWallBuy(x,z,rotY,key,price){
   g.position.set(x,0,z); g.rotation.y=rotY; airportProps.add(g);
   SIEGE.buys.push({x:x,z:z,y:0,key:key,price:price,mesh:g,done:false});
 }
-buildWallBuy(-4.5,-34.6,0,'smg',22);
-buildWallBuy(4.5,-34.6,0,'rifle',26);
+buildWallBuy(-4.5,-34.6,0,'smg',11);
+buildWallBuy(4.5,-34.6,0,'rifle',13);
 
 /* --- 神秘木箱（长方形，可连抽，会出小丑） --- */
 (function buildMysteryBox(){
@@ -9839,7 +9845,7 @@ function siegeTargets(){
   if(SIEGE.sw) out.push({x:SIEGE.sw.x,z:SIEGE.sw.z,y:SIEGE.sw.y||0,r:2.8,prio:2,
     label:SIEGE.power?'总电闸（已通电）':'拉电闸 · 通电',fn:()=>siegePower()});
   if(SIEGE.pack) out.push({x:SIEGE.pack.x,z:SIEGE.pack.z,y:SIEGE.pack.y||0,r:3.0,prio:2,
-    label:SIEGE.power?'升级当前枪械 · 70 零件':'升级台（停电）',fn:()=>siegePack()});
+    label:SIEGE.power?'升级当前枪械 · 35 零件':'升级台（停电）',fn:()=>siegePack()});
   for(const o of SIEGE.barrels){
     if(o.done||o.carried) continue;
     out.push({x:o.x,z:o.z,y:o.y||0,r:3.4,label:'扛起油桶（E / 拾取）',fn:()=>siegeTakeOil(o),prio:1});
@@ -9933,7 +9939,7 @@ function applyLoot(m){
 function siegeBox(){
   if(myRole==='guest'){ sendSiegeAct('box',0); return; }
   if(!SIEGE.power){ message('停电，木箱打不开——先去配电房把总电闸拉了'); return; }
-  if(!siegOwnerPay(45)) return;
+  if(!siegOwnerPay(22)) return;
   const toGuest=(siegePayOwner&&siegePayOwner!=='me')?siegePayOwner:null;
   const sendLoot=(res)=>{ if(toGuest&&coopWs&&coopWs.readyState===WebSocket.OPEN)
     coopWs.send(JSON.stringify({type:'loot',to:toGuest,res})); };
@@ -9974,8 +9980,8 @@ function siegePack(){
   if(W.melee||W.mag===Infinity){ message('近战武器不用升级'); return; }
   if(SIEGE_PACKED[k]){ message('这把枪已经升级过了'); return; }
   /* 升级改的是自己手上的枪，各端本地处理；零件由房主记账 */
-  if(myRole==='guest'){ if(player.parts<70){ message('零件不够，需要 70 件'); playSound('hit'); return; } sendSiegeAct('pack',0); }
-  else if(!siegOwnerPay(70)) return;
+  if(myRole==='guest'){ if(player.parts<35){ message('零件不够，需要 35 件'); playSound('hit'); return; } sendSiegeAct('pack',0); }
+  else if(!siegOwnerPay(35)) return;
   W.dmg=Math.round(W.dmg*1.55*100)/100;
   W.mag=Math.round(W.mag*1.4); W.reserve=Math.round(W.reserve*1.6);
   SIEGE_PACKED[k]=true;
@@ -10249,6 +10255,23 @@ function siegeEmergencyLight(){
 }
 siegeReset(false);
 
+/* 3.109：搜打撤桌面端也显示「E 搜索容器 / E 拉闸」，不再只有手机按钮会变字 */
+function updateExTip(){
+  const tipEl=document.getElementById('useTip'); if(!tipEl||gameMode!=='extract') return;
+  if(gameState!=='playing'||player.dead||player.won) return;
+  let txt='';
+  try{
+    if(!bagOpen&&typeof exNearBox==='function'){
+      const b=exNearBox();
+      if(b&&Math.abs((player.pos.y-1.7)-b.y)<=1.5) txt=(isTouch?'点【搜索】  ':'E  ')+'搜索 · '+(b.y>1?'二楼 · ':'')+b.name;
+    }
+    if(!txt&&!exPower&&Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z)<2.8&&(player.pos.y-1.7)<1.6)
+      txt=(isTouch?'点【拉闸】  ':'E  ')+'拉下配电闸（开启撤离窗口）';
+    if(!txt&&exPower&&evacOpen&&Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<4.5) txt='站进绿圈别动，守住就撤离';
+  }catch(e){}
+  tipEl.style.display=txt?'block':'none';
+  if(txt!==updateExTip._c){ updateExTip._c=txt; tipEl.textContent=txt; }
+}
 /* ============ 10. 动作 ============ */
 function canShoot(){ const crawl=player.downed&&inCoop();
   if(pvpMode()&&pvpPhase!=='fight'&&!pvpMatchOver) return false;   /* 死斗准备/结算阶段锁枪 */
@@ -10433,6 +10456,8 @@ function shoot(){
   if(curWpn==='tknife'&&w.melee){ exKnifeAttack(); return; }
   /* 近战：身前扇形挥砍，不耗弹药；范围/击退/吸血因武器而异 */
   if(w.melee){
+    if(player.stamina<9&&!player.stim&&!(player.rage>0)){ message("没力气挥刀了，喘口气再砍"); return; }
+    player.stamina=Math.max(0,player.stamina-9);
     player.fireCd=60/w.rpm;
     meleeKind=w.thrust?'thrust':'swing'; meleeT=1; flashT=1; updateHud();
     sendSwing(player.pos.x,1.35,player.pos.z,player.yaw,meleeReach(w));   /* 队友那边也看得见你挥刀 */
@@ -10532,10 +10557,30 @@ function useMed(){
 }
 function grantWeapon(key){
   if(typeof stdKnifeCancel==='function') stdKnifeCancel();
+  /* 3.109：换枪不再凭空顶掉手里的枪——旧枪连弹药一起收进备用槽（B 键 / 手机「换枪」按钮切回） */
+  const _oldK=curWpn, _oldW=WEAPONS[_oldK];
+  let _stowed=null;
+  if(gameMode!=='extract'&&gameMode!=='range'&&_oldK!==key&&_oldW&&!_oldW.melee&&isFinite(_oldW.mag)){
+    player.altWpn={k:_oldK,ammo:player.ammo,reserve:player.reserve}; _stowed=_oldK;
+  }
   scopeOff(); curWpn=key; player.ammo=WEAPONS[key].mag; player.reserve=WEAPONS[key].reserve;
   if(gameMode==='range') player.reserve=9999;   /* 靶场无限备弹 */
   buildGunModel(key); fitViewModel(); sendWeapon(key);
-  playSound("pick"); message("开出【"+WEAPONS[key].name+"】"+(wpnTrait(key)?"（"+wpnTrait(key)+"）":""),true); updateHud();
+  playSound("pick");
+  message("开出【"+WEAPONS[key].name+"】"+(wpnTrait(key)?"（"+wpnTrait(key)+"）":"")+(_stowed?" · 旧枪【"+WEAPONS[_stowed].name+"】已收进备用槽（B / 换枪 切回）":""),true);
+  updateHud();
+}
+function swapAltWeapon(){
+  if(gameState!=='playing'||player.dead||player.won) return;
+  const a=player.altWpn;
+  if(!a||!WEAPONS[a.k]){ message('备用槽里没有枪'); return; }
+  if(typeof stdKnifeCancel==='function') stdKnifeCancel();
+  const oldK=curWpn, oa=player.ammo, or=player.reserve;
+  scopeOff(); curWpn=a.k; player.ammo=a.ammo; player.reserve=Math.max(a.reserve, isFinite(a.reserve)?a.reserve:0);
+  if(isFinite(WEAPONS[curWpn].reserve)&&player.reserve<0) player.reserve=WEAPONS[curWpn].reserve;
+  player.altWpn=(WEAPONS[oldK]&&!WEAPONS[oldK].melee&&isFinite(WEAPONS[oldK].mag))?{k:oldK,ammo:oa,reserve:or}:null;
+  buildGunModel(curWpn); fitViewModel(); sendWeapon(curWpn);
+  playSound('pick'); message('换枪：'+WEAPONS[curWpn].name+' '+player.ammo+'/'+player.reserve,true); updateHud();
 }
 /* 3.88：物资分楼层了，隔着一层楼不能捡（脚底高度差超过 1.5 米就当不在同一层） */
 function nearItem(o,r){
@@ -10676,10 +10721,41 @@ function interact(){
   }
 }
 
+/* 3.109：小件掉落（弹药/药包/护甲/兴奋剂）走近自动吸进背包，不用一个个按 E；箱子/空投/搜打撤容器仍然按 E */
+function autoMagnetPick(){
+  if(typeof SIEGE!=='undefined'&&SIEGE.on) return;   /* 搜集油模式地面物资沿用原逻辑 */
+  if(typeof bagOpen!=='undefined'&&bagOpen) return;
+  for(const a of ammoDrops){
+    if(nearItem(a,1.35)){
+      a.taken=true; a.mesh.visible=false; sendPick('ammo',a.x,a.z); if(typeof exNotePick==='function') exNotePick(a);
+      if(isFinite(player.reserve)) player.reserve+=20;
+      playSound("pick"); message("自动拾取：弹药 +20"); updateHud(); return;
+    }
+  }
+  for(const d of drops){
+    if(nearItem(d,1.35)){
+      d.taken=true; d.mesh.visible=false; player.meds++; sendPickup(d.x,d.z);
+      playSound("pick"); message("自动拾取：药品包 +1"); updateHud(); return;
+    }
+  }
+  for(const a of armors){
+    if(nearItem(a,1.35)){
+      a.taken=true; a.mesh.visible=false; sendPick('armor',a.x,a.z); player.shield=1; if(typeof exNotePick==='function') exNotePick(a);
+      playSound("pick"); message("自动拾取：护甲（挡下一次攻击）"); updateHud(); return;
+    }
+  }
+  for(const s of stims){
+    if(nearItem(s,1.35)){
+      s.taken=true; s.mesh.visible=false; sendPick('stim',s.x,s.z); player.stim=12; if(typeof exNotePick==='function') exNotePick(s);
+      playSound("pick"); message("自动拾取：兴奋剂（加速 12 秒）"); updateHud(); return;
+    }
+  }
+}
+
 /* ============ 11. 波次状态 ============ */
 let gameState="menu";
 let orientHold=false;   /* 竖屏提示时冻结玩法，但不改 gameState，避免画面停摆 */
-let wave=0,breakTimer=0,breakState=false;
+let wave=0,breakTimer=0,breakState=false,endlessScore=0;
 let bossPending=false,bossRef=null;   /* 小怪清完才让 Boss 破土 */
 let gameMode="standard";
 /* 尸潮档位：light=丧尸少（有BOSS） / heavy=丧尸多（也有BOSS）。默认沿用上次 */
@@ -10855,7 +10931,7 @@ function buildArena(){
 }
 /* ===== 死斗（PVP）：没有丧尸，玩家互杀，活到最后赢 ===== */
 let pvpTimer=0, lastHurtBy=null, pvpFoeSeen=0, pvpAssign=null, pvpGuns=null, pvpFogSaved=null;
-const PVP_BULLET_MUL=5, PVP_MELEE_MUL=2;   /* 打丧尸那套伤害打人太肉，死斗里放大 */
+const PVP_BULLET_MUL=1.6, PVP_MELEE_MUL=1.0;   /* 打丧尸那套伤害打人太肉，死斗里放大 */
 /* 死斗开局随机枪：近战和火箭筒不进池子，免得太离谱 */
 /* 只放“正常打子弹”的枪：黑洞/分裂/黏雷/回旋镖这些在死斗里打不中人，别给 */
 const PVP_GUN_POOL=['pistol','shotgun','crossbow','minigun','sniper','revolver','smg','assault',
@@ -11091,7 +11167,7 @@ function setRangeClutter(on){
 /* 3.61 训练场靶场：没有人潮没有伤害来源，摆一排木桩人偶，全枪随便换着打 */
 function startRange(){
   { const wt0=document.getElementById('waveTag'), ws0=document.getElementById('waveSub'); if(wt0) wt0.classList.remove('hide'); if(ws0) ws0.classList.remove('hide'); }
-  wave=0; breakState=false; bossPending=false; bossRef=null; endlessWait=10;
+  wave=0; breakState=false; bossPending=false; bossRef=null; endlessWait=10; endlessScore=0;
   evacOpen=false; extractProg=0;
   const ex=document.getElementById('extract'); if(ex){ ex.textContent=''; ex.classList.add('hide'); }
   player.reserve=9999; player.ammo=WEAPONS[curWpn]?WEAPONS[curWpn].mag:12;
@@ -11184,7 +11260,7 @@ function openExBank(){ if(typeof openExLobby==='function'){ openExLobby(); retur
 function closeExBank(){ const el=document.getElementById('exBank'); if(el) el.classList.add('hide'); }
 exBankLoad();
 
-/* ===== 3.91 搜打撤 3.0 · 行动基地（独立界面：仓库 / 装备 / 黑市 / 改枪 / 容器搜索 / 逐只刷怪） ===== */
+/* ===== 3.91 搜打撤 3.1 · 行动基地（独立界面：仓库 / 装备 / 黑市 / 改枪 / 容器搜索 / 逐只刷怪） ===== */
 var EXW={key:null,stats:null};        /* 本局当前武器（含改枪配件后的属性）；wpn() 优先读它 */
 const EX3_ITEMS={
   /* 贵重品：只能卖 */
@@ -11207,9 +11283,9 @@ const EX3_ITEMS={
   armor1:{n:'轻型防弹衣',p:550,b:1000,sz:1,kind:'armor',val:1,dur:60,ico:'🦺',desc:'受击减伤 35% · 耐久 60 · 移速 -4%'},
   armor2:{n:'重型防弹衣',p:1300,b:2400,sz:1,kind:'armor',val:2,dur:120,ico:'🦺',desc:'受击减伤 55% · 耐久 120 · 移速 -9%'},
   /* 背包 */
-  bp1:{n:'战术腰包',p:250,b:450,sz:1,kind:'bp',cap:6,ico:'👝',desc:'背包容量 6 格'},
-  bp2:{n:'军用背包',p:650,b:1150,sz:1,kind:'bp',cap:12,ico:'🎒',desc:'背包容量 12 格'},
-  bp3:{n:'重型登山包',p:1400,b:2500,sz:1,kind:'bp',cap:20,ico:'🎒',desc:'背包容量 20 格'},
+  bp1:{n:'战术腰包',p:250,b:450,sz:1,kind:'bp',cap:10,ico:'👝',desc:'背包容量 10 格'},
+  bp2:{n:'军用背包',p:650,b:1150,sz:1,kind:'bp',cap:16,ico:'🎒',desc:'背包容量 16 格'},
+  bp3:{n:'重型登山包',p:1400,b:2500,sz:1,kind:'bp',cap:24,ico:'🎒',desc:'背包容量 24 格'},
   /* 枪械配件 */
   m_supp:{n:'消音器',p:450,b:900,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -10% · 枪声引怪范围减半'},
   m_brake:{n:'制退器',p:260,b:500,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -22%'},
@@ -12641,7 +12717,7 @@ function exlDeploy(){
   const pg=EX3.guns.find(g=>g.uid===L.primary), sg=EX3.guns.find(g=>g.uid===L.secondary);
   const he=L.head?`${EX3_ITEMS[L.head.k].n}（${Math.ceil(L.head.dur)}/${ex3GearMaxDur(L.head.k)}）`:'无';
   const ar=L.armor?`${EX3_ITEMS[L.armor.k].n}（${Math.ceil(L.armor.dur)}/${ex3GearMaxDur(L.armor.k)}）`:'无';
-  const bp=L.bp?EX3_ITEMS[L.bp].n+`（${EX3_ITEMS[L.bp].cap} 格）`:'无（4 格口袋）';
+  const bp=L.bp?EX3_ITEMS[L.bp].n+`（${EX3_ITEMS[L.bp].cap} 格）`:'无（10 格口袋）';
   const ch=(typeof myChar!=='undefined'&&CHARS[myChar])?myChar:'captain';
   const op=EX_OPS[EX_CH_OP[ch]]||EX_OPS.assault;
   const safeUse=ex3SafeUsed(), safeCap=ex3SafeCapN();
@@ -12930,7 +13006,7 @@ function ex3ApplyLoadout(){
   EX_RAID={pri:pri?pri.uid:null, sec:sec?sec.uid:null, cur:pri?'pri':'sec', prev:'pri', ammo:{}};
   player.exHead=(L.head&&L.head.dur>0&&EX3_ITEMS[L.head.k])?{k:L.head.k,dur:L.head.dur}:null;
   player.exArmor=(L.armor&&L.armor.dur>0&&EX3_ITEMS[L.armor.k])?{k:L.armor.k,dur:L.armor.dur}:null;
-  const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCap=(bpi&&bpi.cap)?bpi.cap:4;
+  const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCap=(bpi&&bpi.cap)?bpi.cap:10;
   ex3GunEquipNow(EX_RAID.cur,true);
   try{ if(typeof exApplyCharSkinHands==='function') exApplyCharSkinHands(); }catch(e){}
   const st=EX3.stash||{};
@@ -13058,8 +13134,9 @@ function exBuildBoxes(seed){
 }
 function exSetBoxes(on){ if(exBoxGroup) exBoxGroup.visible=!!on; if(!on&&lootBox) exCloseLoot(true); }
 function exBoxesProgress(){
+  /* 3.109：按「容器」计数（已翻过的容器 / 全部容器），不再拿 233 个格子当分母 */
   let done=0,total=0;
-  for(const b of EX_BOXES) for(const s of b.slots){ total++; if(s.taken||(!s.k&&s.found)) done++; }
+  for(const b of EX_BOXES){ total++; if(b.searched) done++; }
   return {done:done,total:total};
 }
 function exNearBox(){
@@ -13079,7 +13156,7 @@ function exUIBlock(){ return (typeof lootBox!=='undefined'&&lootBox)||(typeof ba
 function exShowBagUI(){ const el=document.getElementById('bagUI'); if(el) el.classList.remove('hide'); }
 function exOpenLoot(box){
   if(!box) return;
-  lootBox=box; bagOpen=true; bagSel=-1; exLootRerenderT=0;
+  lootBox=box; bagOpen=true; bagSel=-1; exLootRerenderT=0; box.searched=true;
   /* 3.98：一打开容器就自动逐格开搜，不用再点「搜索」；关掉再开也能接着搜 */
   for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(!s.taken&&!s.found&&s.prog<0){ s.prog=0.001+i*0.001; } }
   try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
@@ -13212,7 +13289,7 @@ function renderLootUI(){
   const ft=document.getElementById('bagFootTip');
   if(ft) ft.textContent=box?'E / Esc 关闭 · 打开后自动翻找，翻东西时丧尸照样会过来，别贪':'B / Esc 关闭 · 开着背包不能开枪';
 }
-function exBagCap(){ return player.exCap||4; }
+function exBagCap(){ return player.exCap||10; }
 function exBagUsed(){ let n=0; for(const it of exBag) n+=(it&&it.sz)||1; return n; }
 function exBoxSearchSlot(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||s.taken||s.found||s.prog>=0) return;
@@ -13356,7 +13433,7 @@ function exSpawnKing(){
   const z=makeZombie(p[0],p[1],'boss',undefined,0);
   if(!z||!z.mesh) return null;
   z.ex=true; z.king=true;
-  z.hp=Math.round((420+k*260)*1.0); z.maxHp=z.hp;
+  z.hp=Math.round((170+k*100)*1.0); z.maxHp=z.hp;
   z.dmg=Math.round(24+k*8); z.speed=z.speed*1.04;
   z.bossName='尸王'+(k?(' Lv.'+(k+1)):''); z.alertT=0;
   message('⚠ 尸王现身！'+z.maxHp+' 血 · 打死掉高级战利品 + 弹药补给',true); playSound('wave'); vibrate([120,60,120]);
@@ -13625,7 +13702,7 @@ function startExtract(){
   exSetBeam(false); exSetSwitchVisual(false);
   /* 3.91：丧尸重置 —— 房主每几秒从远处逐个刷一只（exZTick），客人等 zstate */
   EX_Z.total=0; EX_Z.spawnT=3; EX_Z.el=0; EX_Z.winT=0; EX_Z.boss=0; EX_Z.kingT=0; EX_Z.kingNext=125; EX_Z.kills=0;
-  message("搜打撤 3.0：翻容器（E 搜索，自动翻找）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸持续补位还有尸王出没（按 M 大地图 · 按 3 拔战术刀）"+(loadTxt?("｜携带："+loadTxt):""),true);
+  message("搜打撤 3.1：翻容器（E 搜索，自动翻找）→ 拉仓库配电闸 → 90 秒内冲东北角撤离；丧尸持续补位还有尸王出没（按 M 大地图 · 按 3 拔战术刀）"+(loadTxt?("｜携带："+loadTxt):""),true);
   updateWaveUI(); updateHud();
 }
 /* 死斗开局：四散出生、没有尸潮，3 分钟或只剩一人结束 */
@@ -13759,6 +13836,7 @@ function wpnTrait(key){
   return "";
 }
 function updateHud(){
+  try{ document.body.classList.toggle('hasAlt',!!(player.altWpn&&player.altWpn.k)); }catch(e){}
   document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp));
   document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina))+(player.stim>0?" ⚡"+Math.ceil(player.stim):(player.rage>0?" 🔥"+Math.ceil(player.rage):""));
   document.getElementById('ammoText').textContent=wpn().melee?"近战 ∞":(wpn().laser?"光束 ∞":`${player.ammo}/${player.reserve}`);
@@ -13804,6 +13882,11 @@ function updateTouchCtx(dt){
   if(br) br.classList.toggle('hide',!rescue);
 }
 function updateWaveUI(){
+  if(gameState!=='playing'&&gameMode==='extract'&&gameState!=='paused'){
+    const wtH=document.getElementById('waveTag'), wsH=document.getElementById('waveSub');
+    if(wtH) wtH.classList.add('hide'); if(wsH) wsH.classList.add('hide');
+    return;
+  }
   if(pvpMode()){
     /* 死斗的轮次/比分全在顶部那条里，这俩别重复堆在中间 */
     const wt0=document.getElementById('waveTag'), ws0=document.getElementById('waveSub');
@@ -13824,18 +13907,18 @@ function updateWaveUI(){
     const mLeft=Math.max(0,exMatchLeft), mm=Math.floor(mLeft/60), ss=Math.floor(mLeft%60);
     const dEv=Math.round(Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z));
     const prg=(typeof exBoxesProgress==='function')?exBoxesProgress():{done:0,total:0};
-    const bagN=(typeof exBagUsed==='function')?exBagUsed():(typeof exBag!=='undefined'?exBag.length:0), cap=(player.exCap||4), val=(typeof exBagValue==='function')?exBagValue():0;
+    const bagN=(typeof exBagUsed==='function')?exBagUsed():(typeof exBag!=='undefined'?exBag.length:0), cap=(player.exCap||10), val=(typeof exBagValue==='function')?exBagValue():0;
     if(exPower){
       wtE.textContent="⚡ 撤离窗口 "+Math.ceil(Math.max(0,exWindowLeft))+" 秒！";
-      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 撤离点 "+dEv+"m · 剩 "+mm+":"+String(ss).padStart(2,"0");
+      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜容器 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 撤离点 "+dEv+"m · 剩 "+mm+":"+String(ss).padStart(2,"0");
     }else{
-      wtE.textContent="搜打撤 3.0 · 剩余 "+mm+":"+String(ss).padStart(2,"0");
-      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 未通电：去仓库北墙配电闸 · 撤离点 "+dEv+"m";
+      wtE.textContent="搜打撤 3.1 · 剩余 "+mm+":"+String(ss).padStart(2,"0");
+      wsE.textContent="🧟 游荡 "+remainingZombies()+" · 📦 已搜容器 "+prg.done+"/"+prg.total+" · 🎒 "+bagN+"/"+cap+" 格 值"+val+"币 · 未通电：去仓库北墙配电闸 · 撤离点 "+dEv+"m";
     }
     return;
   }
-  document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波"):("第 "+wave+" / "+ROOM_CFG.waves+" 波")));
-  document.getElementById('waveSub').textContent="剩余丧尸："+remainingZombies()+(bloodMoonT>0?(" · 血月 "+Math.ceil(bloodMoonT)+"s"):"");
+  document.getElementById('waveTag').textContent=wave===0?"部署中":(gameMode==="siege"?(("搜集油"+(hordeMode==='heavy'?"·重尸潮":"·轻尸潮"))+" · 第 "+wave+" 波"):(endless?("无尽 · 第 "+wave+" 波 · 积分 "+endlessScore):("第 "+wave+" / "+ROOM_CFG.waves+" 波")));
+  document.getElementById('waveSub').textContent="剩余丧尸："+remainingZombies()+(bloodMoonT>0?(" · 血月 "+Math.ceil(bloodMoonT)+"s"):"")+(gameMode==="siege"?" · 🧟 尸潮会不断来，清完立刻下一波":"")+(endless&&gameMode==="endless"?" · 每 3 波发一次奖励":"");
 }
 let msgTimer;
 function message(t,big){
@@ -14277,6 +14360,8 @@ function endGame(won){
   if(pvpRing) pvpRing.visible=false;
   { const pb0=document.getElementById('pvpBar'); if(pb0) pb0.classList.add('hide'); }
   evacOpen=false; extractProg=0;         /* 结算别留着“撤离中 0 秒”那种残留 */
+  { const wtE=document.getElementById('waveTag'), wsE=document.getElementById('waveSub'); if(wtE){ wtE.classList.add('hide'); wtE.textContent=''; } if(wsE){ wsE.classList.add('hide'); wsE.textContent=''; } }
+  { const tipX=document.getElementById('useTip'); if(tipX) tipX.style.display='none'; }
   { const tipE=document.getElementById('useTip'); if(tipE) tipE.style.display='none';
     const shE=document.getElementById('siegeHud'); if(shE) shE.style.display='none'; }
   { const exE=document.getElementById('extract'); if(exE){ exE.classList.add('hide'); exE.textContent=''; } }
@@ -14290,11 +14375,11 @@ function endGame(won){
       (pvpDrawn?"<br>两边分数一样，这局算平":(won?"<br>分数更高，这场归你":"<br>对面分数更高，这局认了"))
     : (gameMode==='extract'?'':`击杀 <b>${player.kill}</b> · 命中率 <b>${acc}%</b>（${player.hits}/${player.shots}）<br>`)+
       (gameMode==='extract'
-        ? `📦 搜过的容器 <b>${(typeof exBoxesProgress==='function'?exBoxesProgress().done:0)}/${(typeof exBoxesProgress==='function'?exBoxesProgress().total:0)}</b> 格 · 击杀 <b>${player.kill}</b>`+
+        ? `📦 搜过的容器 <b>${(typeof exBoxesProgress==='function'?exBoxesProgress().done:0)}/${(typeof exBoxesProgress==='function'?exBoxesProgress().total:0)}</b> · 击杀 <b>${player.kill}</b>`+
           (player.endBag&&player.endBag.n?`<br>背包 <b>${player.endBag.n}</b> 件 · 估值 <b>${player.endBag.val.toLocaleString()}</b> 币`+(won?` · <span style="color:#9fe6a0">已存入基地仓库</span>（基地金币现有 <b>${(typeof EX3!=='undefined'&&EX3?EX3.coins:0).toLocaleString()}</b> 币，去「行动基地」卖东西/改枪）`:` · <span style="color:#ff8a8a">全丢了</span>`):`<br>背包是空的，这趟白跑`)+
           (player.endSafe&&player.endSafe.n?`<br>🔒 保险箱保住 <b>${player.endSafe.n}</b> 件 · 估值 <b>${player.endSafe.val.toLocaleString()}</b> 币 · <span style="color:#ffe08a">已存入基地仓库</span>`:'')+
           (won?"<br>成功撤离，物资全带出来了！":("<br>"+(player.deathCause==='extractfail'?"⌛ 撤离窗口关了还没跑出去 —— 你迷失在康宁街区，背包物资全丢了":(player.deathCause==='timeout'?"⌛ 时间耗尽没撤出去 —— 你迷失在康宁街区，背包物资全丢了":(player.deathCause==='quit'?"你主动退出了本局，背包物资全丢了":"没撤出去，物资全丢了")))))
-        : `撑过 <b>${Math.max(0,wave-1)}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
+        : `撑过 <b>${Math.max(0,wave-1)}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")}${gameMode==="endless"?(" · 积分 <b>"+endlessScore+"</b>"):""} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
   document.getElementById('end').classList.remove('hide');
@@ -14349,19 +14434,26 @@ function degradeQuality(){
   try{ renderer.setPixelRatio(pr); renderer.setSize(innerWidth,innerHeight); }catch(e){}
   try{ if(typeof fitViewModel==='function') fitViewModel(); }catch(e){}
   /* 3.108：原来这里写死 pr=1 根本没降分辨率、还把 shadow=false 存进 localStorage；现在真分档降 pixelRatio，只提示一次 */
-  try{ toast('帧率偏低 · 已降渲染分辨率（'+Math.round(pr*100)+'%）'); }catch(e){}
+  /* 3.109：帧率提示改成左下角小字 4 秒自动消失，不再用屏幕中央的大框挡视野 */
+  try{
+    let q=document.getElementById('qTip');
+    if(!q){ q=document.createElement('div'); q.id='qTip'; q.style.cssText='position:fixed;left:10px;bottom:30px;z-index:70;font-size:11px;color:#cfd8e3;background:rgba(10,12,16,.55);padding:3px 7px;border-radius:6px;pointer-events:none;transition:opacity .5s'; document.body.appendChild(q); }
+    q.textContent='帧率偏低 · 已降渲染分辨率（'+Math.round(pr*100)+'%）';
+    q.style.opacity='0.9'; clearTimeout(degradeQuality._t);
+    degradeQuality._t=setTimeout(()=>{ q.style.opacity='0'; },4200);
+  }catch(e){}
 }
 let lowHpBeat=0;
 function animate(){
   requestAnimationFrame(animate);
   if(scoped&&gameState!=='playing') scopeOff();   /* 暂停/结算/倒下时别把镜卡在屏幕上 */
   const rawDt=clock.getDelta();
-  let dt=Math.min(rawDt,.2);   /* 3.108：原来封顶 .05，低于 20 帧整局变慢动作；放宽到 .2（移动已分步防穿墙） */
+  let dt=Math.min(rawDt,.34);   /* 3.109：封顶从 .2 放到 .34 —— 低到 3 帧/秒倒计时和模拟也基本按真实时间走，不再慢动作（玩家移动已分步防穿墙） */
   /* 3.100 命中顿帧：重击命中瞬间把世界放慢几十毫秒，打起来更“实” */
   if(EX_HITSTOP>0&&gameState==='playing'){ EX_HITSTOP=Math.max(0,EX_HITSTOP-rawDt); dt*=0.05; }
   /* 计时器（波次休整/倒地倒计时/撤离读条）按真实时间走：
      低帧率手机原来会被 dt 截断，20 秒倒计时拖到 40 秒，玩家以为卡死了 */
-  const tdt=Math.min(rawDt,.2);
+  const tdt=Math.min(rawDt,.34);
   if(gameState==='playing'&&!orientHold) GCLOCK+=tdt;   /* 3.108：局内时钟，暂停不走 */
   if(joinGuardT>0) joinGuardT-=dt;
   /* 3.89 搜打撤：整局总时限 + 拉闸后的撤离窗口（单机/房主权威计时，客人端数字从 zstate 同步） */
@@ -15149,13 +15241,14 @@ function animate(){
           /* 倒地方向：朝最后打它的人（含队友）那边面过去，然后往自己背后倒 */
           let kx=player.pos.x, kz=player.pos.z;
           if(z.lastBy&&z.lastBy!==myId){ const kr=remote.get(z.lastBy); if(kr){ kx=kr.mesh.position.x; kz=kr.mesh.position.z; } }
-          beginZombieDeath(z,kx,kz); player.kill++; player.parts++; setAimGlow(z,false);
+          beginZombieDeath(z,kx,kz); const _pg=(gameMode==='siege')?2:1; player.kill++; player.parts+=_pg; setAimGlow(z,false);
           const killer=z.lastBy&&z.lastBy!==myId?z.lastBy:myId;
           killsBy.set(killer,(killsBy.get(killer)||0)+1);
-          partsBy.set(killer,(partsBy.get(killer)||0)+1);
+          partsBy.set(killer,(partsBy.get(killer)||0)+_pg);
           if(z.lastBy&&z.lastBy!==myId) sendKill(z.lastBy);
           else if(killer===myId) onMyKill();   /* 自己打死的：算垂死挣扎进度 */
           killStreak++; streakTimer=3;
+          if(endless&&gameMode!=='extract') endlessScore+=(z.type==='boss'?100:(z.type==='brute'||z.type==='exploder'?25:10));
           if(z.type==="boss"&&gameMode==='extract'){
             /* 3.97 搜打撤尸王：掉高级战利品（直接塞背包，背包满就折成金币券）+ 弹药补给；并重新开始下一只尸王计时 */
             const pool=['diamond','diamond','goldwatch','goldwatch','necklace','necklace','chip','porkcan','dogtag'];
@@ -15181,7 +15274,7 @@ function animate(){
             message("打爆精英 Boss！"+(myRoll?"你拿到【"+WEAPONS[myRoll].name+"】":"参战的人各拿一把")+"，别人抽的不一样",true);
           }else if(Math.random()<.10){ addDrop(z.x,z.z); }
           if(z.type==="crawler"){ addAmmoDrop(z.x,z.z); }
-          if(killStreak>=5&&killStreak%5===0){ message("连杀 "+killStreak+"！掉弹药补给",true); addAmmoDrop(z.x,z.z); }
+          if(killStreak>=5&&killStreak%5===0){ if(isFinite(player.reserve)) player.reserve+=20; message("连杀 "+killStreak+"！弹药 +20 已直接补给",true); updateHud(); }
           else if(Math.random()<.08){ addAmmoDrop(z.x,z.z); }
           if(Math.random()<.07&&player.grenades<6){ player.grenades++; message("捡到一颗手雷！"); }
           if(myChar==='hog'&&Math.random()<.05&&player.traps<6){ player.traps++; message("捡到一块压缩猪屎！"); }
@@ -15775,8 +15868,14 @@ function animate(){
       if(!breakState&&remainingZombies()===0){
         if(gameMode==="endless"){
           breakState=true; breakTimer=5;
-          player.hp=Math.min(100,player.hp+20); player.reserve+=15;
-          message("无尽 · 下一波马上到…");
+          player.hp=Math.min(100,player.hp+20); player.reserve+=50;
+          if(gameMode==='endless'&&wave%3===0){
+            /* 3.109 无尽模式专属节奏：每 3 波一次奖励（随机史诗/传说枪 + 药 + 雷 + 零件），并解锁下一档难度 */
+            let wk=null; try{ wk=rollWeapon(Math.random()<.35?'legend':'epic'); }catch(e){}
+            if(wk&&!player.dead){ grantWeapon(wk); }
+            player.meds++; player.grenades=Math.min(6,(player.grenades||0)+1); player.parts+=10;
+            message("🏅 无尽第 "+wave+" 波奖励：积分 "+endlessScore+" · "+(wk?("获得【"+WEAPONS[wk].name+"】 + "):"")+"药 +1 · 雷 +1 · 零件 +10 · 丧尸下一波起更硬",true);
+          }else message("无尽 · 回血 +20 · 备弹 +50，下一波马上到…");
         }else if(wave>=ROOM_CFG.waves){
           if(!evacOpen){
             openEvacVisual(false);
@@ -15784,8 +15883,8 @@ function animate(){
           }
         }else{
           breakState=true; breakTimer=5;
-          player.hp=Math.min(100,player.hp+30); player.reserve+=20;
-          message("休整回血补弹，下一波马上到…");
+          player.hp=Math.min(100,player.hp+30); player.reserve+=60;
+          message("休整：回血 +30 · 备弹 +60，下一波马上到…");
         }
       }
       if(breakState){
@@ -15806,6 +15905,7 @@ function animate(){
     }
     updateWaveUI();
     updateBossBar();
+    try{ if(!player.dead&&!player.won) autoMagnetPick(); }catch(e){}
     updateTouchCtx(dt);
 
     /* 撤离：必须在圈内守满时间，期间尸潮持续补充（死斗没有撤离；搜打撤没围攻尸潮、读条更短） */
@@ -15842,6 +15942,7 @@ function animate(){
       }else exEl.classList.add('hide');
     }
     updateSiege(dt);
+    try{ updateExTip(); }catch(e){}
     updateSanity(dt);
     updateEvents(dt);
     if(bloodMoonT>0){
@@ -15927,9 +16028,9 @@ function hintForMode(){
   const h=document.getElementById('hint'); if(!h) return;
   const charExtra=(myChar==='hog'?' · X 屎雷':(myChar==='reddog'?' · C 滑铲':''));
   if(gameMode==='extract'){
-    h.innerHTML='WASD 移动 · 左键射击 · <b>右键 机瞄</b> · M 大地图 · F 检视 · 3 拔刀/收刀 · G 技能'+charExtra+' · T 标点 · 空格 跳 · R 换弹 · E 交互 · 1 打药 · Q 手雷 · Shift 冲刺';
+    h.innerHTML='左键 射击 · 右键 机瞄 · E 交互 · R 换弹 · M 地图 · 3 拔刀 · F 检视 · G 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
   }else{
-    h.innerHTML='WASD 移动 · 左键射击 · <b>右键 开镜 / 机瞄</b> · 3 拔刀/收刀 · F/G/H 技能（持刀时 F 检视）'+charExtra+' · T 标点 · 空格 跳 · R 换弹 · E 交互 · 1 打药 · Q 手雷 · Shift 冲刺';
+    h.innerHTML='左键 射击 · 右键 开镜/机瞄 · E 交互 · R 换弹 · 3 拔刀(F检视) · F/G/H 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
   }
 }
 function showGameUI(on){
@@ -15973,10 +16074,10 @@ function resetPlayerForStart(){
   if(typeof stdKnifeCancel==='function') stdKnifeCancel();
   /* 重开 = 完全重新来：血量/状态/道具/枪械全部回默认，什么都不从上一局带过来 */
   player.dead=false; player.won=false; player.downed=false; player.knockT=0; player.pull=null;
-  player.speed=5; player.exHead=null; player.exArmor=null; player.exCap=4; player.exSpeedMul=1;
+  player.speed=5; player.exHead=null; player.exArmor=null; player.exCap=10; player.exSpeedMul=1;
   player.hp=100; player.stamina=100; player.bleedT=DOWN_BLEED; player.stim=0; player.rage=0;
   player.shield=0; player.overT=0; player.slideT=0; player.deathCause='zombie';
-  player.meds=1; player.grenades=3; player.loot=0; player.parts=0; player.endBag=null; player.endSafe=null;
+  player.meds=1; player.grenades=3; player.loot=0; player.parts=0; player.endBag=null; player.endSafe=null; player.altWpn=null;
   player.heat=0; player.fireCd=0; player.reloading=false; player.tired=false;
   player.danceT=0; player.knockT=0; player.slideCd=0; player.traps=0;
   player.kill=0; player.hits=0; player.shots=0;
@@ -16065,7 +16166,7 @@ function startGame(mode,assign,horde,guns,cfg){
     pvpGuns=t;
   }
   /* 再来一局必须把这些也归零，否则上一局的波次/休整/撤离进度会带进新局 */
-  wave=0; breakTimer=0; breakState=false; bossPending=false; bossRef=null; endlessWait=10;
+  wave=0; breakTimer=0; breakState=false; bossPending=false; bossRef=null; endlessWait=10; endlessScore=0;
   pendingZstate=null;   /* 丢掉上一局的快照，不然客人会拿旧包把撤离点又点亮 */
   { const ex0=document.getElementById('extract'); if(ex0){ ex0.textContent=''; ex0.classList.add('hide'); } }
   player.kill=0; player.hits=0; player.shots=0; killsBy.clear(); partsBy.clear();
@@ -17131,7 +17232,7 @@ const COOP_MODE_DESC={
   endless:'🧟 生存突围 · 老地图一直刷波，没头，看你能撑多久。',
   siege_light:'🧟 生存突围 · 机场图扛油修飞机拉闸，丧尸少三成、有 BOSS。',
   siege_heavy:'🧟 生存突围 · 机场图同上，但丧尸多五成、更凶。',
-  extract:'🎒 搜打撤 3.0 · 独立行动基地（仓库/装备/黑市/改枪）→ 进图翻容器、逐只刷怪、拉闸撤离；成功带出才入库。',
+  extract:'🎒 搜打撤 3.1 · 独立行动基地（仓库/装备/黑市/改枪）→ 进图翻容器、逐只刷怪、拉闸撤离；成功带出才入库。',
   pvp:'⚔️ 玩家对战 · 废墟死斗，玩家互杀，先赢 4 把获胜（至少 2 人）。'
 };
 function updateCoopModeDesc(){
