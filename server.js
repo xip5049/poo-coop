@@ -12,7 +12,7 @@ const path = require('path');
 const WebSocket = require('ws');
 // 云平台会注入 process.env.PORT；本地没注入就用 8080
 const PORT = process.env.PORT || 8080;
-const SERVER_VERSION = "3.97";
+const SERVER_VERSION = "3.98";
 
 // 静态资源白名单（音乐 / 图片等），防止目录遍历
 const MIME = {

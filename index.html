@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.97 -->
+<!-- 版本编号：3.98 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1250,6 +1250,14 @@ body.exRaidPlaying #exMapBtn{display:block}
   #exLobby .dfCell .ic{font-size:20px}
   #exLobby .dfCell .nm{font-size:10.5px}
 }
+  /* ===== 3.98 检视 HUD：屏幕下方武器名 + 进度条，检视时藏准星 ===== */
+  #inspTag{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(10px);z-index:33;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;background:linear-gradient(90deg,rgba(10,14,18,.0),rgba(10,14,18,.82) 14%,rgba(10,14,18,.82) 86%,rgba(10,14,18,0));padding:7px 46px 9px;text-align:center;min-width:240px}
+  #inspTag.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #inspTag i{display:block;font-style:normal;font-size:11px;letter-spacing:3px;color:#ff9a3c;font-weight:700}
+  #inspTag b{display:block;font-size:15px;color:#eef4e2;letter-spacing:.5px;margin-top:2px;white-space:nowrap}
+  #inspTag span{display:block;height:3px;margin-top:6px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+  #inspTag span u{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a3c,#ffd76a);border-radius:2px}
+  body.inspecting #crosshair,body.inspecting #chTicks{opacity:0!important}
 </style>
 </head>
 <body class="in-menu">
@@ -1294,6 +1302,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 <div id="crosshair" class="hud"></div>
 <div id="chTicks" class="hud"><i></i><i></i><i></i><i></i></div>
 <div id="adsLayer"><div id="adsVig"></div><div id="adsDot"></div><div id="adsIron"><i></i><i></i><i></i><i></i></div></div>
+<div id="inspTag"><i>WEAPON INSPECT · 武器检视</i><b id="inspName"></b><span><u id="inspBarU"></u></span></div>
 <div id="hitmark" class="hud"></div>
 
 <div id="panel" class="hud hide">
@@ -1367,7 +1376,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v3.97 · <span id="versionTag">3.91</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v3.98 · <span id="versionTag">3.91</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1770,7 +1779,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.97";
+const VERSION="3.98";
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
   try{
@@ -9847,7 +9856,7 @@ function meleeStrike(w){
 }
 function shoot(){
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
-  if(typeof EX_INS!=='undefined'&&EX_INS.on) return;
+  if(typeof EX_INS!=='undefined'&&EX_INS.on){ EX_INS.on=false; EX_INS.t=0; return; }
   if(shieldStow>0){ if(blockMsgT<=0){ blockMsgT=1.2; message("盾还在往背后收，先别开枪"); } return; }
   if(shieldOn){ startShieldStow(); return; }
   if(player.knockT>0){ message("被撞倒了，站都站不稳"); return; }
@@ -11241,7 +11250,7 @@ function exInspectStart(){
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
   if(EX_INS.on){ EX_INS.on=false; EX_INS.t=0; return; }   /* 检视中再按一次：直接收起 */
   if(player.reloading) return;
-  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=2.8;
+  EX_INS.on=true; EX_INS.t=0; EX_INS.dur=4.6; EX_INS.ph=0;
   if(typeof EX_ADS!=='undefined'){ EX_ADS.held=false; EX_ADS.touch=false; pushAim=false; }
   playSound('pick');
   const w=wpn(); message('检视武器：'+((w&&w.fullName)||(w&&w.name)||''),false);
@@ -11582,7 +11591,18 @@ function exOpvAnimSet(a){
   if(EXOPV.model){ EXOPV.model.rotation.y=0; EXOPV.model.position.y=0; }
 }
 
-const EX_INS={on:false,t:0,dur:2.4};
+const EX_INS={on:false,t:0,dur:4.6,ph:0};
+/* 3.98 专业检视动作：抬起 → 翻看左侧 → 仰看顶部细节 → 翻看右侧 → 收枪回位（每段都带缓入缓出） */
+function exInspectPose(it){
+  const K=(t,a)=>{ if(t<=a[0][0]) return a[0][1]; for(let i=1;i<a.length;i++){ if(t<=a[i][0]){ const d=a[i][0]-a[i-1][0]; const u=vmSmooth(d>1e-6?(t-a[i-1][0])/d:1); return a[i-1][1]+(a[i][1]-a[i-1][1])*u; } } return a[a.length-1][1]; };
+  const up=vmSmooth(Math.min(1,it/0.10))*(1-vmSmooth(Math.max(0,(it-0.90)/0.10)));
+  const yaw  =K(it,[[0,0],[0.09,0],[0.28,0.95],[0.38,0.88],[0.50,0.10],[0.62,-0.70],[0.72,-0.62],[0.88,0]]);
+  const pitch=K(it,[[0,0],[0.10,-0.05],[0.28,-0.20],[0.42,-0.50],[0.52,-0.10],[0.64,-0.06],[0.74,0.22],[0.88,0]]);
+  const roll =K(it,[[0,0],[0.10,0],[0.28,0.36],[0.42,0.14],[0.52,0.02],[0.64,-0.28],[0.74,-0.05],[0.88,0]]);
+  const near =K(it,[[0,0],[0.28,0],[0.42,0.045],[0.52,0.012],[0.64,0],[0.74,0.03],[0.88,0]]);
+  const br=Math.sin(it*Math.PI*6)*0.0035*up;
+  return { x:-0.225*up, y:0.052*up+br, z:0.012*up+near*0.55, rx:pitch*up, ry:yaw*up, rz:roll*up };
+}
 
 function ex3SellAllVals(){
   let gain=0;
@@ -11893,7 +11913,7 @@ function exlShop(){
 }
 /* ===== 出击装备生效 ===== */
 function ex3GunEquipNow(which, reset){
-  try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; }catch(e){}
+  try{ if(typeof EX_INS!=='undefined') EX_INS.on=false; document.body.classList.remove('inspecting'); const _tgx=document.getElementById('inspTag'); if(_tgx) _tgx.classList.remove('on'); }catch(e){}
   const uid=EX_RAID[which]; const g=EX3.guns.find(x=>x.uid===uid);
   if(!g) return false;
   EX_RAID.cur=which;
@@ -12076,6 +12096,8 @@ function exShowBagUI(){ const el=document.getElementById('bagUI'); if(el) el.cla
 function exOpenLoot(box){
   if(!box) return;
   lootBox=box; bagOpen=true; bagSel=-1; exLootRerenderT=0;
+  /* 3.98：一打开容器就自动逐格开搜，不用再点「搜索」；关掉再开也能接着搜 */
+  for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(!s.taken&&!s.found&&s.prog<0){ s.prog=0.001+i*0.001; } }
   try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
   playSound('pick');
   renderLootUI();
@@ -12197,7 +12219,7 @@ function renderLootUI(){
     }
   }
   const ft=document.getElementById('bagFootTip');
-  if(ft) ft.textContent=box?'E / Esc 关闭 · 搜索和翻找的时候丧尸照样会过来，别贪':'B / Esc 关闭 · 开着背包不能开枪';
+  if(ft) ft.textContent=box?'E / Esc 关闭 · 打开后自动翻找，翻东西时丧尸照样会过来，别贪':'B / Esc 关闭 · 开着背包不能开枪';
 }
 function exBagCap(){ return player.exCap||4; }
 function exBagUsed(){ let n=0; for(const it of exBag) n+=(it&&it.sz)||1; return n; }
@@ -13712,20 +13734,29 @@ function animate(){
         }catch(e){}
       }
     }
-    /* 3.97 武器检视（重做）：整体抬起、绕枪身中段转一圈亮给镜头看，不再甩进镜头里；再按 F 可提前收起 */
+    /* 3.98 武器检视（专业多段）：抬起居中 → 看左侧 → 仰看顶部 → 看右侧 → 回位；每转过一段配金属轻响，镜头略拉近看细节 */
     if(typeof EX_INS!=='undefined'&&EX_INS.on){
-      EX_INS.t+=dt;
+      const _pt=EX_INS.t; EX_INS.t+=dt;
       const it=EX_INS.t/EX_INS.dur;
       if(it>=1||(typeof bagOpen!=='undefined'&&bagOpen)||player.reloading||scoped){ EX_INS.on=false; EX_INS.t=0; }
       else{
-        const up=vmSmooth(Math.min(1,it/0.16))*(1-vmSmooth(Math.max(0,(it-0.84)/0.16)));
-        const sw=Math.sin(Math.PI*Math.min(1,Math.max(0,(it-0.10)/0.80)));
-        viewModel.position.x-=0.085*up;
-        viewModel.position.y+=0.048*up;
-        viewModel.position.z+=0.070*up;
-        viewModel.rotation.x+=-0.10*up+0.05*sw;
-        viewModel.rotation.y+=0.62*sw*up;
-        viewModel.rotation.z+=0.30*up+0.10*sw;
+        const ps=exInspectPose(it);
+        viewModel.position.x+=ps.x; viewModel.position.y+=ps.y; viewModel.position.z+=ps.z;
+        viewModel.rotation.x+=ps.rx; viewModel.rotation.y+=ps.ry; viewModel.rotation.z+=ps.rz;
+        const _ph=it<0.28?1:(it<0.50?2:(it<0.72?3:4));
+        if(_ph!==EX_INS.ph){ EX_INS.ph=_ph; if(_ph>1) playSound('pick'); }
+      }
+    }
+    if(typeof EX_INS!=='undefined'){
+      const _on=EX_INS.on&&gameMode==='extract';
+      document.body.classList.toggle('inspecting',_on);
+      const _tg=document.getElementById('inspTag');
+      if(_tg){ _tg.classList.toggle('on',_on);
+        if(_on){
+          const _fn=(typeof EXW!=='undefined'&&EXW.stats&&EXW.stats.w&&EXW.stats.w.fullName)||(wpn()&&wpn().name)||'';
+          const _nm=document.getElementById('inspName'); if(_nm&&_nm.textContent!==_fn) _nm.textContent=_fn;
+          const _u=document.getElementById('inspBarU'); if(_u) _u.style.width=Math.min(100,Math.round(EX_INS.t/EX_INS.dur*100))+'%';
+        }
       }
     }
     /* 3.72 长矛突刺：捅到最前面时，矛尖必须正好落在屏幕正中央的准星上（平移整个视图模型把矛尖对到准心） */
