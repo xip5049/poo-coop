@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.110 -->
+<!-- 版本编号：3.111 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.110]</title>
+<title>屎命召唤：机长突围 2 [3.111]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -735,7 +735,7 @@
   #exLobbyClose{background:#222;border:1px solid #444;color:#ddd;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
 /* ===== 3.92 全屏搜索 / 背包界面 ===== */
   #bagUI{position:fixed;inset:0;z-index:44;background:rgba(5,7,9,.86);display:flex;align-items:center;justify-content:center;padding:14px;color:#e6edf3;text-align:left}
-  .bagWrap{width:min(880px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#0f1216;border:1px solid #2d3742;border-radius:16px;box-shadow:0 16px 60px rgba(0,0,0,.75);overflow:hidden}
+  .bagWrap{width:min(1060px,97vw);max-height:92vh;display:flex;flex-direction:column;background:#0f1216;border:1px solid #2d3742;border-radius:16px;box-shadow:0 16px 60px rgba(0,0,0,.75);overflow:hidden}
   .bagTop{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#13181d;border-bottom:1px solid #232b33;flex-wrap:wrap}
   .bagTitle{font-size:18px;font-weight:800;color:#ffe08a;letter-spacing:1px;white-space:nowrap}
   .bagEquip{flex:1;min-width:120px;font-size:11.5px;color:#9fb0bf;line-height:1.4}
@@ -745,7 +745,10 @@
   .bagColH{font-size:13px;color:#8fb7d9;font-weight:700;letter-spacing:.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:2px;border-bottom:1px solid #1e262e}
   .bagColH span{font-size:12px;font-weight:600}
   #bagCapTxt{color:#9fe6a0} #bagValTxt{color:#ffd54a}
-  .bagGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;align-content:start}
+  .bagGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px;align-content:start;max-height:54vh;overflow:auto}
+.bagColLoot{flex:1.15;min-width:210px}
+.bagColBag{flex:1.35;min-width:240px}
+@media(max-width:900px),(max-height:480px){.bagGrid{max-height:24vh}.gtIt .giNm{font-size:8.5px}}
   .bagSlot{border-radius:9px;background:#161b21;border:1px solid #242d36;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 6px;text-align:center;font-size:12px}
   .bagSlot.unk{background:repeating-linear-gradient(45deg,#151a20,#151a20 6px,#1a2027 6px,#1a2027 12px);border-style:dashed}
   .bagSlot.unk .qm{font-size:22px;color:#4a5763;font-weight:900;line-height:1}
@@ -1362,6 +1365,83 @@ body.exRaidPlaying #exMapBtn{display:block}
     #btnKnife{left:8px;right:auto;top:170px;bottom:auto;width:56px;height:56px;font-size:20px}
     #exInspBtn{left:auto;right:8px;top:196px;padding:5px 9px;font-size:12px;border-radius:6px}
   }
+
+/* ===== 3.111 真·格子系统（背包/仓库/保险箱）与段位徽章 ===== */
+.gtScroll{overflow:auto;max-width:100%;padding:3px}
+.gtBoard{position:relative;flex:none;border:1px solid #2f3a45;border-radius:8px;background-color:#0c1014;
+  background-image:linear-gradient(to right, rgba(125,150,175,.14) 1px, transparent 1px),linear-gradient(to bottom, rgba(125,150,175,.14) 1px, transparent 1px);
+  background-size:var(--step) var(--step);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gtIt{position:absolute;border-radius:5px;border:1px solid rgba(255,255,255,.24);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;line-height:1.05;text-align:center;padding:1px;box-sizing:border-box}
+.gtIt:hover{filter:brightness(1.14)}
+.gtIt.sel{outline:2px solid #ffcf4a;outline-offset:-1px;box-shadow:0 0 10px rgba(255,207,74,.65);z-index:3}
+.gtIt.dropOk{box-shadow:inset 0 0 0 2px #59d67a}
+.gtIt .giIco{font-size:var(--ic,20px);line-height:1.05;pointer-events:none}
+.gtIt .giNm{font-size:9.5px;color:#eef4fa;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;pointer-events:none;text-shadow:0 1px 2px #000}
+.gtIt .giSz{position:absolute;top:1px;right:2px;font-size:8px;color:rgba(255,255,255,.78);font-style:normal;pointer-events:none;text-shadow:0 1px 2px #000}
+.gtIt .giPr{position:absolute;bottom:1px;right:3px;font-size:8.5px;color:#ffe08a;pointer-events:none}
+.gtIt.r1{background:linear-gradient(180deg,rgba(74,84,94,.9),rgba(36,42,50,.94));border-color:#5a6773}
+.gtIt.r2{background:linear-gradient(180deg,rgba(32,92,56,.9),rgba(20,50,32,.95));border-color:#46b96b}
+.gtIt.r3{background:linear-gradient(180deg,rgba(32,68,122,.92),rgba(20,38,72,.96));border-color:#4b8fe8}
+.gtIt.r4{background:linear-gradient(180deg,rgba(120,86,24,.94),rgba(66,46,12,.96));border-color:#e6b93c}
+.gtIt.r5{background:linear-gradient(180deg,rgba(138,32,38,.94),rgba(74,14,20,.97));border-color:#ef5350}
+.gtHintBar{font-size:11px;color:#9fb0bf;background:#121922;border:1px dashed #2c3d4f;border-radius:7px;padding:5px 8px;margin:3px 0;line-height:1.45}
+.gtHintBar b{color:#ffcf4a}
+.miniBtn{background:#223040;color:#bfe0ff;border:1px solid #38526b;border-radius:5px;padding:2px 7px;font-size:11px;cursor:pointer;margin-left:auto}
+.loBtn.rotBtn{background:#2a2415;color:#ffe08a;border-color:#6b5a1e}
+.bagSlot.found{cursor:pointer}
+.bagSlot.found.pickOn{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a}
+.wRack{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wRack .dfCell{min-width:140px;flex:1}
+.dfStGrid{grid-template-columns:none!important}
+.dfDetail .gtCellBig{font-size:44px;text-align:center;margin:4px 0}
+/* 段位 */
+.rkPill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:7px;border:1px solid var(--rc,#f5c842);background:rgba(10,14,18,.82);color:var(--rc,#f5c842);font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+.rkPill .rkBarMini{width:42px;height:4px;background:#232b33;border-radius:3px;overflow:hidden}
+.rkPill .rkBarMini i{display:block;height:100%;background:var(--rc,#f5c842)}
+.rkHero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(0,0,0,.2));border:1px solid #2c3844;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rkCrest{width:66px;height:74px;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px;clip-path:polygon(50% 0,100% 18%,100% 72%,50% 100%,0 72%,0 18%);background:linear-gradient(180deg,var(--rc),rgba(10,12,16,.95));color:#0d1115;text-shadow:0 1px 0 rgba(255,255,255,.35);filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.rkCrest span{transform:translateY(-2px)}
+.rkInfo{flex:1;min-width:170px}
+.rkTitle{font-size:20px;font-weight:900;color:var(--rc);letter-spacing:1px}
+.rkSub{font-size:12px;color:#9fb0bf;margin-top:3px}
+.rkBar{height:9px;background:#1b232c;border-radius:6px;overflow:hidden;margin-top:8px;border:1px solid #2b3744}
+.rkBar i{display:block;height:100%;background:linear-gradient(90deg,var(--rc),#fff);background:var(--rc);transition:width .5s ease}
+.rkRow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;border:1px solid #242e38;background:#12171d;margin-bottom:6px}
+.rkRow.cur{border-color:var(--rc);background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--rc)}
+.rkDot{width:36px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;clip-path:polygon(50% 0,100% 18%,100% 72%,50% 100%,0 72%,0 18%);background:var(--rc);color:#101418}
+.rkRow .nm{flex:1;font-size:14px;font-weight:800;color:#e8eff6}
+.rkRow .nm small{display:block;font-size:11px;color:#8b98a5;font-weight:400;margin-top:2px}
+.rkTag{font-size:11px;padding:3px 8px;border-radius:5px;border:1px solid #384654;color:#b9c6d2}
+.rkTag.get{border-color:#d4a017;color:#ffe08a;background:#33280c}
+
+.bagWrap{background:#0e1318!important}
+body.exLive #btnKnife{display:flex}
+@media (max-width:900px),(max-height:480px){
+  #exQuitBtn{top:104px!important} #bagBtn{top:136px!important} #exInspBtn{top:168px!important} #exSkillBtn{top:200px!important}
+  #btnKnife{left:8px;right:auto;top:236px;bottom:auto;width:50px;height:50px;font-size:19px}
+  #btnSwap{left:8px;right:auto;top:294px;bottom:auto;width:50px;height:50px;font-size:12px}
+}
+body.exLive #btnSkill1,body.exLive #btnSkill2,body.exLive #btnSkill3{display:none!important}
+@media (max-width:900px),(max-height:480px){
+  #exMapBtn{right:8px!important;left:auto!important;top:96px!important;font-size:11px!important;padding:4px 8px!important}
+  #exQuitBtn{right:8px!important;left:auto!important;top:128px!important}
+  #bagBtn{right:8px!important;left:auto!important;top:160px!important;font-size:12px!important;padding:4px 8px!important}
+  #exInspBtn{right:8px!important;left:auto!important;top:192px!important;font-size:12px!important;padding:4px 8px!important}
+  #exSkillBtn{right:8px!important;left:auto!important;top:224px!important;font-size:12px!important;padding:4px 8px!important}
+  #btnKnife{left:auto!important;right:16px!important;top:auto!important;bottom:226px!important;width:48px!important;height:48px!important;font-size:19px!important}
+  #btnSwap{left:auto!important;right:16px!important;top:auto!important;bottom:284px!important;width:48px!important;height:48px!important;font-size:11px!important}
+  #btnMed{left:14px!important;top:auto!important;bottom:176px!important}
+  #btnGrenade{left:80px!important;top:auto!important;bottom:176px!important}
+  #btnJump{left:146px!important;top:auto!important;bottom:176px!important}
+  #btnRun{left:146px!important;top:auto!important;bottom:112px!important}
+}
+@media (min-width:901px) and (min-height:481px){
+  body.exLive #exMapBtn{left:auto!important;right:12px!important;top:166px!important}
+  body.exLive #bagBtn{left:auto!important;right:12px!important;top:202px!important}
+  body.exLive #exInspBtn{left:auto!important;right:12px!important;top:236px!important}
+  body.exLive #exSkillBtn{left:auto!important;right:12px!important;top:270px!important}
+  body.exLive #exQuitBtn{left:auto!important;right:12px!important;top:304px!important}
+}
 </style>
 </head>
 <body class="in-menu">
@@ -1455,8 +1535,8 @@ body.exRaidPlaying #exMapBtn{display:block}
 <div id="siegeHud" style="display:none"></div>
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 <button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
-<button id="bagBtn" class="hud hide">🎒 背包 (B)</button>
-<button id="exInspBtn" class="hud hide">🔍 检视 (F)</button>
+<button id="bagBtn" class="hud hide">🎒 背包 (Tab)</button>
+<button id="exInspBtn" class="hud hide">🔍 检视 (V)</button>
 <button id="exMapBtn" class="hud">🗺 地图 (M)</button>
 <button id="exSkillBtn" class="hud hide">⚡ 技能 (G)</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
@@ -1482,7 +1562,7 @@ body.exRaidPlaying #exMapBtn{display:block}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.110</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.111</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1804,25 +1884,26 @@ body.exRaidPlaying #exMapBtn{display:block}
 <div id="bagUI" class="hide">
   <div class="bagWrap">
     <div class="bagTop">
-      <div class="bagTitle" id="bagTitle">🎒 背包</div>
+      <div class="bagTitle" id="bagTitle">🎒 战术背包</div>
       <div class="bagEquip" id="bagEquip"></div>
-      <div class="bagClose" id="bagCloseBtn" data-close="1">✕ 关闭 (Esc)</div>
+      <button class="loBtn rotBtn" data-act="rotate">↻ 旋转 (R)</button>
+      <div class="bagClose" id="bagCloseBtn" data-close="1">✕ 关闭 (Tab)</div>
     </div>
     <div class="bagBody">
-      <div class="bagCol" id="bagLootCol">
-        <div class="bagColH"><span id="lootName">容器</span><small style="font-size:11px;color:#7f8892">一格一格翻，会翻空</small></div>
+      <div class="bagCol bagColLoot" id="bagLootCol">
+        <div class="bagColH"><span id="lootName">容器</span><small style="font-size:11px;color:#7f8892">点物品→点右侧格子可指定摆放</small></div>
         <div class="bagGrid" id="lootSlots"></div>
         <div id="lootAllRow"></div>
       </div>
-      <div class="bagCol">
-        <div class="bagColH">🎒 背包 <span id="bagCapTxt">0/4 格</span><span id="bagValTxt">值 0 币</span></div>
-        <div id="bagItems" class="bagFilm"></div>
+      <div class="bagCol bagColBag">
+        <div class="bagColH">🎒 背包格子 <span id="bagCapTxt">0/8</span><span id="bagValTxt">值 0 币</span><button class="miniBtn" data-act="sortBag">整理</button></div>
+        <div id="bagBoardWrap" class="gtScroll"></div>
         <div class="bagDetail" id="bagDetail"></div>
-        <div class="bagColH" style="margin-top:4px">🔒 保险箱 <span id="safeCapTxt">0/2 格</span><small style="font-size:10.5px;color:#8a949e;font-weight:400">存进去的东西死了也带得出来</small></div>
-        <div id="bagSafeItems" class="bagSafeList"></div>
+        <div class="bagColH" style="margin-top:6px">🔒 保险箱格子 <span id="safeCapTxt">0/2</span><small style="font-size:10.5px;color:#8a949e;font-weight:400">死了也带得出来 · 背包选好物品后点这里直接塞</small><button class="miniBtn" data-act="sortSafe">整理</button></div>
+        <div id="bagSafeBoardWrap" class="gtScroll"></div>
       </div>
     </div>
-    <div class="bagFoot" id="bagFootTip">E / Esc 关闭 · 搜索的时候丧尸照样会过来，别贪</div>
+    <div class="bagFoot" id="bagFootTip"></div>
   </div>
 </div>
 
@@ -1830,7 +1911,8 @@ body.exRaidPlaying #exMapBtn{display:block}
   <div class="exlWrap">
     <div class="exlTop">
       <div class="exlTitle"><span class="exlLogo">◢</span><span class="exlTitleTxt"><b>搜打撤</b><i>危险行动 · TACTICAL EXTRACTION</i></span></div>
-      <div class="exlTopInfo"><span class="dfDot"></span>行动基地 · 康宁街区战区 · 在线</div>
+      <div id="exlRankSlot" style="display:flex;align-items:center;flex:none"></div>
+      <div class="exlTopInfo"><span class="dfDot"></span>行动基地 · 康宁街区战区</div>
       <div class="exlCoins"><span class="coinIco">◈</span><b id="exlCoins">0</b><i>哈夫币</i></div>
       <button id="exlCoop" data-act="coop">◍ 联机行动</button>
       <button id="dfGoQuick" data-act="start">▶ 出战</button>
@@ -1842,6 +1924,7 @@ body.exRaidPlaying #exMapBtn{display:block}
         <button class="exlTab" data-tab="gear"><span class="ic">▣</span><b>装备</b><i>LOADOUT</i></button>
         <button class="exlTab" data-tab="mod"><span class="ic">⌗</span><b>改枪</b><i>GUNSMITH</i></button>
         <button class="exlTab" data-tab="stash"><span class="ic">◫</span><b>仓库</b><i>STASH</i></button>
+        <button class="exlTab" data-tab="rank"><span class="ic">🏅</span><b>段位</b><i>RANK</i></button>
         <button class="exlTab" data-tab="shop"><span class="ic">◈</span><b>黑市</b><i>MARKET</i></button>
         <button class="exlTab" data-tab="gacha"><span class="ic">✦</span><b>军需</b><i>ARMORY</i></button>
       </nav>
@@ -1888,7 +1971,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.110";
+const VERSION="3.111";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2065,6 +2148,7 @@ function normGunDist(){
 /* 按当前屏幕比例把整把武器（枪或刀）塞进画面：竖屏窄，就缩小 + 往中间挪 */
 function fitViewModel(){
   if(!viewModel||!viewModel.children.length) return;
+  if(curWpn==='tknife'){ viewModel.scale.setScalar(1); viewModel.position.set(0,0,0); viewModel.rotation.set(0,0,0); vmBaseX=0; vmBaseY=0; vmBaseZ=0; return; }
   /* 横屏竖屏走同一套包围盒适配：横屏只是水平更宽（wide=true），大小/位置按真实比例算，不再写死，手和枪都能看见 */
   const _asp=(window.innerWidth&&window.innerHeight)?(window.innerWidth/window.innerHeight):camera.aspect;
   const wide=_asp>=1.02;
@@ -2584,7 +2668,306 @@ const KT_POSE={
   lt:{d:[-0.13,0.70,-0.70], rb:-.22, sx:-0.030, sy:-0.030, sz:-.020},
   hv:{d:[-0.14,0.74,-0.72], rb:-.22, sx:-0.085, sy:-0.005, sz:-.030}
 };
+
+/* ================= 3.111 战术刀：金属环境反射、固定掌心握持、相机空间动作曲线 ================= */
+let KNIFE_ENV_TEX=null;
+function exKnifeEnvMap(){
+  if(KNIFE_ENV_TEX) return KNIFE_ENV_TEX;
+  try{
+    if(typeof renderer==='undefined'||!renderer||!THREE.PMREMGenerator) return null;
+    const sc=new THREE.Scene();
+    sc.background=new THREE.Color(0x14181e);
+    const mk=(w,h,c,inten,x,y,z,rx,ry)=>{
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(inten),side:THREE.DoubleSide}));
+      m.position.set(x,y,z); m.rotation.set(rx,ry,0); sc.add(m);
+    };
+    mk(8,3,0xffffff,3.2,-2,5,2, -0.8,0.3);      /* 顶部大柔光箱 */
+    mk(2,7,0xdceaff,2.6, 5,1, 1, 0,-1.2);       /* 右侧冷色条形光（打出刃口亮线） */
+    mk(2,6,0xfff0d0,2.0,-5,0,-1, 0, 1.2);       /* 左侧暖色轮廓光 */
+    mk(10,10,0x3a424d,0.7, 0,-4,0, Math.PI/2,0);/* 底面反光 */
+    const pm=new THREE.PMREMGenerator(renderer);
+    const rt=pm.fromScene(sc,0.035);
+    KNIFE_ENV_TEX=rt.texture; pm.dispose();
+  }catch(e){}
+  return KNIFE_ENV_TEX;
+}
+const EX_KNIFE_HS=1.0, EX_KNIFE_PALM_X=0.0, EX_KNIFE_SCALE=1.12;
+let exKnifeDrawT=1, exKnifeLastSkin='', EX_TAC_GLOVE=null;
+/* 3.111 真正的战术手套握拳：柄轴=局部 Z（-Z 出刀方向，+Z 柄尾/小臂方向），原点=掌心中心，柄正好穿过拳心 */
+function exKnifeBuildTacGlove(){
+  if(EX_TAC_GLOVE||typeof handR==='undefined'||!handR) return EX_TAC_GLOVE;
+  const g=new THREE.Group();
+  const M4=(geo,mat,x,y,z,rx,ry,rz)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); if(rx)m.rotation.x=rx; if(ry)m.rotation.y=ry; if(rz)m.rotation.z=rz; g.add(m); return m; };
+  const fab  =new THREE.MeshStandardMaterial({color:0x18191b,roughness:0.95,metalness:0.02,emissive:0x000000});
+  const armor=new THREE.MeshStandardMaterial({color:0x12171e,roughness:0.58,metalness:0.18,emissive:0x000000});
+  const knuc =new THREE.MeshStandardMaterial({color:0x25272a,roughness:0.55,metalness:0.22,emissive:0x000000});
+  const slv  =new THREE.MeshStandardMaterial({color:0x161616,roughness:1.0,metalness:0.0,emissive:0x000000,side:THREE.DoubleSide});
+  const strap=new THREE.MeshStandardMaterial({color:0x13181f,roughness:0.78,metalness:0.10});
+  const metal=new THREE.MeshStandardMaterial({color:0x9aa7b5,roughness:0.32,metalness:0.85});
+  /* 掌芯（柄轴从中心穿过，柄不再悬空也不插进小臂） */
+  M4(new THREE.BoxGeometry(0.034,0.058,0.094),fab, 0, 0.002, 0.003);
+  /* -X 面是朝向镜头的手背侧：手背硬壳护板 + 4 枚护指节垫 */
+  M4(new THREE.BoxGeometry(0.010,0.054,0.086),armor, -0.020, 0.004, 0.003);
+  const FZ=[-0.033,-0.015,0.003,0.021];
+  for(let i=0;i<4;i++){
+    const z=FZ[i];
+    M4(new THREE.BoxGeometry(0.012,0.013,0.015),knuc, -0.025, 0.018, z);           /* 关节垫 */
+    M4(new THREE.BoxGeometry(0.013,0.025,0.015),fab,   -0.020,-0.010, z, 0.22);    /* 近指节 */
+    M4(new THREE.BoxGeometry(0.026,0.012,0.014),fab,   -0.005,-0.025, z);          /* 中节扣住柄下侧 */
+    M4(new THREE.BoxGeometry(0.012,0.021,0.013),knuc,   0.012,-0.016, z, -0.25);   /* 指尖扣到 +X 掌心侧 */
+  }
+  /* 拇指沿刀背（+Y 侧）前伸压住拇指防滑位 —— 三角洲标准正握 */
+  M4(new THREE.BoxGeometry(0.020,0.019,0.040),fab,   0.006, 0.031, -0.016, -0.24);
+  M4(new THREE.BoxGeometry(0.016,0.016,0.026),knuc, -0.004, 0.034, -0.040, -0.12);
+  /* 腕部魔术贴束带 + 金属扣 */
+  M4(new THREE.BoxGeometry(0.050,0.074,0.016),strap, 0, -0.001, 0.047);
+  M4(new THREE.BoxGeometry(0.006,0.014,0.011),metal, -0.026, 0.004, 0.047);
+  /* 八棱小臂战术袖：沿局部 +Z 往手肘（-刀身方向）延伸，绝不在刀身前方 */
+  const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.039,0.030,0.26,8,1,true),slv);
+  sl.rotation.x=Math.PI/2; sl.position.set(0.001,-0.003,0.184); g.add(sl);
+  const seam=new THREE.Mesh(new THREE.CylinderGeometry(0.0345,0.0345,0.012,8),strap);
+  seam.rotation.x=Math.PI/2; seam.position.set(0.001,-0.003,0.062); g.add(seam);
+  g.visible=false; handR.add(g); EX_TAC_GLOVE=g; EX_KHAND_EXTRA=g;
+  return g;
+}
+function exKnifeHandLook(on){
+  if(typeof handR==='undefined'||!handR) return;
+  if(on) exKnifeBuildTacGlove();
+  if(EX_TAC_GLOVE) EX_TAC_GLOVE.visible=!!on;
+  if(EX_KHAND_EXTRA) EX_KHAND_EXTRA.visible=!!on;
+  if(handR.userData.arm) for(const m of handR.userData.arm) m.visible=!on;
+  if(handR.userData.pengParts) for(const m of handR.userData.pengParts) m.visible=false;
+}
+function exKnifeApplyGripCustom(){
+  const g=gripFor('tknife');
+  curGrip={r:[0,0,0], l:null, two:false, pose:g.pose||'knife', kind:'melee', sc:1, L:.22, lRot:[0,0,0]};
+  if(handR.parent!==viewModel) viewModel.add(handR);
+  if(handL.parent!==viewModel) viewModel.add(handL);
+  handL.visible=false;
+  viewModel.scale.setScalar(1); viewModel.position.set(0,0,0); viewModel.rotation.set(0,0,0);
+  holdPivot.position.set(0,0,0); holdPivot.rotation.set(0,0,0);
+  handR.scale.setScalar(1);
+  handR.position.set(0,0,0); handR.quaternion.identity();
+  exKnifeHandLook(true);
+  handR.userData.base={p:handR.position.clone(),q:handR.quaternion.clone()};
+  handR.add(gunRoot);
+  gunRoot.scale.setScalar(1);
+  gunRoot.position.set(0,0,0);
+  gunRoot.quaternion.identity();
+  gunRoot.userData.meleeAim=true; gunRoot.userData.basePos=gunRoot.position.clone();
+  if(KNIFE_FX.root){ KNIFE_FX.root.position.set(0,0,-0.050); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(EX_KNIFE_SCALE); }
+  exKnifeDrawT=0;
+}
+/* 关键帧：[t, 掌心偏移 dx,dy,dz, 刀身指向 dx,dy,dz, 绕柄滚角 rb]（mt 0→1；轻横斩峰值 mt≈0.38 对齐 175ms*2.15） */
+const EX_KF=[
+ ['slash1',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.14,  0.075, 0.035, 0.030,    0.45,0.85,-0.24,  0.34],
+  [0.22,  0.088, 0.040, 0.035,    0.62,0.74,-0.25,  0.40],
+  [0.35, -0.030,-0.015,-0.085,   -0.86,0.40,-0.30, -0.18],
+  [0.43, -0.095,-0.035,-0.090,   -0.92,0.22,-0.30, -0.32],
+  [0.58, -0.105,-0.040,-0.070,   -0.86,0.28,-0.40, -0.28],
+  [0.82, -0.020, 0.005,-0.010,   -0.52,0.80,-0.28, -0.05],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['slash2',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.15, -0.085, 0.025, 0.020,   -0.92,0.42,-0.20, -0.38],
+  [0.23, -0.092, 0.020, 0.022,   -0.94,0.34,-0.18, -0.44],
+  [0.40,  0.045,-0.025,-0.090,    0.80,0.36,-0.46,  0.34],
+  [0.50,  0.095,-0.035,-0.075,    0.86,0.30,-0.36,  0.46],
+  [0.65,  0.065,-0.025,-0.040,    0.60,0.52,-0.44,  0.30],
+  [0.85,  0.010, 0.005, 0.000,   -0.20,0.92,-0.32,  0.06],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['thrust',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.16,  0.050,-0.032, 0.070,   -0.12,0.22,-0.96,  0.30],
+  [0.25,  0.056,-0.036, 0.082,   -0.10,0.20,-0.97,  0.34],
+  [0.38,  0.020,-0.010,-0.095,   -0.04,0.06,-0.99,  0.08],
+  [0.50,  0.018,-0.008,-0.090,   -0.04,0.06,-0.99,  0.08],
+  [0.68,  0.010, 0.000,-0.030,   -0.18,0.52,-0.84,  0.14],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['cleaveUp',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.20, -0.065,-0.110, 0.030,    0.28,-0.90,-0.30, -0.34],
+  [0.28, -0.070,-0.118, 0.035,    0.30,-0.92,-0.26, -0.40],
+  [0.44, -0.025, 0.085,-0.090,   -0.34,0.92,-0.20,  0.26],
+  [0.53, -0.018, 0.100,-0.075,   -0.28,0.94,-0.18,  0.30],
+  [0.70, -0.010, 0.055,-0.030,   -0.32,0.90,-0.24,  0.16],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['hSlash',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.20,  0.110, 0.065, 0.030,    0.70,0.68,-0.24,  0.50],
+  [0.28,  0.122, 0.070, 0.032,    0.82,0.54,-0.22,  0.56],
+  [0.44, -0.080,-0.030,-0.100,   -0.86,0.28,-0.42, -0.30],
+  [0.54, -0.135,-0.045,-0.080,   -0.94,0.10,-0.32, -0.48],
+  [0.75, -0.055,-0.015,-0.030,   -0.68,0.58,-0.42, -0.20],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['hThrust',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.22,  0.062,-0.040, 0.085,   -0.10,0.24,-0.96,  0.36],
+  [0.31,  0.068,-0.044, 0.096,   -0.08,0.22,-0.97,  0.40],
+  [0.45,  0.016,-0.006,-0.135,   -0.02,0.04,-0.99,  0.06],
+  [0.60,  0.012,-0.005,-0.120,   -0.02,0.04,-0.99,  0.06],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
+ ['slam',[
+  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
+  [0.24,  0.030, 0.150, 0.040,    0.12,0.96,-0.24,  0.12],
+  [0.35,  0.034, 0.165, 0.045,    0.10,0.97,-0.20,  0.14],
+  [0.50,  0.010,-0.095,-0.105,   -0.16,-0.50,-0.85, -0.06],
+  [0.63,  0.008,-0.105,-0.095,   -0.18,-0.54,-0.82, -0.08],
+  [0.82,  0.002,-0.025,-0.020,   -0.30,0.48,-0.82,  0.00],
+  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]]
+];
+const _kfV1=new THREE.Vector3(), _kfV2=new THREE.Vector3(), _kfQh=new THREE.Quaternion(), _kfM4=new THREE.Matrix4(), _kfRoll=new THREE.Quaternion();
+function exKnifeCurveFor(kind){
+  if(kind==='k1') return exKnifeKind()==='heavy'?EX_KF[4][1]:EX_KF[0][1];
+  if(kind==='k2') return EX_KF[3][1];
+  if(kind==='k3') return EX_KF[6][1];
+  if(kind==='kth') return EX_KF[2][1];
+  if(kind==='kthh') return EX_KF[5][1];
+  return EX_KF[0][1];   /* 原版 swing 也统一走新横斩曲线，不再整块乱甩 */
+}
+function exKnifeEvalCurve(K, mt, out){
+  let i=0;
+  if(mt>=1) i=K.length-1;
+  else { while(i<K.length-2&&mt>=K[i+1][0]) i++; }
+  const a=K[i], b=K[Math.min(i+1,K.length-1)], span=Math.max(1e-5,b[0]-a[0]);
+  let u=Math.max(0,Math.min(1,(mt-a[0])/span));
+  u=u*u*(3-2*u)*0.55+u*0.45;   /* 半平滑：出刀利落不软 */
+  out.ox=a[1]+(b[1]-a[1])*u; out.oy=a[2]+(b[2]-a[2])*u; out.oz=a[3]+(b[3]-a[3])*u;
+  out.dx=a[4]+(b[4]-a[4])*u; out.dy=a[5]+(b[5]-a[5])*u; out.dz=a[6]+(b[6]-a[6])*u;
+  out.rb=a[7]+(b[7]-a[7])*u;
+  return out;
+}
+/* 由掌心 G、刀身指向 d（相机空间）和绕柄滚角 rb 算出手的姿态 */
+const _kpZ=new THREE.Vector3(), _kpX=new THREE.Vector3(), _kpY=new THREE.Vector3(), _kpF=new THREE.Vector3(), _kpP=new THREE.Vector3();
+let exKnifeTheta=null, EX_KHAND_EXTRA=null;
+const _knN=new THREE.Vector3(), _knNL=new THREE.Vector3(), _knQInv=new THREE.Quaternion(), _knCR=new THREE.Vector3();
+function exKnifeBuildHandDetail(){
+  if(EX_KHAND_EXTRA) return;
+  const g=new THREE.Group();
+  const glove=new THREE.MeshStandardMaterial({color:0x2a313a,roughness:0.85,metalness:0.08});
+  const skin=new THREE.MeshStandardMaterial({color:0xc79a72,roughness:0.8});
+  /* 四指关节凸起（拳头正面）+ 斜搭在柄上的拇指块 + 手背战术护片，让方块手看着像握拳 */
+  for(let i=0;i<4;i++){
+    const k=new THREE.Mesh(new THREE.BoxGeometry(0.030,0.017,0.021),skin);
+    k.position.set(0.012,0.026-i*0.018,0.036); g.add(k);
+  }
+  const th=new THREE.Mesh(new THREE.BoxGeometry(0.028,0.052,0.022),glove);
+  th.position.set(0.036,0.036,-0.012); th.rotation.x=0.45; th.rotation.z=-0.2; g.add(th);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(0.095,0.012,0.078),glove);
+  back.position.set(0.055,0.044,0.0); g.add(back);
+  handR.add(g); EX_KHAND_EXTRA=g;
+}
+/* 由掌心中心 G、刀身指向 d（相机空间）和绕柄滚角 rb 算出整只手+刀的姿态（刀不再在手心里自转） */
+const _knCam=new THREE.Vector3();
+function exKnifePoseHand(G, d, rb){
+  _kpZ.copy(d).multiplyScalar(-1).normalize();           /* 局部 +Z：柄尾 → 小臂 */
+  /* 让 +X 指向远离镜头偏左上、-X（刀身宽面与手背）正对镜头：任何刀向都能看到亮钢研磨面 */
+  _knCam.copy(G).normalize();                            /* G 在相机前方（z<0），G 方向即远离镜头方向 */
+  _kpX.copy(_knCam).add(new THREE.Vector3(0.12,0.10,0));
+  _kpX.addScaledVector(_kpZ,-_kpX.dot(_kpZ));
+  if(_kpX.lengthSq()<1e-5) _kpX.set(1,0,0).addScaledVector(_kpZ,-_kpZ.x);
+  _kpX.normalize();
+  _kpY.crossVectors(_kpZ,_kpX).normalize();
+  _kfM4.makeBasis(_kpX,_kpY,_kpZ);
+  _kfQh.setFromRotationMatrix(_kfM4);
+  if(rb){ _kfRoll.setFromAxisAngle(new THREE.Vector3(0,0,1),rb); _kfQh.multiply(_kfRoll); }
+  handR.quaternion.copy(_kfQh);
+  handR.position.copy(G);
+  if(handR.userData.base){ handR.userData.base.p.copy(handR.position); handR.userData.base.q.copy(handR.quaternion); }
+}
+/* 屏幕比例点 → 相机空间点（用于按屏幕构图摆放，不受 FOV 横竖屏切换影响） */
+function exKnifeScreenPt(sx, sy, depth, out){
+  const tanH=Math.tan(camera.fov*Math.PI/360), asp=(window.innerWidth&&window.innerHeight)?(window.innerWidth/window.innerHeight):camera.aspect;
+  return out.set((sx-0.5)*2*depth*tanH*asp, (0.5-sy)*2*depth*tanH, -depth);
+}
+const _kfG=new THREE.Vector3(), _kfD=new THREE.Vector3(), _kfOut={ox:0,oy:0,oz:0,dx:0,dy:0,dz:0,rb:0}, _kfTmpD=new THREE.Vector3();
+function exKnifeFrame(dt, mt, mvxBob, mvyBob){
+  if(curWpn!=='tknife'||!handR||!KNIFE_FX.root) return;
+  if(viewModel.parent!==camera) camera.add(viewModel);
+  viewModel.position.set(0,0,0); viewModel.rotation.set(0,0,0); viewModel.quaternion.identity(); viewModel.scale.setScalar(1);
+  holdPivot.position.set(0,0,0); holdPivot.rotation.set(0,0,0); holdPivot.quaternion.identity();
+  if(handR.parent!==viewModel) viewModel.add(handR);
+  if(handL.parent!==viewModel) viewModel.add(handL);
+  handL.visible=false;
+  exKnifeHandLook(true);
+  try{ if(gunLight) gunLight.intensity=0.92; }catch(e){}
+  handR.scale.setScalar(1);
+  handR.add(gunRoot); gunRoot.scale.setScalar(1); gunRoot.quaternion.identity(); gunRoot.position.set(0,0,0);
+  const KS=EX_KNIFE_SCALE, gz0=0.050;
+  KNIFE_FX.root.position.set(0,0,-gz0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(KS);
+  try{ if(typeof KFX_TRAIL!=='undefined'&&KFX_TRAIL) KFX_TRAIL.visible=false; }catch(e){}
+  const tipLocalZ=KNIFE_FX.root.userData.tipLocalZ||(-0.18);
+  const reach=-(-gz0 + KS*tipLocalZ);   /* 掌心中心到刀尖的真实距离 */
+
+  const portrait=((window.innerWidth||1)/(window.innerHeight||1))<1.0;
+  /* 横屏：拳头在右下 (63%,71%)，刀尖斜指中右上方 (53%,39%)，让开准星与所有键；竖屏：拳头 (62%,65%)，刀尖斜指左侧 (31%,49%)，避开右侧竖排键与准星 */
+  const pF=portrait?[0.465,0.575]:[0.635,0.720];
+  exKnifeScreenPt(pF[0],pF[1],0.62,_kfG);
+  _kfD.set(portrait?-0.26:-0.44,portrait?0.94:0.85,portrait?-0.22:-0.28).normalize();
+  const D0=_kfD.clone();
+  let rb=0;
+
+  /* 呼吸 + 走路微晃 */
+  const moving=(typeof move!=='undefined'&&move&&move.lengthSq()>0)?1:0;
+  _kfG.x+=Math.sin(armT*1.4)*0.0024+Math.cos(bobT)*0.0045*moving;
+  _kfG.y+=Math.sin(armT*2.0)*0.0020+Math.sin(bobT*2)*0.004*moving;
+
+  if(meleeT>0){
+    exKnifeEvalCurve(exKnifeCurveFor(meleeKind),mt,_kfOut);
+    const pxK=portrait?0.45:1.0;
+    const wD=Math.min(1,mt/0.12)*(1-Math.max(0,Math.min(1,(mt-0.70)/0.30)));
+    _kfG.x+=_kfOut.ox*pxK; _kfG.y+=_kfOut.oy*(portrait?0.85:1); _kfG.z+=_kfOut.oz;
+    _kfTmpD.set(_kfOut.dx*(portrait?0.82:1),_kfOut.dy,_kfOut.dz).normalize();
+    _kfD.lerp(_kfTmpD,wD).normalize();
+    rb=_kfOut.rb*Math.min(1,wD*1.2);
+    /* 突刺尖端 IK：刀尖精确落到准星附近一点，不挡准星中心 */
+    const isTh=(meleeKind==='kth'||meleeKind==='kthh');
+    if(isTh){
+      const wTip=Math.max(0,Math.min(1,(mt-0.18)/0.14))*(1-Math.max(0,Math.min(1,(mt-0.62)/0.28)));
+      if(wTip>0.001){
+        exKnifeScreenPt(portrait?0.525:0.518,portrait?0.478:0.482,portrait?0.68:0.62,_kfTmpD);
+        const aimD=_kfTmpD.clone().sub(_kfG).normalize();
+        const gIk=_kfTmpD.clone().addScaledVector(aimD,-reach);
+        _kfG.lerp(gIk,wTip);
+        _kfD.copy(_kfTmpD).sub(_kfG).normalize();
+      }
+    }
+  }
+  /* 拔刀抬起 0.26s */
+  exKnifeDrawT=Math.min(1,exKnifeDrawT+dt/0.26);
+  if(exKnifeDrawT<1&&meleeT<=0){
+    const dk=1-vmSmooth(exKnifeDrawT);
+    _kfG.y-=0.22*dk; _kfG.x+=0.04*dk;
+    _kfD.lerp(new THREE.Vector3(0.15,-0.85,-0.50).normalize(),dk*0.75).normalize();
+  }
+  /* 检视（V 键）：抬刀亮相 → 手腕花转一周 → 翻腕看刃面 → 贴近看锯齿螺丝 → 归位 */
+  if(typeof EX_INS!=='undefined'&&EX_INS.on){
+    const dur=EX_INS.dur||4.2, it=Math.max(0,Math.min(1,EX_INS.t/dur));
+    const wIn=vmSmooth(Math.min(1,it/0.09))*(1-vmSmooth(Math.max(0,(it-0.88)/0.12)));
+    const gi=exKnifeScreenPt(portrait?0.50:0.46,portrait?0.56:0.57,0.50,new THREE.Vector3());
+    const di=new THREE.Vector3(-0.26,0.95,-0.18).normalize();
+    let rbi=0.0, ph=1;
+    if(it<0.10){ ph=1; const u=vmSmooth(it/0.10); rbi=0.35*u; di.lerp(new THREE.Vector3(-0.22,0.95,-0.20).normalize(),u).normalize(); }
+    else if(it<0.34){ ph=2; const u=vmSmooth((it-0.10)/0.24); rbi=0.35-6.283*u; di.set(-0.16,0.96,-0.20).normalize(); }
+    else if(it<0.56){ ph=3; const u=vmSmooth((it-0.34)/0.22); rbi=-5.93+1.55*u; di.set(0.22,0.95,-0.22).normalize(); }
+    else if(it<0.80){ ph=5; const u=vmSmooth((it-0.56)/0.24); gi.z=-0.43; gi.x+=(portrait?0.0:0.025); rbi=-4.38+4.38*u; di.set(-0.30,0.92,-0.26).normalize(); }
+    else { ph=6; const u=vmSmooth((it-0.80)/0.20); rbi=0.35*(1-u); di.lerp(D0,u).normalize(); }
+    EX_INS.ph=ph;
+    window.__exKnifePhLabel=(ph===1?'战术小刀  |  ① 出刀亮相':ph===2?'战术小刀  |  ② 花腕回旋':ph===3?'战术小刀  |  ③ 翻腕验刃':ph===5?'战术小刀  |  ⑤ 近看刀工':'战术小刀  |  ⑥ 收刀归位');
+    _kfD.lerp(di,wIn).normalize();
+    rb=rb*(1-wIn)+rbi*wIn;
+    _kfG.lerp(gi,wIn);
+    try{ const _tg=document.getElementById('inspTag'); if(_tg) _tg.classList.remove('on'); }catch(e){}
+  }
+  exKnifePoseHand(_kfG,_kfD,rb);
+}
+
 function applyGrip(key){
+  try{ if(typeof gunLight!=='undefined'&&gunLight) gunLight.intensity=(key==='tknife')?0.92:0.72; }catch(e){}
+  if(key==='tknife'){ exKnifeApplyGripCustom(); return; }
+  try{ exKnifeHandLook(false); }catch(e){}
   const g=gripFor(key);
   /* 3.101 战术刀分两种握法：单手小刀只露右手；双手重刀左手压到刀柄前段 */
   const _ktHeavy=(key==='tknife'&&typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
@@ -2836,214 +3219,160 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.110 战术刀彻底重做：真刀片 =====
-       刀身用 Shape + ExtrudeGeometry 挤出扁平轮廓（刃腹微外凸、刀背斜切 clip-point 刀尖、
-       边缘倒角削薄），再叠亮银刃口条 + 双面血槽 + 刀背锯齿 + 细护手 + 缠绳握把 + 柄尾六角锤。
-       9 款刀皮共用这一套刀型，靠材质配色 / 护手样式 / 柄尾 / 纹路区分，不再是三棱锥。 */
+    /* ===== 3.111 战术刀重做：多截面楔形 3D 研磨刀身（独立面法线高光折面）+ G10 贴片柄螺丝 + 小护手 + 统一真实米制尺寸 ===== */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
-    const rr=KS?KS.r:1, ei=KS?KS.eInt:0, skid=KS?KS.id:'k0', HV=_HV0;
+    const rr=KS?KS.r:1, ei=KS?KS.eInt:0, skid=KS?KS.id:'k0', HV=(_HV0||exKnifeKind()==='heavy');
+    const envTex=(typeof exKnifeEnvMap==='function')?exKnifeEnvMap():null;
     const glowC=new THREE.Color((KS&&KS.glow)?KS.glow:0x000000);
-    const bladeC=(KS&&KS.blade)||0x2b3038, edgeC=(KS&&KS.edge)||0xc9d2dc;
-    const accC=(KS&&KS.accent)||0x39424c, gripC=(KS&&KS.grip)||0x1a1d22;
-    const bladeM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeC).lerp(new THREE.Color(0x8d97a4),0.28).getHex(),metalness:.52,roughness:.38,emissive:glowC,emissiveIntensity:ei*.15});
-    const edgeM =new THREE.MeshStandardMaterial({color:edgeC ,metalness:.55,roughness:.12,emissive:glowC,emissiveIntensity:ei*.55});
-    const spineM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeC).multiplyScalar(.70).getHex(),metalness:.60,roughness:.50,emissive:glowC,emissiveIntensity:ei*.22});
-    const accM  =new THREE.MeshStandardMaterial({color:accC ,metalness:.88,roughness:.26,emissive:glowC,emissiveIntensity:ei*.45});
-    const gripM =new THREE.MeshStandardMaterial({color:gripC,metalness:.08,roughness:.93});
+    const darkSkin=(skid==='k0'||skid==='k6'||skid==='k8');
+    const bladeBase=new THREE.Color(KS&&KS.blade?KS.blade:(darkSkin?0x5c6773:0x6b7682));
+    const grindC=new THREE.Color(KS&&KS.edge?KS.edge:0xe4edf7);
+    if(darkSkin) grindC.setHex(0xe6eef8); else grindC.lerp(new THREE.Color(0xffffff),0.35);   /* 涂层刀也必须露出亮钢开刃面，才有真刀质感 */
+    const grindM=new THREE.MeshStandardMaterial({color:grindC,metalness:0.82,roughness:0.13,emissive:glowC,emissiveIntensity:ei*0.30+0.03,envMap:envTex,envMapIntensity:1.5});
+    const sideM =new THREE.MeshStandardMaterial({color:bladeBase,metalness:0.56,roughness:darkSkin?0.34:0.28,emissive:glowC,emissiveIntensity:ei*0.10,envMap:envTex,envMapIntensity:1.0});
+    const spineM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeBase).multiplyScalar(0.82).getHex(),metalness:0.80,roughness:0.32,emissive:glowC,emissiveIntensity:ei*0.12,envMap:envTex,envMapIntensity:1.0});
+    const accM  =new THREE.MeshStandardMaterial({color:(KS&&KS.accent)?KS.accent:0x3a434e,metalness:0.86,roughness:0.25,emissive:glowC,emissiveIntensity:ei*0.28,envMap:envTex,envMapIntensity:1.2});
+    const gripC =(KS&&KS.grip)||0x181b20;
+    const gripM =new THREE.MeshStandardMaterial({color:gripC,metalness:0.06,roughness:0.86,envMap:envTex,envMapIntensity:0.35});
+    const gripD =new THREE.MeshStandardMaterial({color:new THREE.Color(gripC).multiplyScalar(0.55).getHex(),metalness:0.08,roughness:0.95});
     const glowM =(ei>0&&KS)?new THREE.MeshBasicMaterial({color:KS.glow}):null;
-    /* ---- 尺寸：单手小刀全长 ~.65，双手重刀 ~.95 ---- */
-    const BL=HV?.52:.40;                 /* 刀身长 */
-    const BW=HV?.084:.064;               /* 刀身宽 */
-    const BT=HV?.020:.015;               /* 刀身厚 */
-    const GL=HV?.20:.145;                /* 握把长（短一点，拳头才包得住） */
-    const bw=BW/2;
-    const BTOT=BT*2.1;                   /* 含倒角的实际刀厚 */
-    /* ---- 刀身轮廓：x 沿刀长、y 沿刀宽（挤出方向 z = 刀厚） ---- */
-    const bladeGeo=(L,W,T,skew)=>{
-      const w=W/2, sh=new THREE.Shape();
-      sh.moveTo(0,-w*.70);
-      sh.quadraticCurveTo(L*.40,-w*1.03,L*.77,-w*.58);   /* 刃腹外凸（真刀都有一点 belly） */
-      sh.lineTo(L,-w*.04);                               /* 刀尖（刃侧） */
-      sh.lineTo(L*.975,w*.14);
-      sh.lineTo(L*skew,w*.50);                           /* 刀背斜切到刀尖（clip point） */
-      sh.lineTo(L*.07,w*.50);
-      sh.lineTo(0,w*.30);                                /* 刀根上沿 */
-      sh.lineTo(0,-w*.70);
-      const g=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:true,bevelThickness:T*.55,bevelSize:W*.045,bevelSegments:2,curveSegments:10,steps:1});
-      g.rotateY(Math.PI/2);                              /* x(长度) → -z 朝前；z(厚度) → x */
-      g.translate(-(T*(1+1.1))*.5,0,0);                  /* 刀厚居中 */
-      return g;
+    /* 真实米制尺寸：轻刀 15.6cm 刃 / 11.5cm 柄；重刀 20.2cm 刃 / 12.8cm 柄 */
+    const BL=HV?0.205:0.172, BW=HV?0.042:0.038, BT=HV?0.0062:0.0056, GL=HV?0.118:0.094;
+    const GRIPZ=0.068;                    /* 掌心离护手的距离（6.8cm）：护手正好露在拇指前方 */
+    const t=BT/2;
+    /* 截面环 5 点（局部 x=刀厚法向，y=刀宽方向[刀背+ / 刃-]，z 朝柄方向） */
+    const ring=(yS,yE,th,z)=>{
+      const sh=yE+(yS-yE)*0.34, tt=Math.max(0.0003,th*0.5);
+      return [[tt,yS,z],[tt*0.84,sh,z],[0,yE,z],[-tt*0.84,sh,z],[-tt,yS,z]];
     };
-    /* ---- 刃口亮边：沿刃侧铺一根极细的亮银条（就是真刀刃的反光线） ---- */
-    const edgeGeo=(L,W,r)=>{
-      const w=W/2;
-      const pts=[
-        new THREE.Vector3(0,-w*.66,0),
-        new THREE.Vector3(L*.18,-w*.95,0),
-        new THREE.Vector3(L*.42,-w*.94,0),
-        new THREE.Vector3(L*.64,-w*.76,0),
-        new THREE.Vector3(L*.85,-w*.40,0),
-        new THREE.Vector3(L*.985,-w*.05,0)
-      ];
-      const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),26,r,4,false);
-      g.rotateY(Math.PI/2);
-      return g;
-    };
-    const blade=new THREE.Mesh(bladeGeo(BL,BW,BT,HV?.80:.86),bladeM);
-    blade.position.z=-0.014; root.add(blade);
-    const el=new THREE.Mesh(edgeGeo(BL,BW,HV?.0040:.0033),edgeM);
-    el.position.z=-0.014; root.add(el);
-    /* ---- 双面血槽 ---- */
+    /* 各刀站：u 沿刃长、刀背 y、刃口 y、厚度系数 —— clip-point 刀尖 + 微弧刃腹 */
+    const st=[
+      {u:0.00,yS: BW*0.46,yE:-BW*0.38,tk:1.00},
+      {u:0.06,yS: BW*0.48,yE:-BW*0.46,tk:1.00},
+      {u:0.34,yS: BW*0.50,yE:-BW*0.49,tk:0.98},
+      {u:0.64,yS: BW*0.50,yE:-BW*0.50,tk:0.92},
+      {u:0.82,yS: BW*0.34,yE:-BW*0.30,tk:0.80},   /* 刀背假刃下折 */
+      {u:0.94,yS: BW*0.08,yE:-BW*0.17,tk:0.52},
+      {u:1.00,yS:-BW*0.04,yE:-BW*0.075,tk:0.16}    /* 尖端收口（非零面积避免法线 NaN） */
+    ].map(o=>ring(o.yS,o.yE,t*o.tk, -0.012 - o.u*BL));
+    /* 非索引三角面：5 个侧面环带 + 刀根封口，addGroup 分 3 种材质（0 侧平 / 1 亮刃研磨面 / 2 刀背） */
+    const pos=[], mats=[];
+    const pushTri=(a,b,c,mi)=>{ pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]); mats.push(mi,mi,mi); };
+    for(let s=0;s<st.length-1;s++){
+      const A=st[s], B=st[s+1];
+      const segM=[0,1,1,0,2];   /* A→B 右侧平, B→C 右研磨刃面, C→D 左研磨刃面, D→E 左侧平, E→A 刀背顶 */
+      for(let k=0;k<5;k++){
+        const k2=(k+1)%5, a0=A[k], a1=A[k2], b0=B[k], b1=B[k2];
+        pushTri(a0,b0,b1,segM[k]); pushTri(a0,b1,a1,segM[k]);
+      }
+    }
+    for(let k=0;k<5;k++){ const k2=(k+1)%5; pushTri([0,0,-0.012],st[0][k2],st[0][k],0); }
+    const bg=new THREE.BufferGeometry();
+    bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    /* 把材质重排成连续 3 组，避免 draw call 太多 */
+    const orderM=[0,2,1], newPos=[], newNormReady=[];
+    const groups=[];
+    for(const mi of orderM){
+      const start=newPos.length/3;
+      for(let i=0;i<mats.length;i+=3){
+        if(mats[i]!==mi) continue;
+        for(let j=0;j<9;j++) newPos.push(pos[i*3+j]);
+      }
+      groups.push({start:start,count:newPos.length/3-start,mat:orderM.indexOf(mi)});
+    }
+    bg.setAttribute('position',new THREE.Float32BufferAttribute(newPos,3));
+    groups.forEach(g=>bg.addGroup(g.start,g.count,g.mat));
+    bg.computeVertexNormals();
+    const blade=new THREE.Mesh(bg,[sideM,grindM,spineM]);
+    blade.rotation.y=0; root.add(blade);
+    /* 窄血槽/减重槽（嵌在刀背下侧平面上，不是凸起铁条） */
     for(const sx of [-1,1]){
-      const fu=new THREE.Mesh(new THREE.BoxGeometry(HV?.0020:.0015,HV?.0095:.0072,BL*.30),spineM);
-      fu.position.set(sx*(BTOT*.5+0.0002),-bw*.06,-0.014-BL*.42);
-      root.add(fu);
+      const fl=new THREE.Mesh(new THREE.BoxGeometry(0.0005,BW*0.11,BL*0.30),spineM);
+      fl.position.set(sx*(t*0.94+0.00005),BW*0.25,-0.012-BL*0.27); root.add(fl);
     }
-    /* ---- 刀背锯齿（真战术刀刀背都有，抓握不滑） ---- */
-    const jn=HV?6:5;
-    for(let i=0;i<jn;i++){
-      const jt=new THREE.Mesh(new THREE.ConeGeometry(HV?.0060:.0046,HV?.015:.0115,3),spineM);
-      jt.position.set(0,bw*.50+(HV?.0085:.0062),-0.014-BL*(.16+i*.105));
-      root.add(jt);
+    /* 刀背根部 jimping 防滑细槽（贴近护手的小齿纹） */
+    for(let i=0;i<8;i++){
+      const jm=new THREE.Mesh(new THREE.BoxGeometry(t*1.85,BW*0.06,0.0022),spineM);
+      jm.position.set(0,BW*0.49,-0.012-BL*(0.02+i*0.026)); root.add(jm);
     }
-    /* ---- 护手：很短的一块横铁（三角洲的刀护手都很小，大了就成玩具刀） ---- */
-    const gd=new THREE.Mesh(new THREE.BoxGeometry(BTOT+0.020,BW*.92,.016),accM);
-    gd.position.z=0.004; root.add(gd);
-    /* ---- 握把：细圆柱 + 一圈圈缠绳 + 柄尾六角锤 + 尾绳孔 ---- */
-    const grip=new THREE.Mesh(new THREE.CylinderGeometry(HV?.0198:.0152,HV?.0180:.0140,GL,14),gripM);
-    grip.rotation.x=Math.PI/2; grip.position.z=0.014+GL*.5; root.add(grip);
-    const nR=Math.max(6,Math.round(GL/0.026));
-    for(let i=0;i<nR;i++){
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(HV?.0204:.0158,.0018,5,14),i%2?accM:gripM);
-      ring.position.z=0.030+i*(GL*.88/nR);
-      root.add(ring);
+    /* 刀根品牌刻线（刀皮色小铭牌） */
+    const mark=new THREE.Mesh(new THREE.BoxGeometry(t*2.1,BW*0.07,BL*0.08),glowM||accM);
+    mark.position.set(0,-BW*0.08,-0.012-BL*0.12); root.add(mark);
+    /* 紧凑战术护手：下部前掠短挡 + 上部拇指挡，厚度刚好包住刀根 */
+    const guard=new THREE.Mesh(new THREE.BoxGeometry(BT*2.3,BW*1.05,0.012),accM);
+    guard.position.set(0,0,0.003); root.add(guard);
+    const guardBeak=new THREE.Mesh(new THREE.BoxGeometry(BT*2.0,BW*0.26,0.016),accM);
+    guardBeak.position.set(0,BW*0.48,0.006); guardBeak.rotation.x=0.38; root.add(guardBeak);
+    const guardLow=new THREE.Mesh(new THREE.BoxGeometry(BT*2.0,BW*0.22,0.015),accM);
+    guardLow.position.set(0,-BW*0.46,0.006); guardLow.rotation.x=-0.32; root.add(guardLow);
+    /* G10 贴片柄：八角截面纵向微调，两侧贴片接缝线 + 3 颗钢螺丝 + 细防滑槽 */
+    const gShape=new THREE.Shape();
+    const gw=HV?0.0126:0.0114, gt=HV?0.0094:0.0088, ch=0.0032;   /* 八角截面 x=厚 y=宽 */
+    gShape.moveTo(-gt+ch,-gw); gShape.lineTo(gt-ch,-gw); gShape.lineTo(gt,-gw+ch); gShape.lineTo(gt,gw-ch);
+    gShape.lineTo(gt-ch,gw); gShape.lineTo(-gt+ch,gw); gShape.lineTo(-gt,gw-ch); gShape.lineTo(-gt,-gw+ch); gShape.lineTo(-gt+ch,-gw);
+    const gg=new THREE.ExtrudeGeometry(gShape,{depth:GL,bevelEnabled:true,bevelThickness:0.0016,bevelSize:0.0012,bevelSegments:1,steps:1});
+    gg.translate(0,0,0.011);
+    const gripMesh=new THREE.Mesh(gg,gripM); root.add(gripMesh);
+    /* 两侧深色内衬中缝线（全龙骨） */
+    for(const sx of [-1,1]){
+      const liner=new THREE.Mesh(new THREE.BoxGeometry(0.0014,gw*1.9,GL*0.94),accM);
+      liner.position.set(sx*0.0002,0,0.011+GL*0.5); root.add(liner);
+      const slab=new THREE.Mesh(new THREE.BoxGeometry(gt*1.02-0.0004,gw*1.92,GL*0.90),gripM);
+      slab.position.set(sx*(gt*0.52),0,0.011+GL*0.5); root.add(slab);
     }
-    /* 3.110 柄尾只留一块压平的六角尾帽，别在拳外戳出螺母/钥匙环那种怪东西 */
-    const pommel=new THREE.Mesh(new THREE.CylinderGeometry(HV?.0235:.0188,HV?.0245:.0196,.014,6),accM);
-    pommel.rotation.x=Math.PI/2; pommel.position.z=0.014+GL+0.006; root.add(pommel);
-    /* ---- 刀根铭牌 ---- */
-    const mark=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.7,.0062,.028),glowM||accM);
-    mark.position.set(0,-bw*.18,-0.062); root.add(mark);
-    /* ============ 各刀皮专属细节（都在同一个刀型上加减） ============ */
-    if(skid==='k0'){
-      /* 原版·暗刃：哑黑涂层 + 旧铁护手 + 三处磨损刻痕 + 刀背磨亮一小段，没有发光 */
-      for(let i=0;i<3;i++){
-        const sc=new THREE.Mesh(new THREE.BoxGeometry(0.0016,.0035,BL*(.10+i*.02)),edgeM);
-        sc.position.set((i%2?1:-1)*(BTOT*.5+0.0003),-bw*(.30-i*.10),-0.014-BL*(.30+i*.16));
-        sc.rotation.x=(i-1)*.10; root.add(sc);
-      }
-      const wb=new THREE.Mesh(new THREE.BoxGeometry(.0055,.014,.052),spineM);
-      wb.position.set(0,bw*.44,-0.014-BL*.30); root.add(wb);
-    }
-    else if(skid==='k1'){
-      /* 赤焰·獠牙：护手两侧上翘短刺 + 柄尾红宝石 + 刀背三块烧红 */
+    /* 螺丝与防滑浅槽 */
+    const screwMat=new THREE.MeshStandardMaterial({color:0xb9c2cc,metalness:0.92,roughness:0.22,envMap:envTex,envMapIntensity:1.3});
+    for(let i=0;i<3;i++){
+      const zz=0.024+i*(GL-0.026)/2;
       for(const sx of [-1,1]){
-        const sp=new THREE.Mesh(new THREE.ConeGeometry(.0085,.062,4),bladeM);
-        sp.position.set(sx*.032,.014,0.002); sp.rotation.z=sx*-.62; sp.rotation.x=-.22; root.add(sp);
+        const sc=new THREE.Mesh(new THREE.CylinderGeometry(0.0027,0.0027,0.0016,10),screwMat);
+        sc.rotation.z=Math.PI/2; sc.position.set(sx*(gt+0.0004),0,zz); root.add(sc);
       }
-      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.014,0),glowM||accM);
-      gem.position.set(0,0,0.014+GL+0.030); gem.rotation.x=Math.PI/4; root.add(gem);
-      for(let i=0;i<3;i++){
-        const hot=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.55,.0062,BL*.09),glowM||edgeM);
-        hot.position.set(0,bw*.30,-0.014-BL*(.22+i*.16)); root.add(hot);
+      if(i<2){
+        const gr=new THREE.Mesh(new THREE.BoxGeometry(gt*1.95,gw*2.03,0.0024),gripD);
+        gr.position.set(0,0,0.038+i*0.030); root.add(gr);
       }
     }
-    else if(skid==='k6'){
-      /* 毒液·蝰蛇：护手一对毒牙 + 刀根两只蛇眼 + 柄上毒液罐 */
+    /* 尾帽：倒角金属尾锤 + 尾绳孔 */
+    const pom=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.16,gt*1.02,0.012,8),accM);
+    pom.rotation.x=Math.PI/2; pom.scale.set(1,gw/gt,1); pom.position.set(0,0,0.011+GL+0.005); root.add(pom);
+    const ringP=new THREE.Mesh(new THREE.TorusGeometry(0.0042,0.0013,6,14),screwMat);
+    ringP.position.set(0,0,0.011+GL+0.013); root.add(ringP);
+    /* ============ 各刀皮专属点缀（贴在刀身/护手/柄上，绝不悬空） ============ */
+    if(skid==='k1'){
       for(const sx of [-1,1]){
-        const fg=new THREE.Mesh(new THREE.ConeGeometry(.0052,.040,5),edgeM);
-        fg.position.set(sx*.020,-.010,-0.001); fg.rotation.x=Math.PI*.94; fg.rotation.z=sx*.18; root.add(fg);
+        const fang=new THREE.Mesh(new THREE.ConeGeometry(0.0032,0.024,4),accM);
+        fang.position.set(0,sx*BW*0.56,0.006); fang.rotation.z=sx*-0.22; root.add(fang);
       }
+      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.0048,0),glowM||accM); gem.scale.set(0.6,1,1); gem.position.set(0,0,0.011+GL+0.014); root.add(gem);
+    }else if(skid==='k6'){
       for(const sx of [-1,1]){
-        const ey=new THREE.Mesh(new THREE.SphereGeometry(.0052,8,6),glowM||edgeM);
-        ey.position.set(sx*.0085,-bw*.34,-0.052); root.add(ey);
+        const ey=new THREE.Mesh(new THREE.SphereGeometry(0.0018,8,6),glowM||accM);
+        ey.position.set(sx*(t*0.92),BW*0.18,-0.012-BL*0.09); root.add(ey);
       }
-      const vial=new THREE.Mesh(new THREE.CylinderGeometry(.0090,.0090,.040,8),glowM||accM);
-      vial.position.set(0,bw*.62,0.070); vial.rotation.x=Math.PI/2; root.add(vial);
-    }
-    else if(skid==='k2'){
-      /* 极光·寒刃：刃口内侧一条冰蓝发光内线 + 刀面两条冷光 */
-      const inn=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.42,.0040,BL*.62),glowM||edgeM);
-      inn.position.set(0,-bw*.42,-0.014-BL*.36); root.add(inn);
+    }else if(skid==='k7'){
+      const cross=new THREE.Mesh(new THREE.BoxGeometry(BT*2.45,BW*1.35,0.005),accM); cross.position.set(0,0,0.004); root.add(cross);
+    }else if(skid==='k2'||skid==='k4'){
       for(const sx of [-1,1]){
-        const cl=new THREE.Mesh(new THREE.BoxGeometry(.0014,.0030,BL*.40),glowM||edgeM);
-        cl.position.set(sx*(BTOT*.5+0.0003),bw*.20,-0.014-BL*.45); root.add(cl);
+        const ln=new THREE.Mesh(new THREE.BoxGeometry(0.0004,0.0016,BL*0.46),glowM||accM);
+        ln.position.set(sx*(t*0.90),BW*0.12,-0.012-BL*0.38); root.add(ln);
       }
+    }else if(skid==='k3'){
+      const spineLine=new THREE.Mesh(new THREE.BoxGeometry(t*1.6,0.0016,BL*0.70),accM); spineLine.position.set(0,BW*0.45,-0.012-BL*0.40); root.add(spineLine);
+      for(const sx of [-1,1]){ const tg=new THREE.Mesh(new THREE.ConeGeometry(0.0036,0.028,4),accM); tg.position.set(0,BW*0.62,0.010); tg.rotation.z=sx*0.25; root.add(tg); }
+    }else if(skid==='k8'){
+      for(let i=0;i<3;i++){ const cr=new THREE.Mesh(new THREE.BoxGeometry(t*1.8,BW*0.05,BL*0.09),glowM||accM); cr.position.set(0,BW*(0.24-i*0.20),-0.012-BL*(0.24+i*0.18)); root.add(cr); }
+    }else if(skid==='k5'){
+      const rift=new THREE.Mesh(new THREE.BoxGeometry(t*2.05,BW*0.06,BL*0.54),glowM||accM); rift.position.set(0,BW*0.14,-0.012-BL*0.36); root.add(rift);
     }
-    else if(skid==='k4'){
-      /* 霓虹脉冲：刀面两条发光电路 + 刀根小电池块 */
-      for(const sx of [-1,1]){
-        const cb=new THREE.Mesh(new THREE.BoxGeometry(.0016,.0026,BL*.52),glowM||edgeM);
-        cb.position.set(sx*(BTOT*.5+0.0003),bw*.06,-0.014-BL*.40); root.add(cb);
-      }
-      const bat=new THREE.Mesh(new THREE.BoxGeometry(.014,.020,.030),glowM||accM);
-      bat.position.set(0,-bw*.70,0.030); root.add(bat);
-    }
-    else if(skid==='k7'){
-      /* 圣光·裁决：护手换成金十字 + 柄尾光珠 + 刀面圣纹 */
-      const cr=new THREE.Mesh(new THREE.BoxGeometry(BTOT+0.026,.010,.012),accM);
-      cr.position.z=0.002; root.add(cr);
-      const cv=new THREE.Mesh(new THREE.BoxGeometry(.008,.046,.012),accM);
-      cv.position.z=0.002; root.add(cv);
-      const gorb=new THREE.Mesh(new THREE.SphereGeometry(.0115,10,8),glowM||edgeM);
-      gorb.position.set(0,0,0.014+GL+0.032); root.add(gorb);
-      const hal=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.44,.0044,BL*.50),glowM||edgeM);
-      hal.position.set(0,-bw*.10,-0.014-BL*.40); root.add(hal);
-    }
-    else if(skid==='k8'){
-      /* 熔岩·裂地（重刀）：刀面熔岩裂纹 + 护手岩浆缝 + 柄尾岩块 */
-      for(let i=0;i<5;i++){
-        const cr=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.52,.0042,BL*(.10+i%2*.05)),glowM||edgeM);
-        cr.position.set(0,bw*(.34-i*.16),-0.014-BL*(.16+i*.13)); cr.rotation.x=(i%2?.22:-.18); root.add(cr);
-      }
-      const gring=new THREE.Mesh(new THREE.TorusGeometry(.020,.0035,5,14),glowM||edgeM);
-      gring.position.z=0.006; root.add(gring);
-      const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.018,0),spineM);
-      rock.position.set(0,0,0.014+GL+0.028); root.add(rock);
-    }
-    else if(skid==='k3'){
-      /* 暗金龙牙（重刀）：护手一对龙牙 + 刀背金线 + 柄尾金龙珠 */
-      for(const sx of [-1,1]){
-        const tg=new THREE.Mesh(new THREE.ConeGeometry(.0095,.058,4),accM);
-        tg.position.set(sx*.030,.020,-0.004); tg.rotation.z=sx*-.52; tg.rotation.x=-.30; root.add(tg);
-      }
-      const gl=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.40,.0034,BL*.60),glowM||accM);
-      gl.position.set(0,bw*.44,-0.014-BL*.40); root.add(gl);
-      const orb=new THREE.Mesh(new THREE.SphereGeometry(.016,12,10),glowM||accM);
-      orb.position.set(0,0,0.014+GL+0.030); root.add(orb);
-      for(let i=0;i<2;i++){
-        const rg=new THREE.Mesh(new THREE.TorusGeometry(.019,.0030,5,14),accM);
-        rg.position.z=0.030+i*.052; root.add(rg);
-      }
-    }
-    else if(skid==='k5'){
-      /* 虚空裂刃（重刀）：刀面一道虚空裂口 + 八面体刃芯 + 柄尾虚空球 */
-      const rift=new THREE.Mesh(new THREE.BoxGeometry(BTOT*.62,.0090,BL*.66),glowM||edgeM);
-      rift.position.set(0,bw*.04,-0.014-BL*.38); rift.rotation.x=.06; root.add(rift);
-      const core=new THREE.Mesh(new THREE.OctahedronGeometry(.017,0),glowM||edgeM);
-      core.position.set(0,0,-0.014-BL*.30); core.scale.set(.5,1,.5); root.add(core);
-      const voidB=new THREE.Mesh(new THREE.IcosahedronGeometry(.020,0),glowM||accM);
-      voidB.position.set(0,0,0.014+GL+0.030); root.add(voidB);
-      const vr=new THREE.Mesh(new THREE.TorusGeometry(.022,.0028,5,16),glowM||accM);
-      vr.position.z=0.014+GL+0.030; root.add(vr);
-    }
+    root.rotation.set(0,0,0);
+    root.scale.setScalar(1);
+    root.position.set(0,0,-GRIPZ);
+    root.userData.gripZ=GRIPZ; root.userData.localLen=(BL+GL+0.012);
+    root.userData.gripLenM=(GRIPZ+BL); root.userData.tipLocalZ=-(0.012+BL); root.userData.bladeLenM=BL;
     try{
       KNIFE_FX.root=root; KNIFE_FX.color=(KS&&KS.trail)||0xdfe8f2; KNIFE_FX.r=rr; KNIFE_FX.hand=HV?'heavy':'light'; KNIFE_FX.skin=skid; KNIFE_FX.parts=null;
-      /* 稀有度粒子照旧，但贴着新刀身走，不再绕成一个空心大圈 */
-      if(rr>=3&&KS){
-        const pg=new THREE.Group(); const pm=new THREE.MeshBasicMaterial({color:KS.glow,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
-        const N=HV?(rr>=4?12:9):(rr>=4?9:6);
-        for(let i=0;i<N;i++){
-          const geo=(rr>=4&&i%3===0)?new THREE.OctahedronGeometry(.009,0):new THREE.SphereGeometry(.0065,6,6);
-          const sp=new THREE.Mesh(geo,pm);
-          sp.userData.a=i/N*Math.PI*2;
-          sp.userData.r=(HV?.014:.011)+(i%2)*.005;
-          sp.userData.y=-0.014-BL*(.10+(i/N)*.52);
-          sp.position.set(Math.cos(sp.userData.a)*sp.userData.r*.7,-Math.abs(Math.sin(sp.userData.a))*sp.userData.r-.004,sp.userData.y);
-          pg.add(sp);
-        }
-        root.add(pg); KNIFE_FX.parts=pg;
-      }
+      KNIFE_FX.gripZ=GRIPZ; KNIFE_FX.bladeLen=BL; KNIFE_FX.hv=HV;
     }catch(e){}
   }
   else if(key==='mace'){                    /* 钉锤：短柄 + 带刺铁球 */
@@ -8066,6 +8395,39 @@ function lookDir(){
 
 addEventListener('keydown',e=>{
   keys[e.code]=true;
+  /* ===== 3.111 搜打撤专属三角洲键位（其他模式完全走下面 2.06 原键位） ===== */
+  if(gameMode==='extract'&&gameState!=='over'){
+    const B=!!bagOpen;
+    if(e.code==='Tab'){ e.preventDefault(); if(!e.repeat){ if(B) exCloseLoot(); else exOpenBag(); } return; }
+    if(e.code==='KeyB'){ e.preventDefault(); if(!e.repeat){ if(B) exCloseLoot(); else exOpenBag(); } return; }
+    if(e.code==='Escape'){ e.preventDefault(); if(!e.repeat){ if(typeof exBigMapOpen==='function'&&exBigMapOpen()){ exBigMapClose(); return; } if(B){ exCloseLoot(); return; } if(gameState==='playing') pauseGame(); else if(gameState==='paused') resumeGame(); } return; }
+    if(e.code==='KeyE'||e.code==='KeyF'){
+      if(!e.repeat&&gameState==='playing'){ if(B){ exCloseLoot(); return; } if(typeof exInspectStart==='function'&&e.code==='KeyE'){ /* E 只做交互 */ } interact(); }
+      return;
+    }
+    if(B){
+      /* 背包打开时：屏蔽开火/挥刀/切枪/换弹等，只保留 R 旋转选中物、M 开关地图、Esc/Tab/B/E 关闭 */
+      if(e.code==='KeyR'&&!e.repeat){ const btn=document.querySelector('#bagUI [data-act="rotate"]'); if(btn) btn.click(); }
+      if(e.code==='KeyM'&&!e.repeat&&typeof exBigMapToggle==='function') exBigMapToggle();
+      return;
+    }
+    if(e.code==='Digit1'){ if(!e.repeat) ex3UseSlot('pri'); return; }
+    if(e.code==='Digit2'){ if(!e.repeat) ex3UseSlot('sec'); return; }
+    if(e.code==='Digit3'){ if(!e.repeat) ex3MeleeToggle(); return; }
+    if(e.code==='Digit4'){ if(!e.repeat) useMed(); return; }
+    if(e.code==='KeyV'){ if(!e.repeat&&gameState==='playing') exInspectStart(); return; }
+    if(e.code==='KeyU'){ if(!e.repeat&&gameState==='playing') toggleVoice(); return; }
+    if(e.code==='KeyR'){ if(!e.repeat) reload(); return; }
+    if(e.code==='KeyG'){ if(!e.repeat&&gameState==='playing') exOpSkill(); return; }
+    if(e.code==='KeyQ'){ if(gameState==='playing') throwGrenade(); return; }
+    if(e.code==='KeyX'){ if(gameState==='playing') throwPigTrap(); return; }
+    if(e.code==='KeyC'){ if(!e.repeat) startSlide(); return; }
+    if(e.code==='KeyT'){ if(!e.repeat&&gameState==='playing') doMark(); return; }
+    if(e.code==='KeyM'){ if(!e.repeat&&gameState==='playing'&&typeof exBigMapToggle==='function') exBigMapToggle(); return; }
+    if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); return; }
+    /* 其他未列出的键在搜打撤也保持默认（如 Shift 跑、Ctrl 蹲、F5 等），不触发旧换枪/旧检视 */
+    return;
+  }
   if(e.code==='KeyR') reload();
   if(e.code==='Digit1') useMed();
   if(e.code==='Digit2'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3SwapGun(); }catch(err){} }
@@ -8185,7 +8547,7 @@ bindBtn('btnMark',()=>doMark());
 bindBtn('btnGrenade',()=>throwGrenade());
 bindBtn('btnScope',()=>scopeToggle());
 bindBtn('btnKnife',()=>{ try{ stdKnifeToggle(); }catch(e){} });
-bindBtn('btnSwap',()=>{ try{ swapAltWeapon(); }catch(e){} });
+bindBtn('btnSwap',()=>{ try{ if(gameMode==='extract') ex3SwapGun(); else swapAltWeapon(); }catch(e){} });
 bindBtn('btnTrap',()=>throwPigTrap());
 bindBtn('btnSlide',()=>startSlide());
 bindBtn('btnSkill1',()=>{skillDown[0]=true;useSkill(0);},()=>{skillDown[0]=false;});
@@ -10330,10 +10692,10 @@ function updateExTip(){
   try{
     if(!bagOpen&&typeof exNearBox==='function'){
       const b=exNearBox();
-      if(b&&Math.abs((player.pos.y-1.7)-b.y)<=1.5) txt=(isTouch?'点【搜索】  ':'E  ')+'搜索 · '+(b.y>1?'二楼 · ':'')+b.name;
+      if(b&&Math.abs((player.pos.y-1.7)-b.y)<=1.5) txt=(isTouch?'点【搜索】  ':'F / E  ')+'搜索 · '+(b.y>1?'二楼 · ':'')+b.name;
     }
     if(!txt&&!exPower&&Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z)<2.8&&(player.pos.y-1.7)<1.6)
-      txt=(isTouch?'点【拉闸】  ':'E  ')+'拉下配电闸（开启撤离窗口）';
+      txt=(isTouch?'点【拉闸】  ':'F / E  ')+'拉下配电闸（开启撤离窗口）';
     if(!txt&&exPower&&evacOpen&&Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<4.5) txt='站进绿圈别动，守住就撤离';
   }catch(e){}
   tipEl.style.display=txt?'block':'none';
@@ -10341,6 +10703,7 @@ function updateExTip(){
 }
 /* ============ 10. 动作 ============ */
 function canShoot(){ const crawl=player.downed&&inCoop();
+  if(typeof bagOpen!=='undefined'&&bagOpen) return false;
   if(pvpMode()&&pvpPhase!=='fight'&&!pvpMatchOver) return false;   /* 死斗准备/结算阶段锁枪 */
   return !player.dead&&!player.won&&(!player.downed||crawl)&&player.knockT<=0&&shieldStow<=0&&!player.reloading&&player.fireCd<=0&&gameState==="playing"; }
 function inCoop(){ return !!(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size>0); }
@@ -11330,38 +11693,42 @@ exBankLoad();
 /* ===== 3.91 搜打撤 3.1 · 行动基地（独立界面：仓库 / 装备 / 黑市 / 改枪 / 容器搜索 / 逐只刷怪） ===== */
 var EXW={key:null,stats:null};        /* 本局当前武器（含改枪配件后的属性）；wpn() 优先读它 */
 const EX3_ITEMS={
-  /* 贵重品：只能卖 */
-  goldwatch:{n:'金表',p:1500,b:0,sz:1,kind:'val',ico:'⌚'},
-  diamond:{n:'钻石',p:3200,b:0,sz:1,kind:'val',ico:'💎'},
-  necklace:{n:'金项链',p:1100,b:0,sz:1,kind:'val',ico:'📿'},
-  dogtag:{n:'军牌',p:420,b:0,sz:1,kind:'val',ico:'🏷'},
-  chip:{n:'电子芯片',p:650,b:0,sz:1,kind:'val',ico:'🔩'},
-  copper:{n:'铜线',p:180,b:0,sz:1,kind:'val',ico:'🧵'},
-  porkcan:{n:'猪屎肉罐头',p:888,b:0,sz:1,kind:'val',ico:'🥫'},
-  canned:{n:'午餐肉罐头',p:140,b:0,sz:1,kind:'val',ico:'🥫'},
+  /* 贵重品 / 藏品：只能卖（w×h = 在格子里占几列几行，r=1 旋转后互换） */
+  goldwatch:{n:'金表',p:1500,b:0,sz:1,w:1,h:1,kind:'val',ico:'⌚',desc:'小体积高价值 · 1×1'},
+  diamond:{n:'钻石',p:3200,b:0,sz:1,w:1,h:1,kind:'val',ico:'💎',desc:'大红藏品 · 只占 1×1 却值 3200 币'},
+  necklace:{n:'金项链',p:1100,b:0,sz:2,w:2,h:1,kind:'val',ico:'📿',desc:'首饰盒装金链 · 占 2×1'},
+  dogtag:{n:'军牌',p:420,b:0,sz:1,w:1,h:1,kind:'val',ico:'🏷',desc:'身份牌 · 1×1'},
+  chip:{n:'电子芯片',p:650,b:0,sz:1,w:1,h:1,kind:'val',ico:'🔩',desc:'精密芯片 · 1×1'},
+  copper:{n:'铜线',p:180,b:0,sz:2,w:2,h:1,kind:'val',ico:'🧵',desc:'一卷铜线 · 占 2×1'},
+  porkcan:{n:'猪屎肉罐头',p:888,b:0,sz:4,w:2,h:2,kind:'val',ico:'🥫',desc:'大号铁罐 · 占 2×2'},
+  canned:{n:'午餐肉罐头',p:140,b:0,sz:2,w:2,h:1,kind:'val',ico:'🥫',desc:'午餐肉 · 占 2×1'},
+  goldbar:{n:'金条',p:2600,b:0,sz:2,w:2,h:1,kind:'val',ico:'🪙',desc:'纯金条 · 2×1 条装，单价高'},
+  intel:{n:'军用情报',p:1850,b:0,sz:4,w:2,h:2,kind:'val',ico:'📁',desc:'机密文件袋 · 占 2×2'},
+  hdd:{n:'加密硬盘',p:1250,b:0,sz:3,w:3,h:1,kind:'val',ico:'💽',desc:'长条形 · 占 3×1，适合塞边角'},
+  radio:{n:'军用电台',p:4200,b:0,sz:6,w:3,h:2,kind:'val',ico:'📻',desc:'大红藏品：整台电台 · 占 3×2 格，一单暴富'},
   /* 消耗 / 补给 */
-  med:{n:'医疗包',p:120,b:220,sz:1,kind:'use',ico:'💊',desc:'局内按 1 回血 50（也可放背包带出来卖）'},
-  ammo:{n:'弹药盒',p:130,b:220,sz:1,kind:'use',ico:'📦',desc:'出击携带：开局备弹 +1 个弹匣'},
-  stim:{n:'兴奋剂',p:260,b:450,sz:1,kind:'use',ico:'💉',desc:'贵重补给，可卖给黑市'},
+  med:{n:'医疗包',p:120,b:220,sz:2,w:2,h:1,kind:'use',ico:'💊',desc:'搜打撤局内按 4 回血 50（也可带出卖钱）· 占 2×1'},
+  ammo:{n:'弹药盒',p:130,b:220,sz:2,w:2,h:1,kind:'use',ico:'📦',desc:'出击携带：开局备弹 +1 个弹匣 · 占 2×1'},
+  stim:{n:'兴奋剂',p:260,b:450,sz:2,w:1,h:2,kind:'use',ico:'💉',desc:'竖条注射器，占 1×2 · 局内背包选中可使用'},
   /* 头盔 */
-  helmet1:{n:'轻型头盔',p:350,b:650,sz:1,kind:'helmet',val:1,dur:35,ico:'🪖',desc:'受击减伤 30% · 耐久 35 · 移速 -2%'},
-  helmet2:{n:'重型头盔',p:800,b:1500,sz:1,kind:'helmet',val:2,dur:70,ico:'🪖',desc:'受击减伤 45% · 耐久 70 · 移速 -6%'},
+  helmet1:{n:'轻型头盔',p:350,b:650,sz:4,w:2,h:2,kind:'helmet',val:1,dur:35,ico:'🪖',desc:'受击减伤 30% · 耐久 35 · 移速 -2% · 占 2×2'},
+  helmet2:{n:'重型头盔',p:800,b:1500,sz:4,w:2,h:2,kind:'helmet',val:2,dur:70,ico:'🪖',desc:'受击减伤 45% · 耐久 70 · 移速 -6% · 占 2×2'},
   /* 护甲 */
-  armor1:{n:'轻型防弹衣',p:550,b:1000,sz:1,kind:'armor',val:1,dur:60,ico:'🦺',desc:'受击减伤 35% · 耐久 60 · 移速 -4%'},
-  armor2:{n:'重型防弹衣',p:1300,b:2400,sz:1,kind:'armor',val:2,dur:120,ico:'🦺',desc:'受击减伤 55% · 耐久 120 · 移速 -9%'},
-  /* 背包 */
-  bp1:{n:'战术腰包',p:250,b:450,sz:1,kind:'bp',cap:10,ico:'👝',desc:'背包容量 10 格'},
-  bp2:{n:'军用背包',p:650,b:1150,sz:1,kind:'bp',cap:16,ico:'🎒',desc:'背包容量 16 格'},
-  bp3:{n:'重型登山包',p:1400,b:2500,sz:1,kind:'bp',cap:24,ico:'🎒',desc:'背包容量 24 格'},
+  armor1:{n:'轻型防弹衣',p:550,b:1000,sz:6,w:2,h:3,kind:'armor',val:1,dur:60,ico:'🦺',desc:'受击减伤 35% · 耐久 60 · 移速 -4% · 占 2×3'},
+  armor2:{n:'重型防弹衣',p:1300,b:2400,sz:9,w:3,h:3,kind:'armor',val:2,dur:120,ico:'🦺',desc:'受击减伤 55% · 耐久 120 · 移速 -9% · 占 3×3'},
+  /* 背包（决定局内格子尺寸） */
+  bp1:{n:'战术腰包',p:250,b:450,sz:4,w:2,h:2,kind:'bp',cap:10,cols:5,rows:2,ico:'👝',desc:'局内背包 5×2（10 格）· 自身占 2×2'},
+  bp2:{n:'军用背包',p:650,b:1150,sz:6,w:3,h:2,kind:'bp',cap:16,cols:4,rows:4,ico:'🎒',desc:'局内背包 4×4（16 格）· 自身占 3×2'},
+  bp3:{n:'重型登山包',p:1400,b:2500,sz:12,w:3,h:4,kind:'bp',cap:24,cols:6,rows:4,ico:'🎒',desc:'局内背包 6×4（24 格）· 自身占 3×4'},
   /* 枪械配件 */
-  m_supp:{n:'消音器',p:450,b:900,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -10% · 枪声引怪范围减半'},
-  m_brake:{n:'制退器',p:260,b:500,sz:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -22%'},
-  m_reddot:{n:'红点瞄具',p:240,b:450,sz:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -22%'},
-  m_scope4:{n:'4 倍镜',p:650,b:1300,sz:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -40% · 后坐力 -8%'},
-  m_vgrip:{n:'垂直握把',p:300,b:600,sz:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -18%'},
-  m_lgrip:{n:'轻量握把',p:220,b:420,sz:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -8%'},
-  m_xmag:{n:'扩容弹匣',p:320,b:650,sz:1,kind:'mod',slot:'mag',ico:'📏',desc:'弹匣容量 +50%'},
-  m_qmag:{n:'快速弹匣',p:280,b:550,sz:1,kind:'mod',slot:'mag',ico:'📏',desc:'换弹速度 +30%'}
+  m_supp:{n:'消音器',p:450,b:900,sz:2,w:2,h:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -10% · 枪声引怪范围减半 · 占 2×1'},
+  m_brake:{n:'制退器',p:260,b:500,sz:2,w:2,h:1,kind:'mod',slot:'muzzle',ico:'🔧',desc:'后坐力 -22% · 占 2×1'},
+  m_reddot:{n:'红点瞄具',p:240,b:450,sz:2,w:2,h:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -22% · 占 2×1'},
+  m_scope4:{n:'4 倍镜',p:650,b:1300,sz:2,w:2,h:1,kind:'mod',slot:'sight',ico:'🔭',desc:'子弹散布 -40% · 后坐力 -8% · 占 2×1'},
+  m_vgrip:{n:'垂直握把',p:300,b:600,sz:1,w:1,h:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -18% · 占 1×1'},
+  m_lgrip:{n:'轻量握把',p:220,b:420,sz:1,w:1,h:1,kind:'mod',slot:'grip',ico:'🖐',desc:'后坐力 -8% · 占 1×1'},
+  m_xmag:{n:'扩容弹匣',p:320,b:650,sz:2,w:1,h:2,kind:'mod',slot:'mag',ico:'📏',desc:'弹匣容量 +50% · 占 1×2'},
+  m_qmag:{n:'快速弹匣',p:280,b:550,sz:2,w:1,h:2,kind:'mod',slot:'mag',ico:'📏',desc:'换弹速度 +30% · 占 1×2'}
 };
 const EX3_GUNS={
   smg:{b:1200,p:700,t:'pri'}, assault:{b:2200,p:1300,t:'pri'}, tommy:{b:1500,p:900,t:'pri'},
@@ -11567,7 +11934,7 @@ function exlGacha(){
 }
 let EX3=null, EXL_TAB='op', EX3_SELGUN=null;   /* 3.94：一进基地就是干员页——人物站在正中间 */
 let EX_RAID={pri:null,sec:null,cur:'pri',prev:'pri',ammo:{}};
-function ex3Default(){ return {coins:0,op:'assault',stash:{},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1,safe:[],safeCap:2,gacha:{knife:{n:0,pity:0},char:{n:0,pity:0}},ks:['k0'],cs:['c0'],kSkin:'k0',cSkin:'c0'}; }
+function ex3Default(){ return {coins:0,op:'assault',stash:{},stashGrid:{cols:10,rows:16,items:[]},guns:[],loadout:{head:null,armor:null,primary:null,secondary:null,bp:null,meds:0,ammoBoxes:0},uid:1,safe:[],safeCap:2,safeCols:2,safeRows:1,gacha:{knife:{n:0,pity:0},char:{n:0,pity:0}},ks:['k0'],cs:['c0'],kSkin:'k0',cSkin:'c0',rank:{rp:0,peak:0,games:0,wins:0,bestVal:0,bestKills:0,claimed:[]}}; }
 function ex3Migrate(){
   const st={}; let coins=0;
   try{
@@ -11583,6 +11950,127 @@ function ex3Migrate(){
   }catch(e){}
   return {coins:coins,stash:st};
 }
+
+/* ================= 3.111 真·格子系统（背包 / 仓库 / 保险箱通用，物品有 w×h 占地，可旋转/换位/手动摆放） ================= */
+function exDims(k, r){
+  const m=(k&&k.indexOf('gun:')===0)?ex3Meta(k):(EX3_ITEMS[k]||null);
+  let w=(m&&(m.w||m.sz))||1, h=(m&&m.h)||1;
+  return r?{w:h,h:w}:{w,h};
+}
+function exAreaOf(k,r){ const d=exDims(k,r); return d.w*d.h; }
+function exNextUid(){ if(!EX3) ex3Load(); EX3.uid=Math.max(1,Math.floor(EX3.uid||1)); return EX3.uid++; }
+function exGridOverlaps(arr, x, y, w, h, ignoreUid){
+  const out=[];
+  for(const it of (arr||[])){
+    if(!it||it.uid===ignoreUid) continue;
+    const d=exDims(it.k, it.r?1:0);
+    if(x < it.x+d.w && x+w > it.x && y < it.y+d.h && y+h > it.y) out.push(it);
+  }
+  return out;
+}
+function exGridCanPlace(arr, cols, rows, k, r, x, y, ignoreUid){
+  x=Math.round(x); y=Math.round(y);
+  if(x<0||y<0) return false;
+  const d=exDims(k, r?1:0);
+  if(x+d.w>cols||y+d.h>rows) return false;
+  return exGridOverlaps(arr,x,y,d.w,d.h,ignoreUid).length===0;
+}
+function exGridFindSpot(arr, cols, rows, k, prefR){
+  const rots=[]; const r0=prefR?1:0;
+  rots.push(r0); if(exDims(k,0).w!==exDims(k,0).h) rots.push(r0?0:1);
+  for(const r of rots){
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+      if(exGridCanPlace(arr,cols,rows,k,r,x,y)) return {x:x,y:y,r:r};
+    }
+  }
+  return null;
+}
+/* 修正非法/重叠坐标，把没位置的东西重新塞进去（仓库格子不够可扩 rows） */
+function exGridNormalize(arr, cols, rows, canGrow){
+  arr=Array.isArray(arr)?arr:[];
+  const clean=arr.filter(it=>it&&it.k&&(EX3_ITEMS[it.k]||(it.k.indexOf('gun:')===0&&ex3Meta(it.k))));
+  const placed=[];
+  for(const it of clean){
+    if(!it.uid) it.uid=exNextUid();
+    it.r=it.r?1:0;
+    if(typeof it.x==='number'&&typeof it.y==='number'&&exGridCanPlace(placed,cols,rows,it.k,it.r,it.x,it.y)){
+      placed.push(it); continue;
+    }
+    it.x=-1; it.y=-1;
+  }
+  for(const it of clean){
+    if(placed.indexOf(it)>=0) continue;
+    let pos=exGridFindSpot(placed,cols,rows,it.k,it.r||0);
+    while(!pos&&canGrow){ rows+=2; pos=exGridFindSpot(placed,cols,rows,it.k,it.r||0); }
+    if(pos){ it.x=pos.x; it.y=pos.y; it.r=pos.r; placed.push(it); }
+    else { it.x=0; it.y=Math.max(0,rows-it.y-1); }
+  }
+  placed.sort((a,b)=>a.y-b.y||a.x-b.x);
+  return {items:placed,rows:rows};
+}
+/* 仓库网格与 EX3.stash 计数双向对齐：EX3.stash 是数量真源，stashGrid 是摆位 */
+function exStashSync(){
+  if(!EX3) return;
+  if(!EX3.stash||typeof EX3.stash!=='object') EX3.stash={};
+  for(const k of Object.keys(EX3.stash)){
+    const n=Math.floor(+EX3.stash[k]||0);
+    if(!EX3_ITEMS[k]||n<=0) delete EX3.stash[k]; else EX3.stash[k]=n;
+  }
+  let sg=EX3.stashGrid;
+  if(!sg||typeof sg!=='object') sg=EX3.stashGrid={cols:10,rows:16,items:[]};
+  sg.cols=Math.max(4,Math.min(16,Math.floor(+sg.cols||10)));
+  sg.rows=Math.max(4,Math.min(40,Math.floor(+sg.rows||16)));
+  if(!Array.isArray(sg.items)) sg.items=[];
+  const norm=exGridNormalize(sg.items,sg.cols,sg.rows,true); sg.items=norm.items; sg.rows=norm.rows;
+  const have={};
+  for(const it of sg.items) have[it.k]=(have[it.k]||0)+1;
+  for(const k of Object.keys(EX3.stash)){
+    let want=EX3.stash[k], h=have[k]||0;
+    while(h>want){ for(let i=sg.items.length-1;i>=0&&h>want;i--){ if(sg.items[i].k===k){ sg.items.splice(i,1); h--; } } }
+    while(h<want){
+      let pos=exGridFindSpot(sg.items,sg.cols,sg.rows,k,0);
+      if(!pos){ sg.rows+=2; pos=exGridFindSpot(sg.items,sg.cols,sg.rows,k,0); }
+      if(!pos) break;
+      sg.items.push({uid:exNextUid(),k:k,x:pos.x,y:pos.y,r:pos.r}); h++;
+    }
+  }
+}
+function exStashNewItem(k){
+  if(!EX3.stashGrid||!Array.isArray(EX3.stashGrid.items)) exStashSync();
+  const sg=EX3.stashGrid;
+  let pos=exGridFindSpot(sg.items,sg.cols,sg.rows,k,0);
+  if(!pos){ sg.rows+=2; pos=exGridFindSpot(sg.items,sg.cols,sg.rows,k,0); }
+  if(!pos) return false;
+  sg.items.push({uid:exNextUid(),k:k,x:pos.x,y:pos.y,r:pos.r});
+  EX3.stash[k]=Math.max(0,Math.floor(EX3.stash[k]||0))+1;
+  ex3Save(); return true;
+}
+/* 摆放算法：目标格直接放 → 放不下若只压到 1 件且能跟原位置互换则自动换位 */
+function exGridMoveInList(arr, cols, rows, uid, tx, ty, rot){
+  tx=Math.round(tx); ty=Math.round(ty);
+  const it=arr.find(x=>x.uid===uid); if(!it) return {ok:false,msg:'找不到这件物品'};
+  const r=(rot===undefined)?(it.r?1:0):(rot?1:0);
+  const d=exDims(it.k,r);
+  if(tx<0||ty<0||tx+d.w>cols||ty+d.h>rows) return {ok:false,msg:'超出格子边界了（'+d.w+'×'+d.h+' 放不下这个位置）'};
+  const ov=exGridOverlaps(arr,tx,ty,d.w,d.h,uid);
+  if(!ov.length){ it.x=tx; it.y=ty; it.r=r; return {ok:true}; }
+  /* 同列表内尝试换位（只和 1 件物品换位，避免连环挤走一堆） */
+  if(ov.length===1){
+    const b=ov[0], bd=exDims(b.k,b.r?1:0);
+    if(exGridCanPlace(arr,cols,rows,it.k,r,tx,ty,b.uid)===false) return {ok:false,msg:'这里放不下（还压着别的物品）'};
+    /* b 放到 it 原来的位置 */
+    const ox=it.x, oy=it.y;
+    const or=it.r; it.x=tx; it.y=ty; it.r=r;
+    if(exGridCanPlace(arr,cols,rows,b.k,b.r,b.x===undefined?ox:ox,oy,b.uid)){
+      b.x=ox; b.y=oy; return {ok:true,swapped:true};
+    }
+    /* 换位失败回滚 */
+    it.x=ox; it.y=oy; it.r=or;
+    return {ok:false,msg:'位置被占着，原位置也放不下那件（可先点「整理」腾地方）'};
+  }
+  return {ok:false,msg:'这里压着好几件物品，先挪开再摆'};
+}
+
 function ex3Load(){
   let d=null;
   try{ d=JSON.parse(localStorage.getItem('poo2_exbank_v2')||'null'); }catch(e){}
@@ -11593,10 +12081,16 @@ function ex3Load(){
     if(typeof ex3NormMods==='function') EX3.guns.forEach(ex3NormMods);
     if(!EX3.stash||typeof EX3.stash!=='object') EX3.stash={};
     EX3.coins=Math.max(0,Math.floor(+EX3.coins||0)); EX3.uid=Math.max(1,Math.floor(+EX3.uid||1));
-    /* 3.95 保险箱存档字段兜底 */
+    /* 3.111 保险箱格子化（2×1 → 2×2 → 3×2） */
     if(!Array.isArray(EX3.safe)) EX3.safe=[];
-    EX3.safeCap=Math.max(2,Math.min(4,Math.floor(+EX3.safeCap||2)));
-    { let su=0; EX3.safe=EX3.safe.filter(it=>{ const m=it&&typeof ex3Meta==='function'?ex3Meta(it.k):null; if(!m) return false; su+=(m.sz||1); return su<=EX3.safeCap; }); }
+    if(typeof EX3.safeCols!=='number'||typeof EX3.safeRows!=='number'){
+      const oc=Math.floor(+EX3.safeCap||2);
+      EX3.safeCols=2; EX3.safeRows=oc>=3?2:1;
+    }
+    EX3.safeCols=Math.max(2,Math.min(3,Math.floor(EX3.safeCols)));
+    EX3.safeRows=Math.max(1,Math.min(2,Math.floor(EX3.safeRows)));
+    EX3.safeCap=EX3.safeCols*EX3.safeRows;
+    { const nm=exGridNormalize(EX3.safe,EX3.safeCols,EX3.safeRows,true); EX3.safe=nm.items; EX3.safeRows=Math.min(4,EX3.safeRows); EX3.safeCap=EX3.safeCols*EX3.safeRows; }
     /* 3.99 军需抽奖存档兜底 */
     if(!EX3.gacha||typeof EX3.gacha!=='object') EX3.gacha={};
     ['knife','char'].forEach(function(p){ const g=EX3.gacha[p]||{}; EX3.gacha[p]={n:Math.max(0,Math.floor(+g.n||0)),pity:Math.max(0,Math.floor(+g.pity||0))}; });
@@ -11606,22 +12100,30 @@ function ex3Load(){
     EX3.cs=EX3.cs.filter(function(id){ return EX_CHAR_SKINS.some(function(s){return s.id===id;}); });
     if(!EX3.kSkin||EX3.ks.indexOf(EX3.kSkin)<0) EX3.kSkin='k0';
     if(!EX3.cSkin||EX3.cs.indexOf(EX3.cSkin)<0) EX3.cSkin='c0';
+    EX3.rank=Object.assign({rp:0,peak:0,games:0,wins:0,bestVal:0,bestKills:0,claimed:[]},EX3.rank||{});
+    if(!Array.isArray(EX3.rank.claimed)) EX3.rank.claimed=[];
+    exStashSync();
   }else{
     const m=ex3Migrate();
     EX3=ex3Default(); EX3.coins=m.coins; EX3.stash=m.stash;
-    if(!EX3.coins&&!Object.keys(EX3.stash).length){ EX3.coins=500; EX3.stash={med:1,ammo:1}; }   /* 新玩家启动资金 */
+    if(!EX3.coins&&!Object.keys(EX3.stash).length){ EX3.coins=800; EX3.stash={med:1,ammo:1}; }   /* 新玩家启动资金 */
+    exStashSync();
     ex3Save();
   }
 }
-function ex3Save(){ try{ localStorage.setItem('poo2_exbank_v2',JSON.stringify(EX3)); }catch(e){} }
+function ex3Save(){ try{ exStashSync(); }catch(e){} try{ localStorage.setItem('poo2_exbank_v2',JSON.stringify(EX3)); }catch(e){} }
 function ex3Meta(k){
   if(!k) return null;
-  if(k.indexOf('gun:')===0){ const kind=k.slice(4), g=EX3_GUNS[kind]; if(!g||!WEAPONS[kind]) return null; return {k:k,n:WEAPONS[kind].name,p:g.p,sz:4,kind:'gun',gunKind:kind,ico:'🔫',desc:'枪械 · 带出击需在改枪页装配件'}; }
+  if(k.indexOf('gun:')===0){
+    const kind=k.slice(4), g=EX3_GUNS[kind]; if(!g||!WEAPONS[kind]) return null;
+    const gw=g.t==='sec'?2:(kind==='sniper'?6:(kind==='smg'||kind==='shotgun'||kind==='crossbow'||kind==='nailer'?4:5));
+    return {k:k,n:WEAPONS[kind].name,p:g.p,sz:gw*2,w:gw,h:2,kind:'gun',gunKind:kind,ico:'🔫',desc:'枪械（'+gw+'×2）· 带出击需在改枪页装配件'};
+  }
   return EX3_ITEMS[k]||null;
 }
 function ex3GunName(g){ if(!g) return '无'; const st=exGunBuildStats(g); return st.w.fullName; }
 function ex3Coins(n){ EX3.coins=Math.max(0,EX3.coins+Math.floor(n)); }
-function ex3StashAdd(k,n){ if(!EX3_ITEMS[k]) return; EX3.stash[k]=Math.max(0,Math.floor(EX3.stash[k]||0))+(n||1); if(EX3.stash[k]<=0) delete EX3.stash[k]; }
+function ex3StashAdd(k,n){ if(!EX3_ITEMS[k]) return; EX3.stash[k]=Math.max(0,Math.floor(EX3.stash[k]||0))+(n||1); if(EX3.stash[k]<=0) delete EX3.stash[k]; exStashSync(); }
 function ex3Sell(k,n){
   const it=EX3_ITEMS[k]; if(!it) return 0; const have=Math.floor(EX3.stash[k]||0); if(have<=0) return 0;
   const c=Math.min(have,n||1); ex3StashAdd(k,-c); ex3Coins(c*it.p); ex3Save(); return c*it.p;
@@ -12176,7 +12678,7 @@ function exInspectStart(){
     exKnifeInspectBegin();
     const _ks=exKnifeSkin(), _hv=exKnifeKind()==='heavy';
     EX_INS.dur=_ks.id==='k0'?4.9:(_hv?(_ks.r>=4?6.5:6.1):(_ks.r>=4?6.1:(_ks.r>=3?5.8:5.5)));
-    _inm=_ks.n+' · '+(_hv?'双手重刀':'单手小刀')+'（'+(_ks.id==='k0'?'抛空翻腾检视':'专属花式检视')+'）';
+    _inm=_ks.n+' · '+(_hv?'双手重刀':'战术小刀')+'（'+(_ks.id==='k0'?'抛空翻腾检视':'专属花式检视')+'）';
   }else{
     EX_INS.dur=4.6;
     if(typeof exKnifeInspectRestore==='function') exKnifeInspectRestore();
@@ -12310,7 +12812,7 @@ function exKnifeInsCapFrame(){
     const hex='#'+(((ks.edge!==undefined?ks.edge:ks.glow)||0xffffff)>>>0).toString(16).padStart(6,'0');
     const nm=document.getElementById('exCapName'), sb=document.getElementById('exCapSub'), br=document.getElementById('exCapBar');
     if(nm){ nm.textContent=(ks.ico||'')+' '+ks.n+'  ·  '+ks.tag; nm.style.color=hex; }
-    if(sb) sb.textContent=(hv?'双手重刀':'单手小刀')+'  |  '+(EX_KPHASE[ph]||'')+(ph===2?' · '+(EX_KFLOUR[ks.id]||''):'');
+    if(sb) sb.textContent=(typeof window.__exKnifePhLabel==='string'&&window.__exKnifePhLabel)?window.__exKnifePhLabel:((hv?'双手重刀':'战术小刀')+'  |  '+(EX_KPHASE[ph]||'')+(ph===2?' · '+(EX_KFLOUR[ks.id]||''):''));
     if(br){ br.style.width=Math.min(100,Math.max(0,(EX_INS.t/EX_INS.dur)*100))+'%'; br.style.background=hex; }
     EX_KCAP.style.display='block';
   }catch(e){}
@@ -12353,7 +12855,8 @@ function exTick92(dt){
   if(player.exScanT>0) player.exScanT=Math.max(0,player.exScanT-dt);
   /* HUD 技能按钮 */
   const sb=document.getElementById('exSkillBtn');
-  if(sb){ const op=exOpDef(); sb.textContent=(player.exOpCd>0?('⏳ '+op.sk+' '+Math.ceil(player.exOpCd)+'s'):('⚡ '+op.sk+(isTouch?'':' (G)'))); sb.style.opacity=player.exOpCd>0?'.55':'1'; }
+  if(sb){ const op=exOpDef(); sb.textContent=(player.exOpCd>0?('⏳ '+Math.ceil(player.exOpCd)+'s'):(isTouch?'⚡ 技能':'⚡ 技能 (G)'));
+  { const bb=document.getElementById('bagBtn'); if(bb){ const bt=isTouch?'🎒 背包':'🎒 背包 (Tab)'; if(bb.textContent!==bt) bb.textContent=bt; } } sb.style.opacity=player.exOpCd>0?'.55':'1'; }
   /* 准星扩散刻度 */
   const ch=document.getElementById('chTicks');
   if(ch){
@@ -12694,14 +13197,99 @@ function closeExLobby(){
   exLobbyHide(); exWorldSet(false);
   const m=document.getElementById('menu'); if(m) m.classList.remove('hide');
 }
+
+/* ================= 3.111 搜打撤段位系统（三角洲 7 大段 · 前 6 段各 III/II/I 三小段，共 1800 分入巅峰） ================= */
+const EX_RANKS=[
+  {name:'青铜', base:0, color:'#d29a6b', sym:'◆', reward:0},
+  {name:'白银', base:300, color:'#d8e2ec', sym:'✦', reward:600},
+  {name:'黄金', base:600, color:'#f5c842', sym:'★', reward:1200},
+  {name:'铂金', base:900, color:'#3fe0d0', sym:'⬡', reward:2500},
+  {name:'钻石', base:1200, color:'#58b8ff', sym:'❖', reward:4500},
+  {name:'黑鹰', base:1500, color:'#b487ff', sym:'♛', reward:8000},
+  {name:'三角洲巅峰', base:1800, color:'#ff5a36', sym:'✯', reward:15000}
+];
+function exRankInfo(rp){
+  rp=Math.max(0,Math.floor(+rp||0));
+  if(rp<1800){
+    const idx=Math.min(5,Math.floor(rp/300)), local=rp-idx*300, step=Math.min(2,Math.floor(local/100));
+    const r=EX_RANKS[idx];
+    return {rp:rp,idx:idx,name:r.name,roman:['III','II','I'][step],color:r.color,sym:r.sym,base:r.base,nextBase:(idx+1)*300,label:r.name+' '+['III','II','I'][step],prog:((local%100)+1)/100, subLeft:100-(local%100)};
+  }
+  const r=EX_RANKS[6];
+  return {rp:rp,idx:6,name:r.name,roman:'',color:r.color,sym:r.sym,base:1800,nextBase:rp,label:'三角洲巅峰',prog:1,subLeft:0};
+}
+function exRankPillHTML(){
+  if(!EX3) ex3Load(); const ri=exRankInfo(EX3.rank?EX3.rank.rp:0);
+  return `<button class="rkPill" style="--rc:${ri.color}" data-act="jump" data-tab="rank" title="查看段位天梯"><span>${ri.sym}</span><span>${ri.label}</span>${ri.idx<6?`<span class="rkBarMini"><i style="width:${Math.max(6,Math.round(ri.prog*100))}%"></i></span>`:''}</button>`;
+}
+/* 结算加减分：成功 +25 基础，击杀每个 +4（上限 +40），带出每 2000 币 +5（上限 +40）；死亡 -22，主动退 -15；大段保护不掉回上个大段 */
+function exRankSettle(won, quit, kills, val){
+  if(!EX3.rank) EX3.rank={rp:0,peak:0,games:0,wins:0,bestVal:0,bestKills:0,claimed:[]};
+  const R=EX3.rank; R.rp=Math.max(0,Math.floor(+R.rp||0));
+  const before=exRankInfo(R.rp), beforeRp=R.rp;
+  let delta=0, parts=[];
+  if(won){
+    delta+=25; parts.push('撤离 +25');
+    const kb=Math.min(40,kills*4); if(kb){ delta+=kb; parts.push('击杀 +'+kb); }
+    const vb=Math.min(40,Math.floor((val||0)/2000)*5); if(vb){ delta+=vb; parts.push('战利品估值 +'+vb); }
+  }else{
+    delta=quit?-15:-22; parts.push(quit?'主动撤离失败 -15':'阵亡/迷失 -22');
+  }
+  const rawAfter=R.rp+delta, after=Math.max(before.base, rawAfter);
+  const protectedFloor=(after>rawAfter);
+  R.rp=after; R.games=(R.games||0)+1; if(won) R.wins=(R.wins||0)+1;
+  R.peak=Math.max(R.peak||0, after);
+  R.bestVal=Math.max(R.bestVal||0, (won?(val||0):0)); R.bestKills=Math.max(R.bestKills||0, kills||0);
+  ex3Save();
+  const afterInfo=exRankInfo(after);
+  return {before:before, after:afterInfo, delta:after-beforeRp, parts:parts, protectedFloor:protectedFloor,
+    promoted:(afterInfo.idx>before.idx||(afterInfo.idx===before.idx&&before.roman&&afterInfo.roman&&afterInfo.roman<before.roman)),
+    promotedMajor:afterInfo.idx>before.idx};
+}
+function exlRank(){
+  if(!EX3) ex3Load(); const R=EX3.rank||{rp:0,peak:0,games:0,wins:0,bestVal:0,bestKills:0,claimed:[]}, ri=exRankInfo(R.rp||0);
+  let h=`<div class="exlH">段位 · 危险行动排位 <small>仅搜打撤生效 · 撤离、击杀、带出估值都能上分</small></div>
+  <div class="rkHero" style="--rc:${ri.color}">
+    <div class="rkCrest" style="--rc:${ri.color}"><span>${ri.sym}</span></div>
+    <div class="rkInfo" style="--rc:${ri.color}">
+      <div class="rkTitle">${ri.label}</div>
+      <div class="rkSub">当前排位分 <b style="color:${ri.color}">${ri.rp}</b>${ri.idx<6?` · 距离 ${EX_RANKS[ri.idx].roman?'下一段位':'下一大段'}还差 <b>${ri.subLeft}</b> 分升一小段`:''} · 历史最高 ${R.peak||0} 分</div>
+      <div class="rkBar"><i style="width:${Math.max(4,Math.round(ri.prog*100))}%"></i></div>
+      <div class="rkSub" style="margin-top:8px">已出击 <b>${R.games||0}</b> 次 · 成功撤离 <b>${R.wins||0}</b> 次 · 单局最高带出 <b>${(R.bestVal||0).toLocaleString()}</b> 币 · 单局最多击杀 <b>${R.bestKills||0}</b></div>
+    </div>
+  </div>`;
+  h+=`<div class="dfNote" style="margin:0 0 10px">📜 <b>计分规则</b>：成功撤离 <b style="color:#9fe6a0">+25</b>；每击杀 1 只丧尸 <b>+4</b>（最多 +40）；带出估值每满 2,000 币 <b>+5</b>（最多 +40）。阵亡 / 超时迷失 <b style="color:#ff8a8a">-22</b>，主动退出本局 <b style="color:#ff8a8a">-15</b>。<b>大段保护</b>：不会掉回上一个大段（例如黄金 III 输了最低停在黄金 600 分）。</div>`;
+  /* 可领取奖励 */
+  let claimBtns='';
+  for(let i=1;i<EX_RANKS.length;i++){
+    const r=EX_RANKS[i], unlocked=(R.peak||0)>=r.base, got=(R.claimed||[]).indexOf(i)>=0;
+    if(got) claimBtns+=`<span class="rkTag" style="margin:2px">${r.sym} ${r.name} ✓ 已领</span>`;
+    else if(unlocked) claimBtns+=`<button class="rkTag get" style="margin:2px;cursor:pointer" data-act="stgClaimRank" data-i="${i}">${r.sym} 领 ${r.name}奖励 +${r.reward} 币</button>`;
+    else claimBtns+=`<span class="rkTag" style="margin:2px;opacity:.65">${r.sym} ${r.name} ${r.reward} 币（${r.base} 分解锁）</span>`;
+  }
+  h+=`<div class="panel" style="margin-bottom:12px;padding:10px 12px;background:#12171d;border:1px solid #242e38;border-radius:10px"><div style="font-size:13px;font-weight:800;margin-bottom:6px">🎁 段位晋升奖励（达到对应大段后一次性领取）</div><div>${claimBtns}</div></div>`;
+  for(let i=0;i<EX_RANKS.length;i++){
+    const r=EX_RANKS[i], cur=ri.idx===i;
+    const rng=i<6?`${r.base} – ${r.base+299} 分（III → II → I）`:'1800 分以上 · 无上限';
+    h+=`<div class="rkRow${cur?' cur':''}" style="--rc:${r.color}">
+      <div class="rkDot">${r.sym}</div>
+      <div class="nm">${r.name}${cur?` <span style="font-size:11px;color:${r.color}">← 当前（${ri.label}）</span>`:''}<small>${rng}${r.reward?` · 首次达成奖 ${r.reward} 币`:''}</small></div>
+      ${i<6?`<span class="rkTag">III 100分</span><span class="rkTag">II 200分</span><span class="rkTag">I 300分</span>`:'<span class="rkTag" style="border-color:#ff5a36;color:#ff8a70">最高荣誉</span>'}
+    </div>`;
+  }
+  return h;
+}
+
 function exRenderLobby(){
   if(!EX3) ex3Load();
   const c=document.getElementById('exlCoins'); if(c) c.textContent=EX3.coins.toLocaleString();
+  const rks=document.getElementById('exlRankSlot'); if(rks) rks.innerHTML=exRankPillHTML();
   document.querySelectorAll('#exLobby .exlTab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===EXL_TAB));
   const body=document.getElementById('exlBody'); if(!body) return;
   /* 3.95：买东西 / 换装备之后不跳回顶部（选项不再反人类） */
   const _st=body.scrollTop, _rs=body.getAttribute('data-reset')==='1'; if(_rs) body.removeAttribute('data-reset');
-  if(EXL_TAB==='deploy') body.innerHTML=exlDeploy();
+  if(EXL_TAB==='rank') body.innerHTML=exlRank();
+  else if(EXL_TAB==='deploy') body.innerHTML=exlDeploy();
   else if(EXL_TAB==='gear') body.innerHTML=exlGear();
   else if(EXL_TAB==='stash') body.innerHTML=exlStash();
   else if(EXL_TAB==='shop') body.innerHTML=exlShop();
@@ -12712,27 +13300,59 @@ function exRenderLobby(){
   if(EXL_TAB==='op'&&typeof exOpvSync==='function') exOpvSync();
   body.scrollTop=_rs?0:_st;
 }
-/* ===== 3.95 保险箱（安全箱）：存进去的东西撤离失败 / 超时 / 退出也带得出来 ===== */
-function ex3SafeCapN(){ return Math.max(2,Math.min(4,Math.floor((typeof EX3!=='undefined'&&EX3&&EX3.safeCap)||2))); }
-function ex3SafeUsed(){ let n=0; if(typeof EX3!=='undefined'&&EX3&&Array.isArray(EX3.safe)) for(const it of EX3.safe){ const m=ex3Meta(it&&it.k); n+=(m&&m.sz)||1; } return n; }
-function ex3SafePut(k){
+/* ===== 3.111 保险箱（格子版）：存进去的东西死了也带得出来，局内摆进几格就是几格 ===== */
+function exSafeDimsNow(){
+  if(!EX3) ex3Load();
+  const c=Math.max(2,Math.min(3,Math.floor(+EX3.safeCols||2))), r=Math.max(1,Math.min(2,Math.floor(+EX3.safeRows||1)));
+  EX3.safeCols=c; EX3.safeRows=r; EX3.safeCap=c*r;
+  return {cols:c,rows:r};
+}
+function ex3SafeCapN(){ const d=exSafeDimsNow(); return d.cols*d.rows; }
+function ex3SafeUsed(){ let n=0; if(EX3&&Array.isArray(EX3.safe)) for(const it of EX3.safe) n+=exAreaOf(it.k,it.r); return n; }
+function ex3SafePut(k, tx, ty, r){
   if(!EX3) ex3Load(); if(!Array.isArray(EX3.safe)) EX3.safe=[];
-  const m=ex3Meta(k); if(!m) return false;
-  if(ex3SafeUsed()+(m.sz||1)>ex3SafeCapN()) return false;
-  EX3.safe.push({k:k}); ex3Save(); return true;
+  const sd=exSafeDimsNow(), m=ex3Meta(k); if(!m) return false;
+  let pos=null;
+  if(typeof tx==='number'&&typeof ty==='number'){
+    const rr=r?1:0;
+    if(!exGridCanPlace(EX3.safe,sd.cols,sd.rows,k,rr,tx,ty)) return false;
+    pos={x:tx,y:ty,r:rr};
+  }else{
+    pos=exGridFindSpot(EX3.safe,sd.cols,sd.rows,k,r||0);
+    if(!pos) return false;
+  }
+  EX3.safe.push({uid:exNextUid(),k:k,x:pos.x,y:pos.y,r:pos.r}); ex3Save(); return true;
+}
+function ex3SafeInsertItem(it, tx, ty, r){   /* 从背包直接放进保险箱指定格（不经过计数） */
+  if(!it||!ex3Meta(it.k)) return false;
+  const sd=exSafeDimsNow(), rr=r?1:0;
+  if(!exGridCanPlace(EX3.safe,sd.cols,sd.rows,it.k,rr,tx,ty)) return false;
+  EX3.safe.push({uid:it.uid||exNextUid(),k:it.k,x:Math.round(tx),y:Math.round(ty),r:rr});
+  ex3Save(); return true;
+}
+function ex3SafeRemoveUid(uid){
+  const idx=(EX3.safe||[]).findIndex(it=>it.uid===uid);
+  if(idx<0) return null;
+  return EX3.safe.splice(idx,1)[0];
+}
+function ex3SafeToStashUid(uid){   /* 保险箱 → 仓库（支持 gun: 枪械） */
+  const it=ex3SafeRemoveUid(uid); if(!it) return false;
+  if(it.k.indexOf('gun:')===0){ const kind=it.k.slice(4); if(EX3_GUNS[kind]&&WEAPONS[kind]) EX3.guns.push({uid:EX3.uid++,k:kind,mods:{muzzle:null,sight:null,grip:null,mag:null}}); }
+  else ex3StashAdd(it.k,1);
+  ex3Save(); return true;
+}
+function ex3SafeSellUid(uid){
+  const it=ex3SafeRemoveUid(uid); if(!it) return 0;
+  const m=ex3Meta(it.k)||{p:0};
+  ex3Coins(m.p||0); ex3Save(); return m.p||0;
 }
 function ex3SafeTake(i){
   const sf=EX3&&EX3.safe; if(!sf||!sf[i]) return false;
-  const k=sf[i].k, m=ex3Meta(k); if(!m) return false;
-  sf.splice(i,1);
-  if(k.indexOf('gun:')===0){ const kind=k.slice(4); if(EX3_GUNS[kind]&&WEAPONS[kind]) EX3.guns.push({uid:EX3.uid++,k:kind,mods:{muzzle:null,sight:null,grip:null,mag:null}}); }
-  else ex3StashAdd(k,1);
-  ex3Save(); return true;
+  return ex3SafeToStashUid(sf[i].uid);
 }
 function ex3SafeSell(i){
   const sf=EX3&&EX3.safe; if(!sf||!sf[i]) return 0;
-  const k=sf[i].k, m=ex3Meta(k); if(!m) return 0;
-  sf.splice(i,1); ex3Coins(m.p||0); ex3Save(); return m.p||0;
+  return ex3SafeSellUid(sf[i].uid);
 }
 function ex3DepositSafe(){   /* 结算：保险箱里的东西不管输赢全部入库，返回件数 / 估值 */
   if(!EX3) return {n:0,val:0}; if(!Array.isArray(EX3.safe)) EX3.safe=[];
@@ -12744,7 +13364,24 @@ function ex3DepositSafe(){   /* 结算：保险箱里的东西不管输赢全部
   }
   EX3.safe=[]; ex3Save(); return {n:n,val:val};
 }
-const EX_SAFE_UP=[{cap:3,price:1800},{cap:4,price:3800}];   /* 保险箱扩容：2 → 3 → 4 格 */
+function exStashToSafeUid(uid, tx, ty, r){   /* 仓库格子 → 保险箱（不花出击，直接转移） */
+  exStashSync();
+  const sg=EX3.stashGrid, it=sg.items.find(x=>x.uid===uid); if(!it) return false;
+  const rr=(r===undefined)?(it.r?1:0):(r?1:0);
+  const sd=exSafeDimsNow(), d=exDims(it.k,rr);
+  if(tx<0||ty<0||tx+d.w>sd.cols||ty+d.h>sd.rows||exGridOverlaps(EX3.safe,tx,ty,d.w,d.h,-1).length) return false;
+  sg.items.splice(sg.items.indexOf(it),1);
+  EX3.stash[it.k]=Math.max(0,(EX3.stash[it.k]||1)-1); if(EX3.stash[it.k]<=0) delete EX3.stash[it.k];
+  EX3.safe.push({uid:it.uid,k:it.k,x:tx,y:ty,r:rr});
+  ex3Save(); return true;
+}
+const EX_SAFE_UP=[{cap:4,cols:2,rows:2,price:1800},{cap:6,cols:3,rows:2,price:3800}];
+function exSafeNextUp(){
+  const d=exSafeDimsNow(), c=d.cols+'x'+d.rows;
+  if(c==='2x1') return EX_SAFE_UP[0];
+  if(c==='2x2') return EX_SAFE_UP[1];
+  return null;
+}
 function exSafeNextUp(){ const c=ex3SafeCapN(); return EX_SAFE_UP.find(u=>u.cap>c)||null; }
 
 const EX_SHOP_CATS=[['gun','🔫 枪械'],['mod','🔧 配件'],['gear','🪖 护甲头盔'],['bp','🎒 背包'],['sup','💊 补给'],['safe','🔒 保险箱']];
@@ -12763,13 +13400,15 @@ function exShopRows(cat){
     for(const k of ['helmet1','helmet2','armor1','armor2']){ const it=EX3_ITEMS[k]; if(!it||!it.b) continue; rows.push({k:k, buy:'buy', price:it.b, name:it.n, ico:it.ico, desc:it.desc, have:Math.floor(EX3.stash[k]||0)}); }
   }else if(cat==='bp'){
     for(const k of ['bp1','bp2','bp3']){ const it=EX3_ITEMS[k]; if(!it||!it.b) continue; rows.push({k:k, buy:'buy', price:it.b, name:it.n, ico:it.ico, desc:it.desc, have:Math.floor(EX3.stash[k]||0)}); }
+    const sr=EX3.stashGrid?EX3.stashGrid.rows:16;
+    rows.push(sr>=32?{k:'__stash',buy:'',price:0,name:'仓库已满级 · 32 行',ico:'🏦',have:0,desc:'仓库格子已扩到最大（10×32）'}:{k:'__stash',buy:'stashUp',price:sr>=24?2500:1500,name:'仓库扩容 · 10×'+(sr+4)+'（+4 行格子）',ico:'🏦',have:0,desc:'仓库多 4 行摆放空间，现在 '+sr+' 行。仓库里所有物资、护甲、配件都按真实大小占格子'});
   }else if(cat==='sup'){
     for(const k of ['med','ammo','stim']){ const it=EX3_ITEMS[k]; if(!it||!it.b) continue; rows.push({k:k, buy:'buy', price:it.b, name:it.n, ico:it.ico, desc:it.desc, have:Math.floor(EX3.stash[k]||0)}); }
   }else if(cat==='safe'){
-    const cur=ex3SafeCapN(), nx=exSafeNextUp();
-    rows.push(nx?{k:'__safe', buy:'safeUp', price:nx.price, name:'保险箱扩容 → '+nx.cap+' 格', ico:'🔒', have:0,
-        desc:'现在 '+cur+' 格。扩容后能多存 '+(nx.cap-cur)+' 格，局内存进去的东西死了也带得出来（回基地可以取出或卖掉）'}
-      :{k:'__safe', buy:'', price:0, name:'保险箱已满级 · '+cur+' 格', ico:'🔒', have:0, desc:'已经升到最大，死了也能稳稳带走 '+cur+' 格战利品'});
+    const sd=exSafeDimsNow(), nx=exSafeNextUp();
+    rows.push(nx?{k:'__safe', buy:'safeUp', price:nx.price, name:'保险箱扩容 → '+nx.cols+'×'+nx.rows+'（'+nx.cap+' 格）', ico:'🔒', have:0,
+        desc:'现在 '+sd.cols+'×'+sd.rows+'。扩容后局内能往保险箱摆更大的藏品，死了也带得出来（回基地可取出到仓库格子）'}
+      :{k:'__safe', buy:'', price:0, name:'保险箱已满级 · '+sd.cols+'×'+sd.rows, ico:'🔒', have:0, desc:'已经升到最大 3×2 格，死了也能稳稳带走里面的东西'});
   }
   return rows;
 }
@@ -12784,7 +13423,7 @@ function exlDeploy(){
   const pg=EX3.guns.find(g=>g.uid===L.primary), sg=EX3.guns.find(g=>g.uid===L.secondary);
   const he=L.head?`${EX3_ITEMS[L.head.k].n}（${Math.ceil(L.head.dur)}/${ex3GearMaxDur(L.head.k)}）`:'无';
   const ar=L.armor?`${EX3_ITEMS[L.armor.k].n}（${Math.ceil(L.armor.dur)}/${ex3GearMaxDur(L.armor.k)}）`:'无';
-  const bp=L.bp?EX3_ITEMS[L.bp].n+`（${EX3_ITEMS[L.bp].cap} 格）`:'无（10 格口袋）';
+  const bp=L.bp?EX3_ITEMS[L.bp].n+`（${EX3_ITEMS[L.bp].cols}×${EX3_ITEMS[L.bp].rows} 格）`:'无背包（4×2 口袋）';
   const ch=(typeof myChar!=='undefined'&&CHARS[myChar])?myChar:'captain';
   const op=EX_OPS[EX_CH_OP[ch]]||EX_OPS.assault;
   const safeUse=ex3SafeUsed(), safeCap=ex3SafeCapN();
@@ -12812,14 +13451,15 @@ function exlDeploy(){
       <button class="exlSlot tap" data-act="jump" data-tab="gear"><small>🪖 头盔 / 🦺 护甲</small><b>${he} · ${ar}</b></button>
       <button class="exlSlot tap" data-act="jump" data-tab="gear"><small>🎒 背包 / 携带</small><b>${bp} · 药×${L.meds||0} · 弹药盒×${L.ammoBoxes||0}</b></button>
       <button class="exlSlot tap" data-act="jump" data-tab="gear"><small>🔫 武器</small><b>${pg?exGunBuildStats(pg).w.fullName:'无主武器'}${sg?' ／ 副：'+exGunBuildStats(sg).w.fullName:''}</b></button>
-      <button class="exlSlot tap" data-act="jump" data-tab="stash"><small>🔒 保险箱</small><b>${safeUse}/${safeCap} 格${safeUse?' · 里面 '+safeUse+' 件死亡也保得住':' · 空'}</b></button>
+      <button class="exlSlot tap" data-act="jump" data-tab="stash"><small>🔒 保险箱</small><b>${safeUse}/${safeCap} 格${safeUse?' 已占用（死亡也保得住）':' · 空'}</b></button>
+      <button class="exlSlot tap" data-act="jump" data-tab="rank"><small>🏅 段位</small><b style="color:${exRankInfo(EX3.rank?EX3.rank.rp:0).color}">${exRankInfo(EX3.rank?EX3.rank.rp:0).sym} ${exRankInfo(EX3.rank?EX3.rank.rp:0).label}</b></button>
     </div>
   </div>
   <div class="exlCard">
     <div class="exlH">行动情报 · 康宁街区 <span class="exlSub">INTEL</span></div>
     <div class="exlNote">
-      · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器，走到跟前按 <b>E</b> 逐格翻（1.2 秒一格）。翻到值钱货可以点 <b>🔒 存保险</b> 直接塞进保险箱 —— 撤离失败、超时、主动退出都丢不了。<br>
-      · 局内按 <b>B</b> / 点「🎒 背包」随时打开背包：用医疗包、把东西存保险、丢东西、看头甲武器。<br>
+      · 三栋楼 + 二楼，一共 <b>${EX_BOX_DEFS.length}</b> 个容器，走到跟前按 <b>F / E</b> 逐格翻（1.2 秒一格）。翻到值钱货可以点 <b>🔒 存保险</b> 直接塞进保险箱 —— 撤离失败、超时、主动退出都丢不了。<br>
+      · 局内按 <b>Tab / B</b> / 点「🎒 背包」随时打开背包：用医疗包、把东西存保险、丢东西、看头甲武器。<br>
       · 丧尸<b>一只只从远处摸过来</b>，越拖越多；会听枪声、会绕后。装<b>消音器</b>能把引怪范围砍半。<br>
       · 去<b>仓库北墙配电闸</b>拉闸 → 东北角撤离点亮起，<b>90 秒</b>内进圈撤走；整局 <b>10 分钟</b>。没撤出去：背包全丢，<b>保险箱和已存金币不受影响</b>。<br>
       · 撤离成功后背包 + 保险箱里的东西全部入库；保险箱回基地（仓库页）可以取出或直接卖钱。背包太小就回基地换大包、升保险箱。
@@ -12861,7 +13501,7 @@ function exlGear(){
   return `
   ${gearCard('head','helmet','🪖 头盔','不戴（减伤 0）')}
   ${gearCard('armor','armor','🦺 护甲','不穿（减伤 0）')}
-  ${gearCard('bp','bp','🎒 背包','不背（只有 4 格口袋）')}
+  ${gearCard('bp','bp','🎒 背包（决定格子大小）','不背（只有 4×2 口袋格）')}
   <div class="exlCard"><div class="exlH">🔫 武器 <span class="exlSub">枪在「改枪」页可以装配件改数值</span></div>
     <div class="gearSub">主武器 · 点一张卡片就换上</div>
     <div class="gearOpts">${gunChips('pri','主武器')}</div>
@@ -12875,84 +13515,139 @@ function exlGear(){
 /* ===== 3.97 仓库（三角洲行动风格）：左侧物品格子 + 右侧详情面板；保险箱放顶上 ===== */
 let EX_ST_SEL='';
 function exStRar(p){ p=p||0; return p>=1200?'r4':(p>=500?'r3':(p>=200?'r2':'r1')); }
+let EX_GRID_SEL={area:'stash',uid:null};
+function exLobbyBoardHTML(items, cols, rows, area, cs){
+  const step=cs+2; let tiles='';
+  for(const it of items){
+    const d=exDims(it.k,it.r), m=(it.k.indexOf('gun:')===0?ex3Meta(it.k):EX3_ITEMS[it.k])||{n:it.k,ico:'📦',p:0};
+    const sel=(EX_GRID_SEL&&EX_GRID_SEL.area===area&&EX_GRID_SEL.uid===it.uid);
+    const nm=String(m.n||it.k).replace(/[（(].*$/,''), ic=Math.max(12,Math.min(cs-6,Math.round(cs*0.46)));
+    tiles+=`<div class="gtIt ${exRarCls(m.p)}${sel?' sel':''}" data-act="stgIt" data-area="${area}" data-uid="${it.uid}" draggable="true" title="${m.n} · 占 ${d.w}×${d.h} 格 · 值 ${m.p} 币" style="left:${it.x*step+2}px;top:${it.y*step+2}px;width:${d.w*step-4}px;height:${d.h*step-4}px;--ic:${ic}px"><span class="giIco">${m.ico||'📦'}</span><span class="giNm">${nm}</span><span class="giSz">${d.w}×${d.h}</span>${(d.w>=3)?`<span class="giPr">${m.p}</span>`:''}</div>`;
+  }
+  return `<div class="gtBoard" data-lboard="${area}" data-cols="${cols}" data-rows="${rows}" style="width:${cols*step}px;height:${rows*step}px;--step:${step}px">${tiles}</div>`;
+}
 function exlStash(){
-  const st=EX3.stash;
-  const ks=Object.keys(st).filter(k=>st[k]>0&&EX3_ITEMS[k]).sort((a,b)=>EX3_ITEMS[b].p-EX3_ITEMS[a].p);
-  const guns=EX3.guns||[];
-  const safe=Array.isArray(EX3.safe)?EX3.safe:[], sUsed=ex3SafeUsed(), sCap=ex3SafeCapN();
-  const sel=String(EX_ST_SEL||''), sT=sel.split('|')[0]||'', sK=sel.slice(sT.length+1);
-  let totVal=0, totN=0;
-  for(const k of ks){ totVal+=st[k]*EX3_ITEMS[k].p; totN+=st[k]; }
-  for(const g of guns) totVal+=(EX3_GUNS[g.k]||{p:0}).p;
-  const nx=exSafeNextUp();
-  let html='';
-  /* —— 顶部统计（三角洲仓库顶栏） —— */
-  html+=`<div class="exlCard"><div class="exlH">仓库 STASH <span class="exlSub">点格子看详情 → 右边直接卖 / 取 / 装备</span></div>
-    <div class="dfStSum">
-      <div class="dfStat"><i>仓库总估值</i><b>${totVal.toLocaleString()} ◈</b></div>
-      <div class="dfStat"><i>物资</i><b>${ks.length} 种 · ${totN} 件</b></div>
-      <div class="dfStat"><i>武器</i><b>${guns.length} 把</b></div>
-      <div class="dfStat"><i>保险箱</i><b>${sUsed}/${sCap} 格</b></div>
-    </div>
-    <div class="exlActions" style="margin-top:2px">
-      <button class="exlBtn" data-act="jump" data-tab="shop" data-cat="safe">🔒 去黑市扩容保险箱${nx?'（→ '+nx.cap+' 格 · '+nx.price+' 币）':'（已满级）'}</button>
-      ${ks.some(k=>EX3_ITEMS[k].kind==='val')?'<button class="exlBtn buy" data-act="sellVals">💰 一键卖掉所有贵重品</button>':''}
-    </div></div>`;
-  /* —— 保险箱格子条 —— */
-  html+=`<div class="exlCard safeCard"><div class="exlH">🔒 保险箱 SAFE BOX <span class="exlSub">${sUsed}/${sCap} 格 · 局内存进去的东西死了也带得出来，打完一局自动回这里</span></div><div class="dfSafeStrip">`;
-  for(let i=0;i<sCap;i++){
-    const it=safe[i];
+  exStashSync();
+  const sg=EX3.stashGrid, sd=exSafeDimsSafe(), stTot=Object.values(EX3.stash).reduce((a,b)=>a+(b||0),0);
+  const stashVal=Object.keys(EX3.stash).reduce((a,k)=>a+((EX3_ITEMS[k]?EX3_ITEMS[k].p:0)*(EX3.stash[k]||0)),0);
+  const csW=Math.max(24,Math.min(42,Math.floor((Math.min(460,window.innerWidth-52)-sg.cols*2)/sg.cols)));
+  const csS=Math.max(28,Math.min(42,Math.floor((Math.min(320,window.innerWidth-52)-sd.cols*2)/sd.cols)));
+  let gunsHTML='';
+  for(const g of EX3.guns){
+    const w=WEAPONS[g.k]||{name:g.k}, d=exDims('gun:'+g.k,0), eq=LSlotName(g);
+    gunsHTML+=`<div class="dfCell" style="min-width:160px"><div class="ic">🔫</div><div class="nm">${w.name}</div><small style="font-size:10px;color:#9fb0bf">占枪架 · 改枪台可装配件${eq?' · '+eq:''}</small><div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap"><button class="loBtn" data-act="equipGun" data-which="pri" data-uid="${g.uid}">主武</button><button class="loBtn" data-act="equipGun" data-which="sec" data-uid="${g.uid}">副武</button><button class="loBtn" data-act="jump" data-tab="mod">改枪</button><button class="loBtn" data-act="sellGun" data-uid="${g.uid}">卖</button></div></div>`;
+  }
+  function LSlotName(g){ if(EX3.loadout.primary===g.uid) return '已装主武器'; if(EX3.loadout.secondary===g.uid) return '已装副武器'; return ''; }
+  let detail='';
+  if(EX_GRID_SEL&&EX_GRID_SEL.area==='stash'&&EX_GRID_SEL.uid!=null){
+    const it=sg.items.find(x=>x.uid===EX_GRID_SEL.uid);
     if(it){
-      const m=ex3Meta(it.k)||EX3_ITEMS[it.k]||{n:it.k,p:0,ico:'📦'};
-      const isSel=(sT==='safe'&&sK===String(i));
-      html+=`<div class="dfSafeSlot on${isSel?' sel':''}" data-act="stSel" data-t="safe" data-k="${i}"><span class="ic">${m.ico||'📦'}</span><span class="nm">${m.n}</span></div>`;
-    }else html+=`<div class="dfSafeSlot empty"><span class="ic" style="opacity:.4">🔓</span><span class="nm">空</span></div>`;
+      const m=EX3_ITEMS[it.k]||ex3Meta(it.k), d=exDims(it.k,it.r), cnt=EX3.stash[it.k]||0;
+      const slot=(m.kind==='helmet')?'head':(m.kind==='armor')?'armor':(m.kind==='bp'?'bp':null);
+      detail=`<div class="dfDetail" style="max-width:440px"><div style="display:flex;align-items:center;gap:10px"><div style="font-size:34px">${m.ico||'📦'}</div><div><b style="font-size:15px">${m.n}</b><div style="font-size:11.5px;color:#9fb0bf">占格 <b style="color:#9fe6a0">${d.w}×${d.h}</b>${d.w!==d.h?((it.r)?'（已旋转 90°）':''):''} · 单价 ${m.p} 币 · 仓库共有 ${cnt} 个</div></div></div>
+      <div style="font-size:11.5px;color:#b7c4d0;margin:6px 0">${m.desc||''}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${slot?`<button class="loBtn take" data-act="equipGear" data-slot="${slot}" data-k="${it.k}">装备到身上</button>`:''}
+        ${m.kind==='ammo'||m.kind==='med'?`<button class="loBtn" data-act="jump" data-tab="gear">去装备页配弹/药</button>`:''}
+        <button class="loBtn safe" data-act="stgToSafe" data-uid="${it.uid}">🔒 存进保险箱</button>
+        <button class="loBtn" data-act="stgSellOne" data-uid="${it.uid}" data-k="${it.k}">卖这 1 个 +${m.p}</button>
+        <button class="loBtn" data-act="sellAll" data-k="${it.k}">全卖 ${cnt} 个</button>
+      </div></div>`;
+    }
+  }else if(EX_GRID_SEL&&EX_GRID_SEL.area==='safe'&&EX_GRID_SEL.uid!=null){
+    const it=(EX3.safe||[]).find(x=>x.uid===EX_GRID_SEL.uid);
+    if(it){
+      const m=ex3Meta(it.k)||{n:it.k,p:0}, d=exDims(it.k,it.r);
+      detail=`<div class="dfDetail" style="max-width:440px"><div style="display:flex;align-items:center;gap:10px"><div style="font-size:34px">${m.ico||'📦'}</div><div><b style="font-size:15px">🔒 ${m.n}</b><div style="font-size:11.5px;color:#ffe08a">占格 <b>${d.w}×${d.h}</b> · 卖价 ${m.p} 币 · 放在保险箱里死了也带得出来</div></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button class="loBtn take" data-act="safeTake" data-uid="${it.uid}">取出到仓库格子</button><button class="loBtn" data-act="safeSell" data-uid="${it.uid}">卖掉 +${m.p}</button></div></div>`;
+    }
   }
-  html+=`</div><div class="exlTip2">局内翻开容器（或背包里点选物品）→ 点「🔒 存保险」把值钱货放进来：撤离失败、超时、主动退出都丢不了。这里点格子 → 右边「取出 / 卖掉」。</div></div>`;
-
-  /* —— 主区：左边格子，右边详情 —— */
-  const itemCells=ks.map(k=>{
-    const it=EX3_ITEMS[k], n=st[k], isSel=(sT==='item'&&sK===k);
-    return `<div class="dfCell ${exStRar(it.p)}${isSel?' sel':''}" data-act="stSel" data-t="item" data-k="${k}" style="grid-column:span ${Math.max(1,Math.min(8,it.sz||1))}"><span class="ic">${it.ico||'📦'}</span><span class="nm">${it.n}</span><span class="pr">${it.p} 币</span>${n>1?`<span class="ct">×${n}</span>`:''}</div>`;
-  }).join('');
-  const gunCells=guns.map(g=>{
-    const stt=exGunBuildStats(g), isSel=(sT==='gun'&&sK===String(g.uid));
-    const eq=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid);
-    const gp=(EX3_GUNS[g.k]||{p:0}).p;
-    return `<div class="dfCell gun ${exStRar(gp)}${isSel?' sel':''}" data-act="stSel" data-t="gun" data-k="${g.uid}">${eq?'<span class="tg">已装备</span>':''}<span class="ic">🔫</span><span class="nm">${stt.w.fullName}</span><span class="pr">${gp} 币</span></div>`;
-  }).join('');
-  let dS='';
-  if(sT==='item'&&EX3_ITEMS[sK]&&st[sK]>0){
-    const it=EX3_ITEMS[sK], n=st[sK];
-    const kindTxt={val:'贵重品',use:'补给 / 消耗',helmet:'头盔',armor:'护甲',bp:'背包',mod:'枪械配件'}[it.kind]||'物资';
-    dS+=`<div class="dIco">${it.ico||'📦'}</div><div class="dNm">${it.n}${n>1?` ×${n}`:''}</div>
-      <div><span class="dTag o">${kindTxt}</span>${it.slot?`<span class="dTag">${EX3_SLOT_N[it.slot]||it.slot}</span>`:''}<span class="dTag">${it.sz||1} 格</span></div>
-      <div class="dDesc">${it.desc||'值钱的战利品，带回基地就能卖。'}</div>
-      <div class="dVal">单价 <b>${it.p}</b> 币 · 这一堆值 <b>${(it.p*n).toLocaleString()}</b> 币</div>
-      <div class="dActs"><button class="exlBtn" data-act="sell" data-k="${sK}">卖 1 个 (+${it.p})</button>${n>1?`<button class="exlBtn buy" data-act="sellAll" data-k="${sK}">全卖 ×${n} (+${it.p*n})</button>`:''}</div>`;
-  }else if(sT==='gun'&&guns.some(g=>String(g.uid)===sK)){
-    const g=guns.find(x=>String(x.uid)===sK), stt=exGunBuildStats(g), gp=(EX3_GUNS[g.k]||{p:0}).p;
-    const eq=(EX3.loadout.primary===g.uid||EX3.loadout.secondary===g.uid);
-    dS+=`<div class="dIco">🔫</div><div class="dNm">${stt.w.fullName}</div>
-      <div><span class="dTag o">武器</span>${eq?'<span class="dTag">已装备</span>':''}<span class="dTag">${(EX3_GUNS[g.k]&&EX3_GUNS[g.k].t==='sec')?'副武器':'主武器'}</span></div>
-      <div class="dDesc">伤害 ${stt.w.dmg} · 弹匣 ${stt.w.mag} · 射速 ${stt.w.rpm}/分 · 散布 ${stt.w.spread.toFixed(3)} · 后坐力 ×${stt.recoilMul.toFixed(2)} · 换弹 ×${(stt.reloadMul||1).toFixed(2)}</div>
-      <div class="dVal">回收价 <b>${gp}</b> 币</div>
-      <div class="dActs"><button class="exlBtn buy" data-act="equipGun" data-which="primary" data-uid="${g.uid}">装为主武器</button><button class="exlBtn" data-act="equipGun" data-which="secondary" data-uid="${g.uid}">装为副武器</button><button class="exlBtn" data-act="sellGun" data-uid="${g.uid}">卖枪 +${gp}</button></div>`;
-  }else if(sT==='safe'&&safe[+sK]){
-    const it=safe[+sK], m=ex3Meta(it.k)||EX3_ITEMS[it.k]||{n:it.k,p:0,ico:'📦'};
-    dS+=`<div class="dIco">🔒</div><div class="dNm">${m.ico||'📦'} ${m.n}</div>
-      <div><span class="dTag o">保险箱物品</span><span class="dTag">死亡也保得住</span></div>
-      <div class="dDesc">${m.desc||'存放在保险箱里的战利品，取出会放回仓库。'}</div>
-      <div class="dVal">卖价 <b>${m.p||0}</b> 币</div>
-      <div class="dActs"><button class="exlBtn" data-act="safeTake" data-i="${sK}">取出到仓库</button><button class="exlBtn buy" data-act="safeSell" data-i="${sK}">卖掉 +${m.p||0}</button></div>`;
-  }else{
-    dS=`<div class="dEmpty">👈 点左边的格子看详情。<br>· 物资：可以卖 1 个 / 全卖<br>· 武器：可以装主武器 / 装副武器 / 卖枪<br>· 保险箱格子：可以取出 / 卖掉</div>`;
+  const selSafe=EX_GRID_SEL&&EX_GRID_SEL.area==='safe';
+  return `<div class="exlH">基地仓库 <small>所有物资按真实 w×h 大小占格子 · 点物品选中 → 点目标格移动/换位 · 保险箱与仓库互转</small></div>
+  <div class="exlTopBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center">
+    <button class="exlBtn ghost" data-act="stgSortStash">🧹 一键整理仓库</button>
+    <button class="exlBtn ghost" data-act="stgSortSafe">🧹 整理保险箱</button>
+    <button class="exlBtn ghost" data-act="stgRotate">↻ 旋转选中 (R)</button>
+    <button class="exlBtn ghost" data-act="sellVals" style="margin-left:auto">💰 一键卖全仓库战利品</button>
+  </div>
+  <div class="gtHintBar">选中物品后：<b>点仓库空格</b>移动/换位 · <b>点保险箱空格</b>塞入保险箱（拿装备/藏品进局防爆死亡） · <b>R</b> 旋转方向 · 当前已占仓库 <b>${stTot}</b> 件，约值 <b>${stashVal.toLocaleString()}</b> 币</div>
+  <div class="dfStGrid" style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div style="flex:1;min-width:240px">
+      <div style="font-size:13px;font-weight:800;margin:4px 0 5px;color:#bfe0ff">🎒 仓库格子 · ${sg.cols} 列 × ${sg.rows} 行</div>
+      <div class="gtScroll">${exLobbyBoardHTML(sg.items,sg.cols,sg.rows,'stash',csW)}</div>
+    </div>
+    <div style="flex:none">
+      <div style="font-size:13px;font-weight:800;margin:4px 0 5px;color:#ffe08a">🔒 保险箱格子 · ${sd.cols}×${sd.rows}（局内也能直接往这里塞）</div>
+      <div class="gtScroll">${exLobbyBoardHTML(EX3.safe||[],sd.cols,sd.rows,'safe',csS)}</div>
+      <button class="exlBtn ghost" style="margin-top:8px;padding:6px 10px;font-size:12px" data-act="jump" data-cat="safe" data-tab="shop">扩容保险箱 / 仓库 →</button>
+    </div>
+  </div>
+  ${detail}
+  <div class="exlH" style="margin-top:14px">🔫 武器架 <small>枪械单独存放（不同型号/配件各不相同），点击装到主/副武器槽</small></div>
+  <div class="wRack">${gunsHTML||'<div class="dfEmpty">武器架空了 —— 去「装备」页或黑市买把枪，进局搜枪也能带回枪架</div>'}</div>`;
+}
+function exLobbyGridAct(act, t){
+  EX_GRID_SEL=EX_GRID_SEL||{area:'stash',uid:null};
+  const uid=+t.getAttribute('data-uid');
+  if(act==='stgIt'){
+    const a=t.getAttribute('data-area'), same=(EX_GRID_SEL&&EX_GRID_SEL.area===a&&EX_GRID_SEL.uid===uid);
+    if(EX_GRID_SEL&&EX_GRID_SEL.uid!=null&&EX_GRID_SEL.area!==a&&t){
+      /* 点异区物品则直接切换选中 */
+    }
+    EX_GRID_SEL={area:a,uid:uid};
+    return;
   }
-  html+=`<div class="dfStBody"><div class="exlCard"><div class="exlH">物资 / 武器 <span class="exlSub">${ks.length} 种物资 · ${guns.length} 把枪（按价值从高到低）</span></div>`;
-  if(!ks.length&&!guns.length) html+='<div class="exlEmpty">仓库是空的 —— 进战区翻容器，活着撤出来东西就入库了。</div>';
-  else html+=`<div class="dfStGrid">${itemCells}${gunCells}</div>`;
-  html+=`</div><div class="dfDetail">${dS}</div></div>`;
-  return html;
+  if(act==='stgToSafe'){
+    const sg=EX3.stashGrid, it=sg.items.find(x=>x.uid===uid); if(!it) return;
+    const pos=exGridFindSpot(EX3.safe,exSafeDimsNow().cols,exSafeDimsNow().rows,it.k,it.r||0);
+    if(!pos||!exStashToSafeUid(uid,pos.x,pos.y,pos.r)){ toast('保险箱格子放不下这件（尺寸不够或被占）'); }
+    else { toast('🔒 已放进保险箱'); EX_GRID_SEL={area:'safe',uid:uid}; }
+    return;
+  }
+  if(act==='stgSellOne'){
+    const k=t.getAttribute('data-k'); if(!EX3.stash[k]) return;
+    const it=(EX3.stashGrid.items||[]).find(x=>x.uid===uid);
+    if(it){ EX3.stashGrid.items.splice(EX3.stashGrid.items.indexOf(it),1); }
+    EX3.stash[k]--; if(EX3.stash[k]<=0) delete EX3.stash[k];
+    ex3Coins(EX3_ITEMS[k]?EX3_ITEMS[k].p:0); ex3Save();
+    EX_GRID_SEL={area:'stash',uid:null}; toast('卖出 1 件 '+(EX3_ITEMS[k]?EX3_ITEMS[k].n:'')); return;
+  }
+  if(act==='stgSortStash'){ exSortList(EX3.stashGrid.items,EX3.stashGrid.cols,EX3.stashGrid.rows,true); ex3Save(); toast('仓库已按大小整理'); return; }
+  if(act==='stgSortSafe'){ exSortList(EX3.safe,exSafeDimsNow().cols,exSafeDimsNow().rows,false); ex3Save(); toast('保险箱已整理'); return; }
+  if(act==='stgRotate'){
+    if(!EX_GRID_SEL||EX_GRID_SEL.uid==null){ toast('先点一件要旋转的物品'); return; }
+    if(EX_GRID_SEL.area==='stash'){ const it=EX3.stashGrid.items.find(x=>x.uid===EX_GRID_SEL.uid); if(it){ if(exRotateItemInList(EX3.stashGrid.items,EX3.stashGrid.cols,EX3.stashGrid.rows,it)){ ex3Save(); } else toast('转过来放不下'); } }
+    else { const it=EX3.safe.find(x=>x.uid===EX_GRID_SEL.uid); if(it){ exRotateItemInList(EX3.safe,exSafeDimsNow().cols,exSafeDimsNow().rows,it); ex3Save(); } }
+    return;
+  }
+  if(act==='stgClaimRank'){
+    const i=+t.getAttribute('data-i'), r=EX_RANKS[i], R=EX3.rank;
+    if(!r||R.claimed.indexOf(i)>=0||(R.peak||0)<r.base) return;
+    R.claimed.push(i); ex3Coins(r.reward); ex3Save(); toast('🎉 领到 '+r.name+' 段位奖励 +'+r.reward+' 哈夫币！');
+    return;
+  }
+}
+function exLobbyBoardTap(area, ev){
+  const b=(ev.target&&ev.target.closest)?ev.target.closest('.gtBoard'):null; if(!b) return;
+  const cols=+b.getAttribute('data-cols'), rows=+b.getAttribute('data-rows'), r=b.getBoundingClientRect(), st=r.width/cols;
+  const gx=Math.max(0,Math.min(cols-1,Math.floor((ev.clientX-r.left)/st))), gy=Math.max(0,Math.min(rows-1,Math.floor((ev.clientY-r.top)/st)));
+  if(!EX_GRID_SEL||EX_GRID_SEL.uid==null) return;
+  if(EX_GRID_SEL.area===area){
+    const arr=(area==='stash')?EX3.stashGrid.items:EX3.safe;
+    const res=exGridMoveInList(arr,cols,rows,EX_GRID_SEL.uid,gx,gy);
+    if(!res.ok){ toast(res.msg||'放不下'); return; }
+    ex3Save(); return;
+  }
+  if(area==='safe'&&EX_GRID_SEL.area==='stash'){ if(!exStashToSafeUid(EX_GRID_SEL.uid,gx,gy)){ toast('保险箱这里放不下这件'); } return; }
+  if(area==='stash'&&EX_GRID_SEL.area==='safe'){
+    const it=(EX3.safe||[]).find(x=>x.uid===EX_GRID_SEL.uid); if(!it||it.k.indexOf('gun:')===0) return;
+    const d=exDims(it.k,it.r), sg=EX3.stashGrid;
+    if(gx<0||gy<0||gx+d.w>sg.cols||gy+d.h>sg.rows||exGridOverlaps(sg.items,gx,gy,d.w,d.h,-1).length){ toast('仓库这个位置放不下'); return; }
+    ex3SafeRemoveUid(it.uid);
+    EX3.stash[it.k]=(EX3.stash[it.k]||0)+1;
+    sg.items.push({uid:it.uid,k:it.k,x:gx,y:gy,r:it.r||0});
+    ex3Save(); EX_GRID_SEL={area:'stash',uid:it.uid}; return;
+  }
 }
 function exlShop(){
   const cat=EX_SHOP_CAT, rows=exShopRows(cat), sel=exShopSelKey(), selRow=rows.find(r=>r.k===sel);
@@ -12995,27 +13690,43 @@ function ex3GunEquipNow(which, reset){
 }
 function ex3SwapGun(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead) return;
-  if(EX_RAID.cur==='mel'){ const back=(EX_RAID.prev==='sec'&&EX_RAID.sec)?'sec':(EX_RAID.pri?'pri':(EX_RAID.sec?'sec':'pri')); if(ex3GunEquipNow(back,false)) message('切到 '+(EXW.stats&&EXW.stats.w.fullName||WEAPONS[curWpn].name)); return; }
+  if(EX_RAID.cur==='mel'){ ex3MeleeToggle(); return; }
+  if(EX_RAID.cur==='pri'||EX_RAID.cur==='sec') EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve};
   const other=EX_RAID.cur==='pri'?'sec':'pri';
-  if(!EX_RAID[other]){ message('没有副武器 · 按 3 拔战术刀'); return; }
-  EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve};
+  if(!EX_RAID[other]){ message('没有副武器（可在基地装备副武器，或按 3 拔刀）'); return; }
   if(ex3GunEquipNow(other,false)) message('切到 '+(EXW.stats&&EXW.stats.w.fullName||WEAPONS[curWpn].name));
 }
-/* 3.99 搜打撤自带近战：暗刃战术刀（按 3 / 手机点 🔪 拔出或收回） */
+/* 三角洲键位 1/2 直接切主/副武器 */
+function ex3StopInspect(){
+  try{ if(typeof EX_INS!=='undefined'&&EX_INS.on) EX_INS.on=false; if(typeof exKnifeInspectRestore==='function') exKnifeInspectRestore(); document.body.classList.remove('inspecting'); const _t=document.getElementById('inspTag'); if(_t) _t.classList.remove('on'); }catch(e){}
+}
+function ex3UseSlot(which){
+  if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won) return;
+  ex3StopInspect();
+  if(which!=='pri'&&which!=='sec') return;
+  if(!EX_RAID[which]){ message(which==='pri'?'没有主武器':'没有副武器 · 按 2 无效'); return; }
+  if(EX_RAID.cur===which){ return; }
+  if(EX_RAID.cur==='pri'||EX_RAID.cur==='sec') EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve};
+  if(ex3GunEquipNow(which,false)) message('切到 '+(which==='pri'?'主武器 ':'副武器 ')+((EXW.stats&&EXW.stats.w.fullName)||WEAPONS[curWpn].name));
+}
 function ex3MeleeEquip(){
   if(!EX3) ex3Load();
-  if(EX_RAID.cur!=='mel') EX_RAID.prev=EX_RAID.cur;
+  if(EX_RAID.cur==='pri'||EX_RAID.cur==='sec'){ EX_RAID.prev=EX_RAID.cur; EX_RAID.ammo[EX_RAID.cur]={mag:player.ammo,reserve:player.reserve}; }
   EX_RAID.cur='mel';
   EXW.key='tknife'; EXW.stats=null; curWpn='tknife';
   try{ if(typeof EX_INS!=='undefined'){ EX_INS.on=false; EX_INS.t=0; } document.body.classList.remove('inspecting'); }catch(e){}
   try{ scopeOff(); if(typeof exAdsReset==='function') exAdsReset(); buildGunModel('tknife'); fitViewModel(); applyGrip('tknife'); if(typeof refreshScopeBtn==='function') refreshScopeBtn(); sendWeapon('tknife'); }catch(e){}
   player.reloading=false; updateHud();
-  message('拔刀：'+(typeof exKnifeSkin==='function'?exKnifeSkin().n:'暗刃战术刀')+'（左键挥砍 · F 检视）');
+  message('拔刀：'+(typeof exKnifeSkin==='function'?exKnifeSkin().n:'暗刃战术刀')+'（左键挥砍 · V 检视）');
 }
 function ex3MeleeToggle(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won) return;
-  if(EX_RAID.cur==='mel'){ ex3SwapGun(); }
-  else ex3MeleeEquip();
+  if(typeof ex3StopInspect==='function') ex3StopInspect();
+  if(EX_RAID.cur==='mel'){
+    const back=(EX_RAID.prev==='sec'&&EX_RAID.sec)?'sec':'pri';
+    if(!ex3GunEquipNow(back,false)) ex3GunEquipNow('pri',false);
+    message('收刀，切回 '+(back==='pri'?'主武器':'副武器'));
+  }else ex3MeleeEquip();
 }
 /* 3.107 战术刀全模式通用：非搜打撤模式按 3 / 手机点 🔪 也能拔刀（沿用搜打撤装备的刀皮、三段连击、F 检视、手机检视键），再按收回切回之前的枪 */
 let STD_KNIFE={on:false,prev:'pistol',ammo:null,reserve:null};
@@ -13040,7 +13751,7 @@ function stdKnifeEquip(){
   try{ buildGunModel('tknife'); fitViewModel(); applyGrip('tknife'); if(typeof refreshScopeBtn==='function') refreshScopeBtn(); sendWeapon('tknife'); }catch(e){ console.warn('knife equip',e); }
   updateHud();
   const _ks=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
-  message('拔刀：'+(_ks?_ks.n:'暗刃战术刀')+' · '+(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy'?'双手重刀':'单手小刀')+'（点开火/左键挥砍 · F/检视键 检视 · 再按 3 收刀）');
+  message('拔刀：'+(_ks?_ks.n:'暗刃战术刀')+' · '+(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy'?'重型战术刀':'战术小刀')+'（点开火/左键挥砍 · F/检视键 检视 · 再按 3 收刀）');
 }
 function stdKnifeStow(){
   if(!(STD_KNIFE.on||curWpn==='tknife')) return;
@@ -13073,7 +13784,7 @@ function ex3ApplyLoadout(){
   EX_RAID={pri:pri?pri.uid:null, sec:sec?sec.uid:null, cur:pri?'pri':'sec', prev:'pri', ammo:{}};
   player.exHead=(L.head&&L.head.dur>0&&EX3_ITEMS[L.head.k])?{k:L.head.k,dur:L.head.dur}:null;
   player.exArmor=(L.armor&&L.armor.dur>0&&EX3_ITEMS[L.armor.k])?{k:L.armor.k,dur:L.armor.dur}:null;
-  const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCap=(bpi&&bpi.cap)?bpi.cap:10;
+  const bpi=L.bp&&EX3_ITEMS[L.bp]; player.exCols=(bpi&&bpi.cols)?bpi.cols:4; player.exRows=(bpi&&bpi.rows)?bpi.rows:2; player.exCap=player.exCols*player.exRows;
   ex3GunEquipNow(EX_RAID.cur,true);
   try{ if(typeof exApplyCharSkinHands==='function') exApplyCharSkinHands(); }catch(e){}
   const st=EX3.stash||{};
@@ -13126,14 +13837,14 @@ function exArmorAbsorb(dmg){
 }
 /* ===== 容器搜索系统 ===== */
 const EX_BOX_TYPES={
-  crate:{n:'补给木箱',slots:4,empty:.18,table:[['canned',24],['copper',18],['ammo',15],['med',12],['chip',8],['goldwatch',5],['porkcan',5],['m_brake',4],['m_reddot',4],['m_xmag',2],['diamond',1]]},
+  crate:{n:'补给木箱',slots:4,empty:.18,table:[['canned',24],['copper',18],['ammo',15],['med',12],['chip',8],['goldwatch',5],['porkcan',5],['hdd',3],['goldbar',2],['m_brake',4],['m_reddot',4],['m_xmag',2],['diamond',1]]},
   med:{n:'医疗柜',slots:4,empty:.18,table:[['med',46],['stim',14],['canned',16],['copper',10],['dogtag',8],['chip',4],['m_lgrip',2]]},
   ammo:{n:'弹药箱',slots:4,empty:.15,table:[['ammo',58],['canned',14],['copper',10],['m_xmag',6],['m_qmag',6],['m_brake',4],['chip',2]]},
   weapon:{n:'武器箱',slots:4,empty:.15,table:[['ammo',28],['m_supp',8],['m_scope4',6],['m_vgrip',10],['m_xmag',8],['m_qmag',8],['m_lgrip',8],['gun:smg',6],['gun:shotgun',5],['gun:revolver',5],['gun:crossbow',4],['gun:assault',3],['gun:rifle',2]]},
-  safe:{n:'保险箱',slots:3,empty:.12,table:[['diamond',14],['goldwatch',22],['necklace',22],['chip',20],['dogtag',12],['porkcan',8],['m_scope4',2]]},
+  safe:{n:'保险箱',slots:3,empty:.12,table:[['diamond',10],['goldwatch',20],['necklace',18],['chip',16],['intel',14],['goldbar',12],['radio',5],['porkcan',6],['m_scope4',2]]},
   locker:{n:'储物柜',slots:4,empty:.2,table:[['canned',22],['copper',20],['dogtag',16],['chip',10],['med',12],['ammo',10],['goldwatch',4],['necklace',3],['helmet1',2]]},
-  case:{n:'行李箱',slots:4,empty:.2,table:[['canned',20],['copper',16],['med',14],['necklace',8],['goldwatch',6],['dogtag',10],['armor1',2],['bp1',2],['stim',6]]},
-  tool:{n:'工具箱',slots:4,empty:.16,table:[['copper',30],['chip',16],['m_vgrip',10],['m_brake',10],['m_lgrip',8],['m_qmag',8],['m_xmag',6],['m_reddot',6],['m_supp',3],['m_scope4',3]]}
+  case:{n:'行李箱',slots:4,empty:.2,table:[['canned',20],['copper',14],['med',12],['intel',5],['necklace',8],['goldwatch',6],['dogtag',10],['armor1',2],['bp1',2],['stim',6]]},
+  tool:{n:'工具箱',slots:4,empty:.16,table:[['copper',26],['chip',14],['hdd',4],['m_vgrip',10],['m_brake',10],['m_lgrip',8],['m_qmag',8],['m_xmag',6],['m_reddot',6],['m_supp',3],['m_scope4',3]]}
 };
 const EX_BOX_DEFS=[
   ['crate',-24.5,24.5,0],['med',-9.4,24.4,0],['tool',-7.4,13,0],
@@ -13221,10 +13932,10 @@ function ex3ItemLine(meta,price){
 }
 function exUIBlock(){ return (typeof lootBox!=='undefined'&&lootBox)||(typeof bagOpen!=='undefined'&&bagOpen); }
 function exShowBagUI(){ const el=document.getElementById('bagUI'); if(el) el.classList.remove('hide'); }
+var bagSelUid=null, RAID_PICK=null, ROT_NEXT_R=0, bagRotFlip=false;
 function exOpenLoot(box){
   if(!box) return;
-  lootBox=box; bagOpen=true; bagSel=-1; exLootRerenderT=0; box.searched=true;
-  /* 3.98：一打开容器就自动逐格开搜，不用再点「搜索」；关掉再开也能接着搜 */
+  lootBox=box; bagOpen=true; bagSel=-1; bagSelUid=null; RAID_PICK=null; exLootRerenderT=0; box.searched=true;
   for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(!s.taken&&!s.found&&s.prog<0){ s.prog=0.001+i*0.001; } }
   try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
   playSound('pick');
@@ -13233,24 +13944,55 @@ function exOpenLoot(box){
 }
 function exOpenBag(){
   if(gameState!=='playing'||player.dead||player.won) return;
-  if(gameMode!=='extract'){ message('只有搜打撤模式才有背包'); return; }
-  if(bagOpen&&!lootBox){ exCloseLoot(); return; }
-  if(bagOpen&&lootBox){ lootBox=null; bagSel=-1; renderLootUI(); return; }
-  lootBox=null; bagOpen=true; bagSel=-1; exLootRerenderT=0;
+  if(gameMode!=='extract'){ message('只有搜打撤模式才有格子背包'); return; }
+  if(bagOpen){ exCloseLoot(); return; }
+  lootBox=null; bagOpen=true; bagSel=-1; bagSelUid=null; RAID_PICK=null; exLootRerenderT=0;
   try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){}
   playSound('pick'); renderLootUI(); exShowBagUI();
 }
 function exCloseLoot(silent){
   const wasOpen=bagOpen||lootBox;
-  lootBox=null; bagOpen=false; bagSel=-1;
+  lootBox=null; bagOpen=false; bagSel=-1; bagSelUid=null; RAID_PICK=null;
   const el=document.getElementById('bagUI'); if(el) el.classList.add('hide');
   if(!silent&&wasOpen) playSound('pick');
+}
+function exBagCap(){ return (player.exCols&&player.exRows)?(player.exCols*player.exRows):(player.exCap||8); }
+function exBagUsed(){ let n=0; for(const it of exBag) n+=it&&it.k?(EX3_ITEMS[it.k]||it.k.indexOf('gun:')===0?exAreaOf(it.k,it.r):((it.sz)||1)):1; return n; }
+function exBagCols(){ return player.exCols||4; }
+function exBagRows(){ return player.exRows||2; }
+function exBagMakeItem(k, x, y, r){
+  const m=ex3Meta(k); if(!m) return null;
+  const d=exDims(k,r);
+  return {uid:exNextUid(), k:k, name:m.n, price:m.p, sz:d.w*d.h, ico:m.ico, w:d.w, h:d.h, x:x, y:y, r:r?1:0};
+}
+/* 往背包塞一件（默认自动找位；给 tx,ty 则按指定格摆放，允许与背包内 1 件物品换位） */
+function exBagAdd(k, tx, ty, r){
+  if(!ex3Meta(k)) return null;
+  const bCols=exBagCols(), bRows=exBagRows();
+  let item;
+  if(typeof tx==='number'&&typeof ty==='number'){
+    const rr=r?1:0;
+    if(!exGridCanPlace(exBag,bCols,bRows,k,rr,tx,ty)){
+      /* 试试与恰好 1 件重叠物换位 */
+      const tmp=exBagMakeItem(k,tx,ty,rr), ov=exGridOverlaps(exBag,tx,ty,exDims(k,rr).w,exDims(k,rr).h,-1);
+      if(tmp&&ov.length===1){ exBag.push(tmp); const res=exGridMoveInList(exBag,bCols,bRows,tmp.uid,tx,ty,rr); if(!res.ok){ exBag.splice(exBag.indexOf(tmp),1); return null; } return tmp; }
+      return null;
+    }
+    item=exBagMakeItem(k,tx,ty,rr);
+  }else{
+    const pos=exGridFindSpot(exBag,bCols,bRows,k,typeof r==='number'?r:ROT_NEXT_R);
+    if(!pos) return null;
+    item=exBagMakeItem(k,pos.x,pos.y,pos.r);
+  }
+  if(item) exBag.push(item);
+  return item;
 }
 function exDropBagItem(i){
   if(i<0||i>=exBag.length) return;
   const it=exBag.splice(i,1)[0];
+  if(RAID_PICK&&it&&RAID_PICK.area==='bag'&&RAID_PICK.uid===it.uid) RAID_PICK=null;
   message('丢掉了 '+(it?it.name:'东西'));
-  bagSel=-1; updateWaveUI(); renderLootUI();
+  bagSel=-1; bagSelUid=null; updateWaveUI(); renderLootUI(); updateHud();
 }
 function exUseBagItem(i){
   const it=exBag[i]; if(!it) return;
@@ -13262,21 +14004,63 @@ function exUseBagItem(i){
     exBag.splice(i,1); player.stim=Math.max(player.stim||0,Math.round(12*(exMedBonus?exMedBonus():1)));
     playSound('pick'); message('兴奋剂生效：12 秒无敌加速');
   }else{ message(it.name+' 不能直接用，撤离回基地卖钱'); return; }
-  bagSel=-1; updateHud(); updateWaveUI(); renderLootUI();
+  bagSel=-1; bagSelUid=null; updateHud(); updateWaveUI(); renderLootUI();
 }
+function exRarCls(p){ p=p||0; return p>=3000?'r5':(p>=1200?'r4':(p>=450?'r3':(p>=180?'r2':'r1'))); }
+/* 通用格子画布 HTML：物品精确摆在 (x,y)，宽高 = 物品占地 */
+function exBoardHTML(items, cols, rows, area, cs){
+  cs=cs||40; const step=cs+2;
+  let tiles='';
+  for(const it of items){
+    const d=exDims(it.k,it.r), m=(it.k.indexOf('gun:')===0?ex3Meta(it.k):EX3_ITEMS[it.k])||{n:it.k,ico:'📦',p:0};
+    const sel=(RAID_PICK&&RAID_PICK.area===area&&RAID_PICK.uid===it.uid)||(area==='bag'&&bagSelUid===it.uid);
+    const nm=String(m.n||it.k).replace(/[（(].*$/,'');
+    const ic=Math.max(13,Math.min(cs-6,Math.round(cs*0.46)));
+    tiles+=`<div class="gtIt ${exRarCls(m.p)}${sel?' sel':''}" data-act="gtIt" data-area="${area}" data-uid="${it.uid}" draggable="true" title="${m.n} · 占 ${d.w}×${d.h} 格 · 值 ${m.p} 币" style="left:${it.x*step+2}px;top:${it.y*step+2}px;width:${d.w*step-4}px;height:${d.h*step-4}px;--ic:${ic}px"><span class="giIco">${m.ico||'📦'}</span><span class="giNm">${nm}</span><span class="giSz">${d.w}×${d.h}</span>${(d.w>=3)?`<span class="giPr">${m.p}</span>`:''}</div>`;
+  }
+  return `<div class="gtBoard" data-garea="${area}" data-cols="${cols}" data-rows="${rows}" style="width:${cols*step}px;height:${rows*step}px;--step:${step}px">${tiles}</div>`;
+}
+function exSortList(list, cols, rows, canGrow){
+  const bak=list.map(it=>({it:it,x:it.x,y:it.y,r:it.r}));
+  const order=list.slice().sort((a,b)=>{
+    const da=exDims(a.k,a.r), db=exDims(b.k,b.r);
+    return Math.max(db.w,db.h)-Math.max(da.w,da.h) || (db.w*db.h-da.w*da.h) || (exDims(b.k,0).h-exDims(a.k,0).h);
+  });
+  for(const it of list){ it.x=-1; it.y=-1; }
+  const placed=[];
+  let ok=true, rr=rows;
+  for(const it of order){
+    let pos=exGridFindSpot(placed,cols,rr,it.k,it.r||0);
+    if(!pos&&canGrow){ rr+=2; pos=exGridFindSpot(placed,cols,rr,it.k,it.r||0); }
+    if(!pos){ ok=false; break; }
+    it.x=pos.x; it.y=pos.y; it.r=pos.r; placed.push(it);
+  }
+  if(!ok||(!canGrow&&rr!==rows)){ for(const b of bak){ b.it.x=b.x; b.it.y=b.y; b.it.r=b.r; } return false; }
+  return true;
+}
+function exRotateItemInList(list, cols, rows, it){
+  const nr=it.r?0:1;
+  if(exGridCanPlace(list,cols,rows,it.k,nr,it.x,it.y,it.uid)){ it.r=nr; return true; }
+  const ox=it.x, oy=it.y, cands=[];
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) cands.push({x:x,y:y,d:Math.hypot(x-ox,y-oy)});
+  cands.sort((a,b)=>a.d-b.d);
+  for(const c of cands){ if(exGridCanPlace(list,cols,rows,it.k,nr,c.x,c.y,it.uid)){ it.x=c.x; it.y=c.y; it.r=nr; return true; } }
+  return false;
+}
+function exSafeDimsSafe(){ const d=exSafeDimsNow(); return d; }
 function renderLootUI(){
   const ui=document.getElementById('bagUI'); if(!ui) return;
   if(!bagOpen&&!lootBox) return;
+  { const ib=document.getElementById('exInspBtn'); if(ib) ib.textContent='🔍 检视'; }
   const box=lootBox;
   const title=document.getElementById('bagTitle');
-  if(title) title.textContent=box?(box.y>1?'📦 二楼 · '+box.name:'📦 '+box.name):'🎒 背包';
+  if(title) title.textContent=box?('📦 '+box.name+' · 战利品'):'🎒 战术背包 · 局内';
   const eq=document.getElementById('bagEquip');
   if(eq){
     let e='';
-    if(player.exHead&&player.exHead.dur>0) e+='🪖 '+EX3_ITEMS[player.exHead.k].n+' '+Math.ceil(player.exHead.dur)+'/'+ex3GearMaxDur(player.exHead.k);
-    else e+='🪖 无头盔';
-    if(player.exArmor&&player.exArmor.dur>0) e+=' · 🦺 '+EX3_ITEMS[player.exArmor.k].n+' '+Math.ceil(player.exArmor.dur)+'/'+ex3GearMaxDur(player.exArmor.k);
-    else e+=' · 🦺 无护甲';
+    if(player.exHead&&player.exHead.dur>0) e+='🪖 '+EX3_ITEMS[player.exHead.k].n+' '+Math.ceil(player.exHead.dur);
+    else e+='🪖 无头';
+    if(player.exArmor&&player.exArmor.dur>0) e+=' · 🦺 '+EX3_ITEMS[player.exArmor.k].n+' '+Math.ceil(player.exArmor.dur);
     const wn=(EXW.stats&&EXW.stats.w.fullName)||WEAPONS[curWpn].name;
     e+=' · 🔫 '+wn+' '+player.ammo+'/'+(isFinite(player.reserve)?player.reserve:'∞');
     eq.textContent=e;
@@ -13294,7 +14078,8 @@ function renderLootUI(){
         if(s.taken){ html+=`<div class="bagSlot taken"><span>已拿走</span></div>`; continue; }
         if(s.found){
           if(!s.k||!s.meta){ html+=`<div class="bagSlot empty"><span>空的…</span></div>`; continue; }
-          html+=`<div class="bagSlot found"><div class="bagItm"><b>${s.meta.ico||'📦'} ${s.meta.n}</b><small>${s.meta.p} 币 · 占 ${s.meta.sz||1} 格</small></div><div class="loBtns"><button class="loBtn take" data-act="take" data-si="${i}">拿取</button><button class="loBtn safe" data-act="takeSafe" data-si="${i}">🔒 存保险</button></div></div>`;
+          const sz=exDims(s.k,0), pk=(RAID_PICK&&RAID_PICK.area==='loot'&&RAID_PICK.si===i);
+          html+=`<div class="bagSlot found${pk?' pickOn':''}" data-act="pickLoot" data-si="${i}"><div class="bagItm"><b>${s.meta.ico||'📦'} ${s.meta.n}</b><small>${s.meta.p} 币 · 占 <b style="color:#9fe6a0">${sz.w}×${sz.h}</b> 格</small></div><div class="loBtns" style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px"><button class="loBtn take" data-act="take" data-si="${i}">拿取</button><button class="loBtn safe" data-act="takeSafe" data-si="${i}">🔒 存保险</button></div></div>`;
           continue;
         }
         if(s.prog>=0){
@@ -13308,56 +14093,48 @@ function renderLootUI(){
       const ar=document.getElementById('lootAllRow');
       if(ar){
         const anyFound=box.slots.some(s=>s.found&&!s.taken&&s.k);
-        const anyUnk=box.slots.some(s=>!s.found&&s.prog<0);
-        ar.innerHTML=(anyFound?`<button class="loBtn take" data-act="takeAll">📥 全部拿取</button>`:'')+
-          (anyUnk?`<button class="loBtn" data-act="searchAll">🔍 全部搜开（花时间，会招怪）</button>`:'');
+        ar.innerHTML=(anyFound?`<button class="loBtn take" data-act="takeAll">📥 全部拿取（自动入格）</button>`:'')+
+          `<div style="font-size:11px;color:#8b98a5;margin-top:5px">小技巧：点一件物品选中，再点右边背包/保险箱的任意格子就能放到那一格；同位置只压一件会自动换位。</div>`;
       }
     }
   }
-  const used=exBagUsed(), cap=exBagCap();
-  const ct=document.getElementById('bagCapTxt'); if(ct){ ct.textContent=used+'/'+cap+' 格'; ct.style.color=used>=cap?'#ff8a8a':'#9fe6a0'; }
+  const bCols=exBagCols(), bRows=exBagRows(), used=exBagUsed(), cap=bCols*bRows;
+  const ct=document.getElementById('bagCapTxt'); if(ct){ ct.textContent=used+'/'+cap+' 格（'+bCols+'×'+bRows+'）'; ct.style.color=used>=cap?'#ff8a8a':'#9fe6a0'; }
   const vt=document.getElementById('bagValTxt'); if(vt) vt.textContent='值 '+exBagValue().toLocaleString()+' 币';
-  const bl=document.getElementById('bagItems');
-  if(bl){
-    /* 3.100 背包改成三角洲那种一格一格的格子：物品按占格数横跨多格，空位铺格子底 */
-    const COLS=5;
-    if(!exBag.length){ let fill=''; for(let k=0;k<cap;k++) fill+='<div class="bagCell"></div>'; bl.innerHTML='<div class="bagFilmEmpty">背包是空的，去翻容器吧</div>'+fill; }
-    else{
-      let cells=exBag.map((it,i)=>{
-        const sz=Math.max(1,Math.min(COLS,it.sz||1));
-        const rar=(it.price>=1200?'r4':(it.price>=500?'r3':(it.price>=200?'r2':'r1')));
-        return `<div class="bagItem ${rar}${bagSel===i?' sel':''}" data-act="sel" data-i="${i}" style="grid-column:span ${sz}"><span class="bi">${it.ico||'📦'}</span><b>${it.name}</b><small>${it.price}</small>${sz>1?`<i class="szb">${sz}格</i>`:''}</div>`;
-      }).join('');
-      let fill=''; const free=Math.max(0,cap-used); for(let k=0;k<free;k++) fill+='<div class="bagCell"></div>';
-      bl.innerHTML=cells+fill;
-    }
+  const bWrap=document.getElementById('bagBoardWrap');
+  if(bWrap){
+    const cs=Math.max(34,Math.min(52,Math.floor(Math.min(window.innerWidth*0.5,340)/bCols)));
+    bWrap.innerHTML=exBoardHTML(exBag,bCols,bRows,'bag',cs);
   }
+  /* 选中物品详情 */
   const bd=document.getElementById('bagDetail');
   if(bd){
-    if(bagSel<0||!exBag[bagSel]) bd.innerHTML='<span class="pick-tip">点背包里的东西：看详情 / 使用 / 丢弃</span>';
-    else{
-      const it=exBag[bagSel]; const meta=ex3Meta(it.k);
-      const usable=(it.k==='med'||it.k==='stim');
-      bd.innerHTML=`<div class="bagDInfo"><b>${it.ico||'📦'} ${it.name}</b><small>${(meta&&meta.desc)||'战利品，撤离回基地能卖钱'} · 卖价 ${it.price} 币</small></div>
-        <div class="bagDBtns">${usable?`<button class="loBtn take" data-act="use" data-i="${bagSel}">使用</button>`:''}<button class="loBtn safe" data-act="bagSafe" data-i="${bagSel}">🔒 存保险</button><button class="loBtn" data-act="drop" data-i="${bagSel}">丢弃</button></div>`;
+    if(RAID_PICK&&RAID_PICK.area==='loot'&&box&&box.slots[RAID_PICK.si]&&!box.slots[RAID_PICK.si].taken&&box.slots[RAID_PICK.si].k){
+      const m=ex3Meta(box.slots[RAID_PICK.si].k), d=exDims(m.k,0);
+      bd.innerHTML=`<div class="bagDInfo"><b>${m.ico} ${m.n}</b> <small>（${d.w}×${d.h}）点背包或保险箱格子放下</small></div><div class="bagDBtns"><button class="loBtn take" data-act="lootAutoBag">拿进背包</button><button class="loBtn safe" data-act="lootAutoSafe">🔒 存保险</button><button class="loBtn" data-act="unpick">取消</button></div>`;
+    }else if(RAID_PICK&&RAID_PICK.area==='safe'){
+      const it=(EX3.safe||[]).find(x=>x.uid===RAID_PICK.uid);
+      if(it){ const m=ex3Meta(it.k), d=exDims(it.k,it.r);
+        bd.innerHTML=`<div class="bagDInfo"><b>🔒 ${m.ico} ${m.n}</b><small>占 ${d.w}×${d.h} · ${m.p} 币 · 点背包格子取出</small></div><div class="bagDBtns"><button class="loBtn take" data-act="safeAutoBag" data-uid="${it.uid}">取出到背包</button><button class="loBtn" data-act="unpick">取消</button></div>`;
+      }else bd.innerHTML='<span class="pick-tip">点背包或保险箱里的物品进行操作</span>';
+    }else{
+      const bi=(bagSelUid!=null)?exBag.findIndex(x=>x.uid===bagSelUid):-1;
+      if(bi<0) bd.innerHTML='<span class="pick-tip">点背包里的格子物品：使用 / 存保险 / 丢弃 / 点别的格子移动</span>';
+      else{
+        const it=exBag[bi], d=exDims(it.k,it.r), meta=ex3Meta(it.k)||{};
+        const usable=(it.k==='med'||it.k==='stim');
+        bd.innerHTML=`<div class="bagDInfo"><b>${it.ico||'📦'} ${it.name}</b> <span style="color:#9fe6a0;font-size:11px">[${d.w}×${d.h}]</span><small>${meta.desc||'战利品，撤离回基地能卖钱'} · 卖价 ${it.price} 币</small></div>
+          <div class="bagDBtns">${usable?`<button class="loBtn take" data-act="use" data-i="${bi}">使用</button>`:''}<button class="loBtn safe" data-act="bagSafe" data-uid="${it.uid}">🔒 存保险</button><button class="loBtn" data-act="drop" data-i="${bi}">丢弃</button></div>`;
+      }
     }
   }
-  /* 3.95 保险箱（死亡也带得出来）：只展示，不能用也丢不出去，打完一局自动入库 */
-  const sc=document.getElementById('safeCapTxt'), si=document.getElementById('bagSafeItems');
-  if(sc||si){
-    const used=ex3SafeUsed(), cap=ex3SafeCapN(), full=used>=cap;
-    if(sc){ sc.textContent=used+'/'+cap+' 格'; sc.style.color=full?'#ff8a8a':'#ffe08a'; }
-    if(si){
-      const sf=(typeof EX3!=='undefined'&&EX3&&Array.isArray(EX3.safe))?EX3.safe:[];
-      if(!sf.length) si.innerHTML='<div class="bagEmpty">空的 —— 翻到值钱货点「🔒 存保险」，'+'死了也带得出来；放进去也能随时点「取出」拿回背包。</div>';
-      else si.innerHTML=sf.map((it,i)=>{ const m=ex3Meta(it.k)||{n:it.k,ico:'📦',p:0,sz:1}; return `<div class="safeItem"><div class="safeItm"><b>${m.ico||'📦'} ${m.n}</b><small>${m.p} 币 · ${m.sz||1} 格 · 🔒 死亡也带得出来</small></div><button class="loBtn take" data-act="safeTake" data-i="${i}">取出</button></div>`; }).join('');
-    }
-  }
+  const sd=exSafeDimsSafe();
+  const sc=document.getElementById('safeCapTxt'), si=document.getElementById('bagSafeBoardWrap');
+  if(sc){ const u=ex3SafeUsed(), c=sd.cols*sd.rows; sc.textContent=u+'/'+c+'（'+sd.cols+'×'+sd.rows+'）'; sc.style.color=u>=c?'#ff8a8a':'#ffe08a'; }
+  if(si){ const cs2=Math.max(34,Math.min(52,Math.floor(Math.min(window.innerWidth*0.5,340)/Math.max(bCols,sd.cols)))); si.innerHTML=exBoardHTML(EX3.safe||[],sd.cols,sd.rows,'safe',cs2); }
   const ft=document.getElementById('bagFootTip');
-  if(ft) ft.textContent=box?'E / Esc 关闭 · 打开后自动翻找，翻东西时丧尸照样会过来，别贪':'B / Esc 关闭 · 开着背包不能开枪';
+  if(ft) ft.textContent=(box?'Tab / B / E / Esc 关闭 · 搜物资时丧尸照样会摸过来':'Tab / B / E / Esc 关闭 · R 旋转选中物品 · 点物品再点目标格子即可移动');
 }
-function exBagCap(){ return player.exCap||10; }
-function exBagUsed(){ let n=0; for(const it of exBag) n+=(it&&it.sz)||1; return n; }
 function exBoxSearchSlot(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||s.taken||s.found||s.prog>=0) return;
   s.prog=0; playSound('pick'); renderLootUI();
@@ -13367,51 +14144,108 @@ function exBoxSearchAll(){
   for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(!s.found&&s.prog<0&&!s.taken){ s.prog=0.001+i*0.001; } }
   playSound('pick'); renderLootUI();
 }
+function exSyncBoxTake(box, si){
+  try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'cbox',ci:box.i,si:si,act:'take'})); }catch(e){}
+}
 function exBoxTakeSlot(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||!s.found||s.taken||!s.k||!s.meta) return;
-  const sz=s.meta.sz||1;
-  if(exBagUsed()+sz>exBagCap()){ message('背包满了（'+exBagUsed()+'/'+exBagCap()+' 格）—— 丢掉点便宜的腾位置',true); return; }
+  const item=exBagAdd(s.k,null,null,ROT_NEXT_R);
+  if(!item){ message('背包格子塞不下 '+s.meta.n+'（'+exDims(s.k,0).w+'×'+exDims(s.k,0).h+'）—— 整理或丢弃腾位置',true); return; }
   s.taken=true;
-  exBag.push({k:s.k, name:s.meta.n, price:s.meta.p, sz:sz, ico:s.meta.ico});
+  if(RAID_PICK&&RAID_PICK.area==='loot'&&RAID_PICK.si===si) RAID_PICK=null;
+  bagSelUid=item.uid;
   playSound('pick'); message('装进背包：'+s.meta.n+'（+'+s.meta.p+' 币）');
-  if(gameMode==='extract'&&exBag.length) player.loot=(player.loot||0)+1;
-  try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'cbox',ci:box.i,si:si,act:'take'})); }catch(e){}
+  if(gameMode==='extract') player.loot=(player.loot||0)+1;
+  exSyncBoxTake(box,si);
   renderLootUI(); updateWaveUI(); updateHud();
 }
-/* 3.95：容器里的东西直接塞保险箱（队友那边同步标成已拿走，不能再被拿） */
 function exBoxTakeSlotToSafe(si){
   const box=lootBox; if(!box) return; const s=box.slots[si]; if(!s||!s.found||s.taken||!s.k||!s.meta) return;
-  if(!ex3SafePut(s.k)){ message('🔒 保险箱装不下（'+ex3SafeUsed()+'/'+ex3SafeCapN()+' 格）—— 回基地可以扩容',true); return; }
+  if(!ex3SafePut(s.k)){ message('🔒 保险箱格子放不下（'+exDims(s.k,0).w+'×'+exDims(s.k,0).h+'）—— 回基地扩容保险箱',true); return; }
   s.taken=true;
+  if(RAID_PICK&&RAID_PICK.area==='loot'&&RAID_PICK.si===si) RAID_PICK=null;
   playSound('pick'); message('🔒 存进保险箱：'+s.meta.n+'（'+s.meta.p+' 币，死了也带得出来）');
-  try{ if(coopWs&&coopWs.readyState===WebSocket.OPEN) coopWs.send(JSON.stringify({type:'cbox',ci:box.i,si:si,act:'take'})); }catch(e){}
+  exSyncBoxTake(box,si);
   renderLootUI(); updateWaveUI(); updateHud();
 }
-/* 3.95：背包里的东西挪进保险箱 */
-/* 3.100 局内从保险箱取出来：放回背包（不是直接回仓库），背包满了就不让取 */
-function exRaidSafeTake(i){
-  const sf=(EX3&&Array.isArray(EX3.safe))?EX3.safe:[]; const it=sf[i]; if(!it) return;
-  const m=ex3Meta(it.k)||EX3_ITEMS[it.k]; if(!m) return;
-  const sz=m.sz||1;
-  if(exBagUsed()+sz>exBagCap()){ message('背包满了（'+exBagUsed()+'/'+exBagCap()+' 格），先腾位置再取',true); return; }
-  sf.splice(i,1);
-  exBag.push({k:it.k, name:m.n, price:m.p, sz:sz, ico:m.ico});
-  bagSel=-1; playSound('pick'); message('从保险箱取出 → '+m.n);
-  try{ ex3Save(); }catch(e){}
-  renderLootUI(); updateWaveUI(); updateHud();
+function exBagToSafeAtUid(uid, tx, ty, r){
+  const i=exBag.findIndex(x=>x.uid===uid); if(i<0) return false;
+  const it=exBag[i], sd=exSafeDimsSafe(), rr=(r===undefined)?(it.r?1:0):(r?1:0);
+  if(typeof tx==='number'&&typeof ty==='number'){
+    const d=exDims(it.k,rr);
+    if(tx<0||ty<0||tx+d.w>sd.cols||ty+d.h>sd.rows||exGridOverlaps(EX3.safe,tx,ty,d.w,d.h,-1).length){ message('保险箱那个位置放不下（'+d.w+'×'+d.h+'）',true); return false; }
+    exBag.splice(i,1);
+    ex3SafeInsertItem(it,tx,ty,rr);
+  }else{
+    const pos=exGridFindSpot(EX3.safe,sd.cols,sd.rows,it.k,it.r||0);
+    if(!pos){ message('🔒 保险箱格子装不下 '+it.name+'（'+exDims(it.k,0).w+'×'+exDims(it.k,0).h+'）',true); return false; }
+    exBag.splice(i,1);
+    ex3SafeInsertItem(it,pos.x,pos.y,pos.r);
+  }
+  if(RAID_PICK&&RAID_PICK.area==='bag'&&RAID_PICK.uid===uid) RAID_PICK=null;
+  bagSelUid=null; playSound('pick'); message('🔒 存进保险箱：'+it.name+'（死了也带得出来）');
+  renderLootUI(); updateWaveUI(); updateHud(); return true;
 }
-function exBagToSafe(i){
-  const it=exBag[i]; if(!it) return;
-  if(!ex3SafePut(it.k)){ message('🔒 保险箱装不下（'+ex3SafeUsed()+'/'+ex3SafeCapN()+' 格）',true); return; }
-  exBag.splice(i,1); bagSel=-1;
-  playSound('pick'); message('🔒 存进保险箱：'+it.name+'（'+it.price+' 币，死了也带得出来）');
+function exSafeToBagAtUid(uid, tx, ty, r){
+  const sf=EX3.safe||[], it=sf.find(x=>x.uid===uid); if(!it) return false;
+  const bCols=exBagCols(), bRows=exBagRows();
+  let pos=null;
+  if(typeof tx==='number'&&typeof ty==='number'){
+    const rr=r?1:0, d=exDims(it.k,rr);
+    if(tx<0||ty<0||tx+d.w>bCols||ty+d.h>bRows||exGridOverlaps(exBag,tx,ty,d.w,d.h,-1).length){ message('背包那个位置放不下（'+d.w+'×'+d.h+'）',true); return false; }
+    pos={x:tx,y:ty,r:rr};
+  }else pos=exGridFindSpot(exBag,bCols,bRows,it.k,it.r||0);
+  if(!pos){ message('背包格子塞不下（'+exDims(it.k,0).w+'×'+exDims(it.k,0).h+'）',true); return false; }
+  ex3SafeRemoveUid(uid);
+  exBag.push(exBagMakeItem(it.k,pos.x,pos.y,pos.r));
+  if(RAID_PICK&&RAID_PICK.area==='safe'&&RAID_PICK.uid===uid) RAID_PICK=null;
+  bagSelUid=null; playSound('pick'); message('从保险箱取出 → '+it.name);
+  renderLootUI(); updateWaveUI(); updateHud(); return true;
+}
+function exBagToSafe(i){ const it=exBag[i]; if(it) exBagToSafeAtUid(it.uid); }
+function exRaidSafeTake(i){ const sf=EX3.safe||[]; if(sf[i]) exSafeToBagAtUid(sf[i].uid); }
+/* 点格子放置当前 RA ID_PICK */
+function exRaidBoardTap(area, gx, gy){
+  const bCols=exBagCols(), bRows=exBagRows(), sd=exSafeDimsSafe();
+  if(!RAID_PICK){
+    if(area==='safe'){ message('先点保险箱里的物品，再点目标格'); }
+    return;
+  }
+  const P=RAID_PICK;
+  if(P.area==='loot'){
+    const box=lootBox; if(!box||!box.slots[P.si]||box.slots[P.si].taken||!box.slots[P.si].k){ RAID_PICK=null; renderLootUI(); return; }
+    const s=box.slots[P.si];
+    if(area==='bag'){
+      const item=exBagAdd(s.k,gx,gy,s.r?1:0);
+      if(!item){ item=exBagAdd(s.k,gx,gy,s.r?0:1); }
+      if(!item){ message('背包这里放不下（点「整理」或换个空位）',true); return; }
+      s.taken=true; exSyncBoxTake(box,P.si); player.loot=(player.loot||0)+1;
+      bagSelUid=item.uid; playSound('pick'); message('放进背包：'+s.meta.n);
+    }else{
+      let ok=ex3SafeInsertItem({k:s.k},gx,gy,s.r?1:0);
+      if(!ok) ok=ex3SafeInsertItem({k:s.k},gx,gy,s.r?0:1);
+      if(!ok){ message('保险箱这里放不下（换个格子）',true); return; }
+      s.taken=true; exSyncBoxTake(box,P.si); playSound('pick'); message('🔒 放进保险箱：'+s.meta.n);
+    }
+    RAID_PICK=null; renderLootUI(); updateWaveUI(); updateHud(); return;
+  }
+  if(P.area==='bag'){
+    if(area==='bag'){ const it=exBag.find(x=>x.uid===P.uid); const r=exGridMoveInList(exBag,bCols,bRows,P.uid,gx,gy,it?(it.r?1:0):0); if(!r.ok) message(r.msg||'放不下',true); else { bagSelUid=P.uid; playSound('pick'); } }
+    else exBagToSafeAtUid(P.uid,gx,gy);
+  }else if(P.area==='safe'){
+    if(area==='safe'){ const r=exGridMoveInList(EX3.safe,sd.cols,sd.rows,P.uid,gx,gy); if(!r.ok) message(r.msg||'放不下',true); else playSound('pick'); }
+    else exSafeToBagAtUid(P.uid,gx,gy);
+  }
   renderLootUI(); updateWaveUI(); updateHud();
 }
 function exBoxTakeAll(){
   const box=lootBox; if(!box) return;
   let n=0;
-  for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(s.found&&!s.taken&&s.k&&s.meta&&exBagUsed()+(s.meta.sz||1)<=exBagCap()){ exBoxTakeSlot(i); n++; } }
-  if(!n) message('背包塞不下了，先丢东西');
+  for(let i=0;i<box.slots.length;i++){ const s=box.slots[i]; if(s.found&&!s.taken&&s.k&&s.meta){ if(exBagAdd(s.k)){ s.taken=true; exSyncBoxTake(box,i); n++; } } }
+  player.loot=(player.loot||0)+n;
+  if(!n) message('背包格子塞不下了，先丢东西或整理一下',true);
+  else message('拿了 '+n+' 件进背包（按格子自动入位）');
+  renderLootUI(); updateWaveUI(); updateHud();
 }
 function exLootTick(dt){
   if(!bagOpen&&!lootBox) return;
@@ -13558,14 +14392,14 @@ function exQuitRaid(){
 (function(){
   const el=document.getElementById('exLobby'); if(!el) return;
   el.addEventListener('click',function(e){
-    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-tab]'):null; if(!t) return;
+    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-tab],[data-lboard]'):null; if(!t) return;
     const tab=t.getAttribute('data-tab');
     if(tab&&t.classList.contains('exlTab')){ EXL_TAB=tab; const b=document.getElementById('exlBody'); if(b){ b.dataset.reset='1'; b.scrollTop=0; } exRenderLobby(); return; }
     /* 迷你分类按钮：data-act="shopCat" */
     if(t.classList.contains('opCard')||t.classList.contains('opAct')||t.classList.contains('gearOpt')||t.classList.contains('shopRow')||t.classList.contains('safeItem')||t.classList.contains('exlSlot')){
       /* 卡片内部嵌着的按钮优先由 closest 命中按钮本身；这里啥也不用做 */
     }
-    const act=t.getAttribute('data-act'); if(!act) return;
+    const act=t.getAttribute('data-act'); if(!act){ if(t.getAttribute('data-lboard')){ exLobbyBoardTap(t.getAttribute('data-lboard'),e); exRenderLobby(); } return; }
     if(act==='close'){ closeExLobby(); return; }
     if(act==='start'){ exLobbyHide(); startGame('extract'); return; }
     if(act==='coop'&&typeof exOpenExCoop==='function'){ exOpenExCoop(); return; }
@@ -13574,12 +14408,12 @@ function exQuitRaid(){
     else if(act==='shopPick'){ const k=t.getAttribute('data-k'); if(k&&k!==EX_SHOP_SEL){ EX_SHOP_SEL=k; } }
     else if(act==='safeUp'){
       const nx=exSafeNextUp();
-      if(!nx){ toast('保险箱已经是最大 4 格了'); }
-      else if(EX3.coins<nx.price){ toast('金币不够：扩容要 '+nx.price+' 币'); }
-      else{ ex3Coins(-nx.price); EX3.safeCap=nx.cap; ex3Save(); toast('🔒 保险箱扩容到 '+nx.cap+' 格'); }
+      if(!nx){ toast('保险箱已经是最大 3×2 格了'); }
+      else if(EX3.coins<nx.price){ toast('哈夫币不够：扩容要 '+nx.price+' 币'); }
+      else{ ex3Coins(-nx.price); EX3.safeCols=nx.cols; EX3.safeRows=nx.rows; EX3.safeCap=nx.cap; ex3Save(); toast('🔒 保险箱扩容到 '+nx.cols+'×'+nx.rows+'（'+nx.cap+' 格）'); }
     }
-    else if(act==='safeTake'){ const k0=EX3.safe[+t.getAttribute('data-i')]; if(ex3SafeTake(+t.getAttribute('data-i'))){ toast('从保险箱取出 → '+(k0?((ex3Meta(k0.k)||{}).n||''):'')+'，已放回仓库'); } }
-    else if(act==='safeSell'){ const got=ex3SafeSell(+t.getAttribute('data-i')); if(got) toast('卖掉保险箱里的东西 +'+got+' 币'); }
+    else if(act==='safeTake'){ const uid=+t.getAttribute('data-uid'); if(ex3SafeToStashUid(uid)){ toast('已从保险箱取出到仓库格子'); } }
+    else if(act==='safeSell'){ const got=ex3SafeSellUid(+t.getAttribute('data-uid')); if(got) toast('卖掉保险箱里的东西 +'+got+' 币'); }
     else if(act==='equipGear') ex3EquipGear(t.getAttribute('data-slot'),t.getAttribute('data-k'));
     else if(act==='unequip') ex3Unequip(t.getAttribute('data-slot'));
     else if(act==='equipGun') ex3EquipGun(t.getAttribute('data-which'),+t.getAttribute('data-uid'));
@@ -13605,6 +14439,8 @@ function exQuitRaid(){
     else if(act==='detach') ex3Detach(t.getAttribute('data-slot'));
     else if(act==='tune') ex3Tune(t.getAttribute('data-slot'),+t.getAttribute('data-d'));
     else if(act==='stSel'){ EX_ST_SEL=t.getAttribute('data-t')+'|'+t.getAttribute('data-k'); }
+    else if(act==='stashUp'){ const sr=EX3.stashGrid?EX3.stashGrid.rows:16; const pr=sr>=24?2500:1500; if(sr>=32){ toast('仓库已满级'); } else if(EX3.coins<pr){ toast('哈夫币不够：要 '+pr+' 币'); } else { ex3Coins(-pr); EX3.stashGrid.rows=sr+4; ex3Save(); toast('🏦 仓库扩到 '+EX3.stashGrid.cols+'×'+EX3.stashGrid.rows); } }
+    else if(act.indexOf('stg')===0&&typeof exLobbyGridAct==='function'){ exLobbyGridAct(act,t); }
     else if(act==='gachaTab'){ EX_GACHA_TAB=(t.getAttribute('data-p')==='char')?'char':'knife'; }
     else if(act==='gachaDraw') exGachaDraw(t.getAttribute('data-p')==='char'?'char':'knife');
     else if(act==='gachaEquip') exGachaEquip(t.getAttribute('data-p')==='char'?'char':'knife',t.getAttribute('data-id'));
@@ -13613,28 +14449,70 @@ function exQuitRaid(){
     exRenderLobby();
   });
 })();
-/* 3.92 全屏背包 / 容器搜索面板事件 */
+/* 3.111 格子背包 / 容器搜索面板事件（点选 + 点格放置 + 拖放 + 旋转 + 整理） */
 (function(){
   const el=document.getElementById('bagUI'); if(!el) return;
+  function boardCellFromEvent(ev){
+    const b=ev.target&&ev.target.closest?ev.target.closest('.gtBoard'):null; if(!b) return null;
+    const r=b.getBoundingClientRect(), st=(r.width/(+b.getAttribute('data-cols')||1));
+    const gx=Math.max(0,Math.min(+b.getAttribute('data-cols')-1,Math.floor((ev.clientX-r.left)/st)));
+    const gy=Math.max(0,Math.min(+b.getAttribute('data-rows')-1,Math.floor((ev.clientY-r.top)/st)));
+    return {area:b.getAttribute('data-garea'),gx:gx,gy:gy};
+  }
   el.addEventListener('click',function(e){
-    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-close]'):null; if(!t) return;
+    const t=e.target&&e.target.closest?e.target.closest('[data-act],[data-close],.gtBoard'):null; if(!t) return;
     if(t.getAttribute('data-close')!==null){ exCloseLoot(); return; }
     const act=t.getAttribute('data-act');
+    if(!act){ const c=boardCellFromEvent(e); if(c) exRaidBoardTap(c.area,c.gx,c.gy); return; }
+    if(act==='gtIt'){
+      const a=t.getAttribute('data-area'), uid=+t.getAttribute('data-uid');
+      if(RAID_PICK&&!(RAID_PICK.area===a&&RAID_PICK.uid===uid)){
+        /* 已选中别的物品时点另一个物品：若同区则尝试放到它的格子（自动换位），异区则切换选中 */
+        const arr=(a==='bag')?exBag:(EX3.safe||[]), tgt=arr.find(x=>x.uid===uid);
+        if(a===RAID_PICK.area&&tgt){ exRaidBoardTap(a,tgt.x,tgt.y); return; }
+      }
+      RAID_PICK={area:a,uid:uid};
+      if(a==='bag') bagSelUid=uid; else bagSelUid=null;
+      renderLootUI(); return;
+    }
+    if(act==='pickLoot'){ RAID_PICK={area:'loot',si:+t.getAttribute('data-si')}; renderLootUI(); return; }
+    if(act==='rotate'){
+      if(RAID_PICK&&RAID_PICK.area==='loot'){ ROT_NEXT_R=ROT_NEXT_R?0:1; message('下次拿取摆放方向：'+(ROT_NEXT_R?'竖放':'横放')); }
+      else if(RAID_PICK&&RAID_PICK.area==='bag'){ const it=exBag.find(x=>x.uid===RAID_PICK.uid); if(it&&!exRotateItemInList(exBag,exBagCols(),exBagRows(),it)) message('转过来放不下（周围没空位）'); }
+      else if(RAID_PICK&&RAID_PICK.area==='safe'){ const it=EX3.safe.find(x=>x.uid===RAID_PICK.uid), sd=exSafeDimsSafe(); if(it&&!exRotateItemInList(EX3.safe,sd.cols,sd.rows,it)) message('保险箱里转不开'); }
+      else message('先点一件要旋转的物品');
+      renderLootUI(); return;
+    }
+    if(act==='sortBag'){ if(exSortList(exBag,exBagCols(),exBagRows(),false)) message('背包已按大小整理'); else message('塞得太满，这样摆放不下全部，保持原样'); renderLootUI(); return; }
+    if(act==='sortSafe'){ const sd=exSafeDimsSafe(); if(exSortList(EX3.safe,sd.cols,sd.rows,false)) message('保险箱已整理'); else message('整理不下，保持原样'); renderLootUI(); return; }
+    if(act==='unpick'){ RAID_PICK=null; bagSelUid=null; renderLootUI(); return; }
+    if(act==='lootAutoBag'){ if(RAID_PICK&&RAID_PICK.area==='loot') exBoxTakeSlot(RAID_PICK.si); return; }
+    if(act==='lootAutoSafe'){ if(RAID_PICK&&RAID_PICK.area==='loot') exBoxTakeSlotToSafe(RAID_PICK.si); return; }
+    if(act==='safeAutoBag'){ exSafeToBagAtUid(+t.getAttribute('data-uid')); return; }
+    if(act==='bagSafe'){ exBagToSafeAtUid(+t.getAttribute('data-uid')); return; }
     if(act==='search') exBoxSearchSlot(+t.getAttribute('data-si'));
-    else if(act==='searchAll') exBoxSearchAll();
     else if(act==='take') exBoxTakeSlot(+t.getAttribute('data-si'));
     else if(act==='takeSafe') exBoxTakeSlotToSafe(+t.getAttribute('data-si'));
-    else if(act==='bagSafe') exBagToSafe(+t.getAttribute('data-i'));
-    else if(act==='safeTake') exRaidSafeTake(+t.getAttribute('data-i'));
     else if(act==='takeAll') exBoxTakeAll();
-    else if(act==='sel'){ const i=+t.getAttribute('data-i'); bagSel=(bagSel===i)?-1:i; renderLootUI(); }
     else if(act==='use') exUseBagItem(+t.getAttribute('data-i'));
     else if(act==='drop') exDropBagItem(+t.getAttribute('data-i'));
   });
+  /* 桌面拖拽：拖到格子放下 */
+  el.addEventListener('dragstart',function(e){
+    const t=e.target.closest?e.target.closest('.gtIt'):null; if(!t) return;
+    RAID_PICK={area:t.getAttribute('data-area'),uid:+t.getAttribute('data-uid')};
+    try{ e.dataTransfer.setData('text/plain','1'); e.dataTransfer.effectAllowed='move'; }catch(err){}
+  });
+  el.addEventListener('dragover',function(e){ if(e.target.closest&&e.target.closest('.gtBoard')) e.preventDefault(); });
+  el.addEventListener('drop',function(e){ const b=e.target.closest&&e.target.closest('.gtBoard'); if(!b) return; e.preventDefault(); const c=boardCellFromEvent(e); if(c) exRaidBoardTap(c.area,c.gx,c.gy); });
   const bb=document.getElementById('bagBtn'); if(bb) bb.addEventListener('click',function(){ exOpenBag(); });
   const ib=document.getElementById('exInspBtn'); if(ib) ib.addEventListener('click',function(){ if(typeof exInspectStart==='function') exInspectStart(); });
   const sb=document.getElementById('exSkillBtn'); if(sb) sb.addEventListener('click',function(){ if(typeof exOpSkill==='function') exOpSkill(); });
 })();
+addEventListener('keydown',function(e){
+  if(e.code!=='KeyR'||!document.getElementById('exLobby')||document.getElementById('exLobby').classList.contains('hide')) return;
+  if(EXL_TAB==='stash'){ exLobbyGridAct('stgRotate',document.createElement('div')); exRenderLobby(); }
+});
 ex3Load();
 /* 3.100：不再记着上次的世界 —— 每次打开都必须先到主菜单，自己点「搜打撤」才进大厅，绝不自动进 */
 try{ localStorage.removeItem('poo2_world'); }catch(e){}
@@ -13661,7 +14539,7 @@ const exBagValue=()=>exBag.reduce((n,it)=>n+(it?it.price:0),0);
 function exNotePick(o){
   if(!o||!o.ex||gameMode!=='extract') return;
   const k=o.exKind, it=EX_ITEMS[k]; if(!it) return;
-  exBag.push({k:k,name:it.n,price:it.p});
+  exBagAdd(k);
   updateWaveUI();
 }
 /* 物资落点校验：不撞墙/家具、不悬空（二楼必须踩在楼板上）、不贴出生点/撤离圈 */
@@ -13749,7 +14627,7 @@ function startExtract(){
   wave=0; breakState=false; bossPending=false; bossRef=null;
   extractProg=0; extractTold=false; evacSpawnT=0;
   exPower=false; exWindowLeft=0; exMatchLeft=EX_MATCH_TIME; exWarned30=false; exLastBeep=0;
-  exBag=[]; try{ exCloseLoot(true); }catch(e){}
+  exBag=[]; bagSelUid=null; if(typeof RAID_PICK!=='undefined') RAID_PICK=null; try{ exCloseLoot(true); }catch(e){}
   /* 出生点：街区西南角，面冲东北（撤离点方向） */
   player.pos.set(EXTRACT_SPAWN_POS.x,1.7,EXTRACT_SPAWN_POS.z);
   resetVertical(); camera.position.copy(player.pos);
@@ -13903,7 +14781,7 @@ function wpnTrait(key){
   return "";
 }
 function updateHud(){
-  try{ document.body.classList.toggle('hasAlt',!!(player.altWpn&&player.altWpn.k)); }catch(e){}
+  try{ document.body.classList.toggle('hasAlt',gameMode==='extract'||!!(player.altWpn&&player.altWpn.k)); const _bs=document.getElementById('btnSwap'); if(_bs&&gameState==='playing'){ const _bt=gameMode==='extract'?'主/副':'换枪'; if(_bs.textContent!==_bt) _bs.textContent=_bt; } }catch(e){}
   document.getElementById('hpText').textContent=Math.max(0,Math.round(player.hp));
   document.getElementById('stText').textContent=Math.max(0,Math.round(player.stamina))+(player.stim>0?" ⚡"+Math.ceil(player.stim):(player.rage>0?" 🔥"+Math.ceil(player.rage):""));
   document.getElementById('ammoText').textContent=wpn().melee?"近战 ∞":(wpn().laser?"光束 ∞":`${player.ammo}/${player.reserve}`);
@@ -14449,6 +15327,24 @@ function endGame(won){
         : `撑过 <b>${Math.max(0,wave-1)}</b> 波${gameMode==="siege"?"（搜集油）":(endless?"（无尽）":"")}${gameMode==="endless"?(" · 积分 <b>"+endlessScore+"</b>"):""} · 补给 <b>${player.loot}</b> · 零件 <b>${player.parts}</b>`)+
       (gameMode==="siege"?"<br>燃油 <b>"+SIEGE.oil+"/"+SIEGE.need+"</b> · 电力 <b>"+(SIEGE.power?"已通电":"停电")+"</b>":"")+
       (won&&gameMode!=='extract'?"<br>成功跑路！":"");
+  /* 3.111 段位结算：仅搜打撤 */
+  try{
+    let rkDiv=document.getElementById('endRankBox');
+    if(!rkDiv){ rkDiv=document.createElement('div'); rkDiv.id='endRankBox'; rkDiv.style.margin='8px 0 10px'; const et=document.getElementById('endText'); if(et&&et.parentNode) et.parentNode.insertBefore(rkDiv,et.nextSibling); }
+    if(rkDiv){
+      if(gameMode==='extract'){
+        const _qv=player.deathCause==='quit', _kv=player.kill||0, _vv=(player.endBag&&player.endBag.kept?player.endBag.val:0)+(player.endSafe?player.endSafe.val:0);
+        const rr=exRankSettle(!!won,_qv,_kv,_vv);
+        rkDiv.innerHTML=`<div class="rkHero" style="--rc:${rr.after.color};margin:4px auto 8px;max-width:420px;padding:9px 12px">
+          <div class="rkCrest" style="width:48px;height:54px;font-size:24px"><span>${rr.after.sym}</span></div>
+          <div class="rkInfo"><div style="font-size:14px;font-weight:900;color:${rr.after.color}">${rr.after.label} <span style="font-size:13px;color:${rr.delta>=0?'#8ee79b':'#ff8a8a'}">${rr.delta>=0?'+':''}${rr.delta} 分</span></div>
+          <div class="rkBar" style="height:7px"><i style="width:${Math.max(4,Math.round(rr.after.prog*100))}%"></i></div>
+          <div style="font-size:11px;color:#9fb0bf;margin-top:5px">${rr.parts.join(' · ')}${rr.protectedFloor?'<br><span style="color:#ffd66b">🛡 触发大段保护：段位保底未掉出当前大段</span>':''}${rr.promoted?`<br><b style="color:${rr.after.color}">${rr.promotedMajor?'🏆 晋升大段！':'✨ 段位提升！'} 新段位：${rr.after.label}</b>`:''}</div></div>
+        </div>`;
+        rkDiv.style.display='';
+      }else rkDiv.style.display='none';
+    }
+  }catch(e){}
   document.getElementById('end').classList.remove('hide');
   /* 结算后的路怎么走：单人=直接再开；联机房主=重开并拉队友；联机客人=向房主申请 */
   const isCoop=inCoop(), isGuest=isCoop&&myRole==='guest';
@@ -14991,10 +15887,10 @@ function animate(){
       const _on=EX_INS.on;
       document.body.classList.toggle('inspecting',_on);
       const _tg=document.getElementById('inspTag');
-      if(_tg){ _tg.classList.toggle('on',_on);
+      if(_tg){ _tg.classList.toggle('on',_on&&curWpn!=='tknife');
         if(_on){
           let _fn=(typeof EXW!=='undefined'&&EXW.stats&&EXW.stats.w&&EXW.stats.w.fullName)||(wpn()&&wpn().name)||'';
-          if(curWpn==='tknife'&&typeof exKnifeSkin==='function'){ try{ const _iks=exKnifeSkin(); _fn=_iks.n+' · '+(exKnifeKind()==='heavy'?'双手重刀':'单手小刀'); }catch(e){} }
+          if(curWpn==='tknife'&&typeof exKnifeSkin==='function'){ try{ const _iks=exKnifeSkin(); _fn=_iks.n+' · '+(exKnifeKind()==='heavy'?'重型战术刀':'战术小刀'); }catch(e){} }
           const _nm=document.getElementById('inspName'); if(_nm&&_nm.textContent!==_fn) _nm.textContent=_fn;
           const _u=document.getElementById('inspBarU'); if(_u) _u.style.width=Math.min(100,Math.round(EX_INS.t/EX_INS.dur*100))+'%';
         }
@@ -15010,6 +15906,8 @@ function animate(){
         viewModel.position.x-=tv.x*kw; viewModel.position.y-=tv.y*kw;
       }
     }
+    /* 3.111 战术刀统一相机空间摆姿（盖过上面所有 viewModel / 左手 / 刀根残留变换） */
+    if(curWpn==='tknife'&&typeof exKnifeFrame==='function'){ try{ exKnifeFrame(dt,mt,mvx,mvy); }catch(e){} }
     /* 自动开火 */
     /* 弹匣空自动换弹 */
     if(player.ammo===0&&player.reserve>0&&!player.reloading) reload();
@@ -15331,7 +16229,7 @@ function animate(){
             /* 3.97 搜打撤尸王：掉高级战利品（直接塞背包，背包满就折成金币券）+ 弹药补给；并重新开始下一只尸王计时 */
             const pool=['diamond','diamond','goldwatch','goldwatch','necklace','necklace','chip','porkcan','dogtag'];
             const kk=pool[Math.floor(Math.random()*pool.length)], mm=ex3Meta(kk)||EX3_ITEMS[kk];
-            try{ exBag.push({k:kk,name:mm.n,price:mm.p,sz:1,ico:mm.ico}); }catch(e){}
+            if(typeof exBagAdd==='function'){ const _bi=exBagAdd(kk); if(!_bi&&mm) ex3Coins(mm.p); }
             try{ player.grenades=Math.min(6,(player.grenades||0)+1); }catch(e){}
             try{ EX_Z.boss=0; EX_Z.kingT=0; EX_Z.kingNext=170; }catch(e){}
             addDrop(z.x+0.6,z.z); addDrop(z.x-0.6,z.z); addAmmoDrop(z.x,z.z);
@@ -16085,7 +16983,8 @@ function animate(){
     const f=document.getElementById('deathFade');
     if(f) f.style.opacity=(0.86*Math.max(0,Math.min(1,(deathK-0.22)/0.78))).toFixed(3);
   }
-  if(isTouch&&gameMode==='extract'){ const _ib=document.getElementById('exInspBtn'); if(_ib&&/(F)/.test(_ib.textContent)) _ib.textContent='🔍 检视'; }
+  document.body.classList.toggle('exLive',gameMode==='extract'&&gameState==='playing'&&!player.dead&&!player.won);
+  if(isTouch&&gameMode==='extract'){ const _ib=document.getElementById('exInspBtn'); if(_ib&&_ib.textContent!=='🔍 检视') _ib.textContent='🔍 检视'; }
   /* 3.93 搜打撤：准星扩散刻度 / 干员技能冷却 / buff —— 统一在渲染前每帧跑一次（单机、房主、客人都走这里） */
   if(gameMode==='extract'&&gameState==='playing'&&!orientHold&&typeof exTick92==='function'){ try{ exTick92(dt); }catch(e){} }
   renderer.render(scene,camera);
@@ -16106,13 +17005,14 @@ function hintForMode(){
   const h=document.getElementById('hint'); if(!h) return;
   const charExtra=(myChar==='hog'?' · X 屎雷':(myChar==='reddog'?' · C 滑铲':''));
   if(gameMode==='extract'){
-    h.innerHTML='左键 射击 · 右键 机瞄 · E 交互 · R 换弹 · M 地图 · 3 拔刀 · F 检视 · G 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
+    h.innerHTML='左键 射击 · 右键 机瞄 · F/E 搜索拉闸 · Tab 背包 · 1 主武 · 2 副武 · 3 拔刀 · 4 打药 · R 换弹 · V 检视 · G 技能 · M 地图 · Q 雷 · T 标点 · U 语音 · Shift 跑 · 空格 跳';
   }else{
     h.innerHTML='左键 射击 · 右键 开镜/机瞄 · E 交互 · R 换弹 · 3 拔刀(F检视) · F/G/H 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
   }
 }
 function showGameUI(on){
   document.body.classList.toggle('in-menu',!on);
+  document.body.classList.toggle('exLive',!!on&&gameMode==='extract');
   if(!on){ try{ document.body.classList.remove('knifeReady'); }catch(e){} }   /* 菜单里 HUD 全隐身 */
   if(!on){ try{ clearAllMarks(); }catch(e){} }     /* 3.90：回菜单把 3D 标记全清掉，别留着光柱在菜单背景里 */
   try{ if(on) hintForMode(); }catch(e){}
