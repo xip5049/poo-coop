@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.112 -->
+<!-- 版本编号：3.113 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.112]</title>
+<title>屎命召唤：机长突围 2 [3.113]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1417,59 +1417,73 @@ body.exRaidPlaying #exMapBtn{display:block}
 .bagWrap{background:#0e1318!important}
 body.exLive{background:#0b0f14}
 body.exLive #btnSkill1,body.exLive #btnSkill2,body.exLive #btnSkill3{display:none!important}
-/* 搜打撤右侧功能按钮统一三角洲式深色半透小方钮，等宽对齐一列，不再高矮胖瘦不一 */
-body.exLive #exMapBtn,body.exLive #bagBtn,body.exLive #exInspBtn,body.exLive #exSkillBtn,body.exLive #exQuitBtn{
-  position:fixed;right:10px;left:auto!important;padding:0 6px;height:32px;line-height:32px;border-radius:6px;
-  background:rgba(13,18,24,.80);border:1px solid rgba(160,180,200,.24);color:#dbe4ee;font-size:12px;font-weight:600;
-  letter-spacing:0;text-align:center;white-space:nowrap;box-shadow:none;transform:none;
+@media (max-width:900px),(max-height:480px){
+  #exMapBtn{right:8px!important;left:auto!important;top:96px!important;font-size:11px!important;padding:4px 8px!important}
+  #exQuitBtn{right:8px!important;left:auto!important;top:128px!important}
+  #bagBtn{right:8px!important;left:auto!important;top:160px!important;font-size:12px!important;padding:4px 8px!important}
+  #exInspBtn{right:8px!important;left:auto!important;top:192px!important;font-size:12px!important;padding:4px 8px!important}
+  #exSkillBtn{right:8px!important;left:auto!important;top:224px!important;font-size:12px!important;padding:4px 8px!important}
+  #btnKnife{left:auto!important;right:16px!important;top:auto!important;bottom:226px!important;width:48px!important;height:48px!important;font-size:19px!important}
+  #btnSwap{left:auto!important;right:16px!important;top:auto!important;bottom:284px!important;width:48px!important;height:48px!important;font-size:11px!important}
+  #btnMed{left:14px!important;top:auto!important;bottom:176px!important}
+  #btnGrenade{left:80px!important;top:auto!important;bottom:176px!important}
+  #btnJump{left:146px!important;top:auto!important;bottom:176px!important}
+  #btnRun{left:146px!important;top:auto!important;bottom:112px!important}
 }
-body.exLive #exQuitBtn{color:#f0a6a6;border-color:rgba(220,110,110,.28);width:96px!important}
-body.exLive #exMapBtn{width:88px!important}body.exLive #bagBtn{width:104px!important}body.exLive #exInspBtn{width:96px!important}body.exLive #exSkillBtn{width:96px!important}
-/* 桌面（非触屏）不显示触屏专属刀/换枪圆钮，桌面用 1/2/3 键 */
-body.exLive:not(.touch-mode) #btnKnife,body.exLive:not(.touch-mode) #btnSwap{display:none!important}
 @media (min-width:901px) and (min-height:481px){
-  body.exLive #exMapBtn{top:168px!important}body.exLive #bagBtn{top:204px!important}body.exLive #exInspBtn{top:240px!important}
-  body.exLive #exSkillBtn{top:276px!important}body.exLive #exQuitBtn{top:312px!important}
-  body.exLive #btnPause{top:12px!important;left:auto!important;right:172px!important;background:rgba(13,18,24,.80)!important;border:1px solid rgba(160,180,200,.24)!important;padding:6px 10px!important;font-size:12px!important}
-  body.exLive #waveTag{top:12px;font-size:14px}
-  body.exLive #waveSub{top:36px;font-size:12px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.exLive #exMapBtn{left:auto!important;right:12px!important;top:166px!important}
+  body.exLive #bagBtn{left:auto!important;right:12px!important;top:202px!important}
+  body.exLive #exInspBtn{left:auto!important;right:12px!important;top:236px!important}
+  body.exLive #exSkillBtn{left:auto!important;right:12px!important;top:270px!important}
+  body.exLive #exQuitBtn{left:auto!important;right:12px!important;top:304px!important}
 }
-/* 窄屏/横屏手机/竖屏手机：中间波次信息严格收进左血条与右小地图之间的空档，绝不重叠 */
-@media (max-width:900px),(max-height:480px),(orientation:portrait){
-  body.exLive #waveTag{left:134px!important;right:96px!important;width:auto!important;transform:none!important;top:6px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:15px}
-  body.exLive #waveSub{left:134px!important;right:96px!important;width:auto!important;transform:none!important;top:23px!important;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:13px;opacity:.92}
-  body.exLive #exMapBtn{right:8px!important;top:92px!important;width:70px!important}
-  body.exLive #bagBtn{right:8px!important;top:126px!important;width:70px!important}
-  body.exLive #exInspBtn{right:8px!important;top:160px!important;width:70px!important}
-  body.exLive #exSkillBtn{right:8px!important;top:194px!important;width:70px!important}
-  body.exLive #exQuitBtn{right:8px!important;top:228px!important;width:70px!important}
-  /* 触屏切枪/拔刀并入同一列整齐小方钮，右下角整块屏幕留给 3D 持刀手与开火键，不再互相压 */
-  body.exLive.touch-mode #btnKnife,body.exLive.touch-mode #btnSwap{
-    position:fixed;right:8px!important;left:auto!important;width:70px!important;height:32px!important;border-radius:6px!important;
-    font-size:12px!important;line-height:32px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;
-    border:1px solid rgba(160,180,200,.24)!important;color:#dbe4ee!important;
-  }
-  body.exLive.touch-mode #btnSwap{top:262px!important;bottom:auto!important;background:rgba(13,18,24,.80)!important}
-  body.exLive.touch-mode #btnKnife{top:296px!important;bottom:auto!important;background:rgba(40,32,68,.85)!important}
-  /* 手机窄屏纯键盘说明文字不显示（搜打撤靠近箱子/电闸会弹具体交互提示） */
-  body.exLive.touch-mode #hint{display:none!important}
-  body.exLive #btnMed{left:12px!important;right:auto!important;top:auto!important;bottom:176px!important;width:54px!important;height:54px!important}
-  body.exLive #btnGrenade{left:76px!important;right:auto!important;top:auto!important;bottom:176px!important;width:54px!important;height:54px!important}
-  body.exLive #btnJump{left:140px!important;right:auto!important;top:auto!important;bottom:176px!important;width:52px!important;height:52px!important}
-  body.exLive #btnRun{left:12px!important;right:auto!important;top:auto!important;bottom:240px!important;width:50px!important;height:50px!important}
+
+/* 3.113 只整理互压的小功能钮，移动/开火/瞄准/药/雷/跑键严格保留上面 3.111 原位 */
+body.exLive #exMapBtn,body.exLive #exQuitBtn,body.exLive #bagBtn,body.exLive #exInspBtn,body.exLive #exSkillBtn{
+  right:8px!important;left:auto!important;width:74px!important;height:26px!important;padding:0 4px!important;
+  line-height:24px!important;border-radius:5px!important;font-size:11px!important;font-weight:600;
+  background:rgba(16,22,29,.86)!important;border:1px solid rgba(160,180,200,.28)!important;color:#e2e9f2!important;box-shadow:none;transform:none;
+}
+body.exLive #exMapBtn{top:96px!important}body.exLive #exQuitBtn{top:127px!important}body.exLive #bagBtn{top:158px!important}body.exLive #exInspBtn{top:189px!important}body.exLive #exSkillBtn{top:220px!important}
+body.exLive.touch-mode #btnKnife{left:326px!important;right:auto!important;top:570px!important;bottom:auto!important;width:48px!important;height:48px!important}
+body.exLive.touch-mode #btnSwap{left:266px!important;right:auto!important;top:570px!important;bottom:auto!important;width:48px!important;height:48px!important;font-size:11px!important}
+@media (orientation:landscape) and (max-height:480px){
+  body.exLive #exMapBtn{width:56px!important;height:23px!important;line-height:21px!important;font-size:10px!important;right:252px!important;top:94px!important}
+  body.exLive #exQuitBtn{width:56px!important;height:23px!important;line-height:21px!important;font-size:10px!important;right:190px!important;top:94px!important}
+  body.exLive #bagBtn{width:56px!important;height:23px!important;line-height:21px!important;font-size:10px!important;right:128px!important;top:94px!important}
+  body.exLive #exInspBtn{width:56px!important;height:23px!important;line-height:21px!important;font-size:10px!important;right:66px!important;top:94px!important}
+  body.exLive #exSkillBtn{width:56px!important;height:23px!important;line-height:21px!important;font-size:10px!important;right:8px!important;top:94px!important}
+  body.exLive.touch-mode #btnKnife{left:786px!important;right:auto!important;top:123px!important;width:44px!important;height:44px!important;font-size:18px!important}
+  body.exLive.touch-mode #btnSwap{left:734px!important;right:auto!important;top:123px!important;width:44px!important;height:44px!important;font-size:10px!important}
+}
+@media (orientation:portrait),(max-width:900px){
+  body.exLive #waveTag{left:134px!important;right:96px!important;width:auto!important;transform:none!important;top:6px!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:15px}
+  body.exLive #waveSub{left:134px!important;right:96px!important;width:auto!important;transform:none!important;top:23px!important;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:13px}
+}
+body.exLive.touch-mode #hint{display:none!important}
+@media (max-width:900px){
   body.exLive #hint{max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
   body.exLive #weapon{max-width:44vw;overflow:hidden}
-  body.exLive #wpnName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:40vw}
-  body.exLive #weapon .ln{white-space:nowrap;font-size:12px}
 }
-/* 竖屏手机触屏按钮：文字用短标签，不显示 (M) 等电脑键位 */
-@media (orientation:portrait){
-  body.exLive #exMapBtn{font-size:0!important}body.exLive #exMapBtn::after{content:"地图";font-size:11px}
-  body.exLive #exQuitBtn{font-size:0!important}body.exLive #exQuitBtn::after{content:"退出";font-size:11px}
-  body.exLive #bagBtn{font-size:0!important}body.exLive #bagBtn::after{content:"背包";font-size:11px}
-  body.exLive #exInspBtn{font-size:0!important}body.exLive #exInspBtn::after{content:"检视";font-size:11px}
-  body.exLive #exSkillBtn{font-size:0!important}body.exLive #exSkillBtn::after{content:"技能";font-size:11px}
-  body.exLive #btnPause{left:8px!important;top:122px!important;padding:5px 9px!important;font-size:11px!important}
+@media (min-width:901px) and (min-height:481px){
+  body.exLive:not(.touch-mode) #btnKnife,body.exLive:not(.touch-mode) #btnSwap{display:none!important}
+  body.exLive:not(.touch-mode) #exMapBtn,body.exLive:not(.touch-mode) #exQuitBtn,body.exLive:not(.touch-mode) #bagBtn,body.exLive:not(.touch-mode) #exInspBtn,body.exLive:not(.touch-mode) #exSkillBtn{
+    right:12px!important;width:96px!important;height:30px!important;line-height:28px!important;font-size:12px!important}
+  body.exLive:not(.touch-mode) #exMapBtn{top:166px!important}body.exLive:not(.touch-mode) #exQuitBtn{top:202px!important}
+  body.exLive:not(.touch-mode) #bagBtn{top:238px!important}body.exLive:not(.touch-mode) #exInspBtn{top:274px!important}
+  body.exLive:not(.touch-mode) #exSkillBtn{top:310px!important}
+  body.exLive:not(.touch-mode) #btnPause{left:auto!important;right:154px!important;top:12px!important;transform:none!important}
+  body.exLive:not(.touch-mode) #waveSub{max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+@media (orientation:landscape) and (max-height:480px){ body.exLive.touch-mode #btnMark{left:80px!important;top:106px!important;} }
+body.exLive #exMapBtn,body.exLive #exQuitBtn,body.exLive #bagBtn,body.exLive #exInspBtn,body.exLive #exSkillBtn{white-space:nowrap;overflow:hidden;}
+@media (orientation:landscape) and (max-height:480px){
+  body.exLive #exMapBtn{width:62px!important;right:8px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
+  body.exLive #exQuitBtn{width:62px!important;right:74px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
+  body.exLive #bagBtn{width:62px!important;right:140px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
+  body.exLive #exInspBtn{width:62px!important;right:206px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
+  body.exLive #exSkillBtn{width:62px!important;right:272px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
 }
 </style>
 </head>
@@ -1565,7 +1579,7 @@ body.exLive:not(.touch-mode) #btnKnife,body.exLive:not(.touch-mode) #btnSwap{dis
 <button id="btnPause" class="hud hide">⏸ 设置</button>
 <button id="exQuitBtn" class="hud hide">🚪 退出本局</button>
 <button id="bagBtn" class="hud hide">🎒 背包 (Tab)</button>
-<button id="exInspBtn" class="hud hide">🔍 检视 (V)</button>
+<button id="exInspBtn" class="hud hide">🔍 检视 (F)</button>
 <button id="exMapBtn" class="hud">🗺 地图 (M)</button>
 <button id="exSkillBtn" class="hud hide">⚡ 技能 (G)</button>
 <button id="btnMic" class="hud hide">🎤 开麦</button>
@@ -1591,7 +1605,7 @@ body.exLive:not(.touch-mode) #btnKnife,body.exLive:not(.touch-mode) #btnSwap{dis
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.112</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.113</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2000,7 +2014,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.112";
+const VERSION="3.113";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2722,50 +2736,69 @@ function exKnifeEnvMap(){
 }
 const EX_KNIFE_HS=1.0, EX_KNIFE_PALM_X=0.0, EX_KNIFE_SCALE=1.16;
 let exKnifeDrawT=1, exKnifeLastSkin='', EX_TAC_GLOVE=null;
-/* 3.112 战术手套握拳 v4：连续弯曲织物指管（TubeGeometry 无串珠感）、深炭战术灰、拇指平贴刀背 */
+/* 3.113 战术手套 v5：四指正面 C 形抱柄、手背护壳与拇指在刀背上方、动态屏幕方向小臂往右下斜伸 */
+let EX_GLOVE_ARM=null;
 function exKnifeBuildTacGlove(){
   if(EX_TAC_GLOVE||typeof handR==='undefined'||!handR) return EX_TAC_GLOVE;
   const g=new THREE.Group();
-  const fab  =new THREE.MeshStandardMaterial({color:0x232a33,roughness:0.92,metalness:0.02});
-  const fabD =new THREE.MeshStandardMaterial({color:0x1a2027,roughness:0.95,metalness:0.02});
-  const armor=new THREE.MeshStandardMaterial({color:0x10141b,roughness:0.55,metalness:0.22});
-  const slv  =new THREE.MeshStandardMaterial({color:0x11161d,roughness:1.0,metalness:0.0,side:THREE.DoubleSide});
-  const cuffM=new THREE.MeshStandardMaterial({color:0x0f1319,roughness:0.85,metalness:0.08});
-  const webM =new THREE.MeshStandardMaterial({color:0x39424d,roughness:0.90,metalness:0.03});
-  /* 平滑弯曲圆管手指：CatmullRom 曲线 + TubeGeometry + 两端圆头，像一整根手指而非几段珠子 */
-  const tubeFinger=(pts,r,mat)=>{
-    const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])),false,'catmullrom',0.45);
-    const m=new THREE.Mesh(new THREE.TubeGeometry(curve,14,r,10,false),mat); g.add(m);
+  const fab  =new THREE.MeshStandardMaterial({color:0x0b0e13,roughness:0.90,metalness:0.03,envMapIntensity:0.2});
+  const fabD =new THREE.MeshStandardMaterial({color:0x070a0e,roughness:0.95,metalness:0.02,envMapIntensity:0.15});
+  const armor=new THREE.MeshStandardMaterial({color:0x04060a,roughness:0.42,metalness:0.28,envMapIntensity:0.4});
+  const webM =new THREE.MeshStandardMaterial({color:0x1c242d,roughness:0.88,metalness:0.04});
+  const markM=new THREE.MeshStandardMaterial({color:0x556270,roughness:0.5,metalness:0.3});
+  const slv  =new THREE.MeshStandardMaterial({color:0x06090d,roughness:1.0,metalness:0.0,side:THREE.DoubleSide});
+  const cuffM=new THREE.MeshStandardMaterial({color:0x05080c,roughness:0.85,metalness:0.08});
+  const _up=new THREE.Vector3(0,1,0);
+  const tube=(pts,r,mat)=>{
+    const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])),false,'catmullrom',0.5);
+    const m=new THREE.Mesh(new THREE.TubeGeometry(curve,20,r,12,false),mat); g.add(m);
     for(const t of [0,1]){ const pt=curve.getPoint(t); const s=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),mat); s.position.copy(pt); g.add(s); }
-    return curve;
   };
-  /* 坐标约定：-X=指根手背侧（朝镜头），+X=掌心侧（远侧），+Y=拇指/刀背侧，-Y=指管下弯侧，Z=柄轴 */
-  /* 远侧掌芯（接住绕到刀柄另一侧的指尖） */
-  const palm=new THREE.Mesh(new THREE.SphereGeometry(0.027,14,12),fabD); palm.scale.set(0.78,0.92,1.50); palm.position.set(0.025,0.001,0.000); g.add(palm);
-  /* 拳背到手腕的圆润掌骨块（平滑椭球，不出方块角） */
-  const dorsum=new THREE.Mesh(new THREE.SphereGeometry(0.026,14,12),fabD); dorsum.scale.set(0.78,0.85,1.45); dorsum.position.set(-0.004,0.002,0.036); g.add(dorsum);
-  /* 四根连续弯曲手指，正好环扣柄面 */
-  const ZF=[-0.034,-0.015,0.004,0.023];
-  for(let i=0;i<4;i++){
-    const z=ZF[i];
-    tubeFinger([[-0.0175,0.010,z],[-0.0188,-0.002,z],[-0.0165,-0.015,z],[-0.0015,-0.0205,z],[0.0165,-0.0085,z]],0.0077,fab);
-    /* 指根上沿细长战术护垫（贴合手背曲线，不像圆珠子） */
-    const kp=new THREE.Mesh(new THREE.SphereGeometry(0.009,12,10),armor); kp.scale.set(0.45,0.85,1.05); kp.position.set(-0.024,0.012,z); g.add(kp);
+  const ellip=(x,y,z,sx,sy,sz,mat)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),mat); m.scale.set(sx,sy,sz); m.position.set(x,y,z); g.add(m); return m; };
+
+  const gt=0.0100, gw=0.0116;
+  const fingers=[
+    {z:-0.024, r:0.0096, A:gt+0.0088, B:gw+0.0092, t0: 84, t1:-72},
+    {z:-0.005, r:0.0100, A:gt+0.0092, B:gw+0.0095, t0: 86, t1:-76},
+    {z: 0.014, r:0.0094, A:gt+0.0086, B:gw+0.0088, t0: 88, t1:-70},
+    {z: 0.031, r:0.0084, A:gt+0.0078, B:gw+0.0080, t0: 92, t1:-60}
+  ];
+  for(const f of fingers){
+    const pts=[];
+    for(let k=0;k<=8;k++){
+      const deg=f.t0+(f.t1-f.t0)*(k/8), rad=deg*Math.PI/180;
+      pts.push([f.A*Math.cos(rad), f.B*Math.sin(rad), f.z]);
+    }
+    tube(pts,f.r,fab);
+    /* 指根关节护壳与织物指背 */
+    ellip(0.004,0.0275,f.z, 0.0082,0.0060,f.r*1.10, armor);
   }
-  /* 手背中脊织物带（连接四枚指根护垫到腕带） */
-  const spineBand=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.020,0.064),webM); spineBand.position.set(-0.020,0.016,0.018); spineBand.rotation.z=0.32; g.add(spineBand);
-  /* 拇指平贴在刀背 +Y 上朝刀尖方向伸，指腹压紧刀背防滑槽 */
-  tubeFinger([[-0.010,0.023,0.012],[-0.004,0.0225,-0.004],[0.002,0.0205,-0.022],[0.004,0.0175,-0.033]],0.0076,fab);
-  /* 腕带 + 小金属扣 */
-  const cuff=new THREE.Mesh(new THREE.CylinderGeometry(0.0315,0.033,0.022,12),cuffM); cuff.rotation.x=Math.PI/2; cuff.position.set(-0.004,-0.002,0.066); g.add(cuff);
-  const buckle=new THREE.Mesh(new THREE.BoxGeometry(0.005,0.011,0.012),webM); buckle.position.set(-0.033,0.0,0.066); g.add(buckle);
-  /* 深色战术小臂袖（往右下画外延伸，粗一些更像小臂） */
-  const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.044,0.032,0.28,14,1,true),slv);
-  sl.rotation.x=Math.PI/2; sl.position.set(-0.004,-0.008,0.208); g.add(sl);
-  for(const zz of [0.084,0.108]){
-    const fold=new THREE.Mesh(new THREE.TorusGeometry(0.034+(zz-0.084)*0.16,0.0035,8,14),slv);
-    fold.position.set(-0.004,-0.005-(zz-0.07)*0.03,zz); g.add(fold);
-  }
+
+  /* 掌肉块（手背在刀背上方偏后，宽厚有形） */
+  ellip(-0.010,0.023,0.018, 0.0220,0.0240,0.052, fabD);
+  /* 手背橡胶护背壳 + 魔术贴章 */
+  const back=ellip(-0.008,0.046,0.012, 0.020,0.0055,0.031, armor); back.rotation.z=0.22;
+  const patch=new THREE.Mesh(new THREE.BoxGeometry(0.019,0.0032,0.022),webM); patch.position.set(-0.012,0.051,0.018); patch.rotation.z=0.22; g.add(patch);
+  const badge=new THREE.Mesh(new THREE.ConeGeometry(0.006,0.003,3),markM); badge.position.set(-0.012,0.0535,0.018); badge.rotation.y=0.4; g.add(badge);
+
+  /* 拇指：从虎口搭到刀背 +Y 面偏正面（在正面能清楚看到拇指斜压在食指上方） */
+  tube([[-0.004,0.039,-0.014],[0.004,0.031,-0.027],[0.010,0.026,-0.042],[0.012,0.024,-0.052]],0.0092,fab);
+  ellip(0.008,0.029,-0.036, 0.0068,0.0035,0.012, armor);
+
+  /* 独立小臂子组：每帧由 exKnifeFrame 按屏幕方向驱动，往右下角斜伸，不与刀柄共线 */
+  const armG=new THREE.Group();
+  armG.position.set(-0.012,0.024,0.064);  /* 腕部在掌根后方 */
+  g.add(armG);
+  const W0=new THREE.Vector3(0,0,0);
+  const slLen=0.36;
+  const slGeo=new THREE.CylinderGeometry(0.029,0.038,slLen,18,1,false);
+  slGeo.translate(0,slLen/2,0); /* 圆筒沿 +Y 从原点向外延伸 */
+  const sl=new THREE.Mesh(slGeo,slv); armG.add(sl);
+  const wrist=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),fabD); wrist.scale.set(0.020,0.018,0.021); armG.add(wrist);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(0.030,0.031,0.024,14),cuffM); band.position.set(0,0.016,0); armG.add(band);
+  const buckle=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.007,0.014),webM); buckle.position.set(0,0.016,0.030); armG.add(buckle);
+  EX_GLOVE_ARM=armG;
+
   g.visible=false; handR.add(g); EX_TAC_GLOVE=g; EX_KHAND_EXTRA=g;
   return g;
 }
@@ -2794,7 +2827,7 @@ function exKnifeApplyGripCustom(){
   gunRoot.position.set(0,0,0);
   gunRoot.quaternion.identity();
   gunRoot.userData.meleeAim=true; gunRoot.userData.basePos=gunRoot.position.clone();
-  if(KNIFE_FX.root){ KNIFE_FX.root.position.set(0,0,-0.056); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(EX_KNIFE_SCALE); }
+  if(KNIFE_FX.root){ KNIFE_FX.root.position.set(0,0,-0.042); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(EX_KNIFE_SCALE); }
   exKnifeDrawT=0;
 }
 /* 关键帧：[t, 掌心偏移 dx,dy,dz, 刀身指向 dx,dy,dz, 绕柄滚角 rb]（mt 0→1；轻横斩峰值 mt≈0.38 对齐 175ms*2.15） */
@@ -2900,9 +2933,11 @@ function exKnifeBuildHandDetail(){
 }
 /* 由掌心中心 G、刀身指向 d（相机空间）和绕柄滚角 rb 算出整只手+刀的姿态（刀不在手心自转） */
 const _knCam=new THREE.Vector3();
-function exKnifePoseHand(G, d, rb){
-  _kpZ.copy(d).multiplyScalar(-1).normalize();           /* 局部 +Z：柄尾 → 小臂 */
-  _knCam.set(-0.36,0.20,-1.0).normalize();   /* -X（指根手背侧）正对镜头偏左上，四指横扣刀柄一目了然 */
+function exKnifePoseHand(G, d, rb, refX){
+  /* 局部坐标：-Z 刀尖方向、+Y 刀背方向、+X 手背外法线 */
+  _kpZ.copy(d).multiplyScalar(-1).normalize();            /* eZ = 局部 +Z = 柄尾方向 */
+  const rx=refX||[0.22,0.32,1.0];
+  _knCam.set(rx[0],rx[1],rx[2]).normalize();
   _kpX.copy(_knCam);
   _kpX.addScaledVector(_kpZ,-_kpX.dot(_kpZ));
   if(_kpX.lengthSq()<1e-5) _kpX.set(1,0,0).addScaledVector(_kpZ,-_kpZ.x);
@@ -2913,6 +2948,12 @@ function exKnifePoseHand(G, d, rb){
   if(rb){ _kfRoll.setFromAxisAngle(new THREE.Vector3(0,0,1),rb); _kfQh.multiply(_kfRoll); }
   handR.quaternion.copy(_kfQh);
   handR.position.copy(G);
+  if(typeof EX_GLOVE_ARM!=='undefined'&&EX_GLOVE_ARM){
+    const ad=window.__kfArmDir||[0.78,-0.58,-0.25];
+    _kpX.set(ad[0],ad[1],ad[2]).normalize();
+    _kpY.copy(_kpX).applyQuaternion(handR.quaternion.clone().invert()).normalize();
+    EX_GLOVE_ARM.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),_kpY);
+  }
   if(handR.userData.base){ handR.userData.base.p.copy(handR.position); handR.userData.base.q.copy(handR.quaternion); }
 }
 /* 屏幕比例点 → 相机空间点（横竖屏构图稳定） */
@@ -2932,44 +2973,61 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   if(handL.parent!==viewModel) viewModel.add(handL);
   handL.visible=false;
   exKnifeHandLook(true);
-  try{ if(gunLight) gunLight.intensity=0.58; }catch(e){}
-  handR.scale.setScalar(1);
+  try{ if(gunLight) gunLight.intensity=0.32; }catch(e){}
+  handR.scale.setScalar((((window.innerWidth||1)/(window.innerHeight||1))<1.0 && document.body&&document.body.classList.contains('touch-mode'))?0.90:1);
   handR.add(gunRoot); gunRoot.scale.setScalar(1); gunRoot.quaternion.identity(); gunRoot.position.set(0,0,0);
-  const KS=EX_KNIFE_SCALE, gz0=0.056;
+  const KS=EX_KNIFE_SCALE, gz0=0.042;
   KNIFE_FX.root.position.set(0,0,-gz0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(KS);
   try{ if(typeof KFX_TRAIL!=='undefined'&&KFX_TRAIL) KFX_TRAIL.visible=false; }catch(e){}
-  const tipLocalZ=KNIFE_FX.root.userData.tipLocalZ||(-0.19);
+  const tipLocalZ=KNIFE_FX.root.userData.tipLocalZ||(-0.20);
   const reach=-(-gz0 + KS*tipLocalZ);
 
   const portrait=((window.innerWidth||1)/(window.innerHeight||1))<1.0;
-  /* 待机：刀与拳头稳稳放在屏幕右下角，刀身斜向左上约 42°，亮刃朝镜头，不碰准星与按键 */
-  const pF=portrait?[0.645,0.685]:[0.790,0.780];
-  exKnifeScreenPt(pF[0],pF[1],portrait?0.62:0.60,_kfG);
-  _kfD.set(portrait?-0.12:-0.55,portrait?0.91:0.73,portrait?-0.40:-0.34).normalize();
-  const D0=_kfD.clone();
-  let rb=-0.10;
+  const touch=!!(document.body&&document.body.classList.contains('touch-mode'));
+  window.__kfArmDir=portrait?[-0.04,-0.97,-0.22]:[0.78,-0.58,-0.25];
+  /* 待机：右下角持刀（刀身宽银面与四指正面同朝镜头），落点避开手机 3.111 原键与文字框 */
+  let pF, D0, dep=0.62, rb=0.0;
+  if(portrait){
+    pF=touch?[0.594,0.700]:[0.720,0.745];
+    D0=new THREE.Vector3(-0.34,0.88,-0.32).normalize();
+    dep=0.62;
+  }else{
+    pF=touch?[0.680,0.635]:[0.762,0.700];
+    D0=new THREE.Vector3(-0.36,0.86,-0.37).normalize();
+    dep=0.62;
+  }
+  exKnifeScreenPt(pF[0],pF[1],dep,_kfG);
+  _kfD.copy(D0);
 
-  /* 跑步 / 走路检测（Shift、手机“跑”键、移动状态都算） */
   let sprinting=(typeof playerSprint!=='undefined'&&playerSprint)||(typeof keys!=='undefined'&&(keys['ShiftLeft']||keys['ShiftRight'])&&typeof playerMoving!=='undefined'&&playerMoving);
   const walking=!sprinting&&((typeof playerMoving!=='undefined'&&playerMoving)||(typeof move!=='undefined'&&move&&move.lengthSq()>0.02));
   if(window.__forceRun!=null) sprinting=!!window.__forceRun;
   exKnifeRunB+=((sprinting?1:0)-exKnifeRunB)*Math.min(1,(dt||0.016)*8.5);
   exKnifeWalkB+=((walking?1:0)-exKnifeWalkB)*Math.min(1,(dt||0.016)*7.5);
-  const bt=(typeof bobT!=='undefined')?bobT:0;
+  const bt=(typeof bobT!=='undefined')?bobT:armT*5.0;
 
   /* 待机呼吸 + 走路轻晃 */
   _kfG.x+=Math.sin(armT*1.4)*0.0020+Math.cos(bt)*0.007*exKnifeWalkB;
   _kfG.y+=Math.sin(armT*2.0)*0.0020-Math.abs(Math.sin(bt))*0.008*exKnifeWalkB;
 
-  /* 冲刺跑刀姿态：刀收到右下偏前、刀尖压低朝前探，拳头随步伐上下起伏和左右摆臂（三角洲跑刀感） */
+  /* 三角洲式冲刺持刀：刀压低横抱/前指，步频起伏+手腕滚转；竖屏走原键中间安全走廊 */
   if(exKnifeRunB>0.002&&meleeT<=0){
-    const pR=portrait?[0.565,0.640]:[0.850,0.840];
-    exKnifeScreenPt(pR[0]+Math.cos(bt)*0.028*exKnifeRunB, pR[1]-Math.abs(Math.sin(bt))*0.055*exKnifeRunB, portrait?0.60:0.57, _kfRunG);
-    _kfRunD.set(portrait?-0.62:-0.74, portrait?0.36:0.18, portrait?-0.70:-0.64).normalize();
-    _kfG.lerp(_kfRunG,exKnifeRunB);
-    _kfD.lerp(_kfRunD,exKnifeRunB).normalize();
-    rb+=exKnifeRunB*(portrait?0.28:-0.06);
-    rb+=exKnifeRunB*(Math.sin(bt)*0.20);
+    if(portrait&&touch){
+      exKnifeScreenPt(0.614+Math.cos(bt)*0.006*exKnifeRunB, 0.795-Math.abs(Math.sin(bt))*0.012*exKnifeRunB, dep-0.03, _kfRunG);
+      _kfRunD.set(-0.18,0.34,-0.92).normalize();
+      _kfG.lerp(_kfRunG,exKnifeRunB);
+      _kfD.lerp(_kfRunD,exKnifeRunB).normalize();
+      rb=rb*(1-exKnifeRunB)+exKnifeRunB*(0.10+Math.sin(bt)*0.12);
+      window.__kfArmDir=[0.02,-0.98,-0.20];
+    }else{
+      const pR=portrait?[0.680,0.760]:(touch?[0.656,0.622]:[0.775,0.715]);
+      exKnifeScreenPt(pR[0]+Math.cos(bt)*0.018*exKnifeRunB, pR[1]-Math.abs(Math.sin(bt))*0.032*exKnifeRunB, dep-0.03, _kfRunG);
+      _kfRunD.set(portrait?-0.80:-0.82, portrait?0.30:0.30, portrait?-0.52:-0.50).normalize();
+      _kfG.lerp(_kfRunG,exKnifeRunB);
+      _kfD.lerp(_kfRunD,exKnifeRunB).normalize();
+      rb=rb*(1-exKnifeRunB)+exKnifeRunB*(0.28+Math.sin(bt)*0.20);
+      window.__kfArmDir=portrait?[0.20,-0.95,-0.22]:[0.76,-0.62,-0.25];
+    }
   }
 
   if(meleeT>0){
@@ -3277,49 +3335,49 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.112 战术刀重做：暗钛涂层刀身+亮镜面开刃斜面（修掉旧版刃面与刀背材质串位）+ 一体 CNC 护手 + 干净 G10 贴片柄 ===== */
+    /* ===== 3.113 军用宽背战术直刀（参考三角洲黑刃直刀）：宽刃厚背 clip-point 刀尖、48% 大平磨亮刃、拇指防滑齿、十字宽护手、6 道防滑环 Kraton 柄 ===== */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
     const rr=KS?KS.r:1, ei=KS?KS.eInt:0, skid=KS?KS.id:'k0', HV=(_HV0||exKnifeKind()==='heavy');
     const envTex=(typeof exKnifeEnvMap==='function')?exKnifeEnvMap():null;
     const glowC=new THREE.Color((KS&&KS.glow)?KS.glow:0x000000);
     const darkSkin=(skid==='k0'||skid==='k6'||skid==='k8');
-    const bladeBase=new THREE.Color((KS&&KS.blade)?KS.blade:0x3b4552);
-    if(skid==='k0') bladeBase.setHex(0x333d49);   /* 默认暗钛灰涂层，和亮银研磨刃面形成利落对比 */
-    const grindC=(KS&&KS.edge)?new THREE.Color(KS.edge):new THREE.Color(0xeef4fc);
-    if(darkSkin) grindC.setHex(0xf1f6fd); else grindC.lerp(new THREE.Color(0xffffff),0.45);
-    const sideM =new THREE.MeshStandardMaterial({color:bladeBase,metalness:0.80,roughness:0.23,emissive:glowC,emissiveIntensity:ei*0.10,envMap:envTex,envMapIntensity:1.35});
-    const grindM=new THREE.MeshStandardMaterial({color:grindC,metalness:0.94,roughness:0.09,emissive:glowC,emissiveIntensity:ei*0.30+0.02,envMap:envTex,envMapIntensity:1.45});
-    const spineM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeBase).lerp(new THREE.Color(0xd8e2ee),0.45).getHex(),metalness:0.88,roughness:0.22,envMap:envTex,envMapIntensity:1.3});
-    const fullerM=new THREE.MeshStandardMaterial({color:0x151a21,metalness:0.72,roughness:0.34});
-    const accM  =new THREE.MeshStandardMaterial({color:(KS&&KS.accent)?KS.accent:0x252c35,metalness:0.88,roughness:0.22,emissive:glowC,emissiveIntensity:ei*0.25,envMap:envTex,envMapIntensity:1.3});
-    const steelC=new THREE.MeshStandardMaterial({color:0xbcc8d6,metalness:0.94,roughness:0.16,envMap:envTex,envMapIntensity:1.6});
-    const gripC =(KS&&KS.grip)||0x1d2127;
-    const gripM =new THREE.MeshStandardMaterial({color:gripC,metalness:0.08,roughness:0.78,envMap:envTex,envMapIntensity:0.45});
-    const grooveM=new THREE.MeshStandardMaterial({color:new THREE.Color(gripC).multiplyScalar(0.45).getHex(),metalness:0.15,roughness:0.95});
+    const bladeBase=new THREE.Color((KS&&KS.blade)?KS.blade:0x333d49);
+    if(skid==='k0') bladeBase.setHex(0x2f3944);
+    const grindC=(KS&&KS.edge)?new THREE.Color(KS.edge):new THREE.Color(0xf2f7fd);
+    if(darkSkin) grindC.setHex(0xf4f8fe); else grindC.lerp(new THREE.Color(0xffffff),0.42);
+    const sideM =new THREE.MeshStandardMaterial({color:bladeBase,metalness:0.82,roughness:0.24,emissive:glowC,emissiveIntensity:ei*0.10,envMap:envTex,envMapIntensity:1.35});
+    const grindM=new THREE.MeshStandardMaterial({color:grindC,metalness:0.95,roughness:0.08,emissive:glowC,emissiveIntensity:ei*0.28+0.02,envMap:envTex,envMapIntensity:1.5});
+    const spineM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeBase).lerp(new THREE.Color(0xd8e2ee),0.40).getHex(),metalness:0.88,roughness:0.22,envMap:envTex,envMapIntensity:1.3});
+    const fullerM=new THREE.MeshStandardMaterial({color:0x12171d,metalness:0.70,roughness:0.36});
+    const accM  =new THREE.MeshStandardMaterial({color:(KS&&KS.accent)?KS.accent:0x0b1016,metalness:0.65,roughness:0.34,emissive:glowC,emissiveIntensity:ei*0.25,envMap:envTex,envMapIntensity:0.8});
+    const steelC=new THREE.MeshStandardMaterial({color:0xc4cfdb,metalness:0.94,roughness:0.15,envMap:envTex,envMapIntensity:1.6});
+    const gripC =(KS&&KS.grip)?KS.grip:0x05070a;
+    const gripM =new THREE.MeshStandardMaterial({color:gripC,metalness:0.04,roughness:0.88,envMap:null,envMapIntensity:0.0});
+    const grooveM=new THREE.MeshStandardMaterial({color:0x141a22,metalness:0.08,roughness:0.75});
     const glowM =(ei>0&&KS)?new THREE.MeshBasicMaterial({color:KS.glow}):null;
-    /* 轻刀 18.2cm 刃 / 9.5cm 柄，重刀 21cm 刃 / 11.2cm 柄；刃宽加厚一点更硬朗 */
-    const BL=HV?0.210:0.182, BW=HV?0.044:0.039, BT=HV?0.0062:0.0054, GL=HV?0.112:0.095;
-    const GRIPZ=0.056;
+    const BL=HV?0.212:0.192, BW=HV?0.054:0.049, BT=HV?0.0072:0.0068, GL=HV?0.108:0.098;
+    const GRIPZ=0.042;   /* 配合 exKnifeFrame 的 -gz0：护手在拳头食指正前方，四指全落在柄身，尾锤露掌根后 1.5cm */
     const t=BT/2;
-    /* 截面 5 点：0/4 刀背两侧，1/3 研磨肩线，2 开刃刃口。研磨刃面占比 42% 更宽更亮 */
     const ring=(yS,yE,th,z)=>{
-      const sh=yE+(yS-yE)*0.42, tt=Math.max(0.0003,th*0.5);
+      const sh=yE+(yS-yE)*0.48, tt=Math.max(0.0003,th*0.5);
       return [[tt,yS,z],[tt*0.86,sh,z],[0,yE,z],[-tt*0.86,sh,z],[-tt,yS,z]];
     };
+    /* clip-point 刀尖：刀背前 76% 厚直，后段斜切收向锐利上翘刀尖，刀刃侧持续收薄 */
     const st=[
       {u:0.00,yS: BW*0.47,yE:-BW*0.34,tk:1.00},
-      {u:0.05,yS: BW*0.50,yE:-BW*0.45,tk:1.00},
-      {u:0.32,yS: BW*0.50,yE:-BW*0.49,tk:0.98},
-      {u:0.63,yS: BW*0.50,yE:-BW*0.50,tk:0.92},
-      {u:0.80,yS: BW*0.40,yE:-BW*0.36,tk:0.80},
-      {u:0.93,yS: BW*0.13,yE:-BW*0.21,tk:0.48},
-      {u:1.00,yS:-BW*0.02,yE:-BW*0.065,tk:0.12}
+      {u:0.05,yS: BW*0.50,yE:-BW*0.44,tk:1.00},
+      {u:0.32,yS: BW*0.50,yE:-BW*0.50,tk:1.00},
+      {u:0.60,yS: BW*0.50,yE:-BW*0.49,tk:0.97},
+      {u:0.76,yS: BW*0.46,yE:-BW*0.43,tk:0.89},
+      {u:0.88,yS: BW*0.25,yE:-BW*0.31,tk:0.66},
+      {u:0.95,yS: BW*0.09,yE:-BW*0.16,tk:0.38},
+      {u:1.00,yS:-BW*0.03,yE:-BW*0.055,tk:0.10}
     ].map(o=>ring(o.yS,o.yE,t*o.tk, -0.012 - o.u*BL));
     const pos=[], mats=[];
     const pushTri=(a,b,c,mi)=>{ pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]); mats.push(mi,mi,mi); };
-    for(let s=0;s<st.length-1;s++){
-      const A=st[s], B=st[s+1];
-      const segM=[0,1,1,0,2];   /* 0=涂层平片, 1=亮银开刃研磨斜面, 2=刀背 */
+    for(let s0=0;s0<st.length-1;s0++){
+      const A=st[s0], B=st[s0+1];
+      const segM=[0,1,1,0,2];   /* 0=暗钛涂层平片, 1=亮银大平磨开刃斜面, 2=厚刀背 */
       for(let k=0;k<5;k++){
         const k2=(k+1)%5, a0=A[k], a1=A[k2], b0=B[k], b1=B[k2];
         pushTri(a0,b0,b1,segM[k]); pushTri(a0,b1,a1,segM[k]);
@@ -3327,98 +3385,98 @@ function buildMeleeModel(key){
     }
     for(let k=0;k<5;k++){ const k2=(k+1)%5; pushTri([0,0,-0.012],st[0][k2],st[0][k],0); }
     const bg=new THREE.BufferGeometry();
-    /* 材质组顺序与材质数组一一对应：0→sideM, 1→grindM, 2→spineM（旧版 orderM 把亮刃和刀背调反了） */
     const newPos=[], groups=[];
     for(const mi of [0,1,2]){
       const start=newPos.length/3;
-      for(let i=0;i<mats.length;i+=3){
-        if(mats[i]!==mi) continue;
-        for(let j=0;j<9;j++) newPos.push(pos[i*3+j]);
+      for(let i2=0;i2<mats.length;i2+=3){
+        if(mats[i2]!==mi) continue;
+        for(let j2=0;j2<9;j2++) newPos.push(pos[i2*3+j2]);
       }
       groups.push({start:start,count:newPos.length/3-start,mat:mi});
     }
     bg.setAttribute('position',new THREE.Float32BufferAttribute(newPos,3));
     groups.forEach(g=>bg.addGroup(g.start,g.count,g.mat));
     bg.computeVertexNormals();
-    const blade=new THREE.Mesh(bg,[sideM,grindM,spineM]); root.add(blade);
-    /* 刀身凹槽（血槽）：贴在平片内的暗钢细槽 + 槽边一道细亮线，不凸出刀面 */
+    root.add(new THREE.Mesh(bg,[sideM,grindM,spineM]));
+    /* 细长圆头血槽（贴合刀背侧平片，内嵌暗槽+细钢底边线） */
     for(const sx of [-1,1]){
-      const fl=new THREE.Mesh(new THREE.BoxGeometry(0.0006,BW*0.11,BL*0.40),fullerM);
-      fl.position.set(sx*(t*0.965),BW*0.22,-0.012-BL*0.29); root.add(fl);
-      const flL=new THREE.Mesh(new THREE.BoxGeometry(0.0005,BW*0.015,BL*0.40),steelC);
-      flL.position.set(sx*(t*0.975),BW*0.285,-0.012-BL*0.29); root.add(flL);
+      const fl=new THREE.Mesh(new THREE.BoxGeometry(0.0006,BW*0.13,BL*0.52),fullerM);
+      fl.position.set(sx*(t*0.97),BW*0.24,-0.014-BL*0.32); root.add(fl);
+      const flL=new THREE.Mesh(new THREE.BoxGeometry(0.0005,BW*0.018,BL*0.52),steelC);
+      flL.position.set(sx*(t*0.98),BW*0.172,-0.014-BL*0.32); root.add(flL);
     }
-    /* 刀背根部防滑细齿：低轮廓暗槽，不冒出一排方块 */
-    for(let i=0;i<7;i++){
-      const jm=new THREE.Mesh(new THREE.BoxGeometry(BT*0.55,0.0012,0.0020),fullerM);
-      jm.position.set(0,BW*0.495,-0.018-BL*(0.02+i*0.021)); root.add(jm);
+    /* 护手前刀背拇指防滑齿（jimping）：8 道细密浅槽嵌在刀背棱上，不冒方块 */
+    for(let i3=0;i3<8;i3++){
+      const jm=new THREE.Mesh(new THREE.BoxGeometry(BT*0.56,0.0016,0.0014),fullerM);
+      jm.position.set(0,BW*0.496,-0.016-i3*0.0032); root.add(jm);
     }
-    /* 一体倒角 CNC 护手（上带拇指挡喙、下前掠护手），切角八边形无碎块感 */
+    /* 宽体切角十字护手（带上下护喙与切角斜面） */
     const gs=new THREE.Shape();
-    const gT=BT*1.65, gY=BW*0.62;
-    gs.moveTo(-gT*0.7, gY*0.96); gs.lineTo(gT*0.7, gY*0.96); gs.lineTo(gT, gY*0.72);
-    gs.lineTo(gT*0.86, -gY*0.80); gs.lineTo(gT*0.55, -gY*1.04); gs.lineTo(-gT*0.55, -gY*1.04);
-    gs.lineTo(-gT*0.86, -gY*0.80); gs.lineTo(-gT, gY*0.72); gs.closePath();
-    const ggGeo=new THREE.ExtrudeGeometry(gs,{depth:0.009,bevelEnabled:true,bevelThickness:0.0014,bevelSize:0.0012,bevelSegments:1,steps:1});
-    ggGeo.translate(0,0,-0.001);
+    const gT=BT*1.95, gY=BW*0.76;
+    gs.moveTo(-gT*0.72,gY*1.06); gs.lineTo(gT*0.72,gY*1.06); gs.lineTo(gT,gY*0.80);
+    gs.lineTo(gT*0.90,-gY*0.82); gs.lineTo(gT*0.58,-gY*1.08); gs.lineTo(-gT*0.58,-gY*1.08);
+    gs.lineTo(-gT*0.90,-gY*0.82); gs.lineTo(-gT,gY*0.80); gs.closePath();
+    const ggGeo=new THREE.ExtrudeGeometry(gs,{depth:0.011,bevelEnabled:true,bevelThickness:0.0016,bevelSize:0.0014,bevelSegments:1,steps:1});
+    ggGeo.translate(0,0,-0.003);
     root.add(new THREE.Mesh(ggGeo,accM));
-    /* 护手与刀柄之间的亮钢环箍（高级刀常见细节） */
-    const collar=new THREE.Mesh(new THREE.CylinderGeometry(gT*1.04,gT*1.04,0.004,8),steelC);
-    collar.rotation.x=Math.PI/2; collar.scale.set(1,gwRatio(),1); collar.position.set(0,0,0.0115); root.add(collar);
-    function gwRatio(){ return 1.28; }
-    /* G10 贴片柄：八角截面干净倒角 */
-    const gw=HV?0.0118:0.0110, gt=HV?0.0092:0.0086, ch=0.0028;
+    /* 亮钢环箍 */
+    const collar=new THREE.Mesh(new THREE.CylinderGeometry(gT*1.02,gT*1.02,0.005,8),steelC);
+    collar.rotation.x=Math.PI/2; collar.scale.set(1,1.32,1); collar.position.set(0,0,0.0105); root.add(collar);
+    /* 八角 Kraton 防滑柄（截面 X 半厚 gt、Y 半宽 gw）+ 6 道横向防滑环槽 + 全龙骨钢线 */
+    const gw=HV?0.0122:0.0116, gt=HV?0.0104:0.0100, ch=0.0032;
     const gShape=new THREE.Shape();
     gShape.moveTo(-gt+ch,-gw); gShape.lineTo(gt-ch,-gw); gShape.lineTo(gt,-gw+ch); gShape.lineTo(gt,gw-ch);
     gShape.lineTo(gt-ch,gw); gShape.lineTo(-gt+ch,gw); gShape.lineTo(-gt,gw-ch); gShape.lineTo(-gt,-gw+ch); gShape.closePath();
     const gripGeo=new THREE.ExtrudeGeometry(gShape,{depth:GL,bevelEnabled:true,bevelThickness:0.0012,bevelSize:0.0010,bevelSegments:1,steps:1});
     gripGeo.translate(0,0,0.013); root.add(new THREE.Mesh(gripGeo,gripM));
-    /* 柄上下边缘露出全龙骨钢线（细金属嵌条） */
     for(const sy of [-1,1]){
-      const liner=new THREE.Mesh(new THREE.BoxGeometry(gt*1.6,0.0012,GL*0.95),steelC);
-      liner.position.set(0,sy*(gw+0.0005),0.013+GL*0.5); root.add(liner);
+      const liner=new THREE.Mesh(new THREE.BoxGeometry(gt*0.42,0.0005,GL*0.92),accM);
+      liner.position.set(0,sy*(gw+0.0002),0.013+GL*0.5); root.add(liner);
     }
-    /* 3 颗内六角钢螺丝 + 螺丝间 2 道细防滑铣槽（全部贴紧柄面） */
-    for(let i=0;i<3;i++){
-      const zz=0.025+i*(GL-0.024)/2;
-      for(const sx of [-1,1]){
-        const sc=new THREE.Mesh(new THREE.CylinderGeometry(0.0026,0.0026,0.0012,10),steelC);
-        sc.rotation.z=Math.PI/2; sc.position.set(sx*(gt+0.0010),0,zz); root.add(sc);
-        const hx=new THREE.Mesh(new THREE.CylinderGeometry(0.0012,0.0012,0.0014,6),fullerM);
-        hx.rotation.z=Math.PI/2; hx.position.set(sx*(gt+0.0011),0,zz); root.add(hx);
-      }
-      if(i<2){
-        for(const sx of [-1,1]){
-          const gr=new THREE.Mesh(new THREE.BoxGeometry(0.0006,gw*1.5,0.0024),grooveM);
-          gr.position.set(sx*(gt+0.0008),0,zz+(GL-0.024)/4); root.add(gr);
-        }
-      }
+    /* 6 道横向防滑凹槽环（绕柄一圈的深色细环，一眼军刀柄） */
+    for(let i4=0;i4<6;i4++){
+      const zz=0.020+i4*(GL-0.024)/5;
+      const ringG=new THREE.CylinderGeometry(1,1,0.0026,8);
+      ringG.rotateX(Math.PI/2); ringG.rotateZ(Math.PI/8);
+      const rm=new THREE.Mesh(ringG,grooveM); rm.scale.set(gt*1.03,0.001,1); rm.scale.y=gw*1.04;
+      /* 用切角八边形薄垫圈代替圆柱缩放，贴合八角柄外轮廓 */
+      rm.geometry.dispose();
+      const rs=new THREE.Shape();
+      const rr1=gt*1.045, rr2=gw*1.045, cc=0.0028;
+      rs.moveTo(-rr1+cc,-rr2); rs.lineTo(rr1-cc,-rr2); rs.lineTo(rr1,-rr2+cc); rs.lineTo(rr1,rr2-cc);
+      rs.lineTo(rr1-cc,rr2); rs.lineTo(-rr1+cc,rr2); rs.lineTo(-rr1,rr2-cc); rs.lineTo(-rr1,-rr2+cc); rs.closePath();
+      const hole=new THREE.Path();
+      const hr1=gt*0.86, hr2=gw*0.86;
+      hole.moveTo(-hr1+cc,-hr2); hole.lineTo(-hr1,-hr2+cc); hole.lineTo(-hr1,hr2-cc); hole.lineTo(-hr1+cc,hr2);
+      hole.lineTo(hr1-cc,hr2); hole.lineTo(hr1,hr2-cc); hole.lineTo(hr1,-hr2+cc); hole.lineTo(hr1-cc,-hr2); hole.closePath();
+      rs.holes.push(hole);
+      const gRing=new THREE.ExtrudeGeometry(rs,{depth:0.0024,bevelEnabled:false,steps:1});
+      const mR=new THREE.Mesh(gRing,grooveM); mR.position.set(0,0,zz); root.add(mR);
     }
-    /* 金属尾锤 + 尾端内嵌尾绳孔环（贴在尾端面上，不悬空甩大圈） */
-    const pomZ=0.013+GL+0.004;
-    const pom=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.12,gt*1.02,0.011,8),accM);
+    /* 厚重钢尾锤（外凸击锤头 + 尾绳孔环） */
+    const pomZ=0.013+GL+0.005;
+    const pom=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.16,gt*1.05,0.011,8),steelC);
     pom.rotation.x=Math.PI/2; pom.scale.set(1,gw/gt,1); pom.position.set(0,0,pomZ); root.add(pom);
+    const pomCap=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.04,gt*1.12,0.004,8),accM);
+    pomCap.rotation.x=Math.PI/2; pomCap.scale.set(1,gw/gt,1); pomCap.position.set(0,0,pomZ+0.006); root.add(pomCap);
     const ringP=new THREE.Mesh(new THREE.TorusGeometry(0.0028,0.0008,6,14),steelC);
-    ringP.position.set(0,0,pomZ+0.0058); root.add(ringP);
-    /* 刀根细铭牌刻线 */
-    const mark=new THREE.Mesh(new THREE.BoxGeometry(BT*1.3,BW*0.03,BL*0.055),glowM||steelC);
-    mark.position.set(0,-BW*0.12,-0.012-BL*0.09); root.add(mark);
-    /* 各刀皮专属点缀（精简贴合，不乱加悬空刺） */
+    ringP.position.set(0,0,pomZ+0.0085); root.add(ringP);
+    /* 刀根刻线 */
+    const mark=new THREE.Mesh(new THREE.BoxGeometry(BT*1.2,BW*0.03,BL*0.05),glowM||steelC);
+    mark.position.set(0,-BW*0.14,-0.012-BL*0.09); root.add(mark);
+    /* 刀皮专属点缀（全部贴合刀面/刀背，不乱加悬空块） */
     if(skid==='k1'){
-      const dr=new THREE.Mesh(new THREE.BoxGeometry(BT*0.7,BW*0.05,BL*0.52),accM); dr.position.set(0,BW*0.40,-0.012-BL*0.36); root.add(dr);
+      const dr=new THREE.Mesh(new THREE.BoxGeometry(BT*0.7,BW*0.045,BL*0.52),accM); dr.position.set(0,BW*0.40,-0.012-BL*0.36); root.add(dr);
     }else if(skid==='k6'){
       for(const sx of [-1,1]){ const ey=new THREE.Mesh(new THREE.SphereGeometry(0.0016,8,6),glowM||accM); ey.position.set(sx*(t*0.98),BW*0.22,-0.012-BL*0.10); root.add(ey); }
     }else if(skid==='k7'){
-      const cross=new THREE.Mesh(new THREE.BoxGeometry(BT*2.1,BW*1.28,0.0035),accM); cross.position.set(0,0,0.003); root.add(cross);
+      const cross=new THREE.Mesh(new THREE.BoxGeometry(BT*2.0,BW*1.32,0.0035),accM); cross.position.set(0,0,0.002); root.add(cross);
     }else if(skid==='k2'||skid==='k4'){
-      for(const sx of [-1,1]){
-        const ln=new THREE.Mesh(new THREE.BoxGeometry(0.0005,0.0013,BL*0.44),glowM||accM);
-        ln.position.set(sx*(t*0.98),BW*0.15,-0.012-BL*0.38); root.add(ln);
-      }
+      for(const sx of [-1,1]){ const ln=new THREE.Mesh(new THREE.BoxGeometry(0.0005,0.0013,BL*0.44),glowM||accM); ln.position.set(sx*(t*0.98),BW*0.15,-0.012-BL*0.38); root.add(ln); }
     }else if(skid==='k3'){
-      const spineLine=new THREE.Mesh(new THREE.BoxGeometry(BT*0.9,0.0012,BL*0.68),accM); spineLine.position.set(0,BW*0.48,-0.012-BL*0.38); root.add(spineLine);
+      const spineLine=new THREE.Mesh(new THREE.BoxGeometry(BT*0.9,0.0012,BL*0.68),accM); spineLine.position.set(0,BW*0.485,-0.012-BL*0.38); root.add(spineLine);
     }else if(skid==='k8'){
-      for(let i=0;i<3;i++){ const cr=new THREE.Mesh(new THREE.BoxGeometry(BT*1.05,BW*0.035,BL*0.07),glowM||accM); cr.position.set(0,BW*(0.20-i*0.17),-0.012-BL*(0.25+i*0.17)); root.add(cr); }
+      for(let i5=0;i5<3;i5++){ const cr=new THREE.Mesh(new THREE.BoxGeometry(BT*1.04,BW*0.035,BL*0.07),glowM||accM); cr.position.set(0,BW*(0.20-i5*0.17),-0.012-BL*(0.25+i5*0.17)); root.add(cr); }
     }else if(skid==='k5'){
       const rift=new THREE.Mesh(new THREE.BoxGeometry(BT*1.02,BW*0.045,BL*0.48),glowM||accM); rift.position.set(0,BW*0.08,-0.012-BL*0.35); root.add(rift);
     }
@@ -8452,45 +8510,15 @@ function lookDir(){
 
 addEventListener('keydown',e=>{
   keys[e.code]=true;
-  /* ===== 3.111 搜打撤专属三角洲键位（其他模式完全走下面 2.06 原键位） ===== */
-  if(gameMode==='extract'&&gameState!=='over'){
-    const B=!!bagOpen;
-    if(e.code==='Tab'){ e.preventDefault(); if(!e.repeat){ if(B) exCloseLoot(); else exOpenBag(); } return; }
-    if(e.code==='KeyB'){ e.preventDefault(); if(!e.repeat){ if(B) exCloseLoot(); else exOpenBag(); } return; }
-    if(e.code==='Escape'){ e.preventDefault(); if(!e.repeat){ if(typeof exBigMapOpen==='function'&&exBigMapOpen()){ exBigMapClose(); return; } if(B){ exCloseLoot(); return; } if(gameState==='playing') pauseGame(); else if(gameState==='paused') resumeGame(); } return; }
-    if(e.code==='KeyE'||e.code==='KeyF'){
-      if(!e.repeat&&gameState==='playing'){ if(B){ exCloseLoot(); return; } if(typeof exInspectStart==='function'&&e.code==='KeyE'){ /* E 只做交互 */ } interact(); }
-      return;
-    }
-    if(B){
-      /* 背包打开时：屏蔽开火/挥刀/切枪/换弹等，只保留 R 旋转选中物、M 开关地图、Esc/Tab/B/E 关闭 */
-      if(e.code==='KeyR'&&!e.repeat){ const btn=document.querySelector('#bagUI [data-act="rotate"]'); if(btn) btn.click(); }
-      if(e.code==='KeyM'&&!e.repeat&&typeof exBigMapToggle==='function') exBigMapToggle();
-      return;
-    }
-    if(e.code==='Digit1'){ if(!e.repeat) ex3UseSlot('pri'); return; }
-    if(e.code==='Digit2'){ if(!e.repeat) ex3UseSlot('sec'); return; }
-    if(e.code==='Digit3'){ if(!e.repeat) ex3MeleeToggle(); return; }
-    if(e.code==='Digit4'){ if(!e.repeat) useMed(); return; }
-    if(e.code==='KeyV'){ if(!e.repeat&&gameState==='playing') exInspectStart(); return; }
-    if(e.code==='KeyU'){ if(!e.repeat&&gameState==='playing') toggleVoice(); return; }
-    if(e.code==='KeyR'){ if(!e.repeat) reload(); return; }
-    if(e.code==='KeyG'){ if(!e.repeat&&gameState==='playing') exOpSkill(); return; }
-    if(e.code==='KeyQ'){ if(gameState==='playing') throwGrenade(); return; }
-    if(e.code==='KeyX'){ if(gameState==='playing') throwPigTrap(); return; }
-    if(e.code==='KeyC'){ if(!e.repeat) startSlide(); return; }
-    if(e.code==='KeyT'){ if(!e.repeat&&gameState==='playing') doMark(); return; }
-    if(e.code==='KeyM'){ if(!e.repeat&&gameState==='playing'&&typeof exBigMapToggle==='function') exBigMapToggle(); return; }
-    if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); return; }
-    /* 其他未列出的键在搜打撤也保持默认（如 Shift 跑、Ctrl 蹲、F5 等），不触发旧换枪/旧检视 */
-    return;
+  /* ===== 3.113 键位统一恢复 2.06 原标准（所有模式同一套，不再暗改）：仅新增无人占用的 Tab 开关搜打撤背包 ===== */
+  if(e.code==='Tab'&&gameMode==='extract'&&gameState==='playing'){
+    e.preventDefault(); if(!e.repeat){ if(typeof bagOpen!=='undefined'&&bagOpen) exCloseLoot(); else exOpenBag(); } return;
   }
   if(e.code==='KeyR') reload();
   if(e.code==='Digit1') useMed();
   if(e.code==='Digit2'&&gameState==='playing'&&gameMode==='extract'&&!e.repeat){ try{ ex3SwapGun(); }catch(err){} }
   if(e.code==='Digit3'&&gameState==='playing'&&!e.repeat){ try{ stdKnifeToggle(); }catch(err){} }
   if(e.code==='KeyE'){ if(typeof bagOpen!=='undefined'&&bagOpen) exCloseLoot(); else interact(); }
-  if(e.code==='KeyB'&&!e.repeat&&gameState==='playing'){ if(typeof exOpenBag==='function') exOpenBag(); }
   if(e.code==='Space'){ e.preventDefault(); if(!e.repeat) doJump(); }
   if(e.code==='KeyQ') throwGrenade();
   if(e.code==='KeyX') throwPigTrap();
@@ -10749,10 +10777,10 @@ function updateExTip(){
   try{
     if(!bagOpen&&typeof exNearBox==='function'){
       const b=exNearBox();
-      if(b&&Math.abs((player.pos.y-1.7)-b.y)<=1.5) txt=(isTouch?'点【搜索】  ':'F / E  ')+'搜索 · '+(b.y>1?'二楼 · ':'')+b.name;
+      if(b&&Math.abs((player.pos.y-1.7)-b.y)<=1.5) txt=(isTouch?'点【搜索】  ':'按 E  ')+'搜索 · '+(b.y>1?'二楼 · ':'')+b.name;
     }
     if(!txt&&!exPower&&Math.hypot(player.pos.x-EX_SWITCH_POS.x,player.pos.z-EX_SWITCH_POS.z)<2.8&&(player.pos.y-1.7)<1.6)
-      txt=(isTouch?'点【拉闸】  ':'F / E  ')+'拉下配电闸（开启撤离窗口）';
+      txt=(isTouch?'点【拉闸】  ':'按 E  ')+'拉下配电闸（开启撤离窗口）';
     if(!txt&&exPower&&evacOpen&&Math.hypot(player.pos.x-evacPos.x,player.pos.z-evacPos.z)<4.5) txt='站进绿圈别动，守住就撤离';
   }catch(e){}
   tipEl.style.display=txt?'block':'none';
@@ -13774,7 +13802,7 @@ function ex3MeleeEquip(){
   try{ if(typeof EX_INS!=='undefined'){ EX_INS.on=false; EX_INS.t=0; } document.body.classList.remove('inspecting'); }catch(e){}
   try{ scopeOff(); if(typeof exAdsReset==='function') exAdsReset(); buildGunModel('tknife'); fitViewModel(); applyGrip('tknife'); if(typeof refreshScopeBtn==='function') refreshScopeBtn(); sendWeapon('tknife'); }catch(e){}
   player.reloading=false; updateHud();
-  message('拔刀：'+(typeof exKnifeSkin==='function'?exKnifeSkin().n:'暗刃战术刀')+'（左键挥砍 · V 检视）');
+  message('拔刀：'+(typeof exKnifeSkin==='function'?exKnifeSkin().n:'暗刃战术刀')+'（左键挥砍 · F 检视）');
 }
 function ex3MeleeToggle(){
   if(gameMode!=='extract'||gameState!=='playing'||player.dead||player.won) return;
@@ -17064,7 +17092,7 @@ function hintForMode(){
   const h=document.getElementById('hint'); if(!h) return;
   const charExtra=(myChar==='hog'?' · X 屎雷':(myChar==='reddog'?' · C 滑铲':''));
   if(gameMode==='extract'){
-    h.innerHTML='WASD 移动 · 左键 攻击 · 右键 机瞄 · F 搜索/拉闸 · Tab 背包 · 1 主武 · 2 副武 · 3 刀 · 4 药 · R 换弹 · V 检视 · G 技能 · M 地图 · Shift 跑';
+    h.innerHTML='左键 射击 · 右键 机瞄 · E 搜索/拉闸 · R 换弹 · Tab 背包 · M 地图 · 3 拔刀 · F 检视 · B 换枪 · 1 药 · Q 雷 · G 技能 · V 开麦 · Shift 跑 · 空格 跳'+charExtra;
   }else{
     h.innerHTML='左键 射击 · 右键 开镜/机瞄 · E 交互 · R 换弹 · 3 拔刀(F检视) · F/G/H 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
   }
@@ -17513,8 +17541,8 @@ function applyKeyLayout(){
   keyLayoutEls().forEach(function(el){
     const f=keyLayout&&keyLayout[el.id];
     if(f){
-      el.style.left=(f.x*100).toFixed(2)+'%'; el.style.top=(f.y*100).toFixed(2)+'%';
-      el.style.right='auto'; el.style.bottom='auto'; el.style.transform='translate(-50%,-50%)';
+      el.style.setProperty('left',(f.x*100).toFixed(2)+'%','important'); el.style.setProperty('top',(f.y*100).toFixed(2)+'%','important');
+      el.style.setProperty('right','auto','important'); el.style.setProperty('bottom','auto','important'); el.style.setProperty('transform','translate(-50%,-50%)','important');
     }else{
       el.style.left=''; el.style.top=''; el.style.right=''; el.style.bottom=''; el.style.transform='';
     }
