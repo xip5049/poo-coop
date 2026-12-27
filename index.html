@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.119 -->
+<!-- 版本编号：3.120 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.119]</title>
+<title>屎命召唤：机长突围 2 [3.120]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1639,7 +1639,7 @@ body.touch-mode #btnSlide{left:14px!important;bottom:118px!important;right:auto!
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.119</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.120</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2048,7 +2048,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.119";
+const VERSION="3.120";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2965,7 +2965,7 @@ function exKnifeSolvePose(fx, fy, tx, ty, zcF, zcT, roll, Q0, pTipH, hs, outP, o
   outQ.copy(_kfQB).multiply(_kfQA).multiply(Q0);
 }
 /* 动作姿态关键帧：[dxF, dyF, dxT, dyT, dzF, dzT, roll]，dx/dy 单位 = h/720（dx 再乘竖屏收敛系数 pk），偏移相对待机拳头与待机刀尖 */
-/* ===== 3.119 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
+/* ===== 3.120 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
 const EX_KCAM={px:0,vx:0,py:0,vy:0,pz:0,vz:0, lastT:0, hitKey:-1};
 let CUR_KSEG={delay:175, rate:2.2, id:'k0', step:0};
 let EX_SAW_GAIN=null, EX_SAW_OSC=null;
@@ -3046,36 +3046,23 @@ function exKnifeSeg(kind,step){
 
 
 const KF3215_ACT={
-  hack:{ tW:0.52, tH:0.11, frames:[
-    [0,0,0,0,0,0,0],
-    [40,20,340,76,0.05,-0.06,-0.60],        /* 蓄力：手腕外撇把刀往右甩开（刀身指右上） */
-    [-176,-95,-252,-72,-0.04,-0.09,0.62],   /* 横斩命中：刀身大弧横扫切过准星 */
-    [-192,-88,-268,-62,-0.03,-0.08,0.66],
-    [0,0,0,0,0,0,0]
-  ]},
-  back:{ tW:0.53, tH:0.11, frames:[
-    [0,0,0,0,0,0,0],
-    [-235,60,-275,310,0.04,-0.05,0.48],     /* 蓄力：刀垂左下外侧蓄力 */
-    [-265,-30,50,-195,-0.05,-0.09,-0.58],   /* 反撩命中：拳头收左下不挡准星，刀尖挑向右上方 */
-    [-288,-36,74,-202,-0.04,-0.08,-0.62],
-    [0,0,0,0,0,0,0]
-  ]},
-  slam:{ tW:0.54, tH:0.12, frames:[
-    [0,0,0,0,0,0,0],
-    [-40,-325,128,-390,0.05,0.01,-0.12],    /* 蓄力：高举过顶 */
-    [-192,-125,-241,163,-0.08,-0.13,0.22],  /* 重劈命中：从头顶猛砸向准星前下 */
-    [-188,-115,-236,176,-0.07,-0.12,0.24],  /* 落地沉刀微弹 */
-    [0,0,0,0,0,0,0]
-  ]},
-  thrust:{ tW:0.54, tH:0.10, frames:[
-    [0,0,0,0,0,0,0],
-    [55,30,-36,63,0.08,-0.13,0.15],         /* 蓄力：收刀腰侧、刀尖预瞄 */
-    [-207,-130,-156,3,-0.15,-0.20,0.0],     /* 突刺命中：手臂前送、刀尖前刺深度0.20m直指准星 */
-    [-212,-132,-156,4,-0.16,-0.20,0.0],
-    [0,0,0,0,0,0,0]
-  ]}
+  hack:{frames:[[0,0,0,0,0,0,0],[0.001,0.022,-0.14,0.3,-0.18,0,-0.2],[-0.066,-0.012,0.2,-0.24,0.58,-0.066,0.18],[-0.0541,-0.0098,0.164,-0.1968,0.4756,-0.0541,0.1476],[0,0,0,0,0,0,0]]},
+  thrust:{frames:[[0,0,0,0,0,0,0],[0.011,0,-0.24,0.06,-0.22,0.02,0],[-0.028,0.012,0.06,-0.06,1.02,-0.146,0.08],[-0.023,0.0098,0.0492,-0.0492,0.8364,-0.1197,0.0656],[0,0,0,0,0,0,0]]},
+  back:{frames:[[0,0,0,0,0,0,0],[0.002,-0.022,-0.06,0.16,-0.52,0,0.15],[-0.032,0.016,0.12,0.46,0.7,-0.056,-0.18],[-0.0262,0.0131,0.0984,0.3772,0.574,-0.0459,-0.1476],[0,0,0,0,0,0,0]]},
+  slam:{frames:[[0,0,0,0,0,0,0],[0.002,0.026,0.28,0.36,-0.28,-0.016,-0.14],[-0.03,-0.03,0.3,-0.34,0.44,-0.066,0.24],[-0.0246,-0.0246,0.246,-0.2788,0.3608,-0.0541,0.1968],[0,0,0,0,0,0,0]]},
 };
-/* 强化挥刀曲线：慢蓄力 -> 鞭打式末段暴冲 -> 命中过冲+刀身阻尼震颤回弹 -> 刀皮专属收刀 */
+const DRAW_KA=[-0.01, 0.018, -0.3, -0.1, -0.35, 0.02, 0.65];
+const DRAW_KB=[-0.03, 0.028, 0.22, 0.15, 0.28, -0.03, -0.25];
+const DRAW_SMALL_KA=[0, 0.03, -0.2, -0.1, -0.2, 0.02, 0.6];
+const DRAW_SMALL_KB=[-0.02, 0.04, 0.14, 0.12, 0.18, -0.03, -0.2];
+const MID_BASE=[0,0];
+const SMALL_BASE=[-0.05, 0.08, 0];
+const KF_SMALL={
+  hack:{frames:[[0,0,0,0,0,0,0],[-0.015,0.025,-0.22,0.28,-0.64,0,-0.14],[-0.006,-0.01,0.14,-0.2,0.2,-0.056,0.16],[-0.0049,-0.0082,0.1148,-0.164,0.164,-0.0459,0.1312],[0,0,0,0,0,0,0]]},
+  thrust:{frames:[[0,0,0,0,0,0,0],[0,0.015,-0.18,0.22,-0.16,0.02,0],[-0.044,0.01,0.05,-0.05,0.06,-0.11,0.06],[-0.0361,0.0082,0.041,-0.041,0.0492,-0.0902,0.0492],[0,0,0,0,0,0,0]]},
+  back:{frames:[[0,0,0,0,0,0,0],[0.034,-0.015,-0.05,-0.24,-0.47,0,0.12],[-0.02,0.025,0.08,0.36,0.16,-0.056,-0.14],[-0.0164,0.0205,0.0656,0.2952,0.1312,-0.0459,-0.1148],[0,0,0,0,0,0,0]]},
+  slam:{frames:[[0,0,0,0,0,0,0],[0,0.046,-0.1,0.42,-0.26,0,-0.1],[-0.009,-0.02,0.1,-0.26,0.2,-0.056,0.18],[-0.0074,-0.0164,0.082,-0.2132,0.164,-0.0459,0.1476],[0,0,0,0,0,0,0]]},
+};
 function exKnifeSampleAct(actKey, t, tHit, k, out){
   const A=KF3215_ACT[actKey]||KF3215_ACT.hack, F=A.frames;
   const tw=tHit*(actKey==='thrust'?0.58:0.62), th=Math.min(0.86,tHit+(actKey==='slam'?0.16:0.125));
@@ -3109,7 +3096,7 @@ function exKnifeSampleAct(actKey, t, tHit, k, out){
   return out;
 }
 
-/* ===== 3.119 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
+/* ===== 3.120 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
 /* 关键帧：[it, dxF, dyF, dxT, dyT, dzF, dzT, roll, mode]（偏移单位 ky=h/720；拳头偏移在右下区保证手臂连袖伸出画外） */
 const EX_INS_DEF={
   k0:{ dur:4.8, name:"黑鹰式翻腕验刃",
@@ -3431,6 +3418,26 @@ function exKnifeRunInspectNew(dtReal, w, h, portrait, sx, sy, zc, hs, Q0, pTipH,
   return true;
 }
 
+function exKnifeSampleRigid(actKey, t, tHit, tbl){
+  const SRC=tbl||KF3215_ACT;
+  const A=(typeof SRC!=='undefined'&&SRC[actKey])||KF3215_ACT.hack, F=A.frames;
+  const tw=tHit*0.62, th=Math.min(0.88,tHit+(actKey==='slam'?0.16:0.125));
+  const S=vmSmooth, out=[0,0,0,0,0,0,0];
+  if(t<=0||t>=1) return out;
+  let a,b,u;
+  if(t<tw){ a=F[0]; b=F[1]; u=S(t/Math.max(1e-4,tw)); }
+  else if(t<tHit){ a=F[1]; b=F[2]; u=Math.pow((t-tw)/Math.max(1e-4,tHit-tw),2.45); }
+  else if(t<th){ a=F[2]; b=F[3]; u=S((t-tHit)/Math.max(1e-4,th-tHit)); }
+  else { a=F[3]; b=F[4]; u=S((t-th)/Math.max(1e-4,1-th)); }
+  for(let i=0;i<7;i++) out[i]=a[i]+(b[i]-a[i])*u;
+  if(t>=tHit){
+    const ts=(t-tHit)/Math.max(0.55,(typeof meleeRate==='number'?meleeRate:2.0));
+    const osc=Math.exp(-22*ts)*Math.sin(78*ts);
+    const amp=(actKey==='slam'?1.25:(actKey==='thrust'?0.65:1.0));
+    out[2]+=0.07*amp*osc; out[3]+=0.06*amp*osc; out[6]+=0.14*osc;
+  }
+  return out;
+}
 function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   if(curWpn!=='tknife'||!handR||!KNIFE_FX.root){
     if(handR&&handR.userData.longSleeve) handR.userData.longSleeve.visible=false;
@@ -3457,8 +3464,8 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   const off=window.__kf3115Tune||null;
   let sx, sy, zc=-0.40, hs=0.60, bTilt=0;
   if(portrait){
-    if(touch){ sx=w*0.556; sy=h*0.70; zc=-0.38; hs=0.54; bTilt=0;
-        if(h<780){ sx=w*0.556; sy=h*0.66; hs=0.52; bTilt=0.06; } else if(h<830){ sx=w*0.556; sy=h*0.68; hs=0.52; bTilt=0; }
+    if(touch){ sx=w*0.556; sy=h*0.68; zc=-0.38; hs=0.52; bTilt=0;
+        if(h<780){ sx=w*0.556; sy=h*0.66; hs=0.52; bTilt=0; } else if(h<830){ sx=w*0.556; sy=h*0.68; hs=0.52; bTilt=0; }
         if(typeof gameMode!=='undefined'&&gameMode!=='extract'){ sx=w*0.556; sy=h*0.68; hs=0.52; bTilt=0; } }
     else{ sx=w*0.556; sy=h*0.68; zc=-0.38; hs=0.52; bTilt=0; }
   }else{
@@ -3500,84 +3507,85 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     }
   }
 
-  /* 基准姿态：原生方块手姿 + 刀面正对镜头 */
-  const _brz=(off&&off.brz!=null)?off.brz:(bTilt||0), _bry=0, _brx=0;
-  const Q0=new THREE.Quaternion().setFromEuler(_kfEuler.set(off&&off.brx!=null?off.brx:_brx,off&&off.bry!=null?off.bry:_bry,off&&off.brz!=null?off.brz:_brz,'YXZ')).multiply(_kfBaseQ);
-  const Q=Q0.clone();
-  const P=new THREE.Vector3(vp[0],vp[1],vp[2]);   /* 相机空间绝对位置（viewModel 在相机下无旋转） */
+  /* 3.120 三角洲战术刀：拳头采样中心精确屏幕锚定（安全走廊内发力拧腕）+ 刀身大角度独立挥砍 */
+  const _brz=(off&&off.brz!=null)?off.brz:(bTilt||0);
+  const Q0=new THREE.Quaternion().setFromEuler(_kfEuler.set(off&&off.brx!=null?off.brx:0,off&&off.bry!=null?off.bry:0,off&&off.brz!=null?off.brz:_brz,'YXZ')).multiply(_kfBaseQ);
   const tipLoc=(KNIFE_FX.tipLocal||new THREE.Vector3(0,0,-0.40));
   const pTipH=new THREE.Vector3(gunRoot.position.x,0,gunRoot.position.z).add(tipLoc.clone().multiplyScalar(KNIFE_FX.root.scale.x||1).applyQuaternion(_kfGripQ));
+  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true;
+  if(handR.userData.wristPivot) handR.userData.wristPivot.quaternion.set(0,0,0,1);
+  const P=new THREE.Vector3(vp[0],vp[1],vp[2]);
+  let Q=Q0.clone();
 
   let sprinting=(typeof playerSprint!=='undefined'&&playerSprint)||(typeof keys!=='undefined'&&(keys['ShiftLeft']||keys['ShiftRight'])&&typeof playerMoving!=='undefined'&&playerMoving);
   if(window.__forceRun!=null) sprinting=!!window.__forceRun;
   exKnifeRunB+=((sprinting?1:0)-exKnifeRunB)*Math.min(1,(dt||0.016)*8.5);
   const bt=(typeof bobT!=='undefined')?bobT:armT*6.0;
 
-  /* 待机呼吸 */
-  P.y+=Math.sin(armT*2.1)*0.0014; P.x+=Math.sin(armT*1.3)*0.001;
-
-  /* 跑刀：整只手带着刀往右下压低、刀尖前压，随步伐节奏摆腕起伏 */
-  if(exKnifeRunB>0.002){
-    const w1=Math.sin(bt), w2=Math.cos(bt);
-    P.x+=(0.002+w2*0.005)*exKnifeRunB; P.y+=(-0.004-Math.abs(w1)*0.005)*exKnifeRunB; P.z+=(0.003*w1)*exKnifeRunB;
-    _kfTmpQ1.setFromEuler(_kfEuler.set(-0.12-0.06*w1, 0.14+0.05*w2, 0.14*w1+0.08,'YXZ'));
-    _kfTmpQ2.identity().slerp(_kfTmpQ1,exKnifeRunB);
-    Q.premultiply(_kfTmpQ2);
+  let cur=[0,0,0,0,0,0,0];
+  cur[3]+=Math.sin(armT*2.1)*0.015; cur[1]+=Math.sin(armT*2.1)*0.001;
+  const rB=exKnifeRunB, w1=Math.sin(bt), w2=Math.cos(bt);
+  if(rB>0.002){
+    /* 冲刺：拳头在安全走廊内前收随步伐起伏，刀身压低前倾大幅摆臂 */
+    const runC=[-0.010+0.010*w2, 0.018+0.010*w1, 0.04+0.05*w2, -0.20+0.05*w1, -0.10+0.05*w1, -0.025, 0.10*w2];
+    for(let i=0;i<7;i++) cur[i]=(cur[i]*(1-rB))+runC[i]*rB;
   }
 
-  /* 挥刀：整臂大弧线劈砍（双目标解算刀身方向扫过准星，命中帧精确对齐伤害结算帧） */
-  if(meleeT>0){
+  const isSwing=(meleeT>0&&!(typeof EX_INS!=='undefined'&&EX_INS.on));
+  if(isSwing){
     const t=Math.max(0,Math.min(1,mt||0));
     const kind=meleeKind||'k1';
     const actKey=(kind==='kth'||kind==='kthh'||kind==='thrust')?'thrust':
                  (kind==='k2')?'back':
                  (kind==='k3'||kind==='slam')?'slam':'hack';
-    /* 精确求当前这一段的伤害结算进度 tHit = (delay/1000) * meleeRate */
     let tHit=0.38;
     try{
       const ms=(CUR_KSEG&&CUR_KSEG.delay)||175;
       const rate=(typeof meleeRate==='number'&&meleeRate>0.2)?meleeRate:1.9;
       tHit=Math.max(0.20,Math.min(0.70,(ms/1000)*rate));
     }catch(e){}
-    const pk=portrait?Math.max(0.38,Math.min(0.64,(w/h)*1.28)):1.0, ky=h/720;
-    /* 待机刀尖在屏幕上的精确像素位置与深度（用于相对偏移与首尾无缝衔接） */
-    const tipCam=P.clone().add(pTipH.clone().multiplyScalar(hs).applyQuaternion(Q0));
-    const tipNdc=tipCam.clone().applyMatrix4(camera.projectionMatrix);
-    const t0x=(tipNdc.x+1)*0.5*w, t0y=(1-tipNdc.y)*0.5*h, t0z=tipCam.z;
-    const arr=exKnifeSampleAct(actKey, t, tHit, kf3115Sample, [0,0,0,0,0,0,0]);
+    const useSmall=portrait&&touch&&h<780;
+    const a=exKnifeSampleRigid(actKey,t,tHit,useSmall?KF_SMALL:null);
+    for(let i=0;i<7;i++) cur[i]+=a[i];
     if(t>=tHit&&EX_KCAM.hitKey!==(player._mtok||0)){
       EX_KCAM.hitKey=(player._mtok||0);
       const isHvK=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
       exKcamSwingImpulse(meleeKind, isHvK?0.50:0.32);
       shake=Math.max(shake, isHvK?0.45:0.30);
     }
-    const fx=sx+arr[0]*pk*ky, fy=sy+arr[1]*ky;
-    const tx=t0x+arr[2]*pk*ky, ty=t0y+arr[3]*ky;
-    exKnifeSolvePose(fx,fy,tx,ty,zc+arr[4],(zc+arr[4])+arr[5],arr[6],Q0,pTipH,hs,P,Q);
   }
 
-  /* 拔刀 0.22s：手带刀从右下方抬起入位 */
-  exKnifeDrawT=Math.min(1,exKnifeDrawT+dt/0.22);
-  if(exKnifeDrawT<1&&meleeT<=0){
-    const dk=1-vmSmooth(exKnifeDrawT);
-    P.y-=0.10*dk; P.x+=0.03*dk;
-    _kfTmpQ1.setFromEuler(_kfEuler.set(-0.35*dk,0.2*dk,0.45*dk,'XYZ'));
-    Q.premultiply(_kfTmpQ1);
+  exKnifeDrawT=Math.min(1,exKnifeDrawT+dt/0.40);
+  if(exKnifeDrawT<1&&meleeT<=0&&!(typeof EX_INS!=='undefined'&&EX_INS.on)){
+    const u=exKnifeDrawT, S=vmSmooth;
+    const useSmK=portrait&&touch&&h<780;
+    const kA=useSmK?DRAW_SMALL_KA:DRAW_KA;
+    const kB=useSmK?DRAW_SMALL_KB:DRAW_KB;
+    if(u<0.32){ const v=S(u/0.32); cur=kA.map(x=>x*v); }
+    else if(u<0.68){ const v=S((u-0.32)/0.36); cur=kA.map((x,i)=>x+(kB[i]-x)*v); }
+    else { const v=S((u-0.68)/0.32); cur=kB.map(x=>x*(1-v)); }
   }
 
-  /* 检视（F）：手紧握刀举到身前，刀身指向稳定，绕刀身自身长轴翻腕滚转展示宽面→背齿→刃线（刀永不脱手） */
+  if(!(typeof EX_INS!=='undefined'&&EX_INS.on)){
+    const useSmall=portrait&&touch&&h<780;
+    /* 原生手刀一体基座：小屏采用搜索验证的全绿基座偏移(-0.02, +0.07, rz=0.2)，其余屏温和上提 */
+    const isMidT=portrait&&touch;
+    const lx=useSmall?SMALL_BASE[0]:(isMidT?MID_BASE[0]:0), ly=useSmall?SMALL_BASE[1]:(isMidT?MID_BASE[1]:0);
+    P.set(vp[0]+lx+cur[0], vp[1]+ly+cur[1], vp[2]+cur[5]);
+    const rzBase=useSmall?SMALL_BASE[2]:0;
+    const Rq=new THREE.Quaternion().setFromEuler(_kfEuler.set(cur[3],cur[2],cur[4]+rzBase,'YXZ'));
+    Q=Rq.multiply(Q0);
+    if(cur[6]){ const ax=pTipH.clone().normalize(); Q.multiply(new THREE.Quaternion().setFromAxisAngle(ax,cur[6])); }
+    handR.quaternion.copy(Q);
+    if(handR.userData.wristPivot) handR.userData.wristPivot.quaternion.set(0,0,0,1);
+    viewModel.position.copy(P); handR.position.set(0,0,0); handR.quaternion.copy(Q);
+  }
+
+  /* 检视（F）：9 刀专属检视引擎 */
   if(typeof EX_INS!=='undefined'&&EX_INS.on){
     const _pkp=portrait?Math.max(0.38,Math.min(0.64,(w/h)*1.28)):1.0;
     exKnifeRunInspectNew(dt, w, h, portrait, sx, sy, zc, hs, Q0, pTipH, P, Q, _pkp, h/720);
   }else{ window.__exKnifePhLabel=''; }
-
-  /* P 为相机空间目标位置：viewModel 在相机下直接设 P，handR 局部归零（刀始终焊在 handR 原点） */
-  handR.position.set(0,0,0);
-  if(portrait&&touch&&w<410){ const _ksid=(typeof EX3!=='undefined'&&EX3.kSkin)||'k0'; if(_ksid==='k8'||_ksid==='k3'||_ksid==='k5'){ P.x+=(w<370?(0.010+0.006*exKnifeRunB):(0.008-0.006*exKnifeRunB)); P.y+=(0.006+0.012*exKnifeRunB); } else if(_ksid==='k1') P.x-=0.0045; }
-  viewModel.position.copy(P);
-  handR.quaternion.copy(Q);
-  if(handR.userData.base){ handR.userData.base.p.set(0,0,0); handR.userData.base.q.copy(Q); }
-  try{ exKcamStep(rdt); }catch(e){}
 }
 function applyGrip(key){
   try{ if(typeof gunLight!=='undefined'&&gunLight) gunLight.intensity=(key==='tknife')?0.92:0.72; }catch(e){}
@@ -3837,7 +3845,7 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.119 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
+    /* ===== 3.120 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
        刀长沿本地 -Z、刀宽沿本地 X（宽面法线 Y 朝镜头）、厚度沿 Y；拳头包住 z∈[-0.03,0.05] 的握柄段。 */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
     const rr=KS?KS.r:1, skid=KS?KS.id:'k0';
