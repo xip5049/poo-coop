@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.118 -->
+<!-- 版本编号：3.119 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.118]</title>
+<title>屎命召唤：机长突围 2 [3.119]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1639,7 +1639,7 @@ body.touch-mode #btnSlide{left:14px!important;bottom:118px!important;right:auto!
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.118</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.119</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2048,7 +2048,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.118";
+const VERSION="3.119";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2965,7 +2965,7 @@ function exKnifeSolvePose(fx, fy, tx, ty, zcF, zcT, roll, Q0, pTipH, hs, outP, o
   outQ.copy(_kfQB).multiply(_kfQA).multiply(Q0);
 }
 /* 动作姿态关键帧：[dxF, dyF, dxT, dyT, dzF, dzT, roll]，dx/dy 单位 = h/720（dx 再乘竖屏收敛系数 pk），偏移相对待机拳头与待机刀尖 */
-/* ===== 3.118 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
+/* ===== 3.119 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
 const EX_KCAM={px:0,vx:0,py:0,vy:0,pz:0,vz:0, lastT:0, hitKey:-1};
 let CUR_KSEG={delay:175, rate:2.2, id:'k0', step:0};
 let EX_SAW_GAIN=null, EX_SAW_OSC=null;
@@ -3109,7 +3109,7 @@ function exKnifeSampleAct(actKey, t, tHit, k, out){
   return out;
 }
 
-/* ===== 3.118 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
+/* ===== 3.119 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
 /* 关键帧：[it, dxF, dyF, dxT, dyT, dzF, dzT, roll, mode]（偏移单位 ky=h/720；拳头偏移在右下区保证手臂连袖伸出画外） */
 const EX_INS_DEF={
   k0:{ dur:4.8, name:"黑鹰式翻腕验刃",
@@ -3440,13 +3440,13 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     const wp=new THREE.Group(); wp.position.set(0.05,0,0); wp.name='wristPivot';
     const armArr=handR.userData.arm||[];
     for(const m of armArr){ if(m){ handR.remove(m); m.position.x-=0.05; wp.add(m); } }
-    const ls=new THREE.Mesh(new THREE.BoxGeometry(0.76,0.086,0.098), new THREE.MeshBasicMaterial({color:0x2b3540}));
-    ls.position.set(0.48,0,0);
+    const ls=new THREE.Mesh(new THREE.BoxGeometry(2.56,0.088,0.100), new THREE.MeshBasicMaterial({color:0x2b3540}));
+    ls.position.set(1.32,0,0);
     ls.name='longSleeve'; ls.visible=false; wp.add(ls);
     handR.add(wp);
     handR.userData.wristPivot=wp; handR.userData.longSleeve=ls;
   }
-  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=(typeof EX_INS!=='undefined'&&EX_INS.on);
+  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true;
   if(handR.userData.wristPivot && !(typeof EX_INS!=='undefined'&&EX_INS.on)){
     const _wq=handR.userData.wristPivot.quaternion, _iq=new THREE.Quaternion();
     _wq.slerp(_iq, Math.min(1, dt*14)); if(Math.abs(_wq.w-1)<1e-4) _wq.set(0,0,0,1);
@@ -3837,7 +3837,7 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.118 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
+    /* ===== 3.119 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
        刀长沿本地 -Z、刀宽沿本地 X（宽面法线 Y 朝镜头）、厚度沿 Y；拳头包住 z∈[-0.03,0.05] 的握柄段。 */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
     const rr=KS?KS.r:1, skid=KS?KS.id:'k0';
