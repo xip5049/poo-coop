@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.114 -->
+<!-- 版本编号：3.115 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.114]</title>
+<title>屎命召唤：机长突围 2 [3.115]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1639,7 +1639,7 @@ body.touch-mode #btnSlide{left:14px!important;bottom:118px!important;right:auto!
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.114</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.115</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2048,7 +2048,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.114";
+const VERSION="3.115";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2776,7 +2776,7 @@ function exKnifeEnvMap(){
   return KNIFE_ENV_TEX;
 }
 const EX_KNIFE_HS=1.0, EX_KNIFE_PALM_X=0.0, EX_KNIFE_SCALE=1.16;
-let exKnifeDrawT=1, exKnifeLastSkin='', EX_TAC_GLOVE=null;
+let exKnifeDrawT=1, exKnifeRunB=0, exKnifeLastSkin='', EX_TAC_GLOVE=null;
 /* 3.113 战术手套 v5：四指正面 C 形抱柄、手背护壳与拇指在刀背上方、动态屏幕方向小臂往右下斜伸 */
 let EX_GLOVE_ARM=null;
 let _gloveBoxMat=null;
@@ -2852,285 +2852,169 @@ function exKnifeBuildTacGlove(){
   return g;
 }
 function exKnifeHandLook(on){
+  /* 3.115 持刀直接用游戏拿枪的原生方块肉色手（与持枪/我的世界一致），不再换黑手套 */
   if(typeof handR==='undefined'||!handR) return;
-  if(on) exKnifeBuildTacGlove();
-  if(EX_TAC_GLOVE) EX_TAC_GLOVE.visible=!!on;
-  if(EX_KHAND_EXTRA) EX_KHAND_EXTRA.visible=!!on;
-  if(handR.userData.arm) for(const m of handR.userData.arm) m.visible=!on;
+  if(EX_TAC_GLOVE) EX_TAC_GLOVE.visible=false;
+  if(handR.userData.arm) for(const m of handR.userData.arm) m.visible=true;
   if(handR.userData.pengParts) for(const m of handR.userData.pengParts) m.visible=false;
 }
+/* 3.115 手刀一体关键帧：[t, 手掌屏幕空间位移 dx,dy,dz, 绕相机轴旋转 rx,ry,rz]（刀焊在手掌里，只转整只手） */
+const KF_3115_HACK=[[0,0,0,0,0,0,0],[0.20,0.10,0.11,0.03,-0.16,-0.28,-0.30],[0.28,0.12,0.13,0.035,-0.20,-0.34,-0.36],[0.44,-0.23,-0.14,-0.05,0.10,0.45,0.34],[0.55,-0.24,-0.15,-0.05,0.10,0.45,0.35],[1.00,0,0,0,0,0,0]];
+const KF_3115_BACK=[[0,0,0,0,0,0,0],[0.20,-0.16,-0.05,0.02,0.12,0.34,0.22],[0.28,-0.18,-0.06,0.02,0.14,0.38,0.25],[0.44,0.11,0.09,-0.06,-0.18,-0.34,-0.22],[0.55,0.12,0.10,-0.06,-0.18,-0.34,-0.24],[1.00,0,0,0,0,0,0]];
+const KF_3115_SLAM=[[0,0,0,0,0,0,0],[0.20,0.04,0.15,0.04,-0.28,-0.10,-0.12],[0.28,0.05,0.17,0.045,-0.32,-0.12,-0.14],[0.43,-0.06,-0.19,-0.12,0.16,0.22,0.26],[0.55,-0.06,-0.19,-0.12,0.16,0.22,0.26],[1.00,0,0,0,0,0,0]];
+const KF_3115_THRUST=[[0,0,0,0,0,0,0],[0.20,0.10,-0.02,0.09,-0.10,0.16,0.08],[0.28,0.11,-0.025,0.10,-0.12,0.20,0.10],[0.43,-0.15,0.0,-0.23,-0.34,0.30,0.08],[0.56,-0.15,0.0,-0.23,-0.34,0.30,0.08],[1.00,0,0,0,0,0,0]];
+function kf3115Sample(K,t){
+  let i=0; if(t>=1) i=K.length-1; else { while(i<K.length-2&&t>=K[i+1][0]) i++; }
+  const a=K[i], b=K[Math.min(i+1,K.length-1)], sp=Math.max(1e-5,b[0]-a[0]);
+  let u=Math.max(0,Math.min(1,(t-a[0])/sp)); u=vmSmooth(u);
+  return [a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u, a[3]+(b[3]-a[3])*u, a[4]+(b[4]-a[4])*u, a[5]+(b[5]-a[5])*u, a[6]+(b[6]-a[6])*u];
+}
+const _kfBaseQ=new THREE.Quaternion(0.41624,0.16357,-0.33579,0.829).normalize();
+const _kfGripQ=new THREE.Quaternion(0.06211,0.28566,0.4295,0.85444).normalize();
+const _kfTmpQ1=new THREE.Quaternion(), _kfTmpQ2=new THREE.Quaternion(), _kfEuler=new THREE.Euler();
+
 function exKnifeApplyGripCustom(){
   const g=gripFor('tknife');
-  curGrip={r:[0,0,0], l:null, two:false, pose:g.pose||'knife', kind:'melee', sc:1, L:.22, lRot:[0,0,0]};
-  if(handR.parent!==viewModel) viewModel.add(handR);
+  curGrip={r:[0,0,0], l:null, two:false, pose:g.pose||'knife', kind:'melee', sc:1, L:.24, lRot:[0,0,0]};
+  if(viewModel.parent!==camera) camera.add(viewModel);
+  viewModel.position.set(0.326,-0.12,-0.42); viewModel.rotation.set(0,0,0); viewModel.quaternion.identity(); viewModel.scale.setScalar(1);
+  if(holdPivot.parent!==viewModel) viewModel.add(holdPivot);
+  holdPivot.position.set(0,0,0); holdPivot.rotation.set(0,0,0); holdPivot.quaternion.identity();
+  holdPivot.add(handR);
   if(handL.parent!==viewModel) viewModel.add(handL);
   handL.visible=false;
-  viewModel.scale.setScalar(1); viewModel.position.set(0,0,0); viewModel.rotation.set(0,0,0);
-  holdPivot.position.set(0,0,0); holdPivot.rotation.set(0,0,0);
-  handR.scale.setScalar(1);
-  handR.position.set(0,0,0); handR.quaternion.identity();
   exKnifeHandLook(true);
-  handR.userData.base={p:handR.position.clone(),q:handR.quaternion.clone()};
+  handR.position.set(0,0,0);
+  handR.quaternion.copy(_kfBaseQ);
+  handR.scale.setScalar(0.48);
   handR.add(gunRoot);
   gunRoot.scale.setScalar(1);
-  gunRoot.position.set(0,0,0);
-  gunRoot.quaternion.identity();
+  gunRoot.position.set(0.04,0,0);
+  gunRoot.quaternion.copy(_kfGripQ);
   gunRoot.userData.meleeAim=true; gunRoot.userData.basePos=gunRoot.position.clone();
-  if(KNIFE_FX.root){ KNIFE_FX.root.position.set(0,0,-0.042); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(EX_KNIFE_SCALE); }
+  if(KNIFE_FX.root){
+    const hv=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
+    KNIFE_FX.root.position.set(0,0,0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(hv?1.18:1.0);
+  }
+  handR.userData.base={p:handR.position.clone(),q:handR.quaternion.clone()};
   exKnifeDrawT=0;
 }
-/* 关键帧：[t, 掌心偏移 dx,dy,dz, 刀身指向 dx,dy,dz, 绕柄滚角 rb]（mt 0→1；轻横斩峰值 mt≈0.38 对齐 175ms*2.15） */
-const EX_KF=[
- ['slash1',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.14,  0.075, 0.035, 0.030,    0.45,0.85,-0.24,  0.34],
-  [0.22,  0.088, 0.040, 0.035,    0.62,0.74,-0.25,  0.40],
-  [0.35, -0.030,-0.015,-0.085,   -0.86,0.40,-0.30, -0.18],
-  [0.43, -0.095,-0.035,-0.090,   -0.92,0.22,-0.30, -0.32],
-  [0.58, -0.105,-0.040,-0.070,   -0.86,0.28,-0.40, -0.28],
-  [0.82, -0.020, 0.005,-0.010,   -0.52,0.80,-0.28, -0.05],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['slash2',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.15, -0.085, 0.025, 0.020,   -0.92,0.42,-0.20, -0.38],
-  [0.23, -0.092, 0.020, 0.022,   -0.94,0.34,-0.18, -0.44],
-  [0.40,  0.045,-0.025,-0.090,    0.80,0.36,-0.46,  0.34],
-  [0.50,  0.095,-0.035,-0.075,    0.86,0.30,-0.36,  0.46],
-  [0.65,  0.065,-0.025,-0.040,    0.60,0.52,-0.44,  0.30],
-  [0.85,  0.010, 0.005, 0.000,   -0.20,0.92,-0.32,  0.06],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['thrust',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.16,  0.050,-0.032, 0.070,   -0.12,0.22,-0.96,  0.30],
-  [0.25,  0.056,-0.036, 0.082,   -0.10,0.20,-0.97,  0.34],
-  [0.38,  0.020,-0.010,-0.095,   -0.04,0.06,-0.99,  0.08],
-  [0.50,  0.018,-0.008,-0.090,   -0.04,0.06,-0.99,  0.08],
-  [0.68,  0.010, 0.000,-0.030,   -0.18,0.52,-0.84,  0.14],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['cleaveUp',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.20, -0.065,-0.110, 0.030,    0.28,-0.90,-0.30, -0.34],
-  [0.28, -0.070,-0.118, 0.035,    0.30,-0.92,-0.26, -0.40],
-  [0.44, -0.025, 0.085,-0.090,   -0.34,0.92,-0.20,  0.26],
-  [0.53, -0.018, 0.100,-0.075,   -0.28,0.94,-0.18,  0.30],
-  [0.70, -0.010, 0.055,-0.030,   -0.32,0.90,-0.24,  0.16],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['hSlash',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.20,  0.110, 0.065, 0.030,    0.70,0.68,-0.24,  0.50],
-  [0.28,  0.122, 0.070, 0.032,    0.82,0.54,-0.22,  0.56],
-  [0.44, -0.080,-0.030,-0.100,   -0.86,0.28,-0.42, -0.30],
-  [0.54, -0.135,-0.045,-0.080,   -0.94,0.10,-0.32, -0.48],
-  [0.75, -0.055,-0.015,-0.030,   -0.68,0.58,-0.42, -0.20],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['hThrust',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.22,  0.062,-0.040, 0.085,   -0.10,0.24,-0.96,  0.36],
-  [0.31,  0.068,-0.044, 0.096,   -0.08,0.22,-0.97,  0.40],
-  [0.45,  0.016,-0.006,-0.135,   -0.02,0.04,-0.99,  0.06],
-  [0.60,  0.012,-0.005,-0.120,   -0.02,0.04,-0.99,  0.06],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]],
- ['slam',[
-  [0.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00],
-  [0.24,  0.030, 0.150, 0.040,    0.12,0.96,-0.24,  0.12],
-  [0.35,  0.034, 0.165, 0.045,    0.10,0.97,-0.20,  0.14],
-  [0.50,  0.010,-0.095,-0.105,   -0.16,-0.50,-0.85, -0.06],
-  [0.63,  0.008,-0.105,-0.095,   -0.18,-0.54,-0.82, -0.08],
-  [0.82,  0.002,-0.025,-0.020,   -0.30,0.48,-0.82,  0.00],
-  [1.00,  0.000, 0.000, 0.000,   -0.44,0.85,-0.28,  0.00]]]
-];
-const _kfV1=new THREE.Vector3(), _kfV2=new THREE.Vector3(), _kfQh=new THREE.Quaternion(), _kfM4=new THREE.Matrix4(), _kfRoll=new THREE.Quaternion();
-function exKnifeCurveFor(kind){
-  if(kind==='k1') return exKnifeKind()==='heavy'?EX_KF[4][1]:EX_KF[0][1];
-  if(kind==='k2') return EX_KF[3][1];
-  if(kind==='k3') return EX_KF[6][1];
-  if(kind==='kth') return EX_KF[2][1];
-  if(kind==='kthh') return EX_KF[5][1];
-  return EX_KF[0][1];   /* 原版 swing 也统一走新横斩曲线，不再整块乱甩 */
+
+/* 由目标屏幕像素坐标 + 相机空间深度反算 viewModel 位置（保证拳头落在指定像素处） */
+function exKnifePixelToVm(sx, sy, zc){
+  const w=window.innerWidth||1, h=window.innerHeight||1;
+  const fovT=Math.tan(((camera.fov||70)*Math.PI/180)/2), asp=w/h;
+  const nx=(sx/w)*2-1, ny=1-(sy/h)*2;
+  return [nx*(-zc)*fovT*asp, ny*(-zc)*fovT, zc];
 }
-function exKnifeEvalCurve(K, mt, out){
-  let i=0;
-  if(mt>=1) i=K.length-1;
-  else { while(i<K.length-2&&mt>=K[i+1][0]) i++; }
-  const a=K[i], b=K[Math.min(i+1,K.length-1)], span=Math.max(1e-5,b[0]-a[0]);
-  let u=Math.max(0,Math.min(1,(mt-a[0])/span));
-  u=u*u*(3-2*u)*0.55+u*0.45;   /* 半平滑：出刀利落不软 */
-  out.ox=a[1]+(b[1]-a[1])*u; out.oy=a[2]+(b[2]-a[2])*u; out.oz=a[3]+(b[3]-a[3])*u;
-  out.dx=a[4]+(b[4]-a[4])*u; out.dy=a[5]+(b[5]-a[5])*u; out.dz=a[6]+(b[6]-a[6])*u;
-  out.rb=a[7]+(b[7]-a[7])*u;
-  return out;
-}
-/* 由掌心 G、刀身指向 d（相机空间）和绕柄滚角 rb 算出手的姿态 */
-const _kpZ=new THREE.Vector3(), _kpX=new THREE.Vector3(), _kpY=new THREE.Vector3(), _kpF=new THREE.Vector3(), _kpP=new THREE.Vector3();
-let exKnifeTheta=null, EX_KHAND_EXTRA=null;
-const _knN=new THREE.Vector3(), _knNL=new THREE.Vector3(), _knQInv=new THREE.Quaternion(), _knCR=new THREE.Vector3();
-function exKnifeBuildHandDetail(){
-  if(EX_KHAND_EXTRA) return;
-  const g=new THREE.Group();
-  const glove=new THREE.MeshStandardMaterial({color:0x2a313a,roughness:0.85,metalness:0.08});
-  const skin=new THREE.MeshStandardMaterial({color:0xc79a72,roughness:0.8});
-  /* 四指关节凸起（拳头正面）+ 斜搭在柄上的拇指块 + 手背战术护片，让方块手看着像握拳 */
-  for(let i=0;i<4;i++){
-    const k=new THREE.Mesh(new THREE.BoxGeometry(0.030,0.017,0.021),skin);
-    k.position.set(0.012,0.026-i*0.018,0.036); g.add(k);
-  }
-  const th=new THREE.Mesh(new THREE.BoxGeometry(0.028,0.052,0.022),glove);
-  th.position.set(0.036,0.036,-0.012); th.rotation.x=0.45; th.rotation.z=-0.2; g.add(th);
-  const back=new THREE.Mesh(new THREE.BoxGeometry(0.095,0.012,0.078),glove);
-  back.position.set(0.055,0.044,0.0); g.add(back);
-  handR.add(g); EX_KHAND_EXTRA=g;
-}
-/* 由掌心中心 G、刀身指向 d（相机空间）和绕柄滚角 rb 算出整只手+刀的姿态（刀不在手心自转） */
-const _knCam=new THREE.Vector3();
-function exKnifePoseHand(G, d, rb, refX){
-  /* 局部坐标：-Z 刀尖方向、+Y 刀背方向、+X 手背外法线 */
-  _kpZ.copy(d).multiplyScalar(-1).normalize();            /* eZ = 局部 +Z = 柄尾方向 */
-  const rx=refX||[0.45,0.28,1.0];
-  _knCam.set(rx[0],rx[1],rx[2]).normalize();
-  _kpX.copy(_knCam);
-  _kpX.addScaledVector(_kpZ,-_kpX.dot(_kpZ));
-  if(_kpX.lengthSq()<1e-5) _kpX.set(1,0,0).addScaledVector(_kpZ,-_kpZ.x);
-  _kpX.normalize();
-  _kpY.crossVectors(_kpZ,_kpX).normalize();
-  _kfM4.makeBasis(_kpX,_kpY,_kpZ);
-  _kfQh.setFromRotationMatrix(_kfM4);
-  if(rb){ _kfRoll.setFromAxisAngle(new THREE.Vector3(0,0,1),rb); _kfQh.multiply(_kfRoll); }
-  handR.quaternion.copy(_kfQh);
-  handR.position.copy(G);
-  if(typeof EX_GLOVE_ARM!=='undefined'&&EX_GLOVE_ARM){
-    const ad=window.__kfArmDir||[0.78,-0.58,-0.25];
-    _kpX.set(ad[0],ad[1],ad[2]).normalize();
-    _kpY.copy(_kpX).applyQuaternion(handR.quaternion.clone().invert()).normalize();
-    EX_GLOVE_ARM.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),_kpY);
-  }
-  if(handR.userData.base){ handR.userData.base.p.copy(handR.position); handR.userData.base.q.copy(handR.quaternion); }
-}
-/* 屏幕比例点 → 相机空间点（横竖屏构图稳定） */
-function exKnifeScreenPt(sx, sy, depth, out){
-  const tanH=Math.tan(camera.fov*Math.PI/360), asp=(window.innerWidth&&window.innerHeight)?(window.innerWidth/window.innerHeight):camera.aspect;
-  return out.set((sx-0.5)*2*depth*tanH*asp, (0.5-sy)*2*depth*tanH, -depth);
-}
-const _kfG=new THREE.Vector3(), _kfD=new THREE.Vector3(), _kfOut={ox:0,oy:0,oz:0,dx:0,dy:0,dz:0,rb:0}, _kfTmpD=new THREE.Vector3();
-const _knBias=new THREE.Vector3(0.06,0.14,0), _kfRunG=new THREE.Vector3(), _kfRunD=new THREE.Vector3();
-let exKnifeRunB=0, exKnifeWalkB=0;
-/* 3.114 刀手落点插值节点（按屏幕宽度插值，均经真实网格顶点零压键验证） */
-const KFN_POR_IDLE=[{"w":360,"sx":0.66,"sy":0.81,"D":[-0.24,0.83,-0.5],"A":[0.12,-0.4,1.15],"rb":0},{"w":375,"sx":0.66,"sy":0.82,"D":[-0.24,0.83,-0.5],"A":[0.12,-0.4,1.15],"rb":0},{"w":390,"sx":0.62,"sy":0.76,"D":[-0.24,0.83,-0.5],"A":[0.12,-0.4,1.15],"rb":0},{"w":414,"sx":0.68,"sy":0.82,"D":[-0.24,0.83,-0.5],"A":[0.12,-0.4,1.15],"rb":0}];
-const KFN_POR_RUN=[{"w":360,"sx":0.72,"sy":0.872,"D":[-0.25,0.44,-0.86],"A":[0.12,-0.4,1.15],"rb":0.14},{"w":375,"sx":0.68,"sy":0.86,"D":[-0.25,0.44,-0.86],"A":[0.12,-0.4,1.15],"rb":0.14},{"w":390,"sx":0.68,"sy":0.86,"D":[-0.25,0.44,-0.86],"A":[0.12,-0.4,1.15],"rb":0.14},{"w":414,"sx":0.66,"sy":0.82,"D":[-0.25,0.44,-0.86],"A":[0.12,-0.4,1.15],"rb":0.14}];
-const KFN_LAND_IDLE=[{"w":667,"sx":0.68,"sy":0.74,"D":[-0.36,0.8,-0.48],"A":[0.85,-0.42,1.1],"rb":0},{"w":740,"sx":0.72,"sy":0.74,"D":[-0.28,0.84,-0.46],"A":[0.85,-0.42,1.1],"rb":0},{"w":844,"sx":0.76,"sy":0.76,"D":[-0.22,0.85,-0.48],"A":[0.85,-0.42,1.1],"rb":0},{"w":932,"sx":0.76,"sy":0.76,"D":[-0.28,0.84,-0.46],"A":[0.85,-0.42,1.1],"rb":0}];
-const KFN_LAND_RUN=[{"w":667,"sx":0.74,"sy":0.86,"D":[-0.48,0.36,-0.8],"A":[0.85,-0.42,1.1],"rb":0.14},{"w":740,"sx":0.74,"sy":0.82,"D":[-0.48,0.36,-0.8],"A":[0.85,-0.42,1.1],"rb":0.14},{"w":844,"sx":0.76,"sy":0.82,"D":[-0.48,0.36,-0.8],"A":[0.85,-0.42,1.1],"rb":0.14},{"w":932,"sx":0.78,"sy":0.84,"D":[-0.48,0.36,-0.8],"A":[0.85,-0.42,1.1],"rb":0.14}];
-const KFN_PC_IDLE=[{"w":1280,"sx":0.9,"sy":0.74,"D":[-0.36,0.8,-0.48],"A":[0.85,-0.42,1.1],"rb":0}];
-const KFN_PC_RUN=[{"w":1280,"sx":0.9,"sy":0.75,"D":[-0.64,0.3,-0.7],"A":[0.85,-0.42,1.1],"rb":0.14}];
+
 function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   if(curWpn!=='tknife'||!handR||!KNIFE_FX.root) return;
   if(viewModel.parent!==camera) camera.add(viewModel);
-  viewModel.position.set(0,0,0); viewModel.rotation.set(0,0,0); viewModel.quaternion.identity(); viewModel.scale.setScalar(1);
+  const w=window.innerWidth||1, h=window.innerHeight||1, portrait=(w/h)<1.0;
+  const touch=!!(document.body&&document.body.classList.contains('touch-mode'));
+  const off=window.__kf3115Tune||null;
+  let sx, sy, zc=-0.40, hs=0.54, bTilt=0;
+  if(portrait){
+    if(touch){ sx=w*0.632; sy=h*0.702; zc=-0.40; hs=0.52; bTilt=0;
+        if(h<780){ sx=w*0.60; sy=h*0.672; } else if(h<830){ sx=w*0.622; sy=h*0.692; } }
+    else{ sx=w*0.64; sy=h*0.74; zc=-0.40; hs=0.52; bTilt=0; }
+  }else{
+    if(touch){ sx=w*0.719; sy=h*0.759; zc=-0.40; hs=0.50; bTilt=0; if(w<700){ sx=w*0.692; sy=h*0.76; } }
+    else{ sx=w*0.72; sy=h*0.758; zc=-0.40; hs=0.54; bTilt=0; }
+  }
+  if(off){ if(off.sx!=null) sx=off.sx; if(off.sy!=null) sy=off.sy; if(off.hs!=null) hs=off.hs; }
+  const vp=exKnifePixelToVm(sx,sy,zc);
+  viewModel.position.set(vp[0],vp[1],vp[2]); viewModel.rotation.set(0,0,0); viewModel.quaternion.identity(); viewModel.scale.setScalar(1);
+  if(holdPivot.parent!==viewModel) viewModel.add(holdPivot);
   holdPivot.position.set(0,0,0); holdPivot.rotation.set(0,0,0); holdPivot.quaternion.identity();
-  if(handR.parent!==viewModel) viewModel.add(handR);
+  if(handR.parent!==holdPivot) holdPivot.add(handR);
   if(handL.parent!==viewModel) viewModel.add(handL);
   handL.visible=false;
   exKnifeHandLook(true);
-  handR.scale.setScalar((((window.innerWidth||1)/(window.innerHeight||1))<1.0 && document.body&&document.body.classList.contains('touch-mode'))?0.88:1);
-  handR.add(gunRoot); gunRoot.scale.setScalar(1); gunRoot.quaternion.identity(); gunRoot.position.set(0,0,0);
-  const KS=EX_KNIFE_SCALE, gz0=0.042;
-  KNIFE_FX.root.position.set(0,0,-gz0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(KS);
   try{ if(typeof KFX_TRAIL!=='undefined'&&KFX_TRAIL) KFX_TRAIL.visible=false; }catch(e){}
-  const tipLocalZ=KNIFE_FX.root.userData.tipLocalZ||(-0.20);
-  const reach=-(-gz0 + KS*tipLocalZ);
+  try{ if(typeof gunLight!=='undefined'&&gunLight) gunLight.intensity=0.55; }catch(e){}
 
-  const portrait=((window.innerWidth||1)/(window.innerHeight||1))<1.0;
-  const touch=!!(document.body&&document.body.classList.contains('touch-mode'));
-  try{ if(gunLight) gunLight.intensity=0.35; }catch(e){}
-  /* 按屏幕宽度插值的落点表：保证常见竖屏/横屏尺寸下拳头都在右下角且远离全部按钮 */
-  const lerpT=(t,w)=>{ const out={sx:0,sy:0,D:new THREE.Vector3(),A:new THREE.Vector3(),rb:0}; if(!t||!t.length)return out;
-    let i=0; while(i<t.length-2 && w>t[i+1].w) i++;
-    const a=t[i], b=t[i+1]||a; const u=b.w===a.w?0:Math.max(0,Math.min(1,(w-a.w)/(b.w-a.w)));
-    out.sx=a.sx+(b.sx-a.sx)*u; out.sy=a.sy+(b.sy-a.sy)*u; out.rb=a.rb+(b.rb-a.rb)*u;
-    out.D.set(a.D[0]+(b.D[0]-a.D[0])*u, a.D[1]+(b.D[1]-a.D[1])*u, a.D[2]+(b.D[2]-a.D[2])*u).normalize();
-    out.A.set(a.A[0]+(b.A[0]-a.A[0])*u, a.A[1]+(b.A[1]-a.A[1])*u, a.A[2]+(b.A[2]-a.A[2])*u).normalize();
-    return out; };
-  const W=window.innerWidth||1280;
-  let idleN = portrait ? (touch?lerpT(KFN_POR_IDLE,W):lerpT(KFN_PC_IDLE,Math.max(1000,W))) : (touch?lerpT(KFN_LAND_IDLE,W):lerpT(KFN_PC_IDLE,Math.max(1000,W)));
-  let pF=[idleN.sx,idleN.sy];
-  let D0=idleN.D.clone(), dep=0.62, rb=0.0;
-  window.__kfArmDir=[idleN.A.x,idleN.A.y,idleN.A.z];
-  exKnifeScreenPt(pF[0],pF[1],dep,_kfG);
-  _kfD.copy(D0);
+  const hv=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
+  handR.scale.setScalar(hs*(hv?1.06:1.0));
+  handR.add(gunRoot);
+  gunRoot.position.set(0.04,0,0); gunRoot.quaternion.copy(_kfGripQ); gunRoot.scale.setScalar(1);
+  KNIFE_FX.root.position.set(0,0,0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(hv?1.18:1.0);
+
+  /* 基准姿态：原生方块手姿 + 刀面正对镜头 */
+  const _brz=(off&&off.brz!=null)?off.brz:(bTilt||0), _bry=0, _brx=0;
+  const Q0=new THREE.Quaternion().setFromEuler(_kfEuler.set(off&&off.brx!=null?off.brx:_brx,off&&off.bry!=null?off.bry:_bry,off&&off.brz!=null?off.brz:_brz,'YXZ')).multiply(_kfBaseQ);
+  const Q=Q0.clone();
+  const P=new THREE.Vector3(vp[0],vp[1],vp[2]);   /* 相机空间绝对位置（viewModel 在相机下无旋转） */
 
   let sprinting=(typeof playerSprint!=='undefined'&&playerSprint)||(typeof keys!=='undefined'&&(keys['ShiftLeft']||keys['ShiftRight'])&&typeof playerMoving!=='undefined'&&playerMoving);
-  const walking=!sprinting&&((typeof playerMoving!=='undefined'&&playerMoving)||(typeof move!=='undefined'&&move&&move.lengthSq()>0.02));
   if(window.__forceRun!=null) sprinting=!!window.__forceRun;
   exKnifeRunB+=((sprinting?1:0)-exKnifeRunB)*Math.min(1,(dt||0.016)*8.5);
-  exKnifeWalkB+=((walking?1:0)-exKnifeWalkB)*Math.min(1,(dt||0.016)*7.5);
-  const bt=(typeof bobT!=='undefined')?bobT:armT*5.0;
+  const bt=(typeof bobT!=='undefined')?bobT:armT*6.0;
 
-  /* 待机极轻呼吸（毫米级，确保不擦边按钮） */
-  _kfG.x+=Math.sin(armT*1.4)*0.00035;
-  _kfG.y+=Math.sin(armT*2.0)*0.0004;
+  /* 待机呼吸 */
+  P.y+=Math.sin(armT*2.1)*0.0014; P.x+=Math.sin(armT*1.3)*0.001;
 
-  /* 跑刀：落点切到跑刀插值节点（刀身明显前倾压低），动感主要靠刀尖朝向与手腕滚转摆动，拳头仅轻颠 */
+  /* 跑刀：整只手带着刀往右下压低、刀尖前压，随步伐节奏摆腕起伏 */
   if(exKnifeRunB>0.002){
-    const runN = portrait ? (touch?lerpT(KFN_POR_RUN,W):lerpT(KFN_PC_RUN,Math.max(1000,W))) : (touch?lerpT(KFN_LAND_RUN,W):lerpT(KFN_PC_RUN,Math.max(1000,W)));
-    const sw=Math.sin(bt), cw=Math.cos(bt);
-    exKnifeScreenPt(runN.sx + cw*0.0004*exKnifeRunB, runN.sy + Math.abs(sw)*0.0009*exKnifeRunB, dep, _kfRunG);
-    _kfRunD.copy(runN.D); _kfRunD.x += sw*0.022*exKnifeRunB; _kfRunD.y += cw*0.014*exKnifeRunB; _kfRunD.normalize();
-    _kfG.lerp(_kfRunG,exKnifeRunB);
-    _kfD.lerp(_kfRunD,exKnifeRunB).normalize();
-    const runRoll=runN.rb + sw*0.05*exKnifeRunB;
-    rb=rb*(1-exKnifeRunB)+runRoll*exKnifeRunB;
-    window.__kfArmDir=[runN.A.x*(1-exKnifeRunB)+idleN.A.x*0, runN.A.y, runN.A.z];
-    window.__kfArmDir=[runN.A.x,runN.A.y,runN.A.z];
+    const w1=Math.sin(bt), w2=Math.cos(bt);
+    P.x+=(0.002+w2*0.005)*exKnifeRunB; P.y+=(-0.004-Math.abs(w1)*0.005)*exKnifeRunB; P.z+=(0.003*w1)*exKnifeRunB;
+    _kfTmpQ1.setFromEuler(_kfEuler.set(-0.12-0.06*w1, 0.14+0.05*w2, 0.14*w1+0.08,'YXZ'));
+    _kfTmpQ2.identity().slerp(_kfTmpQ1,exKnifeRunB);
+    Q.premultiply(_kfTmpQ2);
   }
 
+  /* 挥刀：手带刀一体动作（幅度按屏幕尺寸略缩，防竖屏挥出界） */
   if(meleeT>0){
-    exKnifeEvalCurve(exKnifeCurveFor(meleeKind),mt,_kfOut);
-    const pxK=portrait?0.48:1.0;
-    const wD=Math.min(1,mt/0.12)*(1-Math.max(0,Math.min(1,(mt-0.70)/0.30)));
-    _kfG.x+=_kfOut.ox*pxK; _kfG.y+=_kfOut.oy*(portrait?0.85:1); _kfG.z+=_kfOut.oz;
-    _kfTmpD.set(_kfOut.dx*(portrait?0.85:1),_kfOut.dy,_kfOut.dz).normalize();
-    _kfD.lerp(_kfTmpD,wD).normalize();
-    rb=rb*(1-wD)+_kfOut.rb*Math.min(1,wD*1.2);
-    const isTh=(meleeKind==='kth'||meleeKind==='kthh');
-    if(isTh){
-      const wTip=Math.max(0,Math.min(1,(mt-0.18)/0.14))*(1-Math.max(0,Math.min(1,(mt-0.62)/0.28)));
-      if(wTip>0.001){
-        exKnifeScreenPt(portrait?0.525:0.518,portrait?0.478:0.482,portrait?0.68:0.62,_kfTmpD);
-        const aimD=_kfTmpD.clone().sub(_kfG).normalize();
-        const gIk=_kfTmpD.clone().addScaledVector(aimD,-reach);
-        _kfG.lerp(gIk,wTip);
-        _kfD.copy(_kfTmpD).sub(_kfG).normalize();
-      }
-    }
+    const t=Math.max(0,Math.min(1,mt||0));
+    const kind=meleeKind||'k1';
+    const K=(kind==='kth'||kind==='kthh'||kind==='thrust')?KF_3115_THRUST:
+            (kind==='k2')?KF_3115_BACK:
+            (kind==='k3'||kind==='slam'||kind==='swing')?KF_3115_SLAM:KF_3115_HACK;
+    const k=kf3115Sample(K,t);
+    const pk=portrait?0.62:1.0;
+    /* 关键帧位移是相对手掌基准的相机空间偏移，直接加到 P 上 */
+    P.x+=k[0]*pk; P.y+=k[1]*pk; P.z+=k[2];
+    _kfTmpQ1.setFromEuler(_kfEuler.set(k[3],k[4],k[5],'XYZ'));
+    Q.premultiply(_kfTmpQ1);
   }
-  /* 拔刀抬起 0.26s */
-  exKnifeDrawT=Math.min(1,exKnifeDrawT+dt/0.26);
+
+  /* 拔刀 0.22s：手带刀从右下方抬起入位 */
+  exKnifeDrawT=Math.min(1,exKnifeDrawT+dt/0.22);
   if(exKnifeDrawT<1&&meleeT<=0){
     const dk=1-vmSmooth(exKnifeDrawT);
-    _kfG.y-=0.22*dk; _kfG.x+=0.04*dk;
-    _kfD.lerp(new THREE.Vector3(0.15,-0.85,-0.50).normalize(),dk*0.75).normalize();
+    P.y-=0.10*dk; P.x+=0.03*dk;
+    _kfTmpQ1.setFromEuler(_kfEuler.set(-0.35*dk,0.2*dk,0.45*dk,'XYZ'));
+    Q.premultiply(_kfTmpQ1);
   }
-  /* 检视（V）：举刀到画面中央偏右，花腕回旋→翻腕看刃→近看刀工→收回右下待机 */
-  if(typeof EX_INS!=='undefined'&&EX_INS.on){
-    const dur=EX_INS.dur||4.2, it=Math.max(0,Math.min(1,EX_INS.t/dur));
-    const wIn=vmSmooth(Math.min(1,it/0.09))*(1-vmSmooth(Math.max(0,(it-0.88)/0.12)));
-    const gi=exKnifeScreenPt(portrait?0.50:0.56,portrait?0.55:0.54,0.52,new THREE.Vector3());
-    const di=new THREE.Vector3(-0.24,0.95,-0.20).normalize();
-    let rbi=0.0, ph=1;
-    if(it<0.10){ ph=1; const u=vmSmooth(it/0.10); rbi=-0.18+0.5*u; di.lerp(new THREE.Vector3(-0.22,0.95,-0.20).normalize(),u).normalize(); }
-    else if(it<0.34){ ph=2; const u=vmSmooth((it-0.10)/0.24); rbi=0.32-6.283*u; di.set(-0.16,0.96,-0.20).normalize(); }
-    else if(it<0.56){ ph=3; const u=vmSmooth((it-0.34)/0.22); rbi=-5.96+1.55*u; di.set(0.22,0.95,-0.22).normalize(); }
-    else if(it<0.80){ ph=5; const u=vmSmooth((it-0.56)/0.24); gi.z=-0.44; rbi=-4.41+4.23*u; di.set(-0.30,0.92,-0.26).normalize(); }
-    else { ph=6; const u=vmSmooth((it-0.80)/0.20); rbi=-0.18*(1-u); di.lerp(D0,u).normalize(); }
-    EX_INS.ph=ph;
-    window.__exKnifePhLabel=(ph===1?'战术小刀  |  ① 出刀亮相':ph===2?'战术小刀  |  ② 花腕回旋':ph===3?'战术小刀  |  ③ 翻腕验刃':ph===5?'战术小刀  |  ⑤ 近看刀工':'战术小刀  |  ⑥ 收刀归位');
-    _kfD.lerp(di,wIn).normalize();
-    rb=rb*(1-wIn)+rbi*wIn;
-    _kfG.lerp(gi,wIn);
-    try{ const _tg=document.getElementById('inspTag'); if(_tg) _tg.classList.remove('on'); }catch(e){}
-  }
-  rb+=(window.__kfRoll||0);
-  exKnifePoseHand(_kfG,_kfD,rb);
-}
 
+  /* 检视（F）：手紧握刀举到身前，刀身指向稳定，绕刀身自身长轴翻腕滚转展示宽面→背齿→刃线（刀永不脱手） */
+  if(typeof EX_INS!=='undefined'&&EX_INS.on){
+    const dur=EX_INS.dur||4.9, it=Math.max(0,Math.min(1,EX_INS.t/dur));
+    const wIn=vmSmooth(Math.min(1,it/0.10))*(1-vmSmooth(Math.max(0,(it-0.90)/0.10)));
+    const sxT=w*(portrait?0.50:0.55), syT=h*(portrait?0.48:0.52);
+    const pi=exKnifePixelToVm(sxT,syT,zc-0.05);
+    P.lerp(new THREE.Vector3(pi[0],pi[1],pi[2]),wIn);
+    const Qshow=_kfBaseQ.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.08,0.15,-0.10,'YXZ')));
+    Q.slerp(Qshow,wIn);
+    // continuous roll around the current blade axis (tip direction)
+    let roll=0, ph=1;
+    if(it<0.12){ ph=1; roll=0; }
+    else if(it<0.36){ ph=2; roll=vmSmooth((it-0.12)/0.24)*2.45; }
+    else if(it<0.62){ ph=3; roll=2.45-vmSmooth((it-0.36)/0.26)*4.9; }
+    else if(it<0.88){ ph=4; roll=-2.45+vmSmooth((it-0.62)/0.24)*2.45; }
+    else { ph=5; roll=0; }
+    const tipAxis=new THREE.Vector3(0,0,-1).applyQuaternion(Q).normalize();
+    Q.premultiply(new THREE.Quaternion().setFromAxisAngle(tipAxis, roll*wIn));
+    EX_INS.ph=ph;
+  }
+
+  /* P 为相机空间目标位置：viewModel 在相机下直接设 P，handR 局部归零（刀始终焊在 handR 原点） */
+  handR.position.set(0,0,0);
+  viewModel.position.copy(P);
+  handR.quaternion.copy(Q);
+  if(handR.userData.base){ handR.userData.base.p.set(0,0,0); handR.userData.base.q.copy(Q); }
+}
 function applyGrip(key){
   try{ if(typeof gunLight!=='undefined'&&gunLight) gunLight.intensity=(key==='tknife')?0.92:0.72; }catch(e){}
   if(key==='tknife'){ exKnifeApplyGripCustom(); return; }
@@ -3389,159 +3273,62 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.113 军用宽背战术直刀（参考三角洲黑刃直刀）：宽刃厚背 clip-point 刀尖、48% 大平磨亮刃、拇指防滑齿、十字宽护手、6 道防滑环 Kraton 柄 ===== */
+    /* ===== 3.115 像素方块战术刀（与方块枪模、原生肉色方块手同风格）：
+       刀长沿本地 -Z、刀宽沿本地 X（宽刀面法线为本地 Y 朝向玩家镜头）、厚度沿 Y；
+       方块柄穿拳头而过：方块小剑格露在拳头前面、带防滑环的柄尾和方块尾锤露在拳头背面。 ===== */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
     const rr=KS?KS.r:1, ei=KS?KS.eInt:0, skid=KS?KS.id:'k0', HV=(_HV0||exKnifeKind()==='heavy');
-    const envTex=(typeof exKnifeEnvMap==='function')?exKnifeEnvMap():null;
     const glowC=new THREE.Color((KS&&KS.glow)?KS.glow:0x000000);
-    const darkSkin=(skid==='k0'||skid==='k6'||skid==='k8');
-    const bladeBase=new THREE.Color((KS&&KS.blade)?KS.blade:0x333d49);
-    if(skid==='k0') bladeBase.setHex(0x2f3944);
-    const grindC=(KS&&KS.edge)?new THREE.Color(KS.edge):new THREE.Color(0xf2f7fd);
-    if(darkSkin) grindC.setHex(0xf4f8fe); else grindC.lerp(new THREE.Color(0xffffff),0.42);
-    const sideM =new THREE.MeshStandardMaterial({color:bladeBase,metalness:0.82,roughness:0.24,emissive:glowC,emissiveIntensity:ei*0.10,envMap:envTex,envMapIntensity:1.35});
-    const grindM=new THREE.MeshStandardMaterial({color:grindC,metalness:0.95,roughness:0.08,emissive:glowC,emissiveIntensity:ei*0.28+0.02,envMap:envTex,envMapIntensity:1.5});
-    const spineM=new THREE.MeshStandardMaterial({color:new THREE.Color(bladeBase).lerp(new THREE.Color(0xd8e2ee),0.40).getHex(),metalness:0.88,roughness:0.22,envMap:envTex,envMapIntensity:1.3});
-    const fullerM=new THREE.MeshStandardMaterial({color:0x12171d,metalness:0.70,roughness:0.36});
-    const accM  =new THREE.MeshStandardMaterial({color:(KS&&KS.accent)?KS.accent:0x0b1016,metalness:0.65,roughness:0.34,emissive:glowC,emissiveIntensity:ei*0.25,envMap:envTex,envMapIntensity:0.8});
-    const steelC=new THREE.MeshStandardMaterial({color:0xc4cfdb,metalness:0.94,roughness:0.15,envMap:envTex,envMapIntensity:1.6});
-    const gripC =(KS&&KS.grip)?KS.grip:0x05070a;
-    const gripM =new THREE.MeshStandardMaterial({color:gripC,metalness:0.04,roughness:0.88,envMap:null,envMapIntensity:0.0});
-    const grooveM=new THREE.MeshStandardMaterial({color:0x141a22,metalness:0.08,roughness:0.75});
-    const glowM =(ei>0&&KS)?new THREE.MeshBasicMaterial({color:KS.glow}):null;
-    const BL=HV?0.212:0.192, BW=HV?0.054:0.049, BT=HV?0.0072:0.0068, GL=HV?0.108:0.098;
-    const GRIPZ=0.042;   /* 配合 exKnifeFrame 的 -gz0：护手在拳头食指正前方，四指全落在柄身，尾锤露掌根后 1.5cm */
-    const t=BT/2;
-    const ring=(yS,yE,th,z)=>{
-      const sh=yE+(yS-yE)*0.48, tt=Math.max(0.0003,th*0.5);
-      return [[tt,yS,z],[tt*0.86,sh,z],[0,yE,z],[-tt*0.86,sh,z],[-tt,yS,z]];
-    };
-    /* clip-point 刀尖：刀背前 76% 厚直，后段斜切收向锐利上翘刀尖，刀刃侧持续收薄 */
-    const st=[
-      {u:0.00,yS: BW*0.47,yE:-BW*0.34,tk:1.00},
-      {u:0.05,yS: BW*0.50,yE:-BW*0.44,tk:1.00},
-      {u:0.32,yS: BW*0.50,yE:-BW*0.50,tk:1.00},
-      {u:0.60,yS: BW*0.50,yE:-BW*0.49,tk:0.97},
-      {u:0.76,yS: BW*0.46,yE:-BW*0.43,tk:0.89},
-      {u:0.88,yS: BW*0.25,yE:-BW*0.31,tk:0.66},
-      {u:0.95,yS: BW*0.09,yE:-BW*0.16,tk:0.38},
-      {u:1.00,yS:-BW*0.03,yE:-BW*0.055,tk:0.10}
-    ].map(o=>ring(o.yS,o.yE,t*o.tk, -0.012 - o.u*BL));
-    const pos=[], mats=[];
-    const pushTri=(a,b,c,mi)=>{ pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]); mats.push(mi,mi,mi); };
-    for(let s0=0;s0<st.length-1;s0++){
-      const A=st[s0], B=st[s0+1];
-      const segM=[0,1,1,0,2];   /* 0=暗钛涂层平片, 1=亮银大平磨开刃斜面, 2=厚刀背 */
-      for(let k=0;k<5;k++){
-        const k2=(k+1)%5, a0=A[k], a1=A[k2], b0=B[k], b1=B[k2];
-        pushTri(a0,b0,b1,segM[k]); pushTri(a0,b1,a1,segM[k]);
-      }
-    }
-    for(let k=0;k<5;k++){ const k2=(k+1)%5; pushTri([0,0,-0.012],st[0][k2],st[0][k],0); }
-    const bg=new THREE.BufferGeometry();
-    const newPos=[], groups=[];
-    for(const mi of [0,1,2]){
-      const start=newPos.length/3;
-      for(let i2=0;i2<mats.length;i2+=3){
-        if(mats[i2]!==mi) continue;
-        for(let j2=0;j2<9;j2++) newPos.push(pos[i2*3+j2]);
-      }
-      groups.push({start:start,count:newPos.length/3-start,mat:mi});
-    }
-    bg.setAttribute('position',new THREE.Float32BufferAttribute(newPos,3));
-    groups.forEach(g=>bg.addGroup(g.start,g.count,g.mat));
-    bg.computeVertexNormals();
-    root.add(new THREE.Mesh(bg,[sideM,grindM,spineM]));
-    /* 细长圆头血槽（贴合刀背侧平片，内嵌暗槽+细钢底边线） */
-    for(const sx of [-1,1]){
-      const fl=new THREE.Mesh(new THREE.BoxGeometry(0.0006,BW*0.13,BL*0.52),fullerM);
-      fl.position.set(sx*(t*0.97),BW*0.24,-0.014-BL*0.32); root.add(fl);
-      const flL=new THREE.Mesh(new THREE.BoxGeometry(0.0005,BW*0.018,BL*0.52),steelC);
-      flL.position.set(sx*(t*0.98),BW*0.172,-0.014-BL*0.32); root.add(flL);
-    }
-    /* 护手前刀背拇指防滑齿（jimping）：8 道细密浅槽嵌在刀背棱上，不冒方块 */
-    for(let i3=0;i3<8;i3++){
-      const jm=new THREE.Mesh(new THREE.BoxGeometry(BT*0.56,0.0016,0.0014),fullerM);
-      jm.position.set(0,BW*0.496,-0.016-i3*0.0032); root.add(jm);
-    }
-    /* 宽体切角十字护手（带上下护喙与切角斜面） */
-    const gs=new THREE.Shape();
-    const gT=BT*1.95, gY=BW*0.76;
-    gs.moveTo(-gT*0.72,gY*1.06); gs.lineTo(gT*0.72,gY*1.06); gs.lineTo(gT,gY*0.80);
-    gs.lineTo(gT*0.90,-gY*0.82); gs.lineTo(gT*0.58,-gY*1.08); gs.lineTo(-gT*0.58,-gY*1.08);
-    gs.lineTo(-gT*0.90,-gY*0.82); gs.lineTo(-gT,gY*0.80); gs.closePath();
-    const ggGeo=new THREE.ExtrudeGeometry(gs,{depth:0.011,bevelEnabled:true,bevelThickness:0.0016,bevelSize:0.0014,bevelSegments:1,steps:1});
-    ggGeo.translate(0,0,-0.003);
-    root.add(new THREE.Mesh(ggGeo,accM));
-    /* 亮钢环箍 */
-    const collar=new THREE.Mesh(new THREE.CylinderGeometry(gT*1.02,gT*1.02,0.005,8),steelC);
-    collar.rotation.x=Math.PI/2; collar.scale.set(1,1.32,1); collar.position.set(0,0,0.0105); root.add(collar);
-    /* 八角 Kraton 防滑柄（截面 X 半厚 gt、Y 半宽 gw）+ 6 道横向防滑环槽 + 全龙骨钢线 */
-    const gw=HV?0.0122:0.0116, gt=HV?0.0104:0.0100, ch=0.0032;
-    const gShape=new THREE.Shape();
-    gShape.moveTo(-gt+ch,-gw); gShape.lineTo(gt-ch,-gw); gShape.lineTo(gt,-gw+ch); gShape.lineTo(gt,gw-ch);
-    gShape.lineTo(gt-ch,gw); gShape.lineTo(-gt+ch,gw); gShape.lineTo(-gt,gw-ch); gShape.lineTo(-gt,-gw+ch); gShape.closePath();
-    const gripGeo=new THREE.ExtrudeGeometry(gShape,{depth:GL,bevelEnabled:true,bevelThickness:0.0012,bevelSize:0.0010,bevelSegments:1,steps:1});
-    gripGeo.translate(0,0,0.013); root.add(new THREE.Mesh(gripGeo,gripM));
-    for(const sy of [-1,1]){
-      const liner=new THREE.Mesh(new THREE.BoxGeometry(gt*0.42,0.0005,GL*0.92),accM);
-      liner.position.set(0,sy*(gw+0.0002),0.013+GL*0.5); root.add(liner);
-    }
-    /* 6 道横向防滑凹槽环（绕柄一圈的深色细环，一眼军刀柄） */
-    for(let i4=0;i4<6;i4++){
-      const zz=0.020+i4*(GL-0.024)/5;
-      const ringG=new THREE.CylinderGeometry(1,1,0.0026,8);
-      ringG.rotateX(Math.PI/2); ringG.rotateZ(Math.PI/8);
-      const rm=new THREE.Mesh(ringG,grooveM); rm.scale.set(gt*1.03,0.001,1); rm.scale.y=gw*1.04;
-      /* 用切角八边形薄垫圈代替圆柱缩放，贴合八角柄外轮廓 */
-      rm.geometry.dispose();
-      const rs=new THREE.Shape();
-      const rr1=gt*1.045, rr2=gw*1.045, cc=0.0028;
-      rs.moveTo(-rr1+cc,-rr2); rs.lineTo(rr1-cc,-rr2); rs.lineTo(rr1,-rr2+cc); rs.lineTo(rr1,rr2-cc);
-      rs.lineTo(rr1-cc,rr2); rs.lineTo(-rr1+cc,rr2); rs.lineTo(-rr1,rr2-cc); rs.lineTo(-rr1,-rr2+cc); rs.closePath();
-      const hole=new THREE.Path();
-      const hr1=gt*0.86, hr2=gw*0.86;
-      hole.moveTo(-hr1+cc,-hr2); hole.lineTo(-hr1,-hr2+cc); hole.lineTo(-hr1,hr2-cc); hole.lineTo(-hr1+cc,hr2);
-      hole.lineTo(hr1-cc,hr2); hole.lineTo(hr1,hr2-cc); hole.lineTo(hr1,-hr2+cc); hole.lineTo(hr1-cc,-hr2); hole.closePath();
-      rs.holes.push(hole);
-      const gRing=new THREE.ExtrudeGeometry(rs,{depth:0.0024,bevelEnabled:false,steps:1});
-      const mR=new THREE.Mesh(gRing,grooveM); mR.position.set(0,0,zz); root.add(mR);
-    }
-    /* 厚重钢尾锤（外凸击锤头 + 尾绳孔环） */
-    const pomZ=0.013+GL+0.005;
-    const pom=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.16,gt*1.05,0.011,8),steelC);
-    pom.rotation.x=Math.PI/2; pom.scale.set(1,gw/gt,1); pom.position.set(0,0,pomZ); root.add(pom);
-    const pomCap=new THREE.Mesh(new THREE.CylinderGeometry(gt*1.04,gt*1.12,0.004,8),accM);
-    pomCap.rotation.x=Math.PI/2; pomCap.scale.set(1,gw/gt,1); pomCap.position.set(0,0,pomZ+0.006); root.add(pomCap);
-    const ringP=new THREE.Mesh(new THREE.TorusGeometry(0.0028,0.0008,6,14),steelC);
-    ringP.position.set(0,0,pomZ+0.0085); root.add(ringP);
-    /* 刀根刻线 */
-    const mark=new THREE.Mesh(new THREE.BoxGeometry(BT*1.2,BW*0.03,BL*0.05),glowM||steelC);
-    mark.position.set(0,-BW*0.14,-0.012-BL*0.09); root.add(mark);
-    /* 刀皮专属点缀（全部贴合刀面/刀背，不乱加悬空块） */
-    if(skid==='k1'){
-      const dr=new THREE.Mesh(new THREE.BoxGeometry(BT*0.7,BW*0.045,BL*0.52),accM); dr.position.set(0,BW*0.40,-0.012-BL*0.36); root.add(dr);
-    }else if(skid==='k6'){
-      for(const sx of [-1,1]){ const ey=new THREE.Mesh(new THREE.SphereGeometry(0.0016,8,6),glowM||accM); ey.position.set(sx*(t*0.98),BW*0.22,-0.012-BL*0.10); root.add(ey); }
-    }else if(skid==='k7'){
-      const cross=new THREE.Mesh(new THREE.BoxGeometry(BT*2.0,BW*1.32,0.0035),accM); cross.position.set(0,0,0.002); root.add(cross);
-    }else if(skid==='k2'||skid==='k4'){
-      for(const sx of [-1,1]){ const ln=new THREE.Mesh(new THREE.BoxGeometry(0.0005,0.0013,BL*0.44),glowM||accM); ln.position.set(sx*(t*0.98),BW*0.15,-0.012-BL*0.38); root.add(ln); }
-    }else if(skid==='k3'){
-      const spineLine=new THREE.Mesh(new THREE.BoxGeometry(BT*0.9,0.0012,BL*0.68),accM); spineLine.position.set(0,BW*0.485,-0.012-BL*0.38); root.add(spineLine);
-    }else if(skid==='k8'){
-      for(let i5=0;i5<3;i5++){ const cr=new THREE.Mesh(new THREE.BoxGeometry(BT*1.04,BW*0.035,BL*0.07),glowM||accM); cr.position.set(0,BW*(0.20-i5*0.17),-0.012-BL*(0.25+i5*0.17)); root.add(cr); }
-    }else if(skid==='k5'){
-      const rift=new THREE.Mesh(new THREE.BoxGeometry(BT*1.02,BW*0.045,BL*0.48),glowM||accM); rift.position.set(0,BW*0.08,-0.012-BL*0.35); root.add(rift);
-    }
+    const cBlade=(KS&&KS.blade)?new THREE.Color(KS.blade):new THREE.Color(0x3d526b);
+    if(skid==='k0') cBlade.setHex(0x3d526b);
+    const cEdge=(KS&&KS.edge)?new THREE.Color(KS.edge):new THREE.Color(0xeaf2fc);
+    const cGrip=new THREE.Color((KS&&KS.grip)?KS.grip:0x202833);
+    const cAcc=new THREE.Color((KS&&KS.accent)?KS.accent:0x5d6b7d);
+    const mBlade=new THREE.MeshBasicMaterial({color:cBlade});      /* 与原生方块手一致用纯色 Basic，像素色块干净稳定 */
+    const mEdge =new THREE.MeshBasicMaterial({color:cEdge});
+    const mSpine=new THREE.MeshBasicMaterial({color:cBlade.clone().multiplyScalar(0.56)});
+    const mGrip =new THREE.MeshBasicMaterial({color:cGrip});
+    const mGuard=new THREE.MeshBasicMaterial({color:0x8c9aa8});
+    const mAcc  =new THREE.MeshBasicMaterial({color:cAcc});
+    const B=(sx,sy,sz,x,y,z,mat)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat); m.position.set(x,y,z); root.add(m); return m; };
+
+    /* 方块握把：沿 Z 从 -0.046 到 +0.066，中段被拳头方块包住 */
+    B(0.026,0.026,0.108, 0,0,0.008, mGrip);
+    for(const gz of [0.002, 0.018, 0.034]) B(0.030,0.030,0.008, 0,0,gz, mSpine);
+    B(0.035,0.035,0.012, 0,0,0.066, mGuard);                                         /* 方块尾锤 */
+
+    /* 小方块剑格：宽 0.096，竖护翼紧贴拳头前表面 */
+    B(0.096,0.030,0.016, 0,0,-0.052, mGuard);
+    B(0.012,0.040,0.019, 0.045,0,-0.052, mAcc);
+    B(0.012,0.040,0.019, -0.045,0,-0.052, mAcc);
+
+    /* 主刀身：修长像素战术直刀比例（宽 0.074 × 厚 0.018，z=-0.060 到 -0.340） */
+    B(0.074,0.018,0.280, 0,0,-0.200, mBlade);
+    /* 我的世界式像素阶梯对称刀尖：0.074 → 0.056 → 0.034 → 0.015，收尖到 z=-0.400 */
+    B(0.056,0.018,0.024, 0,0,-0.352, mBlade);
+    B(0.034,0.018,0.020, 0,0,-0.374, mBlade);
+    B(0.015,0.018,0.016, 0,0,-0.392, mBlade);
+
+    /* 刀背深色脊条 + 六颗像素战术背齿（+X 侧） */
+    B(0.011,0.020,0.278, 0.032,0,-0.199, mSpine);
+    for(const bz of [-0.095,-0.13,-0.165,-0.20,-0.235,-0.27]) B(0.010,0.020,0.010, 0.039,0,bz, mSpine);
+    /* 开刃亮银像素刃线（-X 侧，厚度略薄不挡刀面，阶梯斜刃跟上） */
+    B(0.011,0.016,0.278, -0.032,0,-0.199, mEdge);
+    B(0.010,0.016,0.024, -0.023,0,-0.352, mEdge);
+    B(0.008,0.016,0.020, -0.0135,0,-0.374, mEdge);
+    /* 正反两面长血槽细条 */
+    for(const sy of [0.0095,-0.0095]) B(0.005,0.002,0.195, 0.014,sy,-0.195, mSpine);
+    /* 刀根刀皮色块点缀 */
+    B(0.018,0.020,0.014, 0,0,-0.068, mAcc);
+
     root.rotation.set(0,0,0);
+    root.position.set(0,0,0);
     root.scale.setScalar(1);
-    root.position.set(0,0,-GRIPZ);
-    root.userData.gripZ=GRIPZ; root.userData.localLen=(BL+GL+0.012);
-    root.userData.gripLenM=(GRIPZ+BL); root.userData.tipLocalZ=-(0.012+BL); root.userData.bladeLenM=BL;
+    root.userData.gripZ=0; root.userData.localLen=0.40;
+    root.userData.gripLenM=0.1; root.userData.tipLocalZ=-0.40; root.userData.bladeLenM=0.34;
     try{
       KNIFE_FX.root=root; KNIFE_FX.color=(KS&&KS.trail)||0xdfe8f2; KNIFE_FX.r=rr; KNIFE_FX.hand=HV?'heavy':'light'; KNIFE_FX.skin=skid; KNIFE_FX.parts=null;
-      KNIFE_FX.gripZ=GRIPZ; KNIFE_FX.bladeLen=BL; KNIFE_FX.hv=HV;
+      KNIFE_FX.gripZ=0; KNIFE_FX.bladeLen=0.34; KNIFE_FX.hv=HV;
     }catch(e){}
   }
   else if(key==='mace'){                    /* 钉锤：短柄 + 带刺铁球 */
@@ -12817,7 +12604,7 @@ function exInspectStart(){
     exKnifeInspectBegin();
     const _ks=exKnifeSkin(), _hv=exKnifeKind()==='heavy';
     EX_INS.dur=_ks.id==='k0'?4.9:(_hv?(_ks.r>=4?6.5:6.1):(_ks.r>=4?6.1:(_ks.r>=3?5.8:5.5)));
-    _inm=_ks.n+' · '+(_hv?'双手重刀':'战术小刀')+'（'+(_ks.id==='k0'?'抛空翻腾检视':'专属花式检视')+'）';
+    _inm=_ks.n+' · '+(_hv?'双手重刀':'战术小刀')+'（'+(_ks.id==='k0'?'翻腕验刃检视':'专属花式检视')+'）';
   }else{
     EX_INS.dur=4.6;
     if(typeof exKnifeInspectRestore==='function') exKnifeInspectRestore();
@@ -12850,7 +12637,7 @@ function exKnifePivotOff(e){
 }
 /* 3.106 检视 2.0 阶段：① 出鞘 → ② 刀皮专属花式 → ③ 翻腕 → ④ 360° 转体看全周 → ⑤ 贴近特写看正反 → ⑥ 归鞘 */
 const EX_KPHASE={1:'① 出鞘',2:'② 花式回旋',3:'③ 翻腕',4:'④ 360° 转体',5:'⑤ 细节特写',6:'⑥ 归鞘'};
-const EX_KFLOUR={k0:'抛空翻腾',k1:'烈焰回旋',k6:'蝰蛇吐信',k2:'极光冰环',k4:'霓虹高频转',k7:'圣裁举剑',k8:'熔岩沉转',k3:'龙吟亮相',k5:'虚空浮刃'};
+const EX_KFLOUR={k0:'翻腕验刃',k1:'烈焰回旋',k6:'蝰蛇吐信',k2:'极光冰环',k4:'霓虹高频转',k7:'圣裁举剑',k8:'熔岩沉转',k3:'龙吟亮相',k5:'虚空浮刃'};
 function exKnifeInspectPose(it){
   const S=vmSmooth, cl=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
   const K=(t,a)=>{ if(t<=a[0][0]) return a[0][1]; for(let i=1;i<a.length;i++){ if(t<=a[i][0]){ const d=a[i][0]-a[i-1][0]; const u=S(d>1e-6?(t-a[i-1][0])/d:1); return a[i-1][1]+(a[i][1]-a[i-1][1])*u; } } return a[a.length-1][1]; };
