@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.116 -->
+<!-- 版本编号：3.117 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.116]</title>
+<title>屎命召唤：机长突围 2 [3.117]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1639,7 +1639,7 @@ body.touch-mode #btnSlide{left:14px!important;bottom:118px!important;right:auto!
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.116</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.117</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2048,7 +2048,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.116";
+const VERSION="3.117";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2869,8 +2869,8 @@ function kf3115Sample(K,t){
   let u=Math.max(0,Math.min(1,(t-a[0])/sp)); u=vmSmooth(u);
   return [a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u, a[3]+(b[3]-a[3])*u, a[4]+(b[4]-a[4])*u, a[5]+(b[5]-a[5])*u, a[6]+(b[6]-a[6])*u];
 }
-const _kfBaseQ=new THREE.Quaternion(0.41624,0.16357,-0.33579,0.829).normalize();
-const _kfGripQ=new THREE.Quaternion(0.06211,0.28566,0.4295,0.85444).normalize();
+const _kfBaseQ=new THREE.Quaternion(-0.000536,-0.021447,-0.298037,0.954313).normalize();
+const _kfGripQ=new THREE.Quaternion(0.540197,0.355019,0.400597,0.649362).normalize();
 const _kfTmpQ1=new THREE.Quaternion(), _kfTmpQ2=new THREE.Quaternion(), _kfEuler=new THREE.Euler();
 
 function exKnifeApplyGripCustom(){
@@ -2886,10 +2886,10 @@ function exKnifeApplyGripCustom(){
   exKnifeHandLook(true);
   handR.position.set(0,0,0);
   handR.quaternion.copy(_kfBaseQ);
-  handR.scale.setScalar(0.48);
+  handR.scale.setScalar(0.60);
   handR.add(gunRoot);
   gunRoot.scale.setScalar(1);
-  gunRoot.position.set(0.04,0,0);
+  gunRoot.position.set(0.05,0,0);
   gunRoot.quaternion.copy(_kfGripQ);
   gunRoot.userData.meleeAim=true; gunRoot.userData.basePos=gunRoot.position.clone();
   if(KNIFE_FX.root){
@@ -2970,14 +2970,15 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   const w=window.innerWidth||1, h=window.innerHeight||1, portrait=(w/h)<1.0;
   const touch=!!(document.body&&document.body.classList.contains('touch-mode'));
   const off=window.__kf3115Tune||null;
-  let sx, sy, zc=-0.40, hs=0.54, bTilt=0;
+  let sx, sy, zc=-0.40, hs=0.60, bTilt=0;
   if(portrait){
-    if(touch){ sx=w*0.632; sy=h*0.702; zc=-0.40; hs=0.52; bTilt=0;
-        if(h<780){ sx=w*0.60; sy=h*0.672; } else if(h<830){ sx=w*0.622; sy=h*0.692; } }
-    else{ sx=w*0.64; sy=h*0.74; zc=-0.40; hs=0.52; bTilt=0; }
+    if(touch){ sx=w*0.58; sy=h*0.70; zc=-0.38; hs=0.54; bTilt=0;
+        if(h<780){ sx=w*0.58; sy=h*0.66; hs=0.52; bTilt=0.06; } else if(h<830){ sx=w*0.58; sy=h*0.68; hs=0.52; bTilt=0; }
+        if(typeof gameMode!=='undefined'&&gameMode!=='extract'){ sx=w*0.58; sy=h*0.68; hs=0.52; bTilt=0; } }
+    else{ sx=w*0.58; sy=h*0.68; zc=-0.38; hs=0.52; bTilt=0; }
   }else{
-    if(touch){ sx=w*0.719; sy=h*0.759; zc=-0.40; hs=0.50; bTilt=0; if(w<700){ sx=w*0.692; sy=h*0.76; } }
-    else{ sx=w*0.72; sy=h*0.758; zc=-0.40; hs=0.54; bTilt=0; }
+    if(touch){ sx=w*0.68; sy=h*0.78; zc=-0.38; hs=0.58; bTilt=0; if(w<700){ sx=w*0.64; sy=h*0.78; hs=0.52; bTilt=-0.15; } }
+    else{ sx=w*0.755; sy=h*0.765; zc=-0.40; hs=0.60; bTilt=0; }
   }
   if(off){ if(off.sx!=null) sx=off.sx; if(off.sy!=null) sy=off.sy; if(off.hs!=null) hs=off.hs; }
   const vp=exKnifePixelToVm(sx,sy,zc);
@@ -2994,7 +2995,7 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   const hv=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
   handR.scale.setScalar(hs*(hv?1.06:1.0));
   handR.add(gunRoot);
-  gunRoot.position.set(0.04,0,0); gunRoot.quaternion.copy(_kfGripQ); gunRoot.scale.setScalar(1);
+  gunRoot.position.set(0.05,0,0); gunRoot.quaternion.copy(_kfGripQ); gunRoot.scale.setScalar(1);
   KNIFE_FX.root.position.set(0,0,0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(hv?1.18:1.0);
 
   /* 基准姿态：原生方块手姿 + 刀面正对镜头 */
