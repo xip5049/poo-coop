@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.120 -->
+<!-- 版本编号：3.121 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.120]</title>
+<title>屎命召唤：机长突围 2 [3.121]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1485,6 +1485,7 @@ body.exLive #exMapBtn,body.exLive #exQuitBtn,body.exLive #bagBtn,body.exLive #ex
   body.exLive #exInspBtn{width:62px!important;right:206px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
   body.exLive #exSkillBtn{width:62px!important;right:272px!important;font-size:10px!important;padding:0 2px!important;letter-spacing:0!important}
 }
+#adsDot::after{display:none!important}
 </style>
 
 <style id="css3114SafeKeys">
@@ -1639,7 +1640,7 @@ body.touch-mode #btnSlide{left:14px!important;bottom:118px!important;right:auto!
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.120</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.121</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2048,7 +2049,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.120";
+const VERSION="3.121";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -2965,7 +2966,7 @@ function exKnifeSolvePose(fx, fy, tx, ty, zcF, zcT, roll, Q0, pTipH, hs, outP, o
   outQ.copy(_kfQB).multiply(_kfQA).multiply(Q0);
 }
 /* 动作姿态关键帧：[dxF, dyF, dxT, dyT, dzF, dzT, roll]，dx/dy 单位 = h/720（dx 再乘竖屏收敛系数 pk），偏移相对待机拳头与待机刀尖 */
-/* ===== 3.120 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
+/* ===== 3.121 刀专用屏幕震动（纯屏幕震动，不用手机震动）：二阶弹簧阻尼镜头方向冲击 ===== */
 const EX_KCAM={px:0,vx:0,py:0,vy:0,pz:0,vz:0, lastT:0, hitKey:-1};
 let CUR_KSEG={delay:175, rate:2.2, id:'k0', step:0};
 let EX_SAW_GAIN=null, EX_SAW_OSC=null;
@@ -3096,7 +3097,7 @@ function exKnifeSampleAct(actKey, t, tHit, k, out){
   return out;
 }
 
-/* ===== 3.120 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
+/* ===== 3.121 九刀专属检视引擎：每把刀独立关键帧、机械动画、音效/粒子/震屏事件与专属字幕 ===== */
 /* 关键帧：[it, dxF, dyF, dxT, dyT, dzF, dzT, roll, mode]（偏移单位 ky=h/720；拳头偏移在右下区保证手臂连袖伸出画外） */
 const EX_INS_DEF={
   k0:{ dur:4.8, name:"黑鹰式翻腕验刃",
@@ -3447,8 +3448,9 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     const wp=new THREE.Group(); wp.position.set(0.05,0,0); wp.name='wristPivot';
     const armArr=handR.userData.arm||[];
     for(const m of armArr){ if(m){ handR.remove(m); m.position.x-=0.05; wp.add(m); } }
-    const ls=new THREE.Mesh(new THREE.BoxGeometry(2.56,0.088,0.100), new THREE.MeshBasicMaterial({color:0x2b3540}));
-    ls.position.set(1.32,0,0);
+    const _sMat=(handR.userData.skins&&handR.userData.skins.sleeve)?handR.userData.skins.sleeve:new THREE.MeshBasicMaterial({color:0x2b3540});
+    const ls=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.086,0.098), _sMat);
+    ls.position.set(0.52,0,0);
     ls.name='longSleeve'; ls.visible=false; wp.add(ls);
     handR.add(wp);
     handR.userData.wristPivot=wp; handR.userData.longSleeve=ls;
@@ -3488,7 +3490,7 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   handR.scale.setScalar(hs*(hv?1.06:1.0));
   handR.add(gunRoot);
   gunRoot.position.set(0.05,0,0); gunRoot.quaternion.copy(_kfGripQ); gunRoot.scale.setScalar(1);
-  KNIFE_FX.root.position.set(0,0,0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(hv?1.08:1.0); if(portrait&&touch&&w<410){ const _ksid=(typeof EX3!=='undefined'&&EX3.kSkin)||'k0'; if(_ksid==='k8'||_ksid==='k3'||_ksid==='k5') KNIFE_FX.root.scale.multiplyScalar((typeof gameMode!=='undefined'&&gameMode!=='extract')?0.60:0.66); else if(_ksid==='k1') KNIFE_FX.root.scale.multiplyScalar(0.95); }
+  KNIFE_FX.root.position.set(0,0,0); KNIFE_FX.root.rotation.set(0,0,0); KNIFE_FX.root.scale.setScalar(hv?1.08:1.0); if(portrait&&touch&&w<410){ const _ksid=(typeof EX3!=='undefined'&&EX3.kSkin)||'k0'; if(_ksid==='k8'||_ksid==='k3') KNIFE_FX.root.scale.multiplyScalar((typeof gameMode!=='undefined'&&gameMode!=='extract')?0.60:0.66); else if(_ksid==='k5') KNIFE_FX.root.scale.multiplyScalar(0.96); else if(_ksid==='k1') KNIFE_FX.root.scale.multiplyScalar(0.95); }
   const nowMs=performance.now(), rdt=(EX_KCAM.lastT?Math.min(0.06,Math.max(0.001,(nowMs-EX_KCAM.lastT)/1000)):0.016); EX_KCAM.lastT=nowMs;
   /* 机械部件复位与链锯链条循环转动 */
   if(KNIFE_FX.kparts){
@@ -3502,12 +3504,12 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
       const insOn=(typeof EX_INS!=='undefined'&&EX_INS.on);
       if(!insOn) KNIFE_FX.sawRpm=((KNIFE_FX.sawRpm||0)+((meleeT>0?42:11)-(KNIFE_FX.sawRpm||0))*Math.min(1,rdt*10));
       KNIFE_FX.sawPhase=(KNIFE_FX.sawPhase||0)+(KNIFE_FX.sawRpm||0)*rdt*0.15;
-      const zMin=-0.383, span=0.308;
+      const zMin=_pt.chainZMin!=null?_pt.chainZMin:-0.383, span=_pt.chainSpan||0.308;
       for(let i=0;i<_pt.teeth.length;i++){ const base=_pt.toothZ[i]; _pt.teeth[i].position.z=zMin+((((base-zMin)-KNIFE_FX.sawPhase)%span)+span)%span; }
     }
   }
 
-  /* 3.120 三角洲战术刀：拳头采样中心精确屏幕锚定（安全走廊内发力拧腕）+ 刀身大角度独立挥砍 */
+  /* 3.121 三角洲战术刀：拳头采样中心精确屏幕锚定（安全走廊内发力拧腕）+ 刀身大角度独立挥砍 */
   const _brz=(off&&off.brz!=null)?off.brz:(bTilt||0);
   const Q0=new THREE.Quaternion().setFromEuler(_kfEuler.set(off&&off.brx!=null?off.brx:0,off&&off.bry!=null?off.bry:0,off&&off.brz!=null?off.brz:_brz,'YXZ')).multiply(_kfBaseQ);
   const tipLoc=(KNIFE_FX.tipLocal||new THREE.Vector3(0,0,-0.40));
@@ -3845,7 +3847,7 @@ function buildMeleeModel(key){
     M(new THREE.BoxGeometry(.026,.026,.06),accent,0,.100,-.46);
   }
   else if(key==='tknife'){
-    /* ===== 3.120 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
+    /* ===== 3.121 九把刀皮独立像素模型：与方块枪模/原生肉色方块手同风格 =====
        刀长沿本地 -Z、刀宽沿本地 X（宽面法线 Y 朝镜头）、厚度沿 Y；拳头包住 z∈[-0.03,0.05] 的握柄段。 */
     const KS=(typeof exKnifeSkin==='function')?exKnifeSkin():null;
     const rr=KS?KS.r:1, skid=KS?KS.id:'k0';
@@ -4059,38 +4061,66 @@ function buildMeleeModel(key){
       tipV.set(-0.012,0,-0.390);
     }
     else if(form==='chainsaw'){
-      /* 锈锯（电锯）：低侧黄棕发动机（不挡刀面视线）+ 黑拱框护架 + 涂鸦锈导板 + 22 颗紧密循环链齿 */
-      B(0.028,0.028,0.112, 0,0,0.010, mGrip);
-      for(const z of [-0.018,0.012,0.040]) B(0.031,0.031,0.008, 0,0,z, mEng);
-      B(0.032,0.032,0.012, 0,0,0.066, mSpine);
-      /* 黄棕发动机位于刀身下方侧面（-Y），正面看导板完全无遮挡 */
-      B(0.076,0.052,0.104, 0,-0.040,-0.066, mEng);
-      B(0.080,0.014,0.108, 0,-0.070,-0.066, mDark);
-      for(let i=0;i<4;i++) B(0.058,0.004,0.007, 0,-0.077,-0.042-i*0.016, mGrip);
-      B(0.010,0.030,0.036, -0.042,-0.038,-0.068, mGuard); /* 启动器金属圆盖 */
-      B(0.016,0.022,0.028, 0.042,-0.034,-0.036, mGrip);    /* 排气管 */
-      B(0.028,0.010,0.012, 0.040,-0.040,-0.098, mRed);     /* 红色拉绳手柄 */
-      /* 黑色弓形细管护架（轻巧拱框） */
-      B(0.010,0.044,0.013, -0.035,0.024,-0.074, mGrip); B(0.010,0.044,0.013, 0.035,0.024,-0.074, mGrip);
-      B(0.080,0.010,0.015, 0,0.046,-0.074, mGrip);
-      const fb=B(0.012,0.011,0.062, 0,0.034,-0.106, mGrip); fb.rotation.x=-0.42;
-      /* 链锯导板 */
-      B(0.066,0.015,0.340, 0,0,-0.228, mBlade);
-      B(0.048,0.015,0.022, 0,0,-0.404, mBlade);
-      for(const sy of [-0.0085,0.0085]){
-        for(const [xx,zz] of [[-0.012,-0.11],[0.015,-0.20],[-0.012,-0.30]]) B(0.013,0.002,0.022, xx,sy,zz, mRust);
-        for(const [xx,zz] of [[-0.012,-0.15],[0.004,-0.18],[0.018,-0.21]]){ const g=B(0.006,0.002,0.032, xx,sy,zz, mWhite); g.rotation.y=0.42; }
-        B(0.014,0.002,0.020, -0.012,sy,-0.34, mRed);
-      }
-      /* 22 颗紧密链齿（间距 0.308/21，循环区间恰为 21 个间距无缝补位） */
-      const teeth=[], toothZ=[];
-      for(let i=0;i<22;i++){
-        const zt=-0.075-i*(0.308/21);
-        const t=B(0.011,0.018,0.0135, -0.036,(i%2?0.002:-0.002),zt, mEdge);
+      /* 3.121 锈锯·轰鸣（电锯 1:1 比例）：宽 12.5cm×长 32cm 大导板 + 深钢灰双沿链齿 + 厚实黄棕发动机机身 + 黑弓形安全护弓 */
+      const mBody=new THREE.MeshBasicMaterial({color:0xb87420});
+      const mBodyHi=new THREE.MeshBasicMaterial({color:0xd18c2c});
+      const mBodyD=new THREE.MeshBasicMaterial({color:0x33373b});
+      B(0.052,0.13,0.17, 0,0,0.025, mGrip);                        /* 主握柄 */
+      for(let i=0;i<4;i++) B(0.056,0.011,0.14, 0,-0.038+i*0.027,0.025, mDark); /* 细防滑箍 */
+      /* 黄棕发动机机身：置于导板根下后方，宽面正对镜头时整块机身在左下方露出 */
+      B(0.118,0.092,0.135, 0,-0.072,-0.068, mBody);
+      B(0.122,0.016,0.128, 0,-0.118,-0.068, mBodyD);               /* 发动机底壳 */
+      B(0.084,0.022,0.096, 0,-0.018,-0.068, mBodyHi);              /* 顶部气缸盖 */
+      for(let k=0;k<4;k++) B(0.090,0.006,0.012, 0,-0.036,-0.035-k*0.022, mBodyD); /* 散热鳍片 */
+      const pull=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.016,16), mBodyD);
+      pull.rotation.z=Math.PI/2; pull.position.set(0.064,-0.072,-0.068); root.add(pull);
+      const pullCap=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.020,12), mBodyHi);
+      pullCap.rotation.z=Math.PI/2; pullCap.position.set(0.070,-0.072,-0.068); root.add(pullCap);
+      B(0.022,0.020,0.052, -0.066,-0.045,-0.04, mBodyD);           /* 排气管 */
+      /* 黑色弓形护手跨过导板根部 */
+      B(0.015,0.175,0.018, -0.062,0.032,-0.118, mDark);
+      B(0.015,0.175,0.018,  0.062,0.032,-0.118, mDark);
+      B(0.138,0.016,0.020, 0,0.120,-0.118, mDark);
+      B(0.138,0.016,0.020, 0,-0.048,-0.118, mDark);
+      /* 大宽厚导板 */
+      const barY=0.014;
+      B(0.022,0.125,0.320, 0,barY,-0.248, mBlade);
+      const tipDisc=new THREE.Mesh(new THREE.CylinderGeometry(0.0625,0.0625,0.022,24), mBlade);
+      tipDisc.rotation.z=Math.PI/2; tipDisc.position.set(0,barY,-0.408); root.add(tipDisc);
+      /* 导板双面刻槽与铭牌（两面可见） */
+      B(0.024,0.058,0.21, 0,barY,-0.252, mDark);
+      B(0.026,0.028,0.14, 0,barY+0.012,-0.252, mBodyHi);
+      /* 上下两沿深钢灰链齿 + 亮银刃尖，上沿滚动循环 */
+      const teeth=[], toothZ=[]; parts.teeth=teeth; parts.toothZ=toothZ;
+      const chainZMin=-0.414, chainSpan=0.318, topToothY=barY+0.0625+0.009;
+      for(let k=0;k<22;k++){
+        const zt=chainZMin+k/22*chainSpan;
+        const t=B(0.034,0.022,0.014, 0,topToothY,zt, mBodyD);
         teeth.push(t); toothZ.push(zt);
+        B(0.010,0.014,0.009, 0,topToothY+0.012,zt-0.002, mSilver);
       }
-      parts.teeth=teeth; parts.toothZ=toothZ; parts.chainPhase=0;
-      tipV.set(0,0,-0.418);
+      for(let k=0;k<20;k++){
+        const zt=-0.408+k/20*0.312;
+        B(0.034,0.020,0.014, 0,barY-0.0625-0.009,zt, mBodyD);
+      }
+      parts.chainZMin=chainZMin; parts.chainSpan=chainSpan;
+      const sg=new THREE.Group();
+      while(root.children.length>0){ sg.add(root.children[0]); }
+      root.add(sg);
+      /* 精确相机空间姿态：导板宽面正对镜头展开、导板向左上斜举、链齿排在上方 */
+      const L=new THREE.Vector3(-0.34,0.78,-0.52).normalize();
+      const Zc=L.clone().multiplyScalar(-1);
+      let Xc=new THREE.Vector3(0.40,0.10,0.91).normalize();
+      let Yc=new THREE.Vector3().crossVectors(Zc,Xc).normalize();
+      if(Yc.y<0){ Xc.negate(); Yc=new THREE.Vector3().crossVectors(Zc,Xc).normalize(); }
+      const mB=new THREE.Matrix4().makeBasis(Xc,Yc,Zc);
+      const qCam=new THREE.Quaternion().setFromRotationMatrix(mB);
+      try{
+        const qTotInv=_kfBaseQ.clone().multiply(_kfGripQ).invert();
+        sg.quaternion.copy(qTotInv).multiply(qCam);
+        sg.scale.setScalar(0.78);
+      }catch(e){ sg.quaternion.copy(qCam); }
+      tipV.set(0,barY,-0.42).multiplyScalar(0.78).applyQuaternion(sg.quaternion);
     }
 
 
@@ -4332,6 +4362,178 @@ function buildGunMag(key,w){
   magNew.scale.copy(magObj.scale); magNew.position.copy(magObj.position); magNew.rotation.copy(magObj.rotation);
   magNew.visible=false; gunRoot.add(magNew);
 }
+/* ===== 3.121 模型级真实机械瞄具：照门缺口 / 觇孔圆环 / MP5 鼓照门 / AK 护圈准星 / 珠准星 / 无铁瞄据枪，严格按枪型区分 ===== */
+function exBuildIronSights(parts, key){
+  const noIronSet={laser:1,cryo:1,toxin:1,taser:1,sonic:1,vortex:1,bowling:1,flame:1,split:1,homing:1,sticky:1,sniper:1,railgun:1};
+  let yT=0.04, zF=-0.3, zB=0.1, cx=0;
+  const b=new THREE.Box3(), tb=new THREE.Box3();
+  parts.children.forEach(ch=>{
+    if(!ch.isMesh||!ch.geometry) return;
+    ch.updateMatrix();
+    if(!ch.geometry.boundingBox) ch.geometry.computeBoundingBox();
+    tb.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrix);
+    b.union(tb);
+  });
+  if(!b.isEmpty()){ yT=b.max.y; zF=b.min.z; zB=b.max.z; cx=(b.min.x+b.max.x)/2; }
+  const L=Math.max(0.12, zB-zF);
+  const mIron=new THREE.MeshStandardMaterial({color:0x1d2024,metalness:0.62,roughness:0.42});
+  const mIron2=new THREE.MeshStandardMaterial({color:0x2b3036,metalness:0.55,roughness:0.48});
+  function put(geo, mat, x, y, z, rx, ry, rz){
+    const m=new THREE.Mesh(geo, mat||mIron); m.position.set(x,y,z); m.userData.isIronSightPart=true;
+    if(rx) m.rotation.x=rx; if(ry) m.rotation.y=ry; if(rz) m.rotation.z=rz;
+    parts.add(m); return m;
+  }
+  function mark(name,x,y,z){ const o=new THREE.Object3D(); o.name=name; o.position.set(x,y,z); parts.add(o); return o; }
+  parts.userData.sightProfile={type:'iron', eyeDist:-0.26};
+
+  /* 无传统机械瞄具的特种/能量武器：不放假照门，ADS 走抵肩顺枪管据枪瞄准 */
+  if(noIronSet[key]){
+    parts.userData.sightProfile={type:'noiron', eyeDist:-0.38};
+    mark('ironTubeFront', cx, yT*0.62, zF+0.02);
+    mark('ironTubeRear', cx, yT*0.62, zB-0.05);
+    return;
+  }
+  /* 双管猎枪：无后照门，只有枪管中肋前珠准星 */
+  if(key==='dual'){
+    put(new THREE.BoxGeometry(0.014,0.006,0.012), mIron2, cx, yT+0.003, zF+0.035);
+    put(new THREE.SphereGeometry(0.0028,10,8), mIron2, cx, yT+0.009, zF+0.035);
+    parts.userData.sightProfile={type:'beadonly', eyeDist:-0.30};
+    mark('ironFrontAim', cx, yT+0.009, zF+0.035);
+    mark('ironTubeRear', cx, yT+0.009, zF+L*0.58);
+    return;
+  }
+
+  let style='open', rz=zB-0.06, fz=zF+0.045, gapW=0.017, earH=0.012, baseH=0.004, postW=0.005;
+  if(key==='pistol'){ style='pistol'; rz=zB-0.038; fz=zF+0.040; gapW=0.0175; earH=0.0125; baseH=0.0045; postW=0.0052; }
+  else if(key==='revolver'){ style='revolver'; rz=zB-0.055; fz=zF+0.05; gapW=0.016; earH=0.015; baseH=0.006; postW=0.0046; }
+  else if(key==='assault'||key==='slug'){ style='ak'; rz=zB-L*0.42; fz=zF+0.048; gapW=0.019; earH=0.013; baseH=0.006; postW=0.005; }
+  else if(key==='rifle'||key==='burst'||key==='repeater'){ style='peep'; rz=zB-0.085; fz=zF+0.052; postW=0.0028; }
+  else if(key==='smg'||key==='uzi'){ style='mp5'; rz=zB-0.055; fz=zF+0.048; postW=0.005; }
+  else if(key==='tommy'||key==='nailer'||key==='ricochet'){ style='sub'; rz=zB-0.05; fz=zF+0.045; gapW=0.0165; earH=0.012; baseH=0.005; postW=0.0048; }
+  else if(key==='shotgun'){ style='bead'; rz=zB-0.10; fz=zF+0.045; gapW=0.018; earH=0.011; baseH=0.003; postW=0.0048; }
+  else if(key==='minigun'){ style='minigun'; rz=zB-0.07; fz=zF+0.06; gapW=0.016; earH=0.013; baseH=0.008; postW=0.0026; }
+  else if(key==='rocket'||key==='grenade'){ style='tube'; rz=zB-0.06; fz=zF+0.07; gapW=0.013; earH=0.024; baseH=0.016; postW=0.0035; }
+  else { /* 其余魔改/通用步枪手枪型：统一经典缺口照门 + 细准星柱，按长度略调 */
+    style='open'; rz=zB-0.055; fz=zF+0.048; gapW=0.0175; earH=0.012; baseH=0.0045; postW=0.005;
+  }
+
+  let aimY=0, rx=cx, fx=cx;
+  if(style==='peep'||style==='mp5'){
+    /* 觇孔/鼓式圆环照门：环心在 aimY，前准星柱尖正好也到 aimY */
+    const ringY=yT+(style==='mp5'?0.019:0.021);
+    aimY=ringY;
+    put(new THREE.BoxGeometry(0.020,0.010,0.020), mIron, cx, yT+0.005, rz);
+    if(style==='mp5'){
+      /* MP5 鼓式照门：圆鼓座 + 顶部缺口耳片 */
+      put(new THREE.CylinderGeometry(0.017,0.017,0.016,20), mIron, cx, ringY, rz, Math.PI/2,0,0);
+      put(new THREE.TorusGeometry(0.0112,0.003,10,24), mIron2, cx, ringY, rz-0.0085);
+      put(new THREE.BoxGeometry(0.006,0.015,0.012), mIron, cx-0.0135, ringY+0.007, rz-0.004);
+      put(new THREE.BoxGeometry(0.006,0.015,0.012), mIron, cx+0.0135, ringY+0.007, rz-0.004);
+      parts.userData.sightProfile={type:'iron', eyeDist:-0.335, style:'mp5'};
+    } else {
+      put(new THREE.CylinderGeometry(0.005,0.007,0.012,10), mIron, cx, yT+0.011, rz);
+      put(new THREE.TorusGeometry(0.0118,0.003,12,28), mIron, cx, ringY, rz);
+      put(new THREE.BoxGeometry(0.022,0.004,0.016), mIron2, cx, ringY-0.0105, rz);
+      parts.userData.sightProfile={type:'iron', eyeDist:-0.335, style:'peep'};
+    }
+  } else {
+    /* 开放式缺口照门：底座 + 左右留真实真空缺口的耳片 */
+    put(new THREE.BoxGeometry(gapW+0.017, baseH, 0.020), mIron, cx, yT+baseH/2, rz);
+    const ew=0.0085;
+    put(new THREE.BoxGeometry(ew, earH, 0.013), mIron, cx-(gapW/2+ew/2), yT+baseH+earH/2, rz);
+    put(new THREE.BoxGeometry(ew, earH, 0.013), mIron, cx+(gapW/2+ew/2), yT+baseH+earH/2, rz);
+    if(style==='ak'){ /* AK 弧形表尺滑座 */
+      put(new THREE.BoxGeometry(gapW+0.026,0.008,0.036), mIron2, cx, yT+0.003, rz+0.008);
+      put(new THREE.BoxGeometry(gapW+0.014,0.004,0.010), mIron, cx, yT+baseH+0.002, rz+0.009);
+    }
+    if(style==='bead') aimY=yT+baseH+earH*0.88; else aimY=yT+baseH+earH*0.92;
+    parts.userData.sightProfile={type:'iron', eyeDist:(key==='pistol'||key==='revolver')?-0.34:-0.34, style:style};
+  }
+
+  /* 前准星：柱顶精确落在 aimY，使照门中心与准星尖三点一线 */
+  const postH=Math.max(0.005, aimY-yT);
+  if(style==='bead'){
+    put(new THREE.BoxGeometry(0.010,0.006,0.020), mIron, cx, yT+0.003, fz);
+    put(new THREE.SphereGeometry(0.0048,10,8), mIron2, cx, aimY-0.0032, fz);
+  } else if(style==='ak'){
+    put(new THREE.BoxGeometry(0.020,0.008,0.024), mIron, cx, yT+0.004, fz);
+    put(new THREE.CylinderGeometry(postW/2,postW*0.7,postH,8), mIron, cx, yT+postH/2, fz);
+    /* AK 标志性护翼 + 上护环 */
+    put(new THREE.BoxGeometry(0.0024,postH*0.9,0.012), mIron, cx-0.012, yT+postH*0.45, fz);
+    put(new THREE.BoxGeometry(0.0024,postH*0.9,0.012), mIron, cx+0.012, yT+postH*0.45, fz);
+    put(new THREE.TorusGeometry(0.012,0.0015,8,18,Math.PI), mIron, cx, yT+postH*0.92, fz, 0,0,0);
+  } else if(style==='mp5'){
+    /* MP5 大圆环准星护圈 + 中央细准星柱 */
+    put(new THREE.BoxGeometry(0.020,0.007,0.022), mIron, cx, yT+0.0035, fz);
+    put(new THREE.TorusGeometry(0.0092,0.0014,8,24), mIron, cx, aimY, fz);
+    put(new THREE.CylinderGeometry(postW/2,postW*0.75,postH,8), mIron2, cx, yT+postH/2, fz);
+  } else if(style==='minigun'||style==='tube'){
+    put(new THREE.BoxGeometry(0.024,0.008,0.024), mIron, cx, yT+0.004, fz);
+    put(new THREE.TorusGeometry(0.014,0.0018,8,22), mIron, cx, aimY, fz);
+    put(new THREE.CylinderGeometry(postW/2,postW*0.7,postH,8), mIron, cx, yT+postH/2, fz);
+  } else {
+    /* 手枪/AR/紧凑型：细准星柱 + 护翼（手枪无护翼更干净，步枪带护翼） */
+    const baseFB=0.0025;
+    put(new THREE.BoxGeometry(style==='pistol'?0.010:0.018, baseFB, 0.022), mIron, cx, yT+baseFB/2, fz);
+    put(new THREE.CylinderGeometry(postW/2,postW*0.72,Math.max(0.004,postH-baseFB),8), mIron, cx, yT+baseFB+(postH-baseFB)/2, fz);
+    if(style!=='pistol'&&style!=='revolver'){
+      put(new THREE.BoxGeometry(0.0024,postH*0.85,0.012), mIron, cx-0.013, yT+postH*0.425, fz);
+      put(new THREE.BoxGeometry(0.0024,postH*0.85,0.012), mIron, cx+0.013, yT+postH*0.425, fz);
+    }
+  }
+  mark('ironRearAim', rx, aimY, rz);
+  mark('ironFrontAim', fx, aimY, fz);
+}
+
+/* 3.121 机瞄握把定位与补件：让右手精确握在真实手枪握把上，不再悬空或插进机匣 */
+function exEnsureGripAndAnchor(parts, key){
+  const wrap=parts;
+  const sp=wrap.userData.sightProfile||{type:'iron'};
+  // find main receiver box (largest depth box with y center near 0)
+  let body=null, bestScore=-1;
+  const tmpB=new THREE.Box3();
+  wrap.children.forEach(ch=>{
+    if(!ch.isMesh||!ch.geometry||ch.userData.isIronSightPart||ch.userData.isIronGrip) return;
+    if(ch.geometry.type!=='BoxGeometry') return;
+    const gp=ch.geometry.parameters||{};
+    const w=gp.width||0, h=gp.height||0, d=gp.depth||0;
+    ch.updateMatrix();
+    if(!ch.geometry.boundingBox) ch.geometry.computeBoundingBox();
+    tmpB.copy(ch.geometry.boundingBox).applyMatrix4(ch.matrix);
+    const cy=(tmpB.min.y+tmpB.max.y)/2;
+    if(Math.abs(cy)<0.03 && d>0.14 && h>=0.06 && h<=0.17){
+      const score=d*(1-Math.abs(cy));
+      if(score>bestScore){ bestScore=score; body={minY:tmpB.min.y, maxY:tmpB.max.y, cx:(tmpB.min.x+tmpB.max.x)/2, zMin:tmpB.min.z, zMax:tmpB.max.z, zMid:(tmpB.min.z+tmpB.max.z)/2}; }
+    }
+  });
+  if(!body) body={minY:-0.05, maxY:0.05, cx:0, zMin:-0.14, zMax:0.12, zMid:-0.01};
+  // mark all sight parts so future calls ignore them:
+  // (base builder already added them; mark by checking near top y > body.maxY + 0.002 and z sizes tiny - instead tag in base not needed since this runs once per model build)
+  let gripLocal=new THREE.Vector3();
+  if(key==='pistol') gripLocal.set(0, -0.098, 0.062);
+  else if(key==='revolver') gripLocal.set(0, -0.10, 0.08);
+  else if(key==='shotgun') gripLocal.set(0, -0.12, 0.06);
+  else if(key==='slug') gripLocal.set(0, -0.105, 0.08);
+  else if(key==='dual'){ gripLocal.set(0, body.minY-0.05, 0.13); }
+  else {
+    // add a real pistol grip right under the receiver rear section
+    const mGrip=new THREE.MeshStandardMaterial({color:0x23262b,roughness:0.82,metalness:0.18});
+    const gz=Math.min(body.zMax-0.03, body.zMid+0.11);
+    const gh=0.098, gw=0.037, gd=0.052;
+    const gm=new THREE.Mesh(new THREE.BoxGeometry(gw,gh,gd), mGrip);
+    gm.userData.isIronGrip=true;
+    gm.position.set(body.cx, body.minY-gh*0.48, gz);
+    gm.rotation.x=-0.22;
+    wrap.add(gm);
+    gripLocal.set(body.cx, body.minY-0.052, gz+0.004);
+  }
+  const gAnchor=new THREE.Object3D(); gAnchor.name='ironGrip'; gAnchor.position.copy(gripLocal); wrap.add(gAnchor);
+  // forend (handguard) support point for left hand under barrel/guard forward of receiver:
+  const lAnchor=new THREE.Object3D(); lAnchor.name='ironForend';
+  lAnchor.position.set(body.cx, body.minY-0.018, Math.max(-0.24, body.zMin+0.02)); wrap.add(lAnchor);
+  return gripLocal;
+}
+
 function buildGunModel(key){
   clearViewModel();
   const w=WEAPONS[key];
@@ -4352,8 +4554,6 @@ function buildGunModel(key){
       gp.rotation.x=-.20;                                               /* 真实握把都是后倾的 */
       add(new THREE.BoxGeometry(.014,.016,.055),dark,0,-.050,-.015);    /* 扳机护圈前段 */
       add(new THREE.BoxGeometry(.014,.030,.014),dark,0,-.036,.028);     /* 护圈后段 */
-      add(new THREE.BoxGeometry(.028,.014,.016),dark,0,.054,-.045);     /* 照门 */
-      add(new THREE.BoxGeometry(.010,.012,.018),mat,0,.056,-.135);      /* 准星 */
       break;
     }
     case 'shotgun': // 喷子：双管、粗机匣、泵动护木
@@ -4475,9 +4675,7 @@ function buildGunModel(key){
       add(new THREE.BoxGeometry(.040,.035,.09),dark,0,.050,-.175);     /* 导气管 */
       add(new THREE.BoxGeometry(.042,.042,.20),dark,0,.020,-.27);      /* 枪管 */
       const amag=add(new THREE.BoxGeometry(.055,.125,.08),dark,0,-.115,-.005); amag.rotation.x=.22;  /* 斜弹匣 */
-      add(new THREE.BoxGeometry(.072,.105,.11),woodM,0,-.010,.185);    /* 木枪托 */
-      add(new THREE.BoxGeometry(.026,.050,.025),dark,0,.085,-.325);    /* 前准星 */
-      add(new THREE.BoxGeometry(.045,.030,.05),dark,0,.080,.030);      /* 照门 */
+      const stk=add(new THREE.BoxGeometry(.066,.082,.11),woodM,0,-.042,.19); stk.rotation.x=-0.10;    /* 木枪托（下倾托腮造型，不再挡照门视线） */
       break;
     }
     case 'heavybow': // 复合重弩：弩臂 + 上机匣 + 箭槽
@@ -4552,7 +4750,6 @@ function buildGunModel(key){
       }
       /* 两管之间的上肋条 + 前准星 */
       add(new THREE.BoxGeometry(.016,.022,.5),steelD,0,.07,-.23);
-      add(new THREE.BoxGeometry(.022,.03,.02),steel,0,.095,-.46);
       /* 木护木（托在管下）+ 两道铁箍 */
       add(new THREE.BoxGeometry(.135,.05,.27),wood,0,-.035,-.2);
       add(new THREE.BoxGeometry(.15,.06,.025),steelD,0,-.033,-.12);
@@ -4782,8 +4979,10 @@ function buildGunModel(key){
       break;
   }
   /* 按“总长”归一：长短枪在画面里比例稳定，一眼能分出是手枪还是长枪；不额外加圆环/纹路，保持原低模风格 */
+  exBuildIronSights(parts, key); exEnsureGripAndAnchor(parts, key);
   const wrap=new THREE.Group();
   while(parts.children.length) wrap.add(parts.children[0]);
+  wrap.userData.sightProfile=parts.userData.sightProfile;
   const bb=new THREE.Box3().setFromObject(wrap);
   const sz=new THREE.Vector3(); bb.getSize(sz);
   const LEN0={pistol:.34,revolver:.34,marker:.32,taser:.33,smg:.38,tommy:.4,uzi:.36,
@@ -13040,6 +13239,11 @@ function exAdsAnchorWorld(){
   let anc=wrap.userData&&wrap.userData.adsAnchor;
   if(!anc){
     wrap.updateMatrixWorld(true);
+    const rp=wrap.getObjectByName('ironRearAim'), fp=wrap.getObjectByName('ironFrontAim');
+    if(rp||fp) return (rp||fp).getWorldPosition(new THREE.Vector3());
+  }
+  if(!anc){
+    wrap.updateMatrixWorld(true);
     anc=wrap.getObjectByName?wrap.getObjectByName('adsAnchor'):null;
     if(!anc){
       const box=new THREE.Box3(), tmp=new THREE.Box3(), inv=new THREE.Matrix4().copy(wrap.matrixWorld).invert();
@@ -13590,7 +13794,7 @@ function exTick92(dt){
       const on=k>0.02&&(kind==='reddot'||kind==='iron')&&!(typeof scoped!=='undefined'&&scoped)&&gameState==='playing'&&!player.dead&&!player.won;
       al.style.opacity=on?Math.min(1,k*1.2).toFixed(2):'0';
       const ig=document.getElementById('adsIron'), dd=document.getElementById('adsDot');
-      if(ig) ig.style.display=(kind==='iron')?'block':'none';
+      if(ig) ig.style.display='none';   /* 3.121：铁瞄只用枪模上的真实照门准星，不再画 2D 假照门条 */
       if(dd) dd.style.display=(kind==='reddot')?'block':'none';
     }
     if(document.body) document.body.classList.toggle('adsOn', k>0.45&&!(typeof scoped!=='undefined'&&scoped));
@@ -16537,18 +16741,203 @@ function animate(){
     viewModel.rotation.y=-0.30*vmRunK+0.05*vmAimK+mry;
     viewModel.rotation.z=(player.reloading?Math.sin(performance.now()/90)*0.04:0)+mrz-0.14*vmRunK;
     if(_kThrustQ) viewModel.quaternion.copy(_kThrustQ);   /* 3.106 突刺：三棱刺指向准星 */
-    /* 3.97 机瞄 / 红点 ADS：整把枪端到屏幕正中，照门（红点镜片）精确对在准心上 */
+    /* 3.121 三轴正交对齐：同时把 枪管瞄准方向→相机正前方(0,0,-1)、枪身顶面→正上方(0,1,0)，杜绝侧翻滚与拳头错位 */
+function exAdsBasisQuat(zFromAim, yUpCam){
+  const z=zFromAim.clone().negate().normalize();           /* 枪尾方向 */
+  const y=yUpCam.clone().sub(z.clone().multiplyScalar(yUpCam.dot(z)));
+  if(y.lengthSq()<1e-6) y.set(0,1,0); y.normalize();
+  const x=new THREE.Vector3().crossVectors(y,z).normalize();
+  const m=new THREE.Matrix4().makeBasis(x,y,z);
+  m.transpose();
+  return new THREE.Quaternion().setFromRotationMatrix(m);
+}
+/* 3.121 机瞄 / 红点 ADS（三角洲式：模型铁瞄三点一线 + 真实握把双手持握 + 原生位姿平滑插值恢复） */
+    function exAdsPoseCompute(){
+      const wrap=gunRoot&&gunRoot.children&&gunRoot.children[0];
+      if(!wrap||!wrap.userData.sightProfile) return null;
+      const sp=wrap.userData.sightProfile;
+      camera.updateMatrixWorld(true); viewModel.updateMatrixWorld(true);
+      const hpS=holdPivot.getWorldScale(new THREE.Vector3()).x||1;
+      const hpQW=holdPivot.getWorldQuaternion(new THREE.Quaternion());
+      // 1. measure wrap local Z span to normalize REAL world gun length (including wrap.scale)
+      const prevGPos=gunRoot.position.clone(), prevGQ=gunRoot.quaternion.clone(), prevGS=gunRoot.scale.clone();
+      gunRoot.position.set(0,0,0); gunRoot.quaternion.identity(); gunRoot.scale.setScalar(1/hpS);
+      gunRoot.updateMatrixWorld(true);
+      const invW=wrap.matrixWorld.clone().invert();
+      let minZL=999, maxZL=-999, b=new THREE.Box3(), tb=new THREE.Box3();
+      wrap.traverse(o=>{ if(o.isMesh&&o.geometry){ if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+        tb.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(invW,o.matrixWorld));
+        b.union(tb);
+      }});
+      const wrapSpanZ=Math.max(0.05, b.max.z-b.min.z);
+      // world length along wrap local Z per unit local scale:
+      const wrapQW=wrap.getWorldQuaternion(new THREE.Quaternion());
+      const zAxisW=new THREE.Vector3(0,0,1).applyQuaternion(wrapQW);
+      // approximate world length by transforming bbox z endpoints with wrap world matrix (at gunRoot scale 1/hpS):
+      const pA=new THREE.Vector3(0,0,b.min.z).applyMatrix4(wrap.matrixWorld), pB=new THREE.Vector3(0,0,b.max.z).applyMatrix4(wrap.matrixWorld);
+      const curWorldLenAtHp = pB.distanceTo(pA); // distance at gunRoot scale = 1/hpS
+      const p=curWpn;
+      const isPist=(p==='pistol'||p==='revolver');
+      const targetWorldLen=isPist?0.20:(p==='dual'||p==='shotgun'||p==='slug'?0.42:0.40);
+      const gWorldScale=(isFinite(curWorldLenAtHp)&&curWorldLenAtHp>0.01)?(targetWorldLen/curWorldLenAtHp):0.9; // world scale factor for gunRoot's parent-local units? gunRoot local scale s gives world gun length = curWorldLenAtHp * (s*hpS) -> s = target/(curWorldLenAtHp) * (1/hpS)
+      const targetGunScaleLocal=(targetWorldLen/Math.max(0.001,curWorldLenAtHp))/hpS;
+      gunRoot.scale.setScalar(targetGunScaleLocal);
+      gunRoot.updateMatrixWorld(true);
+      const actualGunWS=gunRoot.getWorldScale(new THREE.Vector3()).x; // true multiplier of wrap-local coords to world
+
+      // 2. aim anchors in gunRoot local (unscaled) coords
+      const isNoIron=(sp.type==='noiron'), isBead=(sp.type==='beadonly');
+      const aimObj=isBead?wrap.getObjectByName('ironFrontAim'):(isNoIron?wrap.getObjectByName('ironTubeFront'):wrap.getObjectByName('ironRearAim'));
+      const refObj=isBead?wrap.getObjectByName('ironTubeRear'):(isNoIron?wrap.getObjectByName('ironTubeRear'):(wrap.getObjectByName('ironFrontAim')||aimObj));
+      if(!aimObj){ gunRoot.position.copy(prevGPos); gunRoot.quaternion.copy(prevGQ); gunRoot.scale.copy(prevGS); return null; }
+      const Pg=gunRoot.getWorldPosition(new THREE.Vector3());
+      const Qgi=gunRoot.getWorldQuaternion(new THREE.Quaternion()).invert();
+      const rw=aimObj.getWorldPosition(new THREE.Vector3()), fw=refObj.getWorldPosition(new THREE.Vector3());
+      const aLocal=rw.clone().sub(Pg).applyQuaternion(Qgi).divideScalar(actualGunWS);
+      const fLocal=fw.clone().sub(Pg).applyQuaternion(Qgi).divideScalar(actualGunWS);
+      const dirL=fLocal.clone().sub(aLocal).normalize();
+      const upL=new THREE.Vector3(0,1,0).applyQuaternion(wrap.getWorldQuaternion(new THREE.Quaternion())).applyQuaternion(Qgi).normalize();
+      const zL=dirL.clone().negate().normalize();
+      const yL=upL.clone().sub(zL.clone().multiplyScalar(upL.dot(zL))).normalize();
+      const xL=new THREE.Vector3().crossVectors(yL,zL).normalize();
+      const camQW=camera.getWorldQuaternion(new THREE.Quaternion());
+      const deg=0; /* 三点一线严格共线：准星尖精确落在照门中心 */
+      const dirTCam=new THREE.Vector3(0, Math.sin(deg), -Math.cos(deg)).normalize();
+      const upTCam=new THREE.Vector3(0, Math.cos(deg), Math.sin(deg)).normalize();
+      const zTCam=dirTCam.clone().negate();
+      const xTCam=new THREE.Vector3().crossVectors(upTCam,zTCam).normalize();
+      const RcamQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().makeBasis(xTCam,upTCam,zTCam), new THREE.Matrix4().makeBasis(xL,yL,zL).transpose()));
+      const QgAdsW=camQW.clone().multiply(RcamQ);
+      const eyeD=isNoIron?-0.38:(isBead?-0.36:(isPist?-0.32:-0.36));
+      const targetAimCam=new THREE.Vector3(0, isNoIron?0.008:(isBead?0.004:0), eyeD);
+      const aimOffCam=aLocal.clone().multiplyScalar(actualGunWS).applyQuaternion(RcamQ);
+      const originCam=targetAimCam.clone().sub(aimOffCam);
+      function placeGunLocal(){
+        const oW=camera.localToWorld(originCam.clone());
+        gunRoot.position.copy(holdPivot.worldToLocal(oW));
+        gunRoot.quaternion.copy(hpQW.clone().invert().multiply(QgAdsW));
+        gunRoot.updateMatrixWorld(true);
+      }
+      function minCamZ(){
+        const invCamM=camera.matrixWorld.clone().invert();
+        let m=-999; const v=new THREE.Vector3();
+        gunRoot.traverse(o=>{ if(o.isMesh&&o.geometry){ const bb2=o.geometry.boundingBox;
+          for(let i=0;i<8;i++){ v.set(i&1?bb2.max.x:bb2.min.x,i&2?bb2.max.y:bb2.min.y,i&4?bb2.max.z:bb2.min.z).applyMatrix4(o.matrixWorld).applyMatrix4(invCamM); if(v.z>m)m=v.z; }
+        }});
+        return m;
+      }
+      placeGunLocal();
+      const minNear=isPist?-0.30:-0.38;
+      const needBack=minCamZ()-minNear;
+      if(needBack>0) originCam.z-=needBack;
+      placeGunLocal();
+      // ADS local pose in holdPivot frame:
+      const adsGunLocalP=gunRoot.position.clone(), adsGunLocalQ=gunRoot.quaternion.clone(), adsGunLocalS=gunRoot.scale.clone();
+
+      // 3. right hand on real ironGrip anchor:
+      const gAnc=wrap.getObjectByName('ironGrip');
+      const gripWorldTarget=gAnc?gAnc.getWorldPosition(new THREE.Vector3()):wrap.localToWorld(new THREE.Vector3(0,-0.10,0.07));
+      const hws=isPist?0.72:0.80;
+      const dirArmCam=new THREE.Vector3(0.52,-0.78,0.36).normalize();
+      const xArmW=dirArmCam.applyQuaternion(camQW).normalize();
+      const yUpCam=new THREE.Vector3(0,1,0).applyQuaternion(camQW);
+      const yArmW=yUpCam.clone().sub(xArmW.clone().multiplyScalar(yUpCam.dot(xArmW))).normalize();
+      const zArmW=new THREE.Vector3().crossVectors(xArmW,yArmW).normalize();
+      const QhAdsLocal=hpQW.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xArmW,yArmW,zArmW)));
+      const hAdsScaleLocal=hws/hpS;
+      const palmOffLocal=new THREE.Vector3(0.055,-0.004,0).multiplyScalar(hws);
+      const PhAdsW=gripWorldTarget.clone().sub(palmOffLocal.applyQuaternion(hpQW.clone().multiply(QhAdsLocal)));
+      const PhAdsLocal=holdPivot.worldToLocal(PhAdsW.clone());
+
+      // 4. left hand supporting forend under handguard (hidden when not two-handed? keep visible holding forend):
+      const fAnc=wrap.getObjectByName('ironForend');
+      const foreWorld=fAnc?fAnc.getWorldPosition(new THREE.Vector3()):null;
+      let PhLAdsLocal=null, QhLAdsLocal=null, hLAdsScaleLocal=null;
+      if(foreWorld&&isPist){
+        // pistol/revolver ADS: tuck left hand smoothly off bottom-left of screen so it never overlaps sight
+        PhLAdsLocal=new THREE.Vector3(-0.34,-0.30,-0.32);
+        QhLAdsLocal=hpQW.clone().invert().multiply(camQW.clone());
+        hLAdsScaleLocal=0.65/hpS;
+      }else if(foreWorld){
+        const dirArmLCam=new THREE.Vector3(-0.52,-0.80,0.34).normalize();
+        const xArmLW=dirArmLCam.applyQuaternion(camQW).normalize();
+        const yArmLW=yUpCam.clone().sub(xArmLW.clone().multiplyScalar(yUpCam.dot(xArmLW))).normalize();
+        const zArmLW=new THREE.Vector3().crossVectors(xArmLW,yArmLW).normalize();
+        QhLAdsLocal=hpQW.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xArmLW,yArmLW,zArmLW)));
+        hLAdsScaleLocal=(hws*0.88)/hpS;
+        const palmLLocal=new THREE.Vector3(0.045,0.012,0).multiplyScalar(hws*0.88).applyQuaternion(hpQW.clone().multiply(QhLAdsLocal));
+        const PhLW=foreWorld.clone().add(new THREE.Vector3(0,-0.012,0)).sub(palmLLocal);
+        PhLAdsLocal=holdPivot.worldToLocal(PhLW);
+      }
+      return {adsGunLocalP,adsGunLocalQ,adsGunLocalS,PhAdsLocal,QhAdsLocal,hAdsScaleLocal,PhLAdsLocal,QhLAdsLocal,hLAdsScaleLocal,gWorldScaleTarget:targetGunScaleLocal};
+    }
+    let _adsPoseCache=null, _adsPoseFrame=-1, _adsDetached=false, _adsRestorePend=false, _adsNatLocalP=null, _adsNatLocalQ=null, _adsNatLocalS=null, _adsNatHandS=0.7;
+    if(typeof window.__adsRig==='undefined') window.__adsRig={detached:false, snap:null};
+    const _AR=window.__adsRig;
     if(typeof EX_ADS!=='undefined'){
       const kd=(typeof exSightKind==='function')?exSightKind():'iron';
-      const wantAds=(EX_ADS.held||EX_ADS.touch)&&!scoped&&(kd==='iron'||kd==='reddot')&&!player.reloading&&!player.downed&&!player.won&&meleeT<=0&&!(typeof EX_INS!=='undefined'&&EX_INS.on);
+      const wantAds=(EX_ADS.held||EX_ADS.touch)&&curWpn!=='tknife'&&!scoped&&(kd==='iron'||kd==='reddot')&&!player.reloading&&!player.downed&&!player.won&&meleeT<=0&&!(typeof EX_INS!=='undefined'&&EX_INS.on);
       EX_ADS.k+=((wantAds?1:0)-EX_ADS.k)*Math.min(1,dt*(wantAds?15:11));
-      if(EX_ADS.k>0.004){
+      if(wantAds && EX_ADS.k>0.004){
         const ad=vmSmooth(Math.min(1,EX_ADS.k));
         viewModel.rotation.x*=1-ad; viewModel.rotation.y*=1-ad; viewModel.rotation.z*=1-ad;
-        viewModel.position.z+=0.05*ad;
         try{
-          const av=(typeof exAdsAnchorWorld==='function')?exAdsAnchorWorld():null;
-          if(av){ viewModel.updateMatrixWorld(true); const vv=av.clone(); camera.worldToLocal(vv); viewModel.position.x-=vv.x*ad; viewModel.position.y-=vv.y*ad; }
+          camera.updateMatrixWorld(true); viewModel.updateMatrixWorld(true);
+          if(kd==='iron'){
+            // 首次进入机瞄时一次性快照原生手/枪位姿，后续插值只用固定快照，绝不反馈放大
+            if(!_AR.detached || !_AR.snap){
+              const natP=(gunRoot.parent===handR?gunRoot.position.clone():null);
+              const natQ=(gunRoot.parent===handR?gunRoot.quaternion.clone():null);
+              const natS=(gunRoot.parent===handR?gunRoot.scale.clone():null);
+              _AR.snap={
+                handP:handR.position.clone(), handQ:handR.quaternion.clone(), handS:handR.scale.x,
+                handLP:handL.position.clone(), handLQ:handL.quaternion.clone(), handLS:handL.scale.x,
+                gunP:natP, gunQ:natQ, gunS:natS
+              };
+            }
+            const S=_AR.snap;
+            if(gunRoot.parent!==holdPivot) holdPivot.attach(gunRoot);
+            const tgt=exAdsPoseCompute();
+            if(tgt){
+              const baseHandP=S.handP, baseHandQ=S.handQ, baseHandS=S.handS;
+              const baseHandLP=S.handLP, baseHandLQ=S.handLQ, baseHandLS=S.handLS;
+              const natP=(S.gunP||new THREE.Vector3(0,-0.06,-0.05)), natQ=(S.gunQ||new THREE.Quaternion()), natS=(S.gunS?S.gunS.x:1);
+              const baseGunLocalP=baseHandP.clone().add(natP.clone().multiplyScalar(baseHandS).applyQuaternion(baseHandQ));
+              const baseGunLocalQ=baseHandQ.clone().multiply(natQ);
+              const baseGunLocalS=natS*baseHandS;
+              gunRoot.position.copy(baseGunLocalP).lerp(tgt.adsGunLocalP, ad);
+              gunRoot.quaternion.copy(baseGunLocalQ).slerp(tgt.adsGunLocalQ, ad);
+              gunRoot.scale.setScalar(baseGunLocalS+(tgt.adsGunLocalS.x-baseGunLocalS)*ad);
+              handR.position.copy(baseHandP).lerp(tgt.PhAdsLocal, ad);
+              handR.quaternion.copy(baseHandQ).slerp(tgt.QhAdsLocal, ad);
+              handR.scale.setScalar(baseHandS+(tgt.hAdsScaleLocal-baseHandS)*ad);
+              if(tgt.PhLAdsLocal&&tgt.QhLAdsLocal){
+                handL.position.copy(baseHandLP).lerp(tgt.PhLAdsLocal, ad);
+                handL.quaternion.copy(baseHandLQ).slerp(tgt.QhLAdsLocal, ad);
+                handL.scale.setScalar(baseHandLS+(tgt.hLAdsScaleLocal-baseHandLS)*ad);
+              }
+              _AR.detached=true;
+            }
+          }else{
+            /* 红点：镜片锚点直接落在屏幕正中（走原生 viewModel 平移，不拆手） */
+            if(_AR.detached){ _AR.detached=false; _AR.snap=null; const _sa=player.ammo,_sr=player.reserve; buildGunModel(curWpn); if(typeof fitViewModel==='function')fitViewModel(); applyGrip(curWpn); player.ammo=_sa; player.reserve=_sr; }
+            if(gunRoot.parent!==handR){ handR.add(gunRoot); applyGrip(curWpn); }
+            viewModel.position.z+=0.03*ad;
+            const av=(typeof exAdsAnchorWorld==='function')?exAdsAnchorWorld():null;
+            if(av){ viewModel.updateMatrixWorld(true); const vv=camera.worldToLocal(av.clone()); viewModel.position.x-=vv.x*ad; viewModel.position.y-=vv.y*ad; }
+          }
+        }catch(e){}
+      }else if(_AR.detached || EX_ADS.k<=0.05 && _AR.snap){
+        /* 退出机瞄：一次性完整走原生重建恢复挂点/位置/缩放，杜绝枪丢失或缩放残留 */
+        _AR.detached=false; _AR.snap=null; EX_ADS.k=0;
+        try{
+          if(curWpn!=='tknife'&&!(typeof EX_INS!=='undefined'&&EX_INS.on)){
+            const _sa=player.ammo, _sr=player.reserve;
+            buildGunModel(curWpn);
+            if(typeof fitViewModel==='function') fitViewModel();
+            applyGrip(curWpn);
+            player.ammo=_sa; player.reserve=_sr;
+          }
         }catch(e){}
       }
     }
