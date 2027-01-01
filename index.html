@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.125 -->
+<!-- 版本编号：3.126 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.125]</title>
+<title>屎命召唤：机长突围 2 [3.126]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1618,6 +1618,53 @@ body.touch-mode #hrSubBody{font-size:13px}
 body.touch-mode #hrSubTitle{font-size:11px}
 body.touch-mode.portrait-mode #horrorSub,body.touch-mode.portrait-mode #hrPrompt{bottom:30%}
 </style>
+<style id="hr3aCss">
+/* ================= 3.126 恐怖模式 3A 化：电影级 HUD / 开场 / 结算 / 画质开关 ================= */
+#hrBlackout{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:28}
+#hrHqBtn{display:none!important}
+body.horrorMode #hrHqBtn{display:block!important;border-color:#3f7fa6;color:#cfe9ff}
+#horrorIntro{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0.10) 0%,rgba(0,0,0,0.48) 55%,rgba(0,0,0,0.90) 100%)!important;overflow:hidden}
+#horrorIntro::before,#horrorIntro::after{content:'';position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2;box-shadow:0 0 22px rgba(0,0,0,.9)}
+#horrorIntro::before{top:0}
+#horrorIntro::after{bottom:0}
+#hrIntroCard{position:relative;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+.hr-intro-tag{display:inline-block;border:1px solid rgba(190,70,60,.6);padding:3px 14px;border-radius:2px;background:rgba(40,6,5,.45);margin-bottom:16px!important;letter-spacing:6px!important}
+#horrorIntro h1{position:relative;display:inline-block;font-size:42px!important;letter-spacing:12px!important;font-weight:900;color:#f1e9db!important;text-shadow:0 0 26px rgba(210,40,30,.6),0 0 3px #fff!important;animation:hrTitleFlick 5.5s infinite steps(1)}
+@keyframes hrTitleFlick{0%,100%{opacity:1}44%{opacity:1}45%{opacity:.72}46%{opacity:1}78%{opacity:1}79%{opacity:.6}80%{opacity:1}}
+#horrorIntro h1::before,#horrorIntro h1::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;opacity:.7;pointer-events:none;text-shadow:none!important}
+#horrorIntro h1::before{color:#ff2f22;transform:translate(-3px,0);clip-path:inset(18% 0 64% 0);animation:hrGlitchA 2.6s infinite linear alternate}
+#horrorIntro h1::after{color:#3fd8e6;transform:translate(3px,0);clip-path:inset(62% 0 10% 0);animation:hrGlitchB 3.1s infinite linear alternate}
+@keyframes hrGlitchA{0%,86%,100%{clip-path:inset(18% 0 64% 0);transform:translate(-3px,0)}88%{clip-path:inset(42% 0 30% 0);transform:translate(-7px,1px)}92%{clip-path:inset(8% 0 78% 0);transform:translate(4px,-1px)}}
+@keyframes hrGlitchB{0%,80%,100%{clip-path:inset(62% 0 10% 0);transform:translate(3px,0)}83%{clip-path:inset(30% 0 46% 0);transform:translate(8px,1px)}88%{clip-path:inset(74% 0 4% 0);transform:translate(-4px,0)}}
+#hrIntroGo{margin-top:26px!important;background:linear-gradient(180deg,rgba(132,24,19,.88),rgba(74,10,8,.9))!important;border:1px solid #c0564c!important;box-shadow:0 0 22px rgba(190,40,30,.35),inset 0 0 12px rgba(255,120,100,.12);letter-spacing:8px!important;padding:12px 40px!important;transition:all .18s;animation:hrGoPulse 2.4s infinite}
+#hrIntroGo:hover{background:linear-gradient(180deg,rgba(180,36,28,.96),rgba(110,16,12,.96))!important;box-shadow:0 0 34px rgba(230,60,44,.6)}
+@keyframes hrGoPulse{0%,100%{box-shadow:0 0 16px rgba(180,36,28,.3)}50%{box-shadow:0 0 30px rgba(220,60,44,.62)}}
+.hr-intro-lines p{text-shadow:0 1px 8px rgba(0,0,0,.95)}
+#horrorSub{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72) 25%,rgba(0,0,0,.78) 75%,rgba(0,0,0,0))!important;border-top:1px solid rgba(190,60,48,.35)!important;border-bottom:1px solid rgba(190,60,48,.22)!important;border-radius:0!important;letter-spacing:1px}
+#hrSubTitle{letter-spacing:8px!important}
+#hrObjWrap{background:linear-gradient(90deg,rgba(6,8,10,.82),rgba(6,8,10,.35))!important;border-left:2px solid #b23a30!important;border-radius:0 3px 3px 0!important;padding-left:12px}
+#hrObj{letter-spacing:1.5px}
+#hrBatBar{border-radius:2px}
+#hrPrompt{border-radius:2px;border:1px solid rgba(255,255,255,.18);background:rgba(5,7,9,.72);letter-spacing:1px}
+body.horrorEnd{background:#000}
+body.horrorEnd #end{background:radial-gradient(ellipse at 50% 35%,#11161b 0%,#04060a 60%,#000 100%)!important;border:none!important}
+body.horrorEnd #endPickWrap,body.horrorEnd #endHint{display:none!important}
+body.horrorEnd #endTitle{font-family:"Songti SC","SimSun","STSong",serif!important;font-size:42px!important;letter-spacing:12px!important;color:#e9e0d0!important;text-shadow:0 0 24px rgba(200,40,30,.55),0 2px 2px #000!important;animation:hrEndTitle 2.6s ease both}
+@keyframes hrEndTitle{0%{opacity:0;letter-spacing:24px;filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;letter-spacing:12px}}
+body.horrorEnd #endText{max-width:660px;margin:14px auto 6px!important;font-size:16px!important;line-height:2.15!important;color:#cfc7b8!important;letter-spacing:1px}
+.hr-cine-line{display:block;opacity:0;transform:translateY(8px);animation:hrLineIn 1.05s ease forwards}
+@keyframes hrLineIn{to{opacity:1;transform:none}}
+.hr-cine-stat{font-size:12px!important;letter-spacing:3px;color:#8b96a0!important;margin-top:14px;border-top:1px solid rgba(160,60,50,.35);padding-top:10px}
+.hr-red{color:#ff9a8c!important;text-shadow:0 0 14px rgba(255,60,40,.45)}
+body.horrorEnd #restartBtn,body.horrorEnd #menuBtn{letter-spacing:3px}
+#horrorJumpscare.hs-hide{display:none!important}
+@media (max-width:640px){
+  #horrorIntro h1{font-size:26px!important;letter-spacing:6px!important}
+  body.horrorEnd #endTitle{font-size:26px!important;letter-spacing:6px!important}
+  body.horrorEnd #endText{font-size:13px!important;line-height:1.9!important}
+}
+</style>
+
 </head>
 <body class="in-menu">
 <div id="game"></div>
@@ -1762,7 +1809,7 @@ body.touch-mode.portrait-mode #horrorSub,body.touch-mode.portrait-mode #hrPrompt
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.125</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.126</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2176,7 +2223,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.125";
+const VERSION="3.126";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -20115,7 +20162,7 @@ syncSettingsUI(); updateHud();
 </script>
 <script>
 /* =====================================================================
-   3.125 恐怖模式「零点病房 · 七楼」：医院七楼地图 / 氛围灯光 / 合成恐怖音效 / 怪物 AI / 三段病例剧情
+   3.126 恐怖模式「零点病房 · 七楼」3A 版：自研电影后处理 / 场景美术 / 电影运镜 / 怪物重制 / 分层音效 / 三段病例剧情
    ===================================================================== */
 (function(){
   var $=function(id){ return document.getElementById(id); };
@@ -20123,7 +20170,7 @@ syncSettingsUI(); updateHud();
   var HR={
     active:false, phase:0, fragments:0, torchOn:true, battery:100, san:100,
     intro:false, introT:0, subT:0, t:0, threat:0, envSaved:false, envApplied:false,
-    escaping:false, dying:false, dieT:0, doorAnim:0, escaped:false, finalT:0,
+    escaping:false, dying:false, dieT:0, doorAnim:0, escaped:false, finalT:0, post:false,
     monSpawned:false, mon:null, items:[], lights:[],
     timers:[], heartT:0, creakT:6, whisperT:14, aud:null, audDuck:-1,
     monDist:999, doorL:null, doorR:null, doorLight:null, doorPanel:null,
@@ -20261,6 +20308,409 @@ syncSettingsUI(); updateHud();
     });
   }
 
+  /* =====================================================================
+     3.126 3A 化：自研电影后处理（泛光/色散/色调/暗角/颗粒/撕裂）+ 动态道具 + 电影运镜 + 分层音效
+     ===================================================================== */
+  var HRX={
+    hq:false, postReady:false, postOff:false, w:0, h:0, scale:0.85, exposure:1.06,
+    rtScene:null, rtBright:null, rtA:null, rtB:null, pScene:null, pCam:null, quad:null,
+    mBright:null, mBlur:null, mComp:null, orig:null,
+    swings:[], drips:[], fogs:[], screens:[], bloodMsgs:[],
+    storm:null, stormT:10, lightning:0, ambT:16, surge:0, cineFade:0, winT:0,
+    dieHit:false, hqBtn:null, black:null, screenT:0
+  };
+  var hrMuzzle=null, hrMuzzleT=0;
+
+  /* ---------- 3.126 贴图素材 ---------- */
+  function makeBloodTex(){
+    return makeTex(128,128,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      for(var i=0;i<30;i++){
+        var x=w/2+rand(-32,32), y=h/2+rand(-28,24), r=rand(5,24);
+        g.fillStyle='rgba('+Math.floor(rand(66,105))+','+Math.floor(rand(4,14))+','+Math.floor(rand(4,12))+','+rand(.3,.75).toFixed(2)+')';
+        g.beginPath(); g.ellipse(x,y,r,r*rand(.5,1),rand(0,3),0,6.3); g.fill();
+      }
+      for(var d=0;d<12;d++){
+        g.fillStyle='rgba(78,8,6,'+rand(.25,.55).toFixed(2)+')';
+        var dx=w/2+rand(-38,38), dy=h/2+rand(8,34);
+        g.beginPath(); g.ellipse(dx,dy,rand(1.2,3.6),rand(5,17),rand(-.2,.2),0,6.3); g.fill();
+      }
+    });
+  }
+  function makeFogTex(){
+    return makeTex(128,64,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      var gr=g.createRadialGradient(w/2,h/2,4,w/2,h/2,w/2);
+      gr.addColorStop(0,'rgba(190,205,220,.55)'); gr.addColorStop(.55,'rgba(170,190,205,.22)'); gr.addColorStop(1,'rgba(150,170,190,0)');
+      g.fillStyle=gr; g.save(); g.translate(w/2,h/2); g.scale(1,0.52); g.translate(-w/2,-h/2); g.fillRect(0,0,w,h); g.restore();
+    });
+  }
+  function makeKidDrawTex(){
+    return makeTex(256,256,function(g,w,h){
+      g.fillStyle='#d9d2bd'; g.fillRect(0,0,w,h);
+      g.strokeStyle='rgba(120,110,90,.5)'; g.lineWidth=10; g.strokeRect(5,5,w-10,h-10);
+      g.strokeStyle='#d7a13a'; g.lineWidth=4; g.beginPath(); g.arc(196,56,24,0,6.3); g.stroke();
+      for(var i=0;i<8;i++){ var a=i/8*6.28; g.beginPath(); g.moveTo(196+Math.cos(a)*30,56+Math.sin(a)*30); g.lineTo(196+Math.cos(a)*44,56+Math.sin(a)*44); g.stroke(); }
+      g.strokeStyle='#4a6a8a'; g.lineWidth=4; g.strokeRect(40,120,70,96);
+      for(var r=0;r<3;r++) for(var c=0;c<2;c++) g.strokeRect(52+c*28,132+r*26,16,16);
+      g.strokeStyle='#7a3a3a'; g.lineWidth=4;
+      g.beginPath(); g.arc(150,140,12,0,6.3); g.stroke();
+      g.beginPath(); g.moveTo(150,152); g.lineTo(150,192); g.moveTo(150,166); g.lineTo(130,180); g.moveTo(150,166); g.lineTo(170,182); g.stroke();
+      g.strokeStyle='#3a5a7a'; g.beginPath(); g.arc(184,168,8,0,6.3); g.stroke();
+      g.beginPath(); g.moveTo(184,176); g.lineTo(184,200); g.stroke();
+      g.fillStyle='#8a2a24'; g.font='700 17px "KaiTi","STKaiti",sans-serif'; g.textAlign='center';
+      g.fillText('妈妈说 明天就来接我',128,232);
+      g.fillStyle='#2a4a6a'; g.font='700 14px "KaiTi",sans-serif';
+      g.fillText('林小雨 7F',128,104);
+      g.strokeStyle='rgba(60,50,40,.25)'; g.lineWidth=1;
+      g.beginPath(); g.moveTo(128,0); g.lineTo(128,256); g.moveTo(0,128); g.lineTo(256,128); g.stroke();
+      g.fillStyle='rgba(70,20,16,.20)'; g.beginPath(); g.arc(70,190,26,0,6.3); g.fill();
+    });
+  }
+  function makeXrayTex(){
+    return makeTex(128,128,function(g,w,h){
+      g.fillStyle='#061018'; g.fillRect(0,0,w,h);
+      g.strokeStyle='rgba(150,200,235,.65)'; g.lineWidth=3;
+      g.beginPath(); g.moveTo(64,20); g.lineTo(64,110); g.stroke();
+      for(var i=0;i<6;i++){
+        var y=30+i*12;
+        g.beginPath(); g.moveTo(64,y); g.quadraticCurveTo(34,y+3,22+((i%2)*6),y+12); g.stroke();
+        g.beginPath(); g.moveTo(64,y); g.quadraticCurveTo(94,y+3,106-((i%2)*6),y+12); g.stroke();
+      }
+      g.strokeStyle='rgba(200,60,50,.9)'; g.lineWidth=2; g.beginPath(); g.arc(86,64,15,0,6.3); g.stroke();
+      g.fillStyle='rgba(180,220,255,.22)'; g.fillRect(0,0,w,10);
+    });
+  }
+
+  /* ---------- 3.126 电影后处理管线 ---------- */
+  var HRX_VS='varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }';
+  var HRX_BRIGHT=[
+    'uniform sampler2D tScene; uniform vec2 uTexel; varying vec2 vUv;',
+    'void main(){',
+    '  vec3 c=vec3(0.0);',
+    '  c+=texture2D(tScene,vUv+uTexel*vec2(-1.0,-1.0)).rgb;',
+    '  c+=texture2D(tScene,vUv+uTexel*vec2( 1.0,-1.0)).rgb;',
+    '  c+=texture2D(tScene,vUv+uTexel*vec2(-1.0, 1.0)).rgb;',
+    '  c+=texture2D(tScene,vUv+uTexel*vec2( 1.0, 1.0)).rgb;',
+    '  c*=0.25;',
+    '  float l=max(c.r,max(c.g,c.b));',
+    '  float k=smoothstep(0.45,0.92,l);',
+    '  gl_FragColor=vec4(c*k,1.0);',
+    '}'
+  ].join('\n');
+  var HRX_BLUR=[
+    'uniform sampler2D tSrc; uniform vec2 uDir; varying vec2 vUv;',
+    'void main(){',
+    '  vec3 c=texture2D(tSrc,vUv).rgb*0.227027;',
+    '  c+=texture2D(tSrc,vUv+uDir*1.384615).rgb*0.316216;',
+    '  c+=texture2D(tSrc,vUv-uDir*1.384615).rgb*0.316216;',
+    '  c+=texture2D(tSrc,vUv+uDir*3.230769).rgb*0.070270;',
+    '  c+=texture2D(tSrc,vUv-uDir*3.230769).rgb*0.070270;',
+    '  gl_FragColor=vec4(c,1.0);',
+    '}'
+  ].join('\n');
+  var HRX_COMP=[
+    'uniform sampler2D tScene; uniform sampler2D tBloom; uniform vec2 uRes; uniform float uTime;',
+    'uniform float uFear; uniform float uDying; uniform float uChase; uniform float uFade; uniform float uExposure;',
+    'varying vec2 vUv;',
+    'float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
+    'void main(){',
+    '  vec2 c=vUv-0.5; float r2=dot(c,c); float r=sqrt(r2);',
+    '  vec2 uv=0.5+c*(1.0+0.045*r2);',
+    '  float ca=(0.0010+uFear*0.0030+uDying*0.010+uChase*0.0016)*(0.35+r*1.8);',
+    '  vec2 dir=normalize(c+vec2(1e-5));',
+    '  vec3 col;',
+    '  col.r=texture2D(tScene,uv+dir*ca).r;',
+    '  col.g=texture2D(tScene,uv).g;',
+    '  col.b=texture2D(tScene,uv-dir*ca).b;',
+    '  float tear=step(0.994-uFear*0.012, hash(vec2(floor(uv.y*90.0), floor(uTime*20.0))));',
+    '  float gr=hash(vec2(floor(uv.y*220.0), floor(uTime*56.0)))-0.5;',
+    '  float jit=(hash(vec2(floor(uv.y*64.0),floor(uTime*28.0)))-0.5)*uFear*0.0022;',
+    '  col.r=texture2D(tScene,uv+vec2(tear*gr*0.022+jit,0.0)).r;',
+    '  vec3 bl=texture2D(tBloom,uv).rgb;',
+    '  col+=bl*(0.62+uChase*0.38);',
+    '  float l=dot(col,vec3(0.299,0.587,0.114));',
+    '  col=mix(vec3(l),col,0.88-uFear*0.25);',
+    '  col*=uExposure;',
+    '  col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);',
+    '  col=pow(col,vec3(1.04+uFear*0.10));',
+    '  col=mix(col,col*vec3(0.84,1.0,1.10),0.38);',
+    '  col+=vec3(0.010,0.017,0.026)*(1.0-l);',
+    '  float vig=smoothstep(0.98,0.26,r+uFear*0.14);',
+    '  col*=mix(1.0,vig,0.55+uFear*0.20+uChase*0.10);',
+    '  col+=vec3(0.55,0.03,0.02)*uFear*smoothstep(0.30,0.72,r);',
+    '  col+=vec3(0.80,0.02,0.02)*uDying*smoothstep(0.16,0.70,r);',
+    '  float g=hash(uv*uRes+vec2(uTime*91.7,uTime*47.3))-0.5;',
+    '  col+=g*(0.050+uFear*0.055);',
+    '  col*=1.0-0.030*sin(uv.y*uRes.y*1.6);',
+    '  col*=(1.0-uFade);',
+    '  gl_FragColor=vec4(max(col,0.0),1.0);',
+    '}'
+  ].join('\n');
+
+  function hrPostInit(){
+    var P=HRX; if(P.postReady||P.postOff) return;
+    try{
+      if(!P.orig){ P.orig=renderer.render.bind(renderer); renderer.render=function(sc,cm){ return hrPostWrap(sc,cm); }; }
+      var sz=renderer.getDrawingBufferSize(new THREE.Vector2());
+      var w=Math.max(2,sz.x|0), h=Math.max(2,sz.y|0);
+      P.w=w; P.h=h;
+      var sw=Math.max(2,Math.floor(w*P.scale)), sh=Math.max(2,Math.floor(h*P.scale));
+      var bw=Math.max(2,sw>>2), bh=Math.max(2,sh>>2);
+      var rtOpt={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false};
+      var rtOpt2={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false};
+      P.rtScene=new THREE.WebGLRenderTarget(sw,sh,rtOpt);
+      P.rtBright=new THREE.WebGLRenderTarget(bw,bh,rtOpt2);
+      P.rtA=new THREE.WebGLRenderTarget(bw,bh,rtOpt2);
+      P.rtB=new THREE.WebGLRenderTarget(bw,bh,rtOpt2);
+      P.pScene=new THREE.Scene(); P.pCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+      P.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null); P.quad.frustumCulled=false; P.pScene.add(P.quad);
+      P.mBright=new THREE.ShaderMaterial({uniforms:{tScene:{value:null},uTexel:{value:new THREE.Vector2(1/bw,1/bh)}},vertexShader:HRX_VS,fragmentShader:HRX_BRIGHT,depthTest:false,depthWrite:false});
+      P.mBlur=new THREE.ShaderMaterial({uniforms:{tSrc:{value:null},uDir:{value:new THREE.Vector2()}},vertexShader:HRX_VS,fragmentShader:HRX_BLUR,depthTest:false,depthWrite:false});
+      P.mComp=new THREE.ShaderMaterial({uniforms:{tScene:{value:null},tBloom:{value:null},uRes:{value:new THREE.Vector2(w,h)},uTime:{value:0},uFear:{value:0},uDying:{value:0},uChase:{value:0},uFade:{value:0},uExposure:{value:HRX.exposure}},vertexShader:HRX_VS,fragmentShader:HRX_COMP,depthTest:false,depthWrite:false});
+      P.postReady=true;
+      HR.postErr=null;
+    }catch(e){ P.postOff=true; HR.postErr='init:'+String(e&&e.stack||e); }
+  }
+  function hrPostPass(mat,target){
+    var P=HRX;
+    P.quad.material=mat;
+    renderer.setRenderTarget(target||null);
+    renderer.clear();
+    P.orig(P.pScene,P.pCam);
+  }
+  function hrPostWrap(sc,cm){
+    var P=HRX;
+    var on=!!(HR.post&&!P.postOff&&HR.active&&gameMode==='horror');
+    if(!on||sc!==scene||cm!==camera) return P.orig(sc,cm);
+    if(!P.postReady){ hrPostInit(); if(!P.postReady) return P.orig(sc,cm); }
+    try{
+      var sz=renderer.getDrawingBufferSize(new THREE.Vector2());
+      var w=Math.max(2,sz.x|0), h=Math.max(2,sz.y|0);
+      if(w!==P.w||h!==P.h){
+        var sw=Math.max(2,Math.floor(w*P.scale)), sh=Math.max(2,Math.floor(h*P.scale));
+        var bw=Math.max(2,sw>>2), bh=Math.max(2,sh>>2);
+        P.rtScene.setSize(sw,sh); P.rtBright.setSize(bw,bh); P.rtA.setSize(bw,bh); P.rtB.setSize(bw,bh);
+        P.mComp.uniforms.uRes.value.set(w,h); P.w=w; P.h=h;
+      }
+      renderer.setRenderTarget(P.rtScene); renderer.clear();
+      P.orig(sc,cm);
+      P.mBright.uniforms.tScene.value=P.rtScene.texture;
+      P.mBright.uniforms.uTexel.value.set(1/P.rtScene.width,1/P.rtScene.height);
+      hrPostPass(P.mBright,P.rtBright);
+      var bw2=P.rtBright.width, bh2=P.rtBright.height;
+      P.mBlur.uniforms.tSrc.value=P.rtBright.texture; P.mBlur.uniforms.uDir.value.set(1/bw2,0); hrPostPass(P.mBlur,P.rtA);
+      P.mBlur.uniforms.tSrc.value=P.rtA.texture; P.mBlur.uniforms.uDir.value.set(0,1/bh2); hrPostPass(P.mBlur,P.rtB);
+      P.mBlur.uniforms.tSrc.value=P.rtB.texture; P.mBlur.uniforms.uDir.value.set(1.7/bw2,0); hrPostPass(P.mBlur,P.rtA);
+      P.mBlur.uniforms.tSrc.value=P.rtA.texture; P.mBlur.uniforms.uDir.value.set(0,1.7/bh2); hrPostPass(P.mBlur,P.rtB);
+      var u=P.mComp.uniforms;
+      var fear=Math.min(1,(HR.threat||0)*0.7+(HR.phase>=1?0.25:0)+(HR.intro?0.12:0)+((HR.san<55)?(55-HR.san)/55*0.4:0));
+      u.tScene.value=P.rtScene.texture; u.tBloom.value=P.rtB.texture;
+      u.uTime.value=HR.t||0; u.uFear.value=fear;
+      u.uDying.value=HR.dying?Math.max(0,Math.min(1,(1.15-(HR.dieT||0))/1.0)):0;
+      u.uChase.value=HR.phase>=1?1:0;
+      u.uFade.value=HRX.cineFade||0;
+      u.uExposure.value=HRX.exposure||1.06;
+      hrPostPass(P.mComp,null);
+    }catch(e){
+      P.postOff=true; HR.postErr='run:'+String(e&&e.stack||e);
+      try{ renderer.setRenderTarget(null); P.orig(sc,cm); }catch(e2){}
+    }
+  }
+  function hrHqApply(){
+    HR.post=!!(HRX.hq&&!HRX.postOff);
+    if(!HRX.hq){ try{ renderer.setRenderTarget(null); }catch(e){} }
+    var b=HRX.hqBtn;
+    if(b) b.textContent='🎬 电影级画质：'+(HRX.hq?'开':'关')+(isTouch?'（手机默认关 · 卡就关）':'（泛光/色散/颗粒）');
+  }
+  function hrHqToggle(){
+    HRX.hq=!HRX.hq;
+    try{ localStorage.setItem('poo2_hr_hq',HRX.hq?'1':'0'); }catch(e){}
+    if(HRX.hq) hrPostInit();
+    hrHqApply();
+    if(HR.active&&gameState==='playing') message('电影级画质：'+(HRX.hq?'开（泛光 / 色散 / 胶片颗粒 / 色调分级）':'关（流畅优先）'),true);
+  }
+
+  /* ---------- 3.126 动态场景道具逐帧 ---------- */
+  function hrScreenDraw(scr){
+    try{
+      var g=scr.g, w=scr.cv.width, h=scr.cv.height;
+      if(scr.kind==='static'){
+        if(!scr.img) scr.img=g.createImageData(w,h);
+        var d=scr.img.data;
+        for(var i=0;i<d.length;i+=4){ var v=(Math.random()*255)|0; d[i]=v*0.72; d[i+1]=v*0.92; d[i+2]=v; d[i+3]=255; }
+        g.putImageData(scr.img,0,0);
+        var by=(Math.random()*h)|0;
+        g.fillStyle='rgba(255,255,255,.16)'; g.fillRect(0,by,w,2+Math.random()*7);
+      }else if(scr.kind==='ecg'){
+        g.fillStyle='#04100a'; g.fillRect(0,0,w,h);
+        g.strokeStyle='rgba(60,140,90,.3)'; g.lineWidth=1;
+        for(var x=0;x<w;x+=16){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,h); g.stroke(); }
+        for(var y=0;y<h;y+=16){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
+        g.strokeStyle='#59ff9a'; g.lineWidth=2; g.beginPath();
+        scr.ph=(scr.ph||0)+0.42;
+        for(var px=0;px<w;px++){
+          var u=(px+scr.ph*26)%w;
+          var yy=h*0.62+Math.sin(u*0.26)*3+(u>w*0.34&&u<w*0.41?-(u-w*0.34)*2.2:0)+(u>w*0.41&&u<w*0.46?(u-w*0.41)*3.0:0);
+          if(px===0) g.moveTo(px,yy); else g.lineTo(px,yy);
+        }
+        g.stroke();
+      }
+      scr.tex.needsUpdate=true;
+    }catch(e){}
+  }
+  function hrAnimTick(dt,t){
+    var i;
+    for(i=0;i<HRX.swings.length;i++){
+      var s=HRX.swings[i];
+      s.obj.rotation[s.axis]=s.base+Math.sin(t*s.speed+s.phase)*s.amp;
+    }
+    for(i=0;i<HRX.drips.length;i++){
+      var dp=HRX.drips[i];
+      var ph=((t+dp.phase)%dp.period+dp.period)%dp.period;
+      if(ph<dp.fall){
+        dp.mesh.visible=true;
+        dp.mesh.position.y=dp.y0-(ph/dp.fall)*(dp.y0-dp.y1);
+      }else dp.mesh.visible=false;
+    }
+    for(i=0;i<HRX.fogs.length;i++){
+      var fg=HRX.fogs[i];
+      fg.mesh.position.x=fg.x+Math.sin(t*0.13+fg.phase)*fg.amp;
+      fg.mesh.position.z=fg.z+Math.cos(t*0.11+fg.phase*1.7)*fg.amp;
+      fg.mat.opacity=fg.op*(0.78+0.26*Math.sin(t*0.5+fg.phase));
+    }
+    HRX.screenT=(HRX.screenT||0)+dt;
+    if(HRX.screenT>0.09){
+      HRX.screenT=0;
+      for(i=0;i<HRX.screens.length;i++) hrScreenDraw(HRX.screens[i]);
+    }
+    if(!HR.intro){
+      HRX.stormT-=dt;
+      if(HRX.stormT<=0){
+        HRX.stormT=11+Math.random()*16;
+        HRX.lightning=1;
+        hrSfx('thunder');
+      }
+    }
+    HRX.lightning=Math.max(0,HRX.lightning-dt*3.4);
+    var lb=HRX.lightning>0?(Math.sin(t*70)*0.35+0.65)*HRX.lightning:0;
+    if(HRX.storm) HRX.storm.intensity=lb*3.6;
+    HRX.surge=Math.max(0,HRX.surge-dt*1.5);
+    if(hrMuzzle){
+      hrMuzzle.intensity=hrMuzzleT>0?(hrMuzzleT/0.09)*2.9:0;
+      hrMuzzleT=Math.max(0,hrMuzzleT-dt);
+    }
+    if(HR.dust&&HR.dust.material) HR.dust.material.opacity=0.30+0.14*Math.sin(t*0.9);
+    if(HRX.black) HRX.black.style.opacity=Math.max(0,Math.min(1,HRX.cineFade||0)).toFixed(3);
+  }
+  function hrAmbientEvent(){
+    if(!HR.active||HR.dying||HR.intro) return;
+    var r=Math.random();
+    if(HR.phase>=1){
+      if(r<0.38){ HRX.surge=0.7; }
+      else if(r<0.66){ hrSfx('slam'); shake=Math.max(shake,0.10); }
+      else if(r<0.84){ hrSfx('whisper'); }
+      else hrSfx('growl');
+      return;
+    }
+    if(r<0.15){ hrSfx('slam'); shake=Math.max(shake,0.07); hrSub('','<span style="opacity:.68">……远处，有一扇门被风摔上了。</span>',2.6); }
+    else if(r<0.31){ HRX.surge=0.55; hrSfx('buzz'); }
+    else if(r<0.47){ hrSfx('whisper'); }
+    else if(r<0.61){ hrSfx('creak'); }
+    else if(r<0.72){ hrSfx('growl'); }
+    else if(r<0.86){ HRX.stormT=0.01; }
+    else { hrSfx('thunder'); }
+  }
+
+  /* ---------- 3.126 电影运镜：开场推轨 / 死亡扑脸 / 结局电梯 ---------- */
+  function hrIntroCam(tLeft){
+    var u=Math.max(0,Math.min(1,1-tLeft/14));
+    try{
+      var ease=1-Math.pow(1-u,2);
+      camera.position.set(Math.sin(u*2.1)*0.28, 1.62+Math.sin(u*11)*0.012, 17.5-ease*3.3);
+      camera.rotation.set(-0.015+Math.sin(u*6)*0.01, Math.sin(u*0.8)*0.07+Math.sin(u*3.1)*0.012, Math.sin(u*2.4)*0.012);
+      var nf=Math.max(60,baseFovVal()-10);
+      if(Math.abs(camera.fov-nf)>0.2){ camera.fov=nf; camera.updateProjectionMatrix(); }
+    }catch(e){}
+  }
+  function hrCineHideUi(){
+    try{
+      ['btnPause','exQuitBtn','hrTorchBtn','horrorHud','hrPrompt','hrLockTip','crosshair'].forEach(function(id){
+        var e=$(id); if(e){ e.style.display='none'; }
+      });
+      var btns=document.querySelectorAll('.horrorTop, #hrTopBtns'); for(var i=0;i<btns.length;i++) btns[i].style.display='none';
+    }catch(e){}
+  }
+  function hrCineShowUi(){
+    try{
+      ['btnPause','exQuitBtn','hrTorchBtn','horrorHud','crosshair'].forEach(function(id){
+        var e=$(id); if(e){ e.style.display=''; }
+      });
+    }catch(e){}
+  }
+  function hrDeathCine(dt){
+    var el=1.15-HR.dieT, eu=Math.max(0,Math.min(1,el/0.80)), ee=1-Math.pow(1-eu,2.0);
+    try{ if(hrTorch){ hrTorch.visible=true; hrTorch.intensity=0.30; if(hrTorch.color) hrTorch.color.setHex(0xff6a4a); } if(flashlight) flashlight.intensity=0.05; if(typeof hrFill!=='undefined'&&hrFill) hrFill.intensity=0.02; if(typeof hrFill!=='undefined'&&hrFill) hrFill.intensity=0.04; }catch(e){}
+    try{ if(typeof holdPivot!=='undefined') holdPivot.visible=false; }catch(e){}
+    var yaw0=HRX.dieYaw;
+    if(yaw0===undefined||yaw0===null){ yaw0=player.yaw||0; HRX.dieYaw=yaw0; }
+    var dx=-Math.sin(yaw0), dz=-Math.cos(yaw0);
+    var target=1.30-0.68*ee;             /* 头部离镜头：1.30m → 0.62m */
+    var D=target+0.50, m=HR.mon;
+    var camY=(player.pos.y||1.7)+0.05*ee;
+    var lx=player.pos.x+dx*target, lz=player.pos.z+dz*target, lh=2.03;
+    if(m){
+      m.visible=true; m.g.visible=true;
+      m.x=player.pos.x+dx*D; m.z=player.pos.z+dz*D;
+      m.rot=Math.atan2(-dx,-dz);
+      m.state='chase'; m.stun=0; m.lean=0.20; m.t+=dt*1.0;
+      m.twitchT=99; m.twitchZ=0.06;
+      hrMonsterPose(m,dt,D);
+    }
+    try{
+      var ly=lh-camY, hz=Math.hypot(lx-player.pos.x,lz-player.pos.z)||0.01;
+      var tp=Math.atan2(ly-0.03,hz);
+      var ty=yaw0+Math.sin(el*41)*0.010;
+      player.yaw=ty; player.pitch=tp;
+      camera.rotation.order='YXZ';
+      camera.rotation.y=ty;
+      camera.rotation.x=tp+Math.sin(el*59)*0.010;
+      camera.rotation.z=Math.sin(el*27)*0.026*(1+el*0.4);
+      camera.position.x=player.pos.x+Math.sin(el*50)*0.018;
+      camera.position.y=camY+Math.sin(el*44)*0.014;
+      camera.position.z=player.pos.z+Math.cos(el*38)*0.016;
+      var nf=Math.min(90,baseFovVal()+Math.min(11,el*14));
+      if(Math.abs(camera.fov-nf)>0.2){ camera.fov=nf; camera.updateProjectionMatrix(); }
+    }catch(e){}
+    if(el>0.34&&!HRX.dieHit){
+      HRX.dieHit=true;
+      hrSfx('sting'); hrSfx('lunge'); shake=Math.max(shake,0.75);
+    }
+    try{
+      var rd=$('horrorRed');
+      if(rd) rd.style.opacity=Math.max(0,Math.min(0.88,el*1.05)).toFixed(3);
+    }catch(e){}
+    HRX.cineFade=el>0.70?Math.min(1,(el-0.70)/0.38):0;
+  }
+  function hrWinCine(dt){
+    HRX.winT-=dt;
+    if(!HRX.winUi){ HRX.winUi=true; hrCineHideUi(); }
+    try{ if(typeof holdPivot!=='undefined') holdPivot.visible=false; var sbw=$('horrorSub'); if(sbw) sbw.classList.remove('on'); if(typeof hrTorch!=='undefined'&&hrTorch){ hrTorch.intensity=1.6; if(hrTorch.color) hrTorch.color.setHex(0xfff0d2); } }catch(e){}
+    var u=Math.max(0,Math.min(1,1-(HRX.winT/1.55)));
+    try{
+      camera.position.set(13.25+0.55*u, 1.62-u*0.03, -11.2);
+      camera.rotation.set(0.01, -Math.PI/2, 0);
+      var nf=Math.max(58,baseFovVal()-14*u);
+      if(Math.abs(camera.fov-nf)>0.2){ camera.fov=nf; camera.updateProjectionMatrix(); }
+    }catch(e){}
+    if(HR.doorLight) HR.doorLight.intensity=1.3+2.8*u;
+    HRX.cineFade=u>0.80?Math.min(1,(u-0.80)/0.20):0;
+    if(HRX.winT<=0){
+      HRX.cineFade=0;
+      if(HR.active&&gameState==='playing') horrorFinish(true);
+    }
+  }
+
   /* ---------- 建图 ---------- */
   function buildHorrorMap(){
     if(horrorGroup) return;
@@ -20280,7 +20730,7 @@ syncSettingsUI(); updateHud();
     var bloodMat=new THREE.MeshStandardMaterial({color:0x420a0a,roughness:.7,metalness:.05});
     var darkMat=new THREE.MeshStandardMaterial({color:0x0d1012,roughness:.9,metalness:.1});
     var glassMat=new THREE.MeshBasicMaterial({color:0x101c2b});
-    var curtainMat=new THREE.MeshStandardMaterial({color:0x76827f,roughness:.95,transparent:true,opacity:.62,side:THREE.DoubleSide});
+    var curtainMat=new THREE.MeshStandardMaterial({color:0x4d5856,roughness:.95,transparent:true,opacity:.55,side:THREE.DoubleSide});
 
     function box(w,h,d,x,y,z,mat,opt){
       opt=opt||{};
@@ -20566,19 +21016,19 @@ syncSettingsUI(); updateHud();
       var panel=new THREE.Mesh(new THREE.PlaneGeometry(1.45,0.24),mat);
       panel.rotation.x=Math.PI/2; panel.position.set(x,3.24,z); G.add(panel);
       box(1.6,0.08,0.36,x,3.28,z,trimMat,{solid:false,recv:false});
-      var L={mode:opt.mode||'dead', base:opt.base||0, panelMat:mat, baseCol:baseCol, phase:rand(0,10), light:null, panel:panel, seed:Math.random()*100};
+      var L={mode:opt.mode||'dead', origMode:opt.mode||'dead', tag:opt.tag||'', base:opt.base||0, panelMat:mat, baseCol:baseCol, phase:rand(0,10), light:null, panel:panel, seed:Math.random()*100};
       if(opt.base>0){
         var pl=new THREE.PointLight(opt.color||0xbfe2ff,opt.base,opt.dist||7); pl.position.set(x,2.86,z); G.add(pl); L.light=pl;
       }
       HR.lights.push(L);
       return L;
     }
-    ceilLamp(0,14.5,{mode:'steady',base:0.62,dist:8,color:0xbfe2ff});
-    ceilLamp(0,8.4,{mode:'flicker',base:0.55,dist:7.5,color:0xc8e4ff});
-    ceilLamp(0,2.4,{mode:'dead'});
-    ceilLamp(0,-3.6,{mode:'buzz',base:0.52,dist:7.5,color:0xc8e4ff});
-    ceilLamp(0,-9.4,{mode:'dead'});
-    ceilLamp(0,-15.1,{mode:'dead'});
+    ceilLamp(0,14.5,{mode:'steady',base:0.62,dist:8,color:0xbfe2ff,tag:'corr'});
+    ceilLamp(0,8.4,{mode:'flicker',base:0.55,dist:7.5,color:0xc8e4ff,tag:'corr'});
+    ceilLamp(0,2.4,{mode:'dead',tag:'corr'});
+    ceilLamp(0,-3.6,{mode:'buzz',base:0.52,dist:7.5,color:0xc8e4ff,tag:'corr'});
+    ceilLamp(0,-9.4,{mode:'dead',tag:'corr'});
+    ceilLamp(0,-15.1,{mode:'dead',tag:'corr'});
     /* 走廊尽头红色应急灯 */
     (function(){
       var pl=new THREE.PointLight(0xff2a22,0.42,7.5); pl.position.set(0,2.7,-14.4); G.add(pl);
@@ -20592,6 +21042,382 @@ syncSettingsUI(); updateHud();
       HR.lights.push({light:pl,base:0.22,mode:'green',phase:1.9});
       var sg=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.24,0.06),new THREE.MeshBasicMaterial({color:0x2ea55a}));
       sg.position.set(12.5,2.86,-15.3); G.add(sg);
+    })();
+
+    /* =====================================================================
+       3.126 场景美术加密：让七楼像真正荒废了三年的病栋（道具 / 污渍 / 血迹 / 氛围光）
+       ===================================================================== */
+    var pipeMat2=new THREE.MeshStandardMaterial({color:0x394247,roughness:.5,metalness:.65});
+    var plasticMat2=new THREE.MeshStandardMaterial({color:0x9aa8a6,roughness:.35,metalness:.05,side:THREE.DoubleSide});
+    var glassGlowM=new THREE.MeshBasicMaterial({color:0x7fb6c9,transparent:true,opacity:.55});
+    var bloodPoolM=new THREE.MeshBasicMaterial({map:makeBloodTex(),transparent:true,opacity:.75,depthWrite:false});
+    var addBloodFloor=function(x,z,w,d,ry,op){
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),bloodPoolM.clone());
+      m.material.opacity=op||0.72;
+      m.rotation.x=-Math.PI/2; m.rotation.z=ry||0;
+      m.position.set(x,0.016+Math.random()*0.006,z); m.renderOrder=2; G.add(m); return m;
+    };
+    var addBloodWall=function(x,y,z,ry,w,h,op){
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),bloodPoolM.clone());
+      m.material.opacity=op||0.66;
+      m.position.set(x,y,z); m.rotation.y=ry||0; m.renderOrder=2; G.add(m); return m;
+    };
+    var bloodTrail=function(x0,z0,x1,z1,n,spread,wMax){
+      for(var i=0;i<n;i++){
+        var u=i/n;
+        addBloodFloor(x0+(x1-x0)*u+rand(-spread,spread), z0+(z1-z0)*u+rand(-spread,spread), rand(.45,wMax||1.15), rand(.45,wMax||1.05), rand(0,6.28), rand(.32,.64));
+      }
+    };
+    /* --- 屏幕贴图（雪花屏 / 心电监护） --- */
+    var makeScreenMat=function(w,h,kind){
+      var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      var gg=cv.getContext('2d');
+      var tex=new THREE.CanvasTexture(cv);
+      var scr={cv:cv,g:gg,tex:tex,kind:kind,ph:Math.random()*100};
+      hrScreenDraw(scr);
+      HRX.screens.push(scr);
+      return new THREE.MeshBasicMaterial({map:tex});
+    };
+    m1s.material=makeScreenMat(64,48,'static');
+    m2s.material=makeScreenMat(64,48,'ecg');
+
+    /* --- 走廊：天花板管道 / 吊顶破板 / 线缆 --- */
+    var ceilingPipe=function(x,y,z,len,axis,mat){
+      if(axis==='x') return box(len,0.1,0.1,x,y,z,mat||pipeMat2,{solid:false,recv:false});
+      return box(0.1,0.1,len,x,y,z,mat||pipeMat2,{solid:false,recv:false});
+    };
+    ceilingPipe(0,3.1,3.8,35.4,'z');
+    ceilingPipe(-0.95,3.14,3.8,35.6,'z',pipeMat2);
+    ceilingPipe(0.95,3.14,3.8,35.6,'z',rustMat);
+    ceilingPipe(0,3.03,3.8,35.8,'z',pipeMat2);
+    (function(){
+      var tiles=[[0.85,3.16,-10.9,0.62,0.48,0.42,0.26],[0.6,3.14,-1.3,0.58,0.58,-0.38,0.35],[-0.8,3.15,7.3,0.66,0.5,0.3,0.3],[-0.5,3.17,-6.2,0.55,0.42,-0.5,0.15]];
+      for(var i=0;i<tiles.length;i++){
+        var t=tiles[i], m=box(t[3],0.035,t[4],t[0],t[1],t[2],ceilMat,{solid:false,recv:false});
+        m.rotation.x=t[5]; m.rotation.z=t[6];
+      }
+      /* 垂下来的破电线 */
+      for(var c=0;c<7;c++){
+        var cx=rand(-1.2,1.2), cz=rand(-16,16), ln=rand(0.35,0.95);
+        var cb=box(0.018,ln,0.018,cx,3.12-ln/2,cz,darkMat,{solid:false,recv:false,rz:rand(-.22,.22)});
+      }
+      /* 通风口 */
+      for(var v=0;v<3;v++){
+        var vz=[11.0,0.5,-12.5][v];
+        box(0.7,0.035,0.42,0,3.25,vz,trimMat,{solid:false,recv:false});
+        for(var s=0;s<4;s++) box(0.62,0.02,0.035,0,3.215,vz-0.15+s*0.1,darkMat,{solid:false,recv:false});
+      }
+    })();
+    /* --- 走廊：门框 / 半开门 / 门牌 --- */
+    (function(){
+      function roomDoor(side,z,label,zw){
+        var x=1.8*side, hw=zw||1.28;
+        box(0.16,2.34,0.12,x,1.17,z-hw,trimMat,{solid:false});
+        box(0.16,2.34,0.12,x,1.17,z+hw,trimMat,{solid:false});
+        box(0.16,0.14,2*hw+0.12,x,2.38,z,trimMat,{solid:false});
+        var doorMat2=new THREE.MeshStandardMaterial({color:0x262e33,roughness:.8,metalness:.25});
+        var d=box(0.05,2.16,0.95,x-side*0.145,1.08,z-hw-0.55,doorMat2,{solid:false});
+        d.castShadow=false;
+        box(0.07,0.05,0.12,x-side*0.17,1.05,z-hw-0.18,metalMat,{solid:false});
+        decal(label,'rgba(196,202,198,.72)',x-side*0.10,2.62,z,side>0?-Math.PI/2:Math.PI/2,1.45,0.46,70);
+      }
+      roomDoor(-1,12.5,'3 号病房',1.3);
+      roomDoor(-1,2.0,'手术室',1.3);
+      roomDoor(-1,-10.5,'储藏室',1.5);
+      roomDoor(1,12.5,'护士站',1.3);
+      roomDoor(1,2.0,'治疗室',1.3);
+    })();
+    /* --- 走廊：挂钟 / X 光观片灯 / 消防栓 / 长椅 / 第二张担架 --- */
+    (function(){
+      var faceTex=makeTex(128,128,function(g,w,h){
+        g.clearRect(0,0,w,h);
+        g.fillStyle='rgba(196,192,176,.85)'; g.beginPath(); g.arc(64,64,56,0,6.3); g.fill();
+        g.strokeStyle='rgba(24,28,34,.9)'; g.lineWidth=6; g.stroke();
+        for(var i=0;i<12;i++){ var a=i/12*6.283; g.lineWidth=(i%3===0)?5:2; g.beginPath(); g.moveTo(64+Math.cos(a)*44,64+Math.sin(a)*44); g.lineTo(64+Math.cos(a)*53,64+Math.sin(a)*53); g.stroke(); }
+        g.lineWidth=6; g.beginPath(); g.moveTo(64,64); g.lineTo(64+Math.cos(2.42)*30,64+Math.sin(2.42)*30); g.stroke();
+        g.lineWidth=4; g.beginPath(); g.moveTo(64,64); g.lineTo(64+Math.cos(0.72)*42,64+Math.sin(0.72)*42); g.stroke();
+        g.fillStyle='rgba(120,18,14,.9)'; g.beginPath(); g.arc(64,64,5,0,6.3); g.fill();
+      });
+      function wallClock(x,y,z,ry){
+        var m=new THREE.Mesh(new THREE.CircleGeometry(0.25,20),new THREE.MeshBasicMaterial({map:faceTex,transparent:true}));
+        m.position.set(x,y,z); m.rotation.y=ry; G.add(m);
+      }
+      wallClock(1.67,2.34,6.4,-Math.PI/2);
+      wallClock(-1.67,2.34,-2.4,Math.PI/2);
+      /* X 光观片灯（发冷光的片子） */
+      var xr=makeXrayTex();
+      function lightBox(x,y,z,ry){
+        var fr=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.78,1.02),trimMat); fr.position.set(x,y,z); fr.rotation.y=ry; G.add(fr);
+        var pl=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.9),new THREE.MeshBasicMaterial({map:xr}));
+        pl.position.set(x+(ry>0?0.035:-0.035),y,z+(ry>0?0.09:-0.09)); pl.rotation.y=ry; pl.rotation.z=Math.PI/2; G.add(pl);
+      }
+      lightBox(1.71,1.95,4.9,-Math.PI/2);
+      lightBox(-1.71,1.95,-6.0,Math.PI/2);
+      var xl=new THREE.PointLight(0x86b8e6,0.28,4.2); xl.position.set(1.2,1.9,4.9); G.add(xl);
+      HR.lights.push({light:xl,base:0.28,mode:'buzz',phase:3.1});
+      /* 消防栓箱 */
+      box(0.12,0.72,0.56,1.70,1.15,2.9,new THREE.MeshStandardMaterial({color:0x6e1512,roughness:.6}),{solid:false});
+      box(0.02,0.5,0.36,1.63,1.15,2.9,new THREE.MeshBasicMaterial({color:0x3c0b09}),{solid:false,recv:false});
+      /* 走廊长椅（西墙） */
+      box(0.42,0.08,1.7,-1.42,0.46,1.5,new THREE.MeshStandardMaterial({color:0x3b4a49,roughness:.85}),{cast:true});
+      box(0.08,0.52,1.7,-1.62,0.72,1.5,new THREE.MeshStandardMaterial({color:0x3b4a49,roughness:.85}),{solid:false,cast:true});
+      box(0.36,0.42,0.08,-1.42,0.23,0.78,metalMat,{solid:false});
+      box(0.36,0.42,0.08,-1.42,0.23,2.22,metalMat,{solid:false});
+      horrorCols.push({x:-1.42,z:1.5,hw:0.26,hd:0.9,h:0.8,y0:0});
+      /* 第二张担架床（走廊东侧靠墙） */
+      box(0.72,0.10,1.9,1.22,0.66,-8.2,metalMat,{cast:true,solid:false});
+      box(0.68,0.15,1.8,1.22,0.78,-8.2,sheetDirty,{cast:true,solid:false});
+      for(var i=0;i<4;i++) box(0.05,0.6,0.05,1.22+(i%2?0.28:-0.28),0.31,-8.2+(i<2?0.74:-0.74),metalMat,{solid:false});
+      var lump3=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),sheetMat);
+      lump3.scale.set(0.60,0.17,1.55); lump3.position.set(1.22,0.86,-8.1); lump3.castShadow=true; G.add(lump3);
+      addBloodFloor(1.0,0.4,1.6,1.2,1.0,0.5);
+      /* 走廊拖拽血痕：3号病房 → 手术室 → 储藏室 → 电梯厅 */
+      bloodTrail(-1.6,12.2,-0.4,11.4,7,0.28,0.9);
+      bloodTrail(-0.4,11.2,0.9,8.0,9,0.4,1.0);
+      bloodTrail(0.6,7.4,-0.8,3.6,8,0.4,1.0);
+      bloodTrail(-0.6,3.0,-1.4,1.4,6,0.3,0.9);
+      bloodTrail(0.2,-0.4,0.9,-6.4,10,0.45,1.15);
+      bloodTrail(0.9,-7.2,-0.2,-12.0,8,0.45,1.1);
+      addBloodFloor(0.2,-5.6,2.2,1.7,0.4,0.68);
+      addBloodFloor(0.4,-11.6,2.6,2.0,1.1,0.62);
+      bloodTrail(-1.2,-10.6,0.2,-11.2,5,0.3,0.9);
+      /* 走廊墙面血手掌 + 血字（碎片二后显形） */
+      handTexDecal(1.70,1.25,-4.4,-Math.PI/2,0.46);
+      handTexDecal(-1.70,0.98,9.2,Math.PI/2,0.52);
+      addBloodWall(1.705,1.5,-9.0,-Math.PI/2,1.6,1.4,0.55);
+      addBloodWall(-1.705,1.25,14.9,Math.PI/2,1.5,1.5,0.5);
+      var bm1=decal('别回头','rgba(128,12,10,.9)',1.695,1.85,-7.1,-Math.PI/2,2.9,1.1,116);
+      var bm2=decal('它在看着你','rgba(128,12,10,.82)',-1.695,1.95,6.6,Math.PI/2,3.4,1.05,92);
+      bm1.visible=false; bm2.visible=false;
+      HRX.bloodMsgs.push(bm1,bm2);
+      /* 安全出口指示牌 */
+      var es=box(0.7,0.24,0.06,0,2.92,15.9,new THREE.MeshBasicMaterial({color:0x1f8a52}));
+      var esl=new THREE.PointLight(0x2fe07a,0.16,4); esl.position.set(0,2.7,15.6); G.add(esl);
+      HR.lights.push({light:esl,base:0.16,mode:'green',phase:2.7});
+    })();
+
+    /* --- 3 号病房：第三张小床 / 玩具 / 氧气瓶 / 心电监护 / 儿童画 / 铁窗栅 --- */
+    (function(){
+      var x=-6.4, z=16.1;
+      box(0.78,0.08,1.5,x,0.5,z,metalMat,{cast:true,solid:false});
+      box(0.72,0.14,1.42,x,0.60,z,sheetDirty,{cast:true,solid:false});
+      for(var i=0;i<4;i++) box(0.48,0.42,0.05,x,0.66,z-0.68+i*0.45,paleMat,{solid:false});
+      for(var l=0;l<4;l++) box(0.05,0.5,0.05,x+(l%2?0.33:-0.33),0.25,z+(l<2?0.66:-0.66),metalMat,{solid:false});
+      horrorCols.push({x:x,z:z,hw:0.42,hd:0.78,h:0.8,y0:0});
+      /* 玩具积木 */
+      var cols=[0xa23b32,0x3c6e9c,0xb89a3a,0x4f8a55,0x8a4a8a];
+      for(var t=0;t<7;t++){
+        box(0.11,0.11,0.11,-8.3+rand(-.8,.8),0.056,15.1+rand(-.6,.8),new THREE.MeshStandardMaterial({color:cols[t%5],roughness:.7}),{solid:false,ry:rand(0,2)});
+      }
+      /* 玩具熊 */
+      var bearM=new THREE.MeshStandardMaterial({color:0x5e4632,roughness:.95});
+      box(0.24,0.28,0.18,-8.9,0.16,14.6,bearM,{solid:false,ry:.6});
+      box(0.16,0.15,0.15,-8.9,0.36,14.62,bearM,{solid:false});
+      /* 氧气瓶 */
+      var oxy=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,1.1,12),new THREE.MeshStandardMaterial({color:0x3f6e8a,roughness:.45,metalness:.6}));
+      oxy.position.set(-15.0,0.55,16.7); oxy.castShadow=true; G.add(oxy);
+      /* 心电监护仪 */
+      box(0.42,0.3,0.24,-10.6,0.86,15.6,darkMat,{cast:true});
+      var ecg=box(0.34,0.2,0.02,-10.6,0.88,15.47,makeScreenMat(64,48,'ecg'),{solid:false,recv:false});
+      box(0.05,0.68,0.05,-10.6,0.34,15.6,metalMat,{solid:false});
+      /* 儿童画（贴墙） */
+      var kd=makeKidDrawTex();
+      var kp=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.25),new THREE.MeshBasicMaterial({map:kd}));
+      kp.position.set(-7.2,1.55,17.96); kp.rotation.y=Math.PI; G.add(kp);
+      var kp2=kp.clone(); kp2.scale.set(.8,.8,.8); kp2.position.set(-9.6,1.35,17.96); kp2.rotation.z=0.06; G.add(kp2);
+      /* 窗户铁栅 */
+      for(var b=0;b<5;b++) box(0.04,1.55,0.04,-15.90,2.0,13.72+b*0.44,rustMat,{solid:false});
+      /* 月光冷光 */
+      var ml=new THREE.PointLight(0x4a6fa8,0.22,8); ml.position.set(-14.5,2.1,14.6); G.add(ml);
+      HR.lights.push({light:ml,base:0.22,mode:'steady',phase:4.4});
+    })();
+
+    /* --- 手术室：盖尸布隆起 / 器械盘 / 第二盏无影灯 / 麻醉机 / 血泊 / 观片灯 --- */
+    (function(){
+      var lump=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),sheetDirty);
+      lump.scale.set(1.75,0.22,0.64); lump.position.set(-9.2,1.02,2.2); lump.castShadow=true; G.add(lump);
+      /* 器械盘 + 器械 */
+      box(0.62,0.05,0.42,-7.6,1.02,3.9,metalMat,{solid:false,cast:true});
+      box(0.5,0.62,0.05,-7.6,0.7,3.7,metalMat,{solid:false});
+      for(var i=0;i<5;i++) box(0.028,0.03,rand(.18,.32),-7.82+i*0.11,1.06,3.9+rand(-.06,.06),i%2?metalMat:darkMat,{solid:false,rz:rand(-.4,.4)});
+      box(0.64,0.7,0.52,-7.6,0.35,3.9,metalMat,{cast:true});
+      horrorCols.push({x:-7.6,z:3.9,hw:0.34,hd:0.28,h:1.0,y0:0});
+      /* 第二盏无影灯（白冷光，坏的闪） */
+      box(0.05,0.8,0.05,-10.6,2.85,3.6,metalMat,{solid:false});
+      var disc2=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.47,0.12,16),darkMat);
+      disc2.position.set(-10.6,2.42,3.6); G.add(disc2);
+      var orL2=new THREE.PointLight(0xa9c8e6,0.34,7); orL2.position.set(-10.6,2.25,3.6); G.add(orL2);
+      HR.lights.push({light:orL2,base:0.34,mode:'flicker',phase:5.2});
+      /* 麻醉机 */
+      box(0.7,0.9,0.56,-12.4,0.45,0.2,new THREE.MeshStandardMaterial({color:0x4d5a5e,roughness:.8}),{cast:true});
+      box(0.5,0.26,0.05,-12.4,1.08,0.05,makeScreenMat(64,48,'ecg'),{solid:false,recv:false});
+      box(0.72,0.72,0.58,-12.4,1.1,0.2,darkMat,{solid:false});
+      /* 血泊 */
+      addBloodFloor(-9.0,2.6,2.8,2.0,0.4,0.72);
+      addBloodFloor(-8.2,1.2,1.6,1.4,2.2,0.55);
+      bloodTrail(-8.6,2.0,-4.4,1.8,7,0.35,1.0);
+      /* 观片灯 */
+      var lb2=new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.88),new THREE.MeshBasicMaterial({map:makeXrayTex()}));
+      lb2.position.set(-13.9,1.95,7.78); lb2.rotation.y=Math.PI; G.add(lb2);
+      /* 输液袋挂架（摆动物） */
+      var ivG=new THREE.Group(); ivG.position.set(-7.8,3.02,4.4); G.add(ivG);
+      box(0.02,0.42,0.02,0,-0.21,0,metalMat,{parent:ivG,solid:false});
+      var bagM=new THREE.MeshStandardMaterial({color:0xa9c4c0,transparent:true,opacity:.62,roughness:.35});
+      var ivB=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.22,0.055),bagM); ivB.position.set(0,-0.52,0); ivG.add(ivB);
+      HRX.swings.push({obj:ivG,axis:'z',base:0,amp:0.10,speed:0.9,phase:1.2});
+    })();
+
+    /* --- 储藏室：第二条停尸推车（黑尸袋）/ 更多箱子 / 塑料帘 --- */
+    (function(){
+      box(1.9,0.10,0.8,-7.8,0.68,-14.6,metalMat,{cast:true,solid:false});
+      var bagG=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),new THREE.MeshStandardMaterial({color:0x101316,roughness:.55}));
+      bagG.scale.set(1.7,0.36,0.62);
+      bagG.position.set(-7.8,0.90,-14.6); bagG.castShadow=true; G.add(bagG);
+      for(var l=0;l<4;l++) box(0.05,0.6,0.05,-7.8+(l%2?0.8:-0.8),0.3,-14.6+(l<2?0.32:-0.32),metalMat,{solid:false});
+      horrorCols.push({x:-7.8,z:-14.6,hw:0.97,hd:0.42,h:0.95,y0:0});
+      box(0.8,0.6,0.8,-4.6,0.3,-15.8,woodMat,{cast:true,ry:.3});
+      box(0.6,0.5,0.6,-4.9,0.85,-15.7,woodMat,{cast:false,ry:-.2});
+      box(0.72,0.56,0.72,-10.6,0.28,-16.6,woodMat,{cast:true,ry:.5});
+      /* 悬挂塑料帘 */
+      for(var s=0;s<5;s++){
+        var strip=box(0.26,2.0,0.02,-9.9+s*0.3,2.1,-12.6,plasticMat2,{solid:false,cast:false});
+        HRX.swings.push({obj:strip,axis:'x',base:0,amp:0.035+((s*7)%3)*0.02,speed:0.5+((s*11)%4)*0.14,phase:s*1.3});
+      }
+      addBloodFloor(-8.0,-12.2,2.0,1.5,0.7,0.55);
+      bloodTrail(-5.2,-8.8,-7.2,-13.8,8,0.35,1.0);
+    })();
+
+    /* --- 护士站：电话 / 转椅 / 白板 / 童画墙 --- */
+    (function(){
+      box(0.3,0.08,0.22,8.9,1.16,13.9,darkMat,{solid:false,ry:.3});
+      box(0.24,0.03,0.18,8.9,1.21,13.9,new THREE.MeshStandardMaterial({color:0x8a8f8a,roughness:.6}),{solid:false,ry:.3});
+      /* 转椅 */
+      box(0.42,0.07,0.42,7.6,0.52,11.9,darkMat,{solid:false,cast:true,ry:.5});
+      box(0.42,0.46,0.06,7.74,0.84,12.12,darkMat,{solid:false,cast:true,ry:.5});
+      box(0.06,0.5,0.06,7.6,0.26,11.9,metalMat,{solid:false});
+      /* 白板（值班表） */
+      box(1.9,1.05,0.05,4.4,1.75,17.9,new THREE.MeshStandardMaterial({color:0xb9beb6,roughness:.7}),{solid:false});
+      decal('值班：林国栋\n02:47 查房\n「今晚谁也别下班」','rgba(40,50,60,.8)',4.4,1.75,17.86,Math.PI,1.7,0.95,46);
+      /* 童画墙 */
+      var kd=makeKidDrawTex();
+      [[3.2,1.5,16.0,.9],[4.1,1.9,16.4,.7],[5.6,1.4,15.9,.8]].forEach(function(p,i){
+        var kp=new THREE.Mesh(new THREE.PlaneGeometry(p[3],p[3]),new THREE.MeshBasicMaterial({map:kd}));
+        kp.position.set(p[0],p[1],p[2]); kp.rotation.y=-0.5-i*0.2; kp.rotation.z=(i-1)*0.09; G.add(kp);
+      });
+      /* 台灯（暖光） */
+      var dl=new THREE.PointLight(0xffb066,0.36,4.5); dl.position.set(9.7,1.35,13.4); G.add(dl);
+      HR.lights.push({light:dl,base:0.36,mode:'flicker',phase:6.4});
+      box(0.04,0.3,0.04,9.7,1.25,13.4,metalMat,{solid:false});
+      var shade=new THREE.Mesh(new THREE.ConeGeometry(0.15,0.16,10,1,true),new THREE.MeshBasicMaterial({color:0x9a6a3a,side:THREE.DoubleSide}));
+      shade.position.set(9.7,1.48,13.4); G.add(shade);
+    })();
+
+    /* --- 治疗室：浴缸暗水 / 滴水 / 约束带 --- */
+    (function(){
+      var strapM=new THREE.MeshStandardMaterial({color:0x241a14,roughness:.9});
+      box(0.08,0.03,0.9,13.4,0.72,5.9,strapM,{solid:false});
+      box(0.08,0.03,0.9,13.6,0.72,6.5,strapM,{solid:false});
+      box(0.08,0.03,0.9,14.2,0.72,6.1,strapM,{solid:false});
+      var water=new THREE.Mesh(new THREE.PlaneGeometry(1.66,0.62),new THREE.MeshBasicMaterial({color:0x0a1216,transparent:true,opacity:.82}));
+      water.rotation.x=-Math.PI/2; water.position.set(12.6,0.60,2.2); G.add(water);
+      /* 滴水小球 */
+      var dripM=new THREE.MeshBasicMaterial({color:0x9fc3d6,transparent:true,opacity:.7});
+      function addDrip(x,y0,z,y1,period,phase){
+        var d=new THREE.Mesh(new THREE.SphereGeometry(0.022,6,6),dripM); d.visible=false; G.add(d);
+        HRX.drips.push({mesh:d,x:x,y0:y0,y1:y1,z:z,period:period,phase:phase,fall:Math.sqrt(Math.max(0.05,(y0-y1))/4.9)});
+      }
+      addDrip(12.0,1.9,2.2,0.62,2.3,0);
+      addDrip(12.9,1.9,2.05,0.62,3.1,1.1);
+      addDrip(-15.55,0.95,2.2,0.9,2.6,0.4);
+      addDrip(0.5,3.12,5.8,0.02,3.4,0.8);
+      addDrip(-8.2,3.1,12.0,0.02,4.2,2.0);
+      addBloodFloor(0.5,5.8,1.2,1.0,0,0.45);
+      /* 浴缸边拖出的血 */
+      bloodTrail(12.2,2.6,10.4,1.4,5,0.3,1.0);
+    })();
+
+    /* --- 电梯厅：自动售货机（发光）/ 导医牌 / 第二排长椅 --- */
+    (function(){
+      var vx=12.4, vz=-17.2;
+      box(1.05,1.95,0.72,vx,0.975,vz,new THREE.MeshStandardMaterial({color:0x24343c,roughness:.6,metalness:.3}),{cast:true});
+      var vf=box(0.82,1.15,0.03,vx,1.25,vz+0.37,new THREE.MeshBasicMaterial({color:0x8fd4e8}),{solid:false,recv:false});
+      var vl=new THREE.PointLight(0x66c8ff,0.34,5.5); vl.position.set(vx,1.3,vz+0.9); G.add(vl);
+      HR.lights.push({light:vl,base:0.34,mode:'buzz',phase:7.7});
+      /* 货架上的瓶子剪影 */
+      for(var r=0;r<3;r++) for(var c=0;c<4;c++) box(0.09,0.2,0.02,vx-0.29+c*0.19,1.68-r*0.33,vz+0.39,new THREE.MeshBasicMaterial({color:0x2a4c5a}),{solid:false,recv:false});
+      horrorCols.push({x:vx,z:vz,hw:0.56,hd:0.38,h:1.9,y0:0});
+      /* 导医牌 */
+      box(1.5,1.1,0.06,7.2,1.85,-17.9,new THREE.MeshStandardMaterial({color:0x2a3d47,roughness:.7}),{solid:false});
+      decal('7F 楼层索引\n3号病房 · 手术室 · 储藏室\n护士站 · 治疗室','rgba(170,200,210,.7)',7.2,1.85,-17.83,0,1.35,1.0,40);
+      /* 第二排长椅（靠东墙） */
+      box(0.5,0.12,1.8,15.2,0.45,-15.4,new THREE.MeshStandardMaterial({color:0x3a4c52,roughness:.8}),{cast:true});
+      box(0.1,0.55,1.8,15.42,0.76,-15.4,new THREE.MeshStandardMaterial({color:0x3a4c52,roughness:.8}),{solid:false,cast:true});
+      box(0.44,0.42,0.08,15.2,0.21,-14.55,metalMat,{solid:false});
+      box(0.44,0.42,0.08,15.2,0.21,-16.25,metalMat,{solid:false});
+      horrorCols.push({x:15.2,z:-15.4,hw:0.28,hd:0.92,h:0.8,y0:0});
+      addBloodFloor(14.4,-11.4,2.4,1.9,0.3,0.55);
+      addBloodWall(15.93,1.6,-8.2,-Math.PI/2,1.6,1.3,0.55);
+      decal('别信走廊的灯','rgba(120,12,10,.78)',15.92,2.2,-14.6,-Math.PI/2,2.8,0.6,76);
+    })();
+
+    /* --- 体积光锥（吸顶灯下的光雾） --- */
+    (function(){
+      var coneGeo=new THREE.CylinderGeometry(0.10,1.55,2.9,16,1,true);
+      function lightCone(x,z,color,op,sy){
+        var matC=new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op||0.05,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+        var mC=new THREE.Mesh(coneGeo,matC);
+        mC.position.set(x,1.5,z); if(sy){ mC.scale.set(sy,sy,sy); mC.position.y=0.2+1.45*sy; }
+        mC.renderOrder=4; G.add(mC); return mC;
+      }
+      lightCone(0,14.5,0xbfe2ff,0.050);
+      lightCone(0,8.4,0xc8e4ff,0.048);
+      lightCone(0,-3.6,0xc8e4ff,0.045);
+      lightCone(-9.2,2.2,0xff3a2a,0.055,0.55);
+      lightCone(15.4,-11.2,0xffdfae,0.05,0.7);
+      lightCone(0,-14.4,0xff2a22,0.04,0.7);
+      /* 贴地雾团 */
+      var fogTex=makeFogTex();
+      var spots=[[0,13.5,7,4.5,0.055],[0,6.5,7,4.5,0.05],[0,-1.5,7,4.5,0.05],[0,-8.5,7,4.5,0.055],[0,-14,6,4,0.05],[-9,3,7,4.5,0.055],[8,12,7,4.5,0.05]];
+      for(var i=0;i<spots.length;i++){
+        var sp=spots[i];
+        var matF=new THREE.MeshBasicMaterial({map:fogTex,transparent:true,opacity:sp[4],depthWrite:false,blending:THREE.AdditiveBlending});
+        var mf=new THREE.Mesh(new THREE.PlaneGeometry(sp[2],sp[3]),matF);
+        mf.rotation.x=-Math.PI/2; mf.position.set(sp[0],0.26,sp[1]); mf.renderOrder=1; G.add(mf);
+        HRX.fogs.push({mesh:mf,mat:matF,x:sp[0],z:sp[1],amp:0.9,op:sp[4],phase:i*1.7});
+      }
+    })();
+
+    /* --- 悬挂摆动的杂物（铁牌 / 输液袋 / 破帘） --- */
+    (function(){
+      /* 走廊吊牌 */
+      var hang=new THREE.Group(); hang.position.set(0,3.25,9.8); G.add(hang);
+      box(0.012,0.42,0.012,0,-0.21,0,metalMat,{parent:hang,solid:false,recv:false});
+      box(0.92,0.3,0.03,0,-0.57,0,new THREE.MeshStandardMaterial({color:0x16303e,roughness:.85}),{parent:hang,solid:false});
+      HRX.swings.push({obj:hang,axis:'x',base:0,amp:0.08,speed:0.8,phase:0.4});
+      /* 走廊输液架上的袋子 */
+      var ivg=new THREE.Group(); ivg.position.set(1.26,1.72,9.5); G.add(ivg);
+      var bagM=new THREE.MeshStandardMaterial({color:0xa9c4c0,transparent:true,opacity:.6,roughness:.4});
+      var b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.21,0.055),bagM); b.position.set(0,-0.12,0); ivg.add(b);
+      HRX.swings.push({obj:ivg,axis:'z',base:0,amp:0.13,speed:1.15,phase:2.2});
+      /* 3 号病房吊帘摆动（取现有吊帘变量） */
+      try{ cu1.rotation.x=0; HRX.swings.push({obj:cu1,axis:'x',base:0,amp:0.035,speed:0.45,phase:0.9}); }catch(e){}
+      /* 坏掉的吊灯（走廊中段） */
+      var pend=new THREE.Group(); pend.position.set(-0.3,3.24,5.6); G.add(pend);
+      box(0.012,0.55,0.012,0,-0.275,0,darkMat,{parent:pend,solid:false,recv:false});
+      var pd=new THREE.Mesh(new THREE.ConeGeometry(0.24,0.2,12,1,true),new THREE.MeshStandardMaterial({color:0x2a3238,roughness:.7,side:THREE.DoubleSide}));
+      pd.position.set(0,-0.62,0); pend.add(pd);
+      HRX.swings.push({obj:pend,axis:'z',base:0,amp:0.10,speed:0.7,phase:3.3});
+    })();
+
+    /* --- 窗外雷光 --- */
+    (function(){
+      if(!HRX.storm){
+        HRX.storm=new THREE.PointLight(0x7fa8ff,0,30);
+        HRX.storm.position.set(-14.6,2.3,10.2); G.add(HRX.storm);
+      }
+      var swin=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.5),new THREE.MeshBasicMaterial({color:0x16243a}));
+      swin.position.set(-15.95,2.05,5.8); swin.rotation.y=Math.PI/2; G.add(swin);
+      for(var s=0;s<4;s++) box(0.04,1.5,0.04,-15.92,2.05,5.3+s*0.33,rustMat,{solid:false});
     })();
 
     /* ===== 可拾取物 ===== */
@@ -20635,10 +21461,10 @@ syncSettingsUI(); updateHud();
 
     /* 灰尘粒子 */
     (function(){
-      var n=300, pos=new Float32Array(n*3);
+      var n=520, pos=new Float32Array(n*3);
       for(var i=0;i<n;i++){ pos[i*3]=rand(-15.5,15.5); pos[i*3+1]=rand(0.2,3.1); pos[i*3+2]=rand(-17.4,17.4); }
       var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-      var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xcfd8de,size:0.03,transparent:true,opacity:.42,depthWrite:false}));
+      var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xcfd8de,size:0.028,transparent:true,opacity:.42,depthWrite:false}));
       pts.name='hrDust'; G.add(pts); HR.dust=pts;
     })();
 
@@ -20649,53 +21475,96 @@ syncSettingsUI(); updateHud();
 
   function buildMonster(G){
     var g=new THREE.Group(); g.rotation.order='YXZ'; g.visible=false;
-    var gown=new THREE.MeshStandardMaterial({color:0x1a2024,roughness:.96,metalness:0});
-    var skin=new THREE.MeshStandardMaterial({color:0xb7b0a2,roughness:.82,metalness:0});
+    var gown=new THREE.MeshStandardMaterial({color:0x252d2c,roughness:.97,metalness:0});
+    var gownD=new THREE.MeshStandardMaterial({color:0x101414,roughness:.98,metalness:0});
+    var skin=new THREE.MeshStandardMaterial({color:0x37312a,roughness:.82,metalness:0});
+    var skinD=new THREE.MeshStandardMaterial({color:0x221e19,roughness:.86,metalness:0});
     var dark=new THREE.MeshStandardMaterial({color:0x0b0d0f,roughness:.9});
+    var blood=new THREE.MeshStandardMaterial({color:0x3e0808,roughness:.6});
+    var teeth=new THREE.MeshBasicMaterial({color:0xd3cdb8});
     var metal=new THREE.MeshStandardMaterial({color:0x6f777d,roughness:.4,metalness:.75});
     var eyeMat=new THREE.MeshBasicMaterial({color:0xff2a22});
     function bx(parent,w,h,d,x,y,z,mat){
       var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
       m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=false; parent.add(m); return m;
     }
-    var legL=new THREE.Group(); legL.position.set(-0.13,1.02,0); g.add(legL);
-    bx(legL,0.17,1.02,0.19,0,-0.51,0,gown);
-    bx(legL,0.18,0.09,0.30,0,-1.0,0.06,skin);
-    var legR=legL.clone(); legR.position.x=0.13; g.add(legR);
-    var torso=new THREE.Group(); torso.position.y=1.35; g.add(torso);
-    bx(torso,0.52,0.82,0.30,0,0.18,0,gown);
-    bx(torso,0.60,0.70,0.34,0,-0.22,0,gown);
-    bx(torso,0.46,0.05,0.32,0,-0.57,0,dark);
-    bx(torso,0.30,0.30,0.02,0,0.22,0.158,new THREE.MeshStandardMaterial({color:0x380c0c,roughness:.85}));
-    bx(torso,0.68,0.14,0.24,0,0.60,0,gown);
-    bx(torso,0.13,0.16,0.13,0,0.72,0,skin);
-    var head=new THREE.Group(); head.position.set(0,0.95,0.02); torso.add(head);
-    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.175,14,12),skin);
-    hl.scale.set(0.92,1.18,0.96); hl.castShadow=true; head.add(hl);
-    bx(head,0.34,0.16,0.26,0,0.15,-0.03,dark);
-    bx(head,0.36,0.34,0.10,0,0.02,-0.14,dark);
-    bx(head,0.15,0.08,0.06,-0.07,0.02,0.155,dark);
-    bx(head,0.15,0.08,0.06,0.07,0.02,0.155,dark);
-    var eL=new THREE.Mesh(new THREE.SphereGeometry(0.027,8,8),eyeMat); eL.position.set(-0.068,0.02,0.186); head.add(eL);
+    /* 腿：细长、赤脚、病号裤 */
+    var legL=new THREE.Group(); legL.position.set(-0.14,1.10,0); g.add(legL);
+    bx(legL,0.16,0.58,0.17,0,-0.29,0,gownD);
+    bx(legL,0.115,0.52,0.12,0,-0.82,0.0,skin);
+    bx(legL,0.15,0.07,0.30,0,-1.07,0.08,skinD);
+    for(var t=0;t<3;t++) bx(legL,0.035,0.04,0.09,(-0.045+t*0.045),-1.11,0.235,skinD);
+    var legR=legL.clone(); legR.position.x=0.14; g.add(legR);
+    /* 躯干：佝偻、病号服 + 撕裂下摆 + 肋骨 + 血 */
+    var torso=new THREE.Group(); torso.position.y=1.42; g.add(torso);
+    bx(torso,0.44,0.72,0.26,0,0.20,-0.02,skin);
+    bx(torso,0.56,0.62,0.22,0,0.14,-0.10,gown);
+    bx(torso,0.50,0.34,0.28,0,-0.22,-0.02,gown);
+    bx(torso,0.44,0.05,0.30,0,-0.40,0,blood);
+    for(var rb=0;rb<4;rb++) bx(torso,0.30,0.025,0.02,0,0.42-rb*0.13,0.135,rb%2?skinD:skin);
+    bx(torso,0.24,0.26,0.02,0,0.20,0.142,blood);
+    for(var sk=0;sk<5;sk++){
+      var strip=bx(torso,0.13,0.36+((sk*37)%3)*0.07,0.02,-0.20+sk*0.10,-0.58,-0.02+((sk%2)?0.1:-0.1),gownD);
+      strip.rotation.x=0.12*((sk%2)?1:-1);
+    }
+    bx(torso,0.60,0.12,0.26,0,0.56,0,gownD);
+    bx(torso,0.12,0.16,0.12,0,0.68,0.01,skinD);
+    /* 头：苍白、黑发遮脸、下颌脱落、红眼 */
+    var head=new THREE.Group(); head.position.set(0.03,0.88,0.06); torso.add(head);
+    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.185,16,14),skin);
+    hl.scale.set(0.92,1.16,0.98); hl.castShadow=true; head.add(hl);
+    bx(head,0.36,0.14,0.32,0,0.17,-0.02,dark);
+    bx(head,0.38,0.40,0.12,0,0.02,-0.15,dark);
+    for(var hs=0;hs<7;hs++){
+      var hair=bx(head,0.035,0.30+((hs*29)%5)*0.055,0.03,-0.16+hs*0.053,0.03-((hs%2)*0.05),0.17-((hs%3)*0.015),dark);
+      hair.rotation.x=-0.06;
+    }
+    bx(head,0.15,0.085,0.05,-0.072,0.015,0.166,dark);
+    bx(head,0.15,0.085,0.05,0.072,0.015,0.166,dark);
+    var eL=new THREE.Mesh(new THREE.SphereGeometry(0.024,8,8),eyeMat); eL.position.set(-0.068,0.012,0.196); head.add(eL);
     var eR=eL.clone(); eR.position.x=0.068; head.add(eR);
-    bx(head,0.12,0.03,0.03,0,-0.075,0.168,dark);
-    bx(head,0.11,0.018,0.025,0,-0.095,0.165,new THREE.MeshBasicMaterial({color:0x140404}));
+    bx(head,0.025,0.16,0.012,-0.068,-0.085,0.185,blood);
+    bx(head,0.02,0.11,0.012,0.07,-0.06,0.186,blood);
+    /* 下颌（可开合） */
+    var jaw=new THREE.Group(); jaw.position.set(0,-0.095,0.03); head.add(jaw);
+    bx(jaw,0.19,0.075,0.17,0,-0.045,0.055,skinD);
+    bx(jaw,0.15,0.05,0.02,0,-0.02,0.145,dark);
+    for(var jt=0;jt<6;jt++) bx(jaw,0.018,0.035,0.015,-0.06+jt*0.024,-0.022,0.146,teeth);
+    bx(head,0.10,0.035,0.04,0,-0.075,0.168,dark);
+    /* 红眼光晕 */
+    var glowTexM=makeTex(64,64,function(gc,w,h){
+      var gr=gc.createRadialGradient(32,32,0,32,32,32);
+      gr.addColorStop(0,'rgba(255,90,60,1)'); gr.addColorStop(.4,'rgba(255,40,24,.45)'); gr.addColorStop(1,'rgba(255,20,10,0)');
+      gc.fillStyle=gr; gc.fillRect(0,0,w,h);
+    });
+    var eyeGlowMat=new THREE.SpriteMaterial({map:glowTexM,color:0xff3a22,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending});
+    var glowL=new THREE.Sprite(eyeGlowMat); glowL.scale.set(0.34,0.34,1); glowL.position.set(-0.068,0.012,0.22); head.add(glowL);
+    var glowR=new THREE.Sprite(eyeGlowMat.clone()); glowR.scale.set(0.34,0.34,1); glowR.position.set(0.068,0.012,0.22); head.add(glowR);
+    /* 手臂：加长、十指、右手拖着铁杆 */
     function mkArm(side){
-      var a=new THREE.Group(); a.position.set(0.36*side,1.88,0); g.add(a);
-      bx(a,0.13,0.98,0.14,0,-0.48,0,gown);
-      bx(a,0.11,0.19,0.12,0,-1.03,0.02,skin);
-      for(var i=0;i<3;i++) bx(a,0.028,0.16,0.03,(i-1)*0.038,-1.19,0.03,skin);
-      if(side>0){ var pipe=bx(a,0.045,1.25,0.045,0.04,-1.05,0.10,metal); pipe.rotation.x=0.28; }
+      var a=new THREE.Group(); a.position.set(0.31*side,1.94,0.0); g.add(a);
+      bx(a,0.12,0.56,0.13,0,-0.27,0,gownD);
+      bx(a,0.10,0.50,0.11,0,-0.78,0.02,skin);
+      bx(a,0.115,0.16,0.12,0,-1.07,0.03,skinD);
+      for(var i=0;i<4;i++){ var f=bx(a,0.025,0.20+((i%2)*0.04),0.028,(i-1.5)*0.032,-1.24,0.035,skinD); f.rotation.x=0.16; }
+      var th=bx(a,0.026,0.13,0.028,0.062*side,-1.13,0.05,skinD); th.rotation.z=-0.5*side;
+      if(side>0){
+        var pipe=bx(a,0.04,1.45,0.04,0.05,-1.14,0.12,metal); pipe.rotation.x=0.30;
+        bx(a,0.16,0.04,0.04,0.05,-1.86,0.43,metal);
+      }
       return a;
     }
     var armL=mkArm(-1), armR=mkArm(1);
+    var red=new THREE.PointLight(0xff2a18,0,3.2); red.position.set(0,2.45,0.3); g.add(red);
     G.add(g);
     HR.mon={
-      g:g, torso:torso, head:head, legL:legL, legR:legR, armL:armL, armR:armR, eyeMat:eyeMat,
+      g:g, torso:torso, head:head, jaw:jaw, legL:legL, legR:legR, armL:armL, armR:armR, eyeMat:eyeMat,
+      glowL:glowL, glowR:glowR, redLight:red,
       visible:false, x:0, z:-15.5, r:0.36, rot:Math.PI, state:'dormant', stun:0, alert:false,
-      loseT:0, path:null, pathT:0, wp:5, wpDir:-1, lean:0, t:0, stuckT:0
+      loseT:0, path:null, pathT:0, wp:5, wpDir:-1, lean:0, t:0, stuckT:0, stepT:0, growlT:0, twitchT:0, twitchZ:0
     };
   }
+
 
   /* ---------- 接口：地图切换 ---------- */
   function hrUseMap(){
@@ -20730,6 +21599,7 @@ syncSettingsUI(); updateHud();
       hrTorch.shadow.mapSize.set(512,512);
       hrTorch.shadow.camera.near=0.15; hrTorch.shadow.camera.far=26; hrTorch.shadow.bias=-0.002;
       hrFill=new THREE.PointLight(0xffe8cc,0.0,5.5); hrFill.position.set(0.08,-0.10,-0.12); camera.add(hrFill);
+      hrMuzzle=new THREE.PointLight(0xffd9a8,0,11); hrMuzzle.position.set(0.16,-0.10,-1.0); camera.add(hrMuzzle);
     }catch(e){ hrTorch=null; }
   }
 
@@ -20781,6 +21651,9 @@ syncSettingsUI(); updateHud();
     }catch(e){}
     if(hrTorch){ hrTorch.visible=false; hrTorch.castShadow=false; }
     if(hrFill){ hrFill.intensity=0; }
+    if(hrMuzzle){ hrMuzzle.intensity=0; }
+    if(HRX.storm) HRX.storm.intensity=0;
+    HRX.lightning=0; HRX.surge=0; HRX.cineFade=0; if(HRX.black) HRX.black.style.opacity=0;
     HR.envSaved=false; HR.envApplied=false;
     if(document.body) document.body.classList.remove('horrorMode');
   }
@@ -20792,7 +21665,7 @@ syncSettingsUI(); updateHud();
       var L=HR.lights[i]; if(!L) continue;
       var k=1;
       if(L.mode==='dead'){
-        k=0;
+        if(L.light) L.light.intensity=0;
         if(L.panelMat&&L.baseCol){ L.panelMat.color.copy(L.baseCol).multiplyScalar(0.12); }
         continue;
       }
@@ -20808,6 +21681,7 @@ syncSettingsUI(); updateHud();
         else if(L.mode==='red'){ k=0.55+0.45*Math.sin(time*2.6+L.phase); }
         else if(L.mode==='green'){ k=0.8+0.2*Math.sin(time*1.7+L.phase); }
       }
+      if(HRX.surge>0&&L.mode!=='dead'&&L.mode!=='red'&&L.mode!=='green'){ k*=1+Math.sin(time*48+i*1.7)*0.9*HRX.surge; if(k<0.04) k=0.04+Math.random()*0.2*HRX.surge; }
       k=Math.max(0,Math.min(1.4,k));
       if(L.light) L.light.intensity=L.base*k;
       if(L.panelMat){
@@ -20844,7 +21718,25 @@ syncSettingsUI(); updateHud();
       var nf=audioCtx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=270; nf.Q.value=0.8;
       var ng=audioCtx.createGain(); ng.gain.value=0.06;
       ns.connect(nf); nf.connect(ng); ng.connect(mas); ns.start(t);
-      A.nodes=[o1,o2,o3,lfo,ns]; A.drone=lp; A.droneG=dg; A.noiseF=nf; A.noiseG=ng;
+      /* 3.126 3A 音层：风声带 / 脉冲低音 / 追逐弦乐群 / 高频耳鸣 */
+      var wf=audioCtx.createBiquadFilter(); wf.type='bandpass'; wf.frequency.value=460; wf.Q.value=0.55;
+      var wg=audioCtx.createGain(); wg.gain.value=0.0001; wf.connect(wg); wg.connect(mas);
+      var ws=audioCtx.createBufferSource(); ws.buffer=buf; ws.loop=true; ws.connect(wf); ws.start(t);
+      var po=audioCtx.createOscillator(); po.type='sawtooth'; po.frequency.value=42;
+      var pf=audioCtx.createBiquadFilter(); pf.type='lowpass'; pf.frequency.value=110; pf.Q.value=2;
+      var pg=audioCtx.createGain(); pg.gain.value=0.0001; po.connect(pf); pf.connect(pg); pg.connect(mas); po.start(t);
+      var t1=audioCtx.createOscillator(); t1.type='sawtooth'; t1.frequency.value=146.83;
+      var t2=audioCtx.createOscillator(); t2.type='sawtooth'; t2.frequency.value=155.56;
+      var t3=audioCtx.createOscillator(); t3.type='sawtooth'; t3.frequency.value=220.0;
+      var tf=audioCtx.createBiquadFilter(); tf.type='bandpass'; tf.frequency.value=720; tf.Q.value=1.1;
+      var tg=audioCtx.createGain(); tg.gain.value=0.0001;
+      var tg2=audioCtx.createGain(); tg2.gain.value=0.4;
+      t1.connect(tf); t2.connect(tf); t3.connect(tg2); tg2.connect(tf); tf.connect(tg); tg.connect(mas);
+      t1.start(t); t2.start(t); t3.start(t);
+      var eo=audioCtx.createOscillator(); eo.type='sine'; eo.frequency.value=3100;
+      var eg=audioCtx.createGain(); eg.gain.value=0.0001; eo.connect(eg); eg.connect(mas); eo.start(t);
+      A.nodes=[o1,o2,o3,lfo,ns,ws,po,t1,t2,t3,eo]; A.drone=lp; A.droneG=dg; A.noiseF=nf; A.noiseG=ng;
+      A.windG=wg; A.windF=wf; A.pulseO=po; A.pulseF=pf; A.pulseG=pg; A.tuneF=tf; A.tuneG=tg; A.tuneO=t3; A.earO=eo; A.earG=eg;
       mas.gain.setValueAtTime(0.0001,t);
       mas.gain.exponentialRampToValueAtTime(0.42,t+1.4);
       HR.aud=A; HR.audDuck=0.42;
@@ -20866,12 +21758,26 @@ syncSettingsUI(); updateHud();
       var th=HR.threat||0;
       if(A.drone) A.drone.frequency.setTargetAtTime(120+th*280+(HR.phase>=1?80:0),t,0.3);
       if(A.noiseG) A.noiseG.gain.setTargetAtTime(0.05+th*0.15,t,0.4);
+      var chase=(HR.phase>=1)?1:Math.max(0,Math.min(1,(th-0.2)*1.6));
+      if(A.windG) A.windG.gain.setTargetAtTime(playing?(0.035+th*0.09+chase*0.05):0.005,t,0.6);
+      if(A.windF) A.windF.frequency.setTargetAtTime(360+th*480+chase*180,t,0.6);
+      if(A.pulseG){
+        var beat=0.5+0.5*Math.sin(t*(2.0+chase*3.2));
+        A.pulseG.gain.setTargetAtTime(playing?((0.015+chase*0.10)*(0.35+0.65*beat)):0.0001,t,0.04);
+      }
+      if(A.pulseF) A.pulseF.frequency.setTargetAtTime(95+chase*230+th*60,t,0.3);
+      if(A.pulseO) A.pulseO.frequency.setTargetAtTime(38+chase*12,t,0.4);
+      if(A.tuneG) A.tuneG.gain.setTargetAtTime(playing?(chase*0.05):0.0001,t,0.7);
+      if(A.tuneF) A.tuneF.frequency.setTargetAtTime(620+chase*950+th*260,t,0.5);
+      if(A.tuneO) A.tuneO.frequency.setTargetAtTime(220+chase*46.2+th*8,t,0.8);
+      if(A.earG) A.earG.gain.setTargetAtTime(playing?((th*0.012)+(HR.san<40?(40-HR.san)/40*0.012:0)):0.0001,t,0.8);
     }catch(e){}
   }
-  function hrSfx(kind){
+  function hrSfx(kind,vol){
     if(!settings||settings.sound===false||!audioCtx) return;
     try{
       var t=audioCtx.currentTime;
+      var v=(vol==null?1:vol);
       var out=(HR.aud&&HR.aud.master)?HR.aud.master:audioCtx.destination;
       function tone(type,f0,f1,dur,vol,dl){
         var o=audioCtx.createOscillator(), g=audioCtx.createGain();
@@ -20907,6 +21813,12 @@ syncSettingsUI(); updateHud();
       }
       else if(kind==='scream'){ noise(0.9,0.26,300,2200,2.2); tone('sawtooth',240,760,0.5,0.14,0); tone('sawtooth',760,180,0.7,0.11,0.42); tone('square',60,40,1.1,0.09,0); }
       else if(kind==='sting'){ tone('sawtooth',1200,140,0.35,0.12,0); noise(0.3,0.12,400,2000,1.5); }
+      else if(kind==='step'){ noise(0.09,0.16*v,300,90,1.6); tone('sine',72,40,0.10,0.07*v,0); }
+      else if(kind==='growl'){ tone('sawtooth',60,34,0.95,0.11*v,0); tone('sawtooth',88,50,0.8,0.05*v,0.06); noise(0.85,0.06*v,180,80,1.2); }
+      else if(kind==='slam'){ noise(0.30,0.34*v,420,60,0.9); tone('sine',98,32,0.55,0.22*v,0); tone('square',150,48,0.15,0.05*v,0); }
+      else if(kind==='whisper'){ noise(1.5,0.075*v,1900,600,5.5); noise(1.1,0.045*v,2600,1100,7); }
+      else if(kind==='thunder'){ noise(2.8,0.26*v,180,38,0.7); tone('sine',54,26,2.2,0.14*v,0); tone('sine',40,24,1.4,0.09*v,0.25); }
+      else if(kind==='lunge'){ tone('sawtooth',280,1400,0.24,0.13*v,0); noise(0.32,0.20*v,500,3200,2); }
     }catch(e){}
   }
   function hrThump(vol){
@@ -21017,6 +21929,13 @@ syncSettingsUI(); updateHud();
     HR.doorAnim=0; HR.escaped=false; HR.finalT=0; HR.subT=0; HR.heartT=0; HR.creakT=5+Math.random()*5;
     HR.whisperT=16+Math.random()*10; HR.t=0; HR.threat=0; HR.monDist=999; HR.monSpawned=false;
     HR.audDuck=-1; HR.err=null;
+    HR.post=!!(HRX.hq&&!HRX.postOff); HR.dieT=0;
+    HRX.winT=0; HRX.winUi=false; HRX.dieYaw=null; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0; HRX.dieHit=false; HRX.ambT=13+Math.random()*8; HRX.stormT=8+Math.random()*10; HRX.screenT=0; try{ hrCineShowUi(); }catch(e){}
+    if(HRX.black) HRX.black.style.opacity=0;
+    try{ document.body.classList.remove('horrorEnd'); }catch(e){}
+    for(var lr=0;lr<HR.lights.length;lr++){ var LR=HR.lights[lr]; if(LR.tag==='corr'&&LR.origMode) LR.mode=LR.origMode; }
+    for(var bmr=0;bmr<HRX.bloodMsgs.length;bmr++){ HRX.bloodMsgs[bmr].visible=false; }
+    hrPostInit();
     try{ if(!isTouch&&document.pointerLockElement){ document.exitPointerLock(); } }catch(e){}
     try{ hrAudioTick(0,false); }catch(e){}
     for(var i=0;i<HR.items.length;i++){ HR.items[i].taken=false; HR.items[i].group.visible=true; HR.items[i].baseY=HR.items[i].y; }
@@ -21035,13 +21954,12 @@ syncSettingsUI(); updateHud();
     /* 覆盖层 & 开场字幕 */
     document.body.classList.add('horrorMode');
     hrHideOverlays();
-    var hh=$('horrorHud'); if(hh) hh.classList.add('on');
     try{ var qb0=document.getElementById('exQuitBtn'); if(qb0) qb0.style.visibility=''; }catch(e){}
     var linesEl=$('hrIntroLines');
     if(linesEl){
       linesEl.innerHTML='';
       for(var li=0;li<HR_INTRO_LINES.length;li++){
-        var p=document.createElement('p'); p.textContent=HR_INTRO_LINES[li]; p.style.animationDelay=(0.15+li*0.42)+'s'; linesEl.appendChild(p);
+        var p=document.createElement('p'); p.textContent=HR_INTRO_LINES[li]; p.style.animationDelay=(0.7+li*0.95)+'s'; linesEl.appendChild(p);
       }
     }
     var intro=$('horrorIntro'); if(intro) intro.classList.add('on');
@@ -21065,11 +21983,14 @@ syncSettingsUI(); updateHud();
     if(!HR.intro) return;
     HR.intro=false; HR.introT=0;
     var intro=$('horrorIntro'); if(intro) intro.classList.remove('on');
+    try{ player.yaw=0; player.pitch=0; }catch(e){}
+    var hh=$('horrorHud'); if(hh) hh.classList.add('on');
     hrSfx('creak'); shake=Math.max(shake,0.12);
     message('先找 3 张病历碎片：3号病房、手术室、护士站', true);
     if(!isTouch){ try{ hrTryLock(); }catch(e){} }
     hrUpdateHud();
   }
+
   function hrToggleTorch(){
     if(!HR.active||gameState!=='playing'||player.dead||player.won) return;
     if(!HR.torchOn&&HR.battery<=0){ message('手电一点电都没了，找电池', true); return; }
@@ -21079,39 +22000,55 @@ syncSettingsUI(); updateHud();
     hrUpdateHud();
   }
   function hrCleanup(keepScene){
-    HR.active=false; HR.dying=false; HR.escaping=false; HR.intro=false;
-    HR.timers=[]; HR.threat=0;
+    HR.active=false; HR.dying=false; HR.escaping=false; HR.intro=false; HR.post=false;
+    HR.timers=[]; HR.threat=0; HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
+    if(HRX.black) HRX.black.style.opacity=0;
+    try{ hrCineShowUi(); renderer.setRenderTarget(null); }catch(e){}
     try{ hrAudioStop(); }catch(e){}
     hrHideOverlays();
     if(HR.mon){ HR.mon.visible=false; if(HR.mon.g) HR.mon.g.visible=false; HR.mon.state='dormant'; }
     try{ if(hrTorch) hrTorch.visible=false; if(hrFill) hrFill.intensity=0; }catch(e){}
-    if(document.body) document.body.classList.remove('horrorMode');
+    if(document.body){ document.body.classList.remove('horrorMode'); document.body.classList.remove('horrorEnd'); }
     if(!keepScene) hrSceneRestore();
   }
   function horrorFinish(won){
     if(player.dead||player.won) return;
-    HR.active=false; HR.escaping=false; HR.dying=false;
+    HR.active=false; HR.escaping=false; HR.dying=false; HR.post=false;
+    HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
+    try{ hrCineShowUi(); }catch(e){}
     try{ hrAudioStop(); }catch(e){}
+    try{ if(typeof holdPivot!=='undefined') holdPivot.visible=true; }catch(e){}
     hrHideOverlays();
     if(HR.mon){ HR.mon.visible=false; HR.mon.g.visible=false; }
+    if(HRX.black) HRX.black.style.opacity=0;
+    try{ renderer.setRenderTarget(null); }catch(e){}
     player.deathCause='horror';
     endGame(won);
     try{ stopWinBgm(); stopFailBgm(); }catch(e){}
     var et=$('endTitle'), ex=$('endText'), rb=$('restartBtn');
+    var mins=Math.floor(HR.t/60), secs=Math.floor(HR.t%60), tm=mins+':'+(secs<10?'0':'')+secs;
     if(et) et.textContent=won?'你逃出了七楼':'你留在了七楼';
     if(ex){
+      var L;
       if(won){
-        ex.innerHTML='电梯门在身后合上。走廊里的脚步声停在门外——没有敲门，只有一声很轻的：<br><b style="color:#ffb3a8">「爸，我冷。」</b><br><br>'+
-          '第二天清晨，你在一楼大厅的长椅上醒来，手里攥着三张泛黄的病历。<br>病历上的日期，是三年前。<br>'+
-          '<span style="color:#9fb0bf">恐怖模式 · 逃出成功 · 用时 '+Math.floor(HR.t)+' 秒</span>';
+        L=['电梯门在身后合上。走廊里的脚步声停在门外——',
+           '没有敲门，只有一声很轻的：',
+           '<b class="hr-red">「爸，我冷。」</b>',
+           '第二天清晨，你在一楼大厅的长椅上醒来，手里攥着三张泛黄的病历。',
+           '病历上的日期，是三年前。'];
       }else{
-        ex.innerHTML='手电滚到墙角，光柱最后照到的，是一双没有穿鞋的脚。<br>'+
-          '<b style="color:#ff9b8a">「别怕。林医生说，留下来的人，病都会好。」</b><br><br>'+
-          '七楼的灯又亮了。<br><span style="color:#9fb0bf">恐怖模式 · 失败 · 找到病历碎片 '+HR.fragments+'/3 · 存活 '+Math.floor(HR.t)+' 秒</span>';
+        L=['手电滚到墙角，光柱最后照到的，是一双没有穿鞋的脚。',
+           '<b class="hr-red">「别怕。林医生说，留下来的人，病都会好。」</b>',
+           '&nbsp;',
+           '七楼的灯又亮了。'];
       }
+      var html='';
+      for(var i=0;i<L.length;i++){ html+='<span class="hr-cine-line" style="animation-delay:'+(0.45+i*0.85)+'s">'+L[i]+'</span>'; }
+      html+='<span class="hr-cine-line hr-cine-stat" style="animation-delay:'+(0.45+L.length*0.85)+'s">恐怖模式 · '+(won?'逃出成功':'失败')+' · 病历碎片 '+HR.fragments+'/3 · 存活 '+tm+'</span>';
+      ex.innerHTML=html;
     }
     if(rb) rb.textContent=won?'再闯一次七楼':'再试一次';
-    try{ document.body.classList.remove('horrorMode'); }catch(e){}
+    try{ document.body.classList.remove('horrorMode'); document.body.classList.add('horrorEnd'); }catch(e){}
     try{ var qb=document.getElementById('exQuitBtn'); if(qb) qb.style.visibility='hidden'; }catch(e){}
   }
 
@@ -21153,6 +22090,7 @@ syncSettingsUI(); updateHud();
     if(it.kind==='frag'){
       HR.fragments++;
       hrSfx('pick'); shake=Math.max(shake,0.08);
+      HRX.surge=0.9; hrSfx('slam');
       if(HR.fragments===1){
         hrSub('病历碎片 · 一 / 3',
           '「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n背面用铅笔写着一行小字：爸爸说，只要配合治疗，就能回家。',11);
@@ -21161,9 +22099,13 @@ syncSettingsUI(); updateHud();
         hrSub('病历碎片 · 二 / 3',
           '「手术记录：02:47，零号方案第二阶段。患者生命体征平稳，全程未使用麻醉。」\n「备注：她的眼睛一直是睁着的。」',11);
         if(HR.mon&&HR.mon.visible){ HR.mon.alert=true; }
+        HRX.surge=0.85; hrSfx('slam');
+        for(var lk=0;lk<HR.lights.length;lk++){ var LK=HR.lights[lk]; if(LK.tag==='corr') LK.mode='dead'; }
+        for(var bmk=0;bmk<HRX.bloodMsgs.length;bmk++){ HRX.bloodMsgs[bmk].visible=true; }
         hrSfx('sting');
         hrTimer(1.4,function(){ if(HR.active&&HR.fragments===2) message('它加快了脚步……别在走廊里停留', true); });
       }else if(HR.fragments>=3){
+        HRX.surge=1.0;
         hrSub('病历碎片 · 三 / 3',
           '「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，七楼的人一个都不许走。」\n「如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」',11);
         if(HR.doorPanel) HR.doorPanel.material.color.setHex(0x4dff88);
@@ -21265,7 +22207,7 @@ syncSettingsUI(); updateHud();
   function hrSpawnMonster(){
     var m=HR.mon; if(!m||HR.phase>=1) return;
     m.visible=true; m.g.visible=true; m.state='patrol'; m.stun=0; m.alert=false;
-    m.x=0; m.z=-15.4; m.rot=0; m.wp=5; m.wpDir=-1; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0; m.lean=0; m.t=0;
+    m.x=0; m.z=-15.4; m.rot=0; m.wp=5; m.wpDir=-1; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0; m.lean=0; m.t=0; m.stepT=0; m.growlT=1.5; m.twitchT=0.3;
     HR.monSpawned=true;
     hrSfx('scream'); shake=Math.max(shake,0.30);
     message('走廊尽头……有什么东西，拖着脚走过来了。', true);
@@ -21277,18 +22219,25 @@ syncSettingsUI(); updateHud();
     m.visible=true; m.g.visible=true; m.state='chase'; m.stun=0; m.alert=false;
     m.x=0; m.z=tz; m.rot=0; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0;
     HR.san=Math.max(HR.san,62); player.stamina=100;
+    HRX.surge=1.0; hrSfx('slam');
     hrSfx('scream'); shake=Math.max(shake,0.45);
     message('电梯门禁解开了——它就在你身后，快跑！', true);
     hrUpdateHud();
   }
   function hrCatchPlayer(){
     if(HR.dying||HR.escaping||HR.phase>=2) return;
-    HR.dying=true; HR.dieT=0.9;
-    hrSfx('scream'); shake=Math.max(shake,0.9);
-    drawScareFace();
-    var js=$('horrorJumpscare'); if(js) js.classList.add('on');
-    message('……它抓住你了', true);
+    HR.dying=true; HR.dieT=1.15; HRX.dieHit=false; HRX.cineFade=0; hrCineHideUi();
+    hrSfx('scream'); hrSfx('growl'); shake=Math.max(shake,0.9);
+    try{
+      var hh2=$('horrorHud'); if(hh2) hh2.classList.remove('on');
+      var pr2=$('hrPrompt'); if(pr2) pr2.classList.remove('on');
+      var se=$('horrorSub'); if(se) se.classList.remove('on');
+      var lt2=$('hrLockTip'); if(lt2) lt2.classList.remove('on');
+      var tb2=$('hrTorchBtn'); if(tb2) tb2.style.visibility='hidden';
+    }catch(e){}
+    HR.subT=0;
   }
+
   function hrStunMonster(){
     var m=HR.mon; if(!m||!m.visible) return;
     m.stun=2.6; m.stunT=2.6;
@@ -21304,6 +22253,7 @@ syncSettingsUI(); updateHud();
   }
   function hrShoot(){
     if(!HR.active||HR.phase>=2||HR.escaping) return;
+    hrMuzzleT=0.09;
     var m=HR.mon; if(!m) return;
     if(m.visible&&m.stun<=0){
       var dir=lookDir(), o=camera.position;
@@ -21386,6 +22336,9 @@ syncSettingsUI(); updateHud();
     if(m.stuckT>2.6&&HR.phase>=1){
       m.x=0; m.z=Math.max(-14,Math.min(14,m.z)); m.stuckT=0; m.path=null;
     }
+    m.stepT-=dt;
+    if(m.stepT<=0){ m.stepT=chase?0.40:0.86; if(d<15){ hrSfx('step',Math.max(0.05,0.30*(1-d/15))); } }
+    if(chase){ m.growlT-=dt; if(m.growlT<=0){ m.growlT=3.0+Math.random()*4.0; if(d<18) hrSfx('growl'); } }
     if(d<1.28&&!HR.escaping&&!HR.dying&&gameState==='playing'&&!player.dead) hrCatchPlayer();
     hrMonsterPose(m,dt,d);
   }
@@ -21394,27 +22347,44 @@ syncSettingsUI(); updateHud();
     var g=m.g;
     var chase=(m.state==='chase')||HR.phase>=1;
     var k=Math.min(1,dt*8);
-    var targetLean=(m.stun>0?0.95:(chase?0.28:0.06));
+    var targetLean=(m.stun>0?0.95:(chase?0.34:0.08));
     m.lean+=(targetLean-m.lean)*k;
-    var bob=chase?Math.sin(m.t*11)*0.035:Math.sin(m.t*3.4)*0.015;
-    g.position.set(m.x, bob-(m.stun>0?0.30:0), m.z);
+    var bob=chase?Math.abs(Math.sin(m.t*11.5))*0.06-0.02:Math.sin(m.t*3.2)*0.018;
+    g.position.set(m.x, bob-(m.stun>0?0.34:0), m.z);
     g.rotation.y=m.rot; g.rotation.x=m.lean;
+    g.rotation.z=chase?Math.sin(m.t*5.75)*0.06:Math.sin(m.t*1.9)*0.03;
     if(m.stun>0){
-      m.armL.rotation.x+=((-0.15)-m.armL.rotation.x)*k;
-      m.armR.rotation.x+=((-0.15)-m.armR.rotation.x)*k;
-      m.legL.rotation.x=0; m.legR.rotation.x=0;
-      m.head.rotation.x=0.5;
+      m.armL.rotation.x+=((0.25)-m.armL.rotation.x)*k;
+      m.armR.rotation.x+=((-0.25)-m.armR.rotation.x)*k;
+      m.armL.rotation.z+=((0.25)-m.armL.rotation.z)*k;
+      m.armR.rotation.z+=((0.3)-m.armR.rotation.z)*k;
+      m.legL.rotation.x+=(0-m.legL.rotation.x)*k; m.legR.rotation.x+=(0-m.legR.rotation.x)*k;
+      m.head.rotation.x=0.55+Math.sin(m.t*23)*0.06; m.head.rotation.z=Math.sin(m.t*17)*0.10;
+      if(m.jaw) m.jaw.rotation.x=0.5;
     }else{
-      var sw=Math.sin(m.t*(chase?11:4.5));
-      m.legL.rotation.x=sw*(chase?0.75:0.42);
-      m.legR.rotation.x=-sw*(chase?0.75:0.42);
-      m.armL.rotation.x+=((chase?-1.15+sw*0.18:0.06+sw*0.12)-m.armL.rotation.x)*k;
-      m.armR.rotation.x+=((chase?-1.25-sw*0.18:0.04-sw*0.12)-m.armR.rotation.x)*k;
-      m.head.rotation.x=chase?-0.12:Math.sin(m.t*1.3)*0.1;
-      m.head.rotation.z=chase?Math.sin(m.t*5.5)*0.10:0.16;
+      var sw=Math.sin(m.t*(chase?12:4.4));
+      m.legL.rotation.x=sw*(chase?0.92:0.45);
+      m.legR.rotation.x=-sw*(chase?0.92:0.45);
+      m.armL.rotation.x+=((chase?-1.35+sw*0.22:0.10+sw*0.15)-m.armL.rotation.x)*k;
+      m.armR.rotation.x+=((chase?-1.50-sw*0.22:0.06-sw*0.15)-m.armR.rotation.x)*k;
+      m.armL.rotation.z+=((chase?0.24:0.06)-m.armL.rotation.z)*k;
+      m.armR.rotation.z+=((chase?-0.24:-0.06)-m.armR.rotation.z)*k;
+      m.twitchT=(m.twitchT||0)-dt;
+      if(m.twitchT<=0){ m.twitchT=chase?(0.25+Math.random()*0.5):(1.1+Math.random()*2); m.twitchZ=(Math.random()<0.5?-1:1)*(0.15+Math.random()*0.35); }
+      m.head.rotation.z+=(m.twitchZ-m.head.rotation.z)*Math.min(1,dt*22);
+      m.head.rotation.x+=(((chase?-0.16:Math.sin(m.t*1.3)*0.1))+(m.twitchT<0.08?0.25:0)-m.head.rotation.x)*k;
+      if(m.jaw) m.jaw.rotation.x+=((chase?0.42+Math.sin(m.t*13)*0.14:0.12+Math.sin(m.t*2)*0.06)-m.jaw.rotation.x)*k;
     }
-    try{ m.eyeMat.color.setHex(m.stun>0?0x5a7f9a:0xff2a22); }catch(e){}
+    m.torso.rotation.x+=((chase?0.14:0.04)-m.torso.rotation.x)*k;
+    try{
+      var col=(m.stun>0)?0x6b93ae:0xff2a22;
+      m.eyeMat.color.setHex(col);
+      var op=m.stun>0?0.25:(chase?0.95:(HR.monDist<16?0.55:0.35));
+      if(m.glowL){ m.glowL.material.opacity=op; m.glowR.material.opacity=op; }
+      if(m.redLight) m.redLight.intensity=m.stun>0?0:(chase?0.55:0.14);
+    }catch(e){}
   }
+
 
   /* ---------- 每帧总控（由 animate 渲染前调用） ---------- */
   function horrorTick(dt){
@@ -21430,7 +22400,7 @@ syncSettingsUI(); updateHud();
     HR.t+=dt;
     var t=HR.t;
     /* 开场自动关门（14 秒后自动开始，不等点击） */
-    if(HR.intro){ HR.introT-=dt; if(HR.introT<=0) hrCloseIntro(); }
+    if(HR.intro){ HR.introT-=dt; hrIntroCam(HR.introT); if(HR.introT<=0) hrCloseIntro(); }
     /* 定时器 */
     for(var ti=HR.timers.length-1;ti>=0;ti--){
       var tm=HR.timers[ti]; tm.t-=dt;
@@ -21438,10 +22408,11 @@ syncSettingsUI(); updateHud();
     }
     if(HR.dying){
       HR.dieT-=dt;
-      shake=Math.max(shake,0.25);
+      hrDeathCine(dt);
       if(HR.dieT<=0){ horrorFinish(false); }
       return;
     }
+    if(HRX.winT>0){ hrWinCine(dt); hrLightsTick(dt,t); return; }
     /* 灯光 */
     hrLightsTick(dt,t);
     /* 手电 */
@@ -21474,6 +22445,8 @@ syncSettingsUI(); updateHud();
       it.group.position.y=it.baseY+Math.sin(t*2.1+it.tag)*0.035;
       if(it.sprite&&it.sprite.material) it.sprite.material.opacity=0.40+0.20*Math.sin(t*2.6+it.tag);
     }
+    /* 3.126 动态道具 / 雷光 / 滴水 / 屏幕噪点 */
+    hrAnimTick(dt,t);
     /* 怪物 */
     if(HR.mon) hrMonsterTick(dt);
     /* 电梯门动画 */
@@ -21484,8 +22457,8 @@ syncSettingsUI(); updateHud();
       if(HR.doorR) HR.doorR.position.z=-10.7+0.93*dk;
       if(HR.doorLight) HR.doorLight.intensity=1.2*dk;
       if(HR.doorAnim>=1&&!HR.escaped){
-        HR.escaped=true; HR.phase=2;
-        hrTimer(0.35,function(){ if(HR.active&&gameState==='playing') horrorFinish(true); });
+        HR.escaped=true; HR.phase=2; HRX.winT=1.55; HRX.cineFade=0;
+        hrSfx('ding'); shake=Math.max(shake,0.08);
         hrUpdateHud();
       }
     }
@@ -21529,6 +22502,9 @@ syncSettingsUI(); updateHud();
     }
     /* 时不时闪一下灯 */
     if(HR.dust){ HR.dust.position.y=Math.sin(t*0.35)*0.06; HR.dust.position.x=Math.cos(t*0.2)*0.05; }
+    /* 3.126 随机环境事件 */
+    HRX.ambT-=dt;
+    if(HRX.ambT<=0){ HRX.ambT=(HR.phase>=1?6.5:14)+Math.random()*13; hrAmbientEvent(); }
     /* HUD */
     hrUpdateHud();
     var lt=$('hrLockTip');
@@ -21544,12 +22520,14 @@ syncSettingsUI(); updateHud();
   function hrUpdateFx(dt,th,time){
     try{
       var vig=$('horrorVig'), red=$('horrorRed'), grain=$('horrorGrain');
-      if(vig) vig.style.opacity=(0.80+0.10*th-(HR.torchOn?0.16:0)).toFixed(3);
+      var postOn=!!(HR.post&&!HRX.postOff&&HRX.postReady);
+      if(vig) vig.style.opacity=(postOn?'0.20':(0.80+0.10*th-(HR.torchOn?0.16:0))).toFixed(3);
       if(red){
         var r=th*0.85+(HR.phase>=1?0.10:0)+(HR.san<42?(42-HR.san)/42*0.35:0)+(HR.dying?0.5:0);
+        if(postOn) r*=0.35;
         red.style.opacity=Math.max(0,Math.min(0.96,r)).toFixed(3);
       }
-      if(grain) grain.style.opacity=(0.055+th*0.22+(HR.phase>=1?0.05:0)).toFixed(3);
+      if(grain) grain.style.opacity=(postOn?'0.012':(0.055+th*0.22+(HR.phase>=1?0.05:0))).toFixed(3);
       var sfx=document.getElementById('sanFx'); if(sfx) sfx.style.opacity=((100-HR.san)/100*0.16).toFixed(3);
       if(HR.threat>0.12){
         HR.heartT-=dt;
@@ -21586,6 +22564,21 @@ syncSettingsUI(); updateHud();
         x.putImageData(im,0,0);
         try{ g.style.backgroundImage='url('+c.toDataURL('image/png')+')'; }catch(e){}
       }
+      try{ var h1e=document.querySelector('#horrorIntro h1'); if(h1e&&!h1e.getAttribute('data-text')) h1e.setAttribute('data-text',h1e.textContent); }catch(e){}
+      try{
+        if(!HRX.black){ var bk=document.createElement('div'); bk.id='hrBlackout'; document.body.appendChild(bk); HRX.black=bk; }
+      }catch(e){}
+      try{
+        var savedHq=null; try{ savedHq=localStorage.getItem('poo2_hr_hq'); }catch(e2){}
+        HRX.hq=(savedHq===null)?!isTouch:(savedHq==='1');
+        var sb=document.getElementById('settingsBack');
+        if(sb&&sb.parentNode&&!HRX.hqBtn){
+          var hb=document.createElement('button'); hb.id='hrHqBtn'; hb.type='button'; hb.className='menu-btn ghost';
+          hb.onclick=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); hrHqToggle(); };
+          sb.parentNode.insertBefore(hb,sb); HRX.hqBtn=hb;
+        }
+        hrHqApply();
+      }catch(e){}
       var go=$('hrIntroGo'); if(go) go.onclick=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); hrCloseIntro(); };
       var hq=$('hrQuitPauseBtn');
       if(hq) hq.onclick=function(ev){
@@ -21616,7 +22609,21 @@ syncSettingsUI(); updateHud();
   window.__hrInteract=hrInteract;
   window.__hrToggleTorch=hrToggleTorch;
   window.__hrTest={ buildPath:hrBuildPath, spawnMonster:hrSpawnMonster, finalChase:hrFinalChase, pick:hrPick, findAction:hrFindAction, blocked:hrBlocked };
+  window.__hrx={ X:HRX, hq:hrHqToggle, post:hrPostInit, amb:hrAmbientEvent };
 })();
+window.__plDenied=false;
+function hrTryLock(){
+  if(isTouch) return;
+  try{
+    if(typeof renderer==='undefined'||!renderer||!renderer.domElement) return;
+    if(typeof renderer.domElement.requestPointerLock!=='function'){ window.__plDenied=true; return; }
+    window.__plDenied=false;
+    var p=renderer.domElement.requestPointerLock();
+    /* 3.125：只有浏览器根本不支持指针锁定时才退回“自由鼠标”模式；没用户手势/刚按过 ESC 的临时失败不算，点一下画面就能重新锁定 */
+    if(p&&p.catch) p.catch(function(){});
+  }catch(e){}
+}
+
 window.__plDenied=false;
 function hrTryLock(){
   if(isTouch) return;
