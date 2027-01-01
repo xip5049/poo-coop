@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.126 -->
+<!-- 版本编号：3.127 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.126]</title>
+<title>屎命召唤：机长突围 2 [3.127]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1665,6 +1665,16 @@ body.horrorEnd #restartBtn,body.horrorEnd #menuBtn{letter-spacing:3px}
 }
 </style>
 
+/* ================= 3.127 恐怖模式 · 多人联机 ================= */
+#hrGhostTip{position:fixed;left:50%;top:11%;transform:translateX(-50%);z-index:80;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none;text-align:center;padding:10px 22px;border-radius:14px;background:radial-gradient(ellipse at center,rgba(30,4,4,.55),rgba(0,0,0,0) 75%)}
+#hrGhostTip.on{display:flex}
+#hrGhostTip .hr-ghost-title{font-size:24px;letter-spacing:8px;font-weight:700;color:#ff5a4d;text-shadow:0 0 20px rgba(255,60,40,.65),0 0 4px #000}
+#hrGhostTip .hr-ghost-sub{font-size:13px;letter-spacing:2px;color:#d6dde2;text-shadow:0 1px 4px #000}
+@media (max-width:820px){
+  #hrGhostTip .hr-ghost-title{font-size:18px;letter-spacing:5px}
+  #hrGhostTip .hr-ghost-sub{font-size:11px}
+}
+
 </head>
 <body class="in-menu">
 <div id="game"></div>
@@ -1809,7 +1819,7 @@ body.horrorEnd #restartBtn,body.horrorEnd #menuBtn{letter-spacing:3px}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.126</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.127</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2067,6 +2077,9 @@ body.horrorEnd #restartBtn,body.horrorEnd #menuBtn{letter-spacing:3px}
           <option value="siege_light">机场搜集油 · 轻尸潮（有BOSS·丧尸少）</option>
           <option value="siege_heavy">机场搜集油 · 重尸潮（丧尸多·也有BOSS）</option>
         </optgroup>
+        <optgroup label="😱 恐怖模式">
+          <option value="horror">零点病房 · 七楼（一起找碎片逃出电梯）</option>
+        </optgroup>
         <optgroup label="🎒 搜打撤">
           <option value="extract" disabled>搜打撤 3.1（不在模式列表选 · 在主菜单「⇄ 切换世界 · 搜打撤」进入）</option>
         </optgroup>
@@ -2223,7 +2236,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.126";
+const VERSION="3.127";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -7549,6 +7562,7 @@ function modeLabel(v){
          v==='siege_heavy'?'机场搜集油 · 重尸潮':
          v==='endless'?'无尽模式':
          v==='extract'?'搜打撤 3.1 · 行动基地':
+         v==='horror'?'零点病房 · 七楼（恐怖多人）':
          v==='pvp'?'死斗 PVP':'标准（5 波）';
 }
 function renderCoopRoster(){
@@ -7912,7 +7926,7 @@ function upsertRemote(id,data){
   if(data.wpn&&data.wpn!==r.wpn){ r.wpn=data.wpn; updateRemoteGun(r); }
   if(data.ch&&data.ch!==r.ch&&CHARS[data.ch]){ r.ch=data.ch; if(data.sk!==undefined) r.sk=data.sk; applyRemoteLook(r,data.ch,data.sk); }
   else if(data.sk&&data.sk!==r.sk){ r.sk=data.sk; try{ if(typeof exRemoteSkinApply==='function') exRemoteSkinApply(r); }catch(e){} }
-  if(data.dead!==undefined) r.dead=!!data.dead;
+  if(data.dead!==undefined&&!(window.__HRS&&window.__HRS.dead&&window.__HRS.dead[id])) r.dead=!!data.dead;   /* 3.127b：恐怖模式被怪物拖走的队友，尸体状态以房主 HRS.dead 为准，别被迟到的 state 覆盖 */
   const wasDown=r.downed;
   const shBefore=r.sh|0;
   r.sh=+(data.sh||0); if(r.sh!==shBefore) refreshRemoteTag(r);
@@ -8256,6 +8270,7 @@ function coopHandleMessage(ev){
       /* 房主开局/重开：客人无条件跟着重开。之前客人还站着的时候 gameState 一直是 playing，
          结果房主点“再来一局”客人不跟，卡在原地不动 */
       if(myRole==='guest'){
+        if(msg.to&&msg.to!==myId) return;   /* 3.127 恐怖联机：带 to 的 start 只拉那一个新队友，已经在局里的别重开 */
         const endEl=document.getElementById('end');
         document.getElementById('coop').classList.add('hide');
         document.getElementById('menu').classList.add('hide');
@@ -8339,7 +8354,7 @@ function coopHandleMessage(ev){
     else if(msg.type==='ally'){ applyAllyList(msg.list,msg._from||'peer'); }
     else if(msg.type==='allyHit'){ allyTakeHit(msg.aid,msg.dmg); }
     else if(msg.type==='numfx'){ playNumFx(msg.k,msg.x,msg.z,msg.pts); }
-    else if(msg.type==='zstate'){ if(myRole==='guest') pendingZstate=msg; }   /* 只留最新一帧，避免网络回弹时一堆包同时处理 */
+    else if(msg.type==='zstate'){ if(myRole==='guest'&&gameMode!=='horror') pendingZstate=msg; }   /* 只留最新一帧，避免网络回弹时一堆包同时处理 */
     else if(msg.type==='proj'){
       const o=new THREE.Vector3(msg.x,msg.y,msg.z);
       const d=new THREE.Vector3(msg.dx,msg.dy,msg.dz);
@@ -8356,6 +8371,7 @@ function coopHandleMessage(ev){
       if(myRole==='guest') pvpApplyRound(msg);
     }
     else if(msg.type==='over'){
+      if(gameMode==='horror') return;   /* 3.127 恐怖模式多人：各人死活由 hr 通道（ct / win）判定，不走这套团灭逻辑 */
       /* 谁打死的人头算谁的 */
       if(msg.killer&&msg.killer===myId){
         player.kill++;
@@ -8487,6 +8503,7 @@ function coopHandleMessage(ev){
     else if(msg.type==='vsig'){ /* 3.85 旧 WebRTC 握手，已废弃 */ }
     else if(msg.type==='vaudio'){ if(msg._from&&msg._from!==myId&&msg.d){ try{ voicePlayPcm(msg._from,voiceU8FromB64(msg.d)); }catch(e){} } }
     else if(msg.type==='vstate'){ if(msg._from&&msg._from!==myId){ voiceMic[msg._from]=!!msg.on; renderCoopRoster(); try{ voiceSync(); }catch(e){} } }
+    else if(msg.type==='hr'){ try{ if(window.__hrNetMsg) window.__hrNetMsg(msg); }catch(e){ window.__hrErr=String(e&&e.stack||e); } }
     else if(msg.type==='join'){
       upsertRemote(msg.id,{id:msg.id,name:msg.name}); renderCoopRoster();
       if(voiceOn) voiceSend({type:'vstate',on:true});   /* 新人进房：告诉他自己开着麦 */
@@ -8496,8 +8513,14 @@ function coopHandleMessage(ev){
         message((msg.name||'队友')+' 重新连上了',true);
       }else if(myRole==='host'&&gameState==='playing'&&coopWs&&coopWs.readyState===WebSocket.OPEN){
         /* 房主已经在打了：新进来的人直接拉进对局，别让他卡在菜单里 */
-        coopWs.send(JSON.stringify({type:'start',mode:gameMode||'standard',horde:hordeMode}));
-        message("新队友加入，直接拉进局里",true);
+        if(gameMode==='horror'){
+          /* 3.127 恐怖联机：带 to 只拉新来的这一个，已经在局里的队友不重开；他的进度由下一帧房主快照对齐 */
+          coopWs.send(JSON.stringify({type:'start',mode:'horror',to:msg.id}));
+          message((msg.name||'新队友')+' 半路加入了七楼',true);
+        }else{
+          coopWs.send(JSON.stringify({type:'start',mode:gameMode||'standard',horde:hordeMode}));
+          message("新队友加入，直接拉进局里",true);
+        }
       }
     }
 }
@@ -8744,7 +8767,7 @@ function tickNetSync(){
   if(gameState!=='playing') return;      /* 菜单里不发，免得旧快照把客人模式盖回去 */
   const now=performance.now();
   if(now-lastSyncT>=60){ lastSyncT=now; sendCoopState(); }
-  if(myRole!=='guest'&&now-lastZsT>=62){ lastZsT=now; broadcastZstate(); }   /* 丧尸/波次只有房主权威 */
+  if(myRole!=='guest'&&now-lastZsT>=62&&gameMode!=='horror'){ lastZsT=now; broadcastZstate(); }   /* 丧尸/波次只有房主权威；恐怖模式的同步走 hr 快照 */
 }
 setInterval(tickNetSync,40);
 function sendHit(zid,dmg,rocket,extra){
@@ -17159,7 +17182,7 @@ function endGame(won){
   renderCharPick();   /* 结算面板也能直接换人，重开就用新的 */
   if(won){ stopFailBgm(); playWinBgm(); } else { stopWinBgm(); playFailBgm(); }
   /* 主机广播结算，保证客人端也弹同一个结束界面；死斗里客人被打死也要报，不然房主不知道赢没赢 */
-  if(!pvpMode()&&(myRole!=='guest'||won)&&coopWs&&coopWs.readyState===WebSocket.OPEN){
+  if(gameMode!=='horror'&&!pvpMode()&&(myRole!=='guest'||won)&&coopWs&&coopWs.readyState===WebSocket.OPEN){
     /* 3.89：客人成功撤离也要报给房主（以前只有房主广播，客人先撤了房主不知道，会一直打到超时） */
     coopWs.send(JSON.stringify({type:'over',won:!!won,cause:player.deathCause||'zombie',killer:lastHurtBy||null}));
   }
@@ -18714,7 +18737,7 @@ function animate(){
     }
     if(streakTimer>0){ streakTimer-=dt; if(streakTimer<=0) killStreak=0; }
     /* 队友心跳：3.5 秒没收到同步就当他掉线了，清掉。否则幽灵队友会让“全员倒地”永远判定不成立 */
-    if(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size){
+    if(coopWs&&coopWs.readyState===WebSocket.OPEN&&remote.size&&!(gameMode==='horror'&&window.__HR&&window.__HR.active)){   /* 3.127b：恐怖局进行中不按心跳踢队友——过场/结算停发 state 不算掉线，真掉线走服务器 leave */
       const nowT=performance.now();
       for(const [rid,rr] of [...remote]){
         if(rr.t&&nowT-rr.t>3500){
@@ -18867,7 +18890,7 @@ function resetPlayerForStart(){
 }
 function startGame(mode,assign,horde,guns,cfg){
   try{ if(typeof window.__hrSceneRestore==='function') window.__hrSceneRestore(); }catch(e){}
-  if(mode==='horror'&&inCoop()){ toast('恐怖模式只能单人玩，先退出联机房间'); return; }
+  /* 3.127：恐怖模式支持联机（房主权威），不再拦在这里 */
   if(mode!=='range') window.__rangeTrialSkin=null;
   if(mode==='pvp'&&(!inCoop()||remote.size===0)){
     toast("死斗至少要 2 个人：先建房等队友进来，再选“死斗”开始");
@@ -20034,7 +20057,8 @@ const COOP_MODE_DESC={
   siege_light:'🧟 生存突围 · 机场图扛油修飞机拉闸，丧尸少三成、有 BOSS。',
   siege_heavy:'🧟 生存突围 · 机场图同上，但丧尸多五成、更凶。',
   extract:'🎒 搜打撤 3.1 · 独立行动基地（仓库/装备/黑市/改枪）→ 进图翻容器、逐只刷怪、拉闸撤离；成功带出才入库。',
-  pvp:'⚔️ 玩家对战 · 废墟死斗，玩家互杀，先赢 4 把获胜（至少 2 人）。'
+  pvp:'⚔️ 玩家对战 · 废墟死斗，玩家互杀，先赢 4 把获胜（至少 2 人）。',
+  horror:'😱 恐怖模式 · 零点病房七楼：2-4 人合作，一起找 3 张病历碎片重启东侧电梯；被它抓住的人会留在七楼，活着逃出电梯的算赢。房主权威同步，建议戴耳机。'
 };
 function updateCoopModeDesc(){
   const el=document.getElementById('coopModeDesc'); if(!el) return;
@@ -20162,7 +20186,8 @@ syncSettingsUI(); updateHud();
 </script>
 <script>
 /* =====================================================================
-   3.126 恐怖模式「零点病房 · 七楼」3A 版：自研电影后处理 / 场景美术 / 电影运镜 / 怪物重制 / 分层音效 / 三段病例剧情
+   3.127 恐怖模式「零点病房 · 七楼」多人联机版：房主权威（怪物/碎片/电梯/结算全同步）+ 3.126 的 3A 后处理/运镜/怪物/音效
+   联机消息走房间 WebSocket 的 type:'hr' 通道：客人发请求（拾取/电梯/开枪/退出），房主发 12Hz 状态快照 + 判定结果
    ===================================================================== */
 (function(){
   var $=function(id){ return document.getElementById(id); };
@@ -21867,7 +21892,7 @@ syncSettingsUI(); updateHud();
   }
   function hrHideOverlays(){
     try{
-      ['horrorSub','horrorIntro','horrorJumpscare'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('on'); });
+      ['horrorSub','horrorIntro','horrorJumpscare','hrGhostTip'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('on'); });
       var hh=$('horrorHud'); if(hh) hh.classList.remove('on');
       var pr=$('hrPrompt'); if(pr) pr.classList.remove('on');
       var lt=$('hrLockTip'); if(lt) lt.classList.remove('on');
@@ -21922,6 +21947,7 @@ syncSettingsUI(); updateHud();
   }
   function startHorror(){
     ensureTorch();
+    hrNetReset();
     if(!horrorGroup||!HR.mapBuilt) buildHorrorMap();
     hrLeaveMapToHorror();
     HR.active=true; HR.phase=0; HR.fragments=0; HR.torchOn=true; HR.battery=100; HR.san=100;
@@ -22000,7 +22026,10 @@ syncSettingsUI(); updateHud();
     hrUpdateHud();
   }
   function hrCleanup(keepScene){
-    HR.active=false; HR.dying=false; HR.escaping=false; HR.intro=false; HR.post=false;
+    try{ hrNetOnCleanup(); }catch(e){}
+    HR.active=false;
+    try{ hrNetFrame(); }catch(e){}
+    HR.dying=false; HR.escaping=false; HR.intro=false; HR.post=false;
     HR.timers=[]; HR.threat=0; HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
     if(HRX.black) HRX.black.style.opacity=0;
     try{ hrCineShowUi(); renderer.setRenderTarget(null); }catch(e){}
@@ -22014,6 +22043,7 @@ syncSettingsUI(); updateHud();
   function horrorFinish(won){
     if(player.dead||player.won) return;
     HR.active=false; HR.escaping=false; HR.dying=false; HR.post=false;
+    try{ hrNetFrame(); }catch(e){}   /* 3.127b：恐怖局一结束立刻把队友的青色光柱/血条/名牌还原 */
     HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
     try{ hrCineShowUi(); }catch(e){}
     try{ hrAudioStop(); }catch(e){}
@@ -22079,8 +22109,14 @@ syncSettingsUI(); updateHud();
     return true;
   }
   function hrInteract(){
-    if(gameState!=='playing'||!HR.active||HR.intro||HR.dying||HR.escaping) return;
+    if(gameState!=='playing'||!HR.active||HR.intro||HR.dying||HR.escaping||HRS.ghost) return;
     var act=hrFindAction(); if(!act) return;
+    if(hrIsGuest()){
+      /* 3.127 联机：拾取/开电梯的判定权在房主，自己只发请求，等快照回来生效 */
+      if(act.type==='item'){ hrSfx('clicks'); hrSend({k:'pk',i:HR.items.indexOf(act.item)}); }
+      else if(act.type==='exit'){ hrSend({k:'ex'}); }
+      return;
+    }
     if(act.type==='item') hrPick(act.item);
     else if(act.type==='exit') hrTryExit();
   }
@@ -22251,10 +22287,40 @@ syncSettingsUI(); updateHud();
     HR.san=Math.max(22,HR.san-6);
     message('子弹只是让它歪了一下——趁现在，跑！', true);
   }
+  /* 3.127 联机：队友打中的那一枪由房主落地，击退方向从开枪的人那边往怪物身上推 */
+  function hrStunMonsterFrom(gx,gz){
+    var m=HR.mon; if(!m||!m.visible) return;
+    m.stun=2.6; m.stunT=2.6; m.loseT=0; m.path=null;
+    if(HR.phase<1){ m.state='patrol'; m.alert=false; m.wp=hrPatrolNearest(m.x,m.z); m.path=null; }
+    var dx=m.x-gx, dz=m.z-gz, dl=Math.hypot(dx,dz)||1;
+    var bx=m.x+dx/dl*0.9, bz=m.z+dz/dl*0.9;
+    if(!hrBlocked(bx,m.z,m.r)) m.x=bx;
+    if(!hrBlocked(m.x,bz,m.r)) m.z=bz;
+    hrSfx('hit'); shake=Math.max(shake,0.32);
+    HR.san=Math.max(22,HR.san-6);
+    message('队友的子弹只是让它歪了一下——趁现在，跑！', true);
+  }
   function hrShoot(){
-    if(!HR.active||HR.phase>=2||HR.escaping) return;
+    if(!HR.active||HR.phase>=2||HR.escaping||HRS.ghost) return;
     hrMuzzleT=0.09;
     var m=HR.mon; if(!m) return;
+    if(hrIsGuest()){
+      /* 3.127 联机：客人开枪本地只做瞄准判定（对快照里的怪物位置），击退/惊动都发给房主落地 */
+      var hit=0;
+      if(m.visible&&m.stun<=0){
+        var gd=lookDir(), go=camera.position;
+        var gtx=m.x-go.x, gty=1.45-go.y, gtz=m.z-go.z;
+        var gt=gtx*gd.x+gty*gd.y+gtz*gd.z;
+        if(gt>0.4&&gt<30){
+          var gpx=go.x+gd.x*gt, gpy=go.y+gd.y*gt, gpz=go.z+gd.z*gt;
+          var gdp=Math.sqrt((gpx-m.x)*(gpx-m.x)+(gpz-m.z)*(gpz-m.z)+(gpy-1.36)*(gpy-1.36));
+          if(gdp<0.72) hit=1;
+        }
+      }
+      hrSend({k:'sht',hit:hit});
+      if(hit){ hrSfx('hit'); shake=Math.max(shake,0.14); message('打中了——只能拖住它一下', true); }
+      return;
+    }
     if(m.visible&&m.stun<=0){
       var dir=lookDir(), o=camera.position;
       var tx=m.x-o.x, ty=1.45-o.y, tz=m.z-o.z;
@@ -22268,14 +22334,408 @@ syncSettingsUI(); updateHud();
     if(m.visible&&HR.phase<1&&m.state!=='chase'){ m.alert=true; }
   }
 
+
+  /* =====================================================================
+     3.127 恐怖模式 · 多人联机（房主权威）
+     全部走房间 WebSocket 转发：type:'hr'，k 区分——
+       客人→房主：pk(我要捡第i个) / ex(我要开电梯) / sht(我开枪了，hit=是否打中) / quit(我退出本局)
+       房主→客人：s(整局状态快照，12Hz) / ct(你被它抓了) / dny(请求被拒，why 说明) / qth(房主结束本局)
+     房主跑怪物 AI、判拾取/电梯/抓人；客人只跑自己的手电/理智/移动，怪物按快照插值。
+     ===================================================================== */
+  var HRS={
+    role:'s',        /* 's' 单机 | 'h' 房主 | 'g' 客人（进局那一刻定死） */
+    t:0,             /* 快照节流 */
+    mt:null,         /* 客人端：房主给的怪物目标 {x,z,rot,st,stun} */
+    mid:false,       /* 客人端：已经收到过至少一帧快照 */
+    dead:{},         /* 房主端：已经被它拖走的队友 id */
+    ghost:false,     /* 房主端：自己被抓了 → 转旁观，继续当房主把这一局跑完 */
+    ghostEnded:false,
+    ghostAlive:0,
+    ghostSeen:false, /* 客人端：提示过"队长倒了" */
+    gEnd:0           /* 客人端：本局已结束（被抓/房主解散），不再吃快照 */
+  };
+  window.__HRS=HRS;
+  function hrIsGuest(){ return HRS.role==='g'; }
+  function hrNetOpen(){
+    return typeof coopWs!=='undefined' && !!coopWs && coopWs.readyState===WebSocket.OPEN;
+  }
+  function hrHostLinked(){
+    return HRS.role==='h' && hrNetOpen() && typeof remote!=='undefined' && !!remote && remote.size>0;
+  }
+  function hrSend(o){
+    if(!hrNetOpen()) return;
+    try{ o.type='hr'; coopWs.send(JSON.stringify(o)); }catch(e){}
+  }
+  function hrNetReset(){
+    var r='s';
+    try{ if(typeof myRole!=='undefined'&&(myRole==='host'||myRole==='guest')) r=(myRole==='guest')?'g':'h'; }catch(e){}
+    HRS.role=r; HRS.t=0; HRS.mt=null; HRS.mid=false; HRS.dead={};
+    HRS.ghost=false; HRS.ghostEnded=false; HRS.ghostAlive=0; HRS.ghostSeen=false; HRS.gEnd=0;
+  }
+  function hrNetOnCleanup(){
+    /* 还在局里就退出/回菜单：给房里的人说一声，别让客人对着一个不动的房主干等 */
+    if(!HR.active) return;
+    if(gameState!=='playing') return;
+    if(HRS.role==='g') hrSend({k:'quit'});
+    else if(HRS.role==='h'&&hrHostLinked()) hrSend({k:'qth'});
+  }
+  /* 队友模型：恐怖模式里把联机那套"隔墙可见"的青色光柱/宝石/脚圈/血条收起来，头顶名只在近处淡淡显示 */
+  function hrUndressRemote(r){
+    try{
+      if(!r||!r._hrDim) return;
+      r._hrDim=false;
+      if(r.pillar) r.pillar.visible=true;
+      if(r.gem) r.gem.visible=true;
+      if(r.footRing) r.footRing.visible=true;
+      if(r.barBg) r.barBg.visible=true;
+      if(r.barFg) r.barFg.visible=true;
+      if(r.tag&&r.tag.material){ r.tag.material.opacity=1; r.tag.material.transparent=false; r.tag.material.needsUpdate=true; r.tag.visible=true; }
+    }catch(e){}
+  }
+  function hrDressRemote(r){
+    try{
+      r._hrDim=true;
+      if(r.pillar&&r.pillar.visible) r.pillar.visible=false;
+      if(r.gem&&r.gem.visible) r.gem.visible=false;
+      if(r.footRing&&r.footRing.visible) r.footRing.visible=false;
+      if(r.barBg&&r.barBg.visible) r.barBg.visible=false;
+      if(r.barFg&&r.barFg.visible) r.barFg.visible=false;
+      if(r.tag&&r.tag.material){
+        var d=Math.hypot(r.mesh.position.x-player.pos.x, r.mesh.position.z-player.pos.z);
+        var op=(r.dead||r.gone)?0:Math.max(0,Math.min(0.62,(12-d)/9));
+        if(r.tag.material.transparent!==true) r.tag.material.transparent=true;
+        r.tag.material.opacity=op; r.tag.visible=op>0.02;
+      }
+    }catch(e){}
+  }
+  function hrNetFrame(){
+    if(typeof remote==='undefined'||!remote||!remote.size) return;
+    var on=(gameMode==='horror'&&HR.active);
+    remote.forEach(function(r,id){
+      if(on){
+        hrDressRemote(r);
+        /* 被抓的队友已经不再发 state 了：房主这边替他续心跳，别被"掉线 3.5 秒"清掉，尸体要留在原地 */
+        if(HRS.role==='h'&&HRS.dead[id||r.id]) r.t=performance.now();
+      }else hrUndressRemote(r);
+    });
+  }
+  function hrSnapMask(){
+    var mask=0;
+    for(var i=0;i<HR.items.length;i++){ if(HR.items[i].taken) mask|=(1<<i); }
+    return mask;
+  }
+  function hrHostNetTick(dt){
+    if(HRS.role!=='h'||!hrHostLinked()) return;
+    HRS.t-=dt;
+    if(HRS.t>0) return;
+    HRS.t=0.08;
+    var m=HR.mon, mon=null;
+    if(m&&m.visible) mon=[+m.x.toFixed(2),+m.z.toFixed(2),+m.rot.toFixed(2),(m.state==='chase'?1:0),+Math.max(0,m.stun).toFixed(2)];
+    hrSend({k:'s', ph:HR.phase|0, fr:HR.fragments|0, tk:hrSnapMask(), esc:HR.escaping?1:0, da:+Math.min(1,HR.doorAnim||0).toFixed(2), mon:mon,
+      win:((HRX.winT>0)||HR.escaped||HR.phase>=2)?1:0, go:(HR.intro?0:1), gh:HRS.ghost?1:0});
+  }
+  function hrNetForceSnap(){
+    if(HRS.role==='h'&&hrHostLinked()){ HRS.t=0; hrHostNetTick(0); }
+  }
+  /* ---------- 客人端：吃房主快照 ---------- */
+  function hrGuestDoor(a){
+    var dk=1-Math.pow(1-Math.max(0,Math.min(1,a)),3);
+    if(HR.doorL) HR.doorL.position.z=-11.7-0.93*dk;
+    if(HR.doorR) HR.doorR.position.z=-10.7+0.93*dk;
+    if(HR.doorLight) HR.doorLight.intensity=1.2*dk;
+  }
+  function hrGuestFragUp(nf){
+    HR.fragments=nf;
+    hrSfx('pick'); shake=Math.max(shake,0.08);
+    HRX.surge=0.9; hrSfx('slam');
+    if(nf===1){
+      hrSub('病历碎片 · 一 / 3',
+        '「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n背面用铅笔写着一行小字：爸爸说，只要配合治疗，就能回家。',11);
+    }else if(nf===2){
+      hrSub('病历碎片 · 二 / 3',
+        '「手术记录：02:47，零号方案第二阶段。患者生命体征平稳，全程未使用麻醉。」\n「备注：她的眼睛一直是睁着的。」',11);
+      HRX.surge=0.85; hrSfx('slam');
+      for(var lk=0;lk<HR.lights.length;lk++){ var LK=HR.lights[lk]; if(LK.tag==='corr') LK.mode='dead'; }
+      for(var bmk=0;bmk<HRX.bloodMsgs.length;bmk++){ HRX.bloodMsgs[bmk].visible=true; }
+      hrSfx('sting');
+      hrTimer(1.4,function(){ if(HR.active&&HR.fragments===2) message('它加快了脚步……别在走廊里停留', true); });
+    }else if(nf>=3){
+      HRX.surge=1.0;
+      hrSub('病历碎片 · 三 / 3',
+        '「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，七楼的人一个都不许走。」\n「如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」',11);
+      if(HR.doorPanel) HR.doorPanel.material.color.setHex(0x4dff88);
+      if(HR.panelGlow){ HR.panelGlow.color.setHex(0x4dff88); HR.panelGlow.intensity=0.4; }
+    }
+    hrUpdateHud();
+  }
+  function hrGuestOnState(msg){
+    if(HRS.role!=='g') return;
+    if(!HR.active||gameState!=='playing') return;
+    if(HR.dying||HRX.winT>0||HRS.gEnd) return;
+    if(!HRS.mid){ HRS.mid=true; }   /* 3.127b：首帧快照不再强关开场，统一听房主的 go 标志 */     /* 半路进来的：第一帧快照直接进场 */
+    if(msg.go&&HR.intro) hrCloseIntro();                            /* 房主开场已经结束/跳过了 */
+    if(msg.win||(msg.ph|0)>=2){
+      /* 电梯开了、有人逃出去了：活着的所有人一起过胜利运镜 */
+      if(HR.phase<2){
+        HR.phase=2; HR.escaped=true; HR.doorAnim=1; hrGuestDoor(1);
+        HRX.winT=1.55; HRX.winUi=false; HRX.cineFade=0;
+        hrCineHideUi();
+        try{ if(typeof holdPivot!=='undefined') holdPivot.visible=false; }catch(e){}
+        hrUpdateHud();
+      }
+      return;
+    }
+    var nf=msg.fr|0;
+    if(nf>HR.fragments) hrGuestFragUp(nf);
+    else if(nf<HR.fragments){ HR.fragments=nf; hrUpdateHud(); }
+    /* 道具：谁先拿到算谁的，其他端只是把它藏起来 */
+    var mask=msg.tk|0;
+    for(var i=0;i<HR.items.length;i++){
+      var it=HR.items[i];
+      if((mask&(1<<i))&&!it.taken){
+        it.taken=true; it.group.visible=false;
+        if(it.kind!=='frag'){ hrSfx('pick'); message('队友拿走了 '+it.name, false); }
+      }
+    }
+    /* 断电 / 血字 / 门禁变绿：由碎片数推出来（幂等，重复设不花屏） */
+    if(nf>=2){
+      for(var lk=0;lk<HR.lights.length;lk++){ var LK=HR.lights[lk]; if(LK.tag==='corr'&&LK.mode!=='dead') LK.mode='dead'; }
+      for(var bmk=0;bmk<HRX.bloodMsgs.length;bmk++){ if(!HRX.bloodMsgs[bmk].visible) HRX.bloodMsgs[bmk].visible=true; }
+    }
+    if(nf>=3){
+      if(HR.doorPanel&&HR.doorPanel.material.color.getHex()!==0x4dff88) HR.doorPanel.material.color.setHex(0x4dff88);
+      if(HR.panelGlow){ HR.panelGlow.color.setHex(0x4dff88); if(HR.panelGlow.intensity<0.3) HR.panelGlow.intensity=0.4; }
+    }
+    /* 第三张碎片之后：它就在你身后 */
+    if((msg.ph|0)>=1&&HR.phase<1&&nf>=3){
+      HR.phase=1; HR.finalT=0; HR.san=Math.max(HR.san,62); player.stamina=100;
+      HRX.surge=1.0; hrSfx('slam'); hrSfx('scream'); shake=Math.max(shake,0.45);
+      message('电梯门禁解开了——它就在你身后，快跑！', true);
+      hrUpdateHud();
+    }
+    /* 电梯 */
+    if(msg.esc&&!HR.escaping){ HR.escaping=true; HR.doorAnim=0.001; hrSfx('ding'); message('电梯门开了——快进去！', true); hrUpdateHud(); }
+    hrGuestDoor(msg.da||0);
+    /* 怪物：位置/朝向/眩晕全按房主的来 */
+    var mon=msg.mon;
+    if(mon&&mon.length>=5){
+      HRS.mt={x:mon[0],z:mon[1],rot:mon[2],st:mon[3],stun:mon[4]};
+      var m=HR.mon;
+      if(m&&!m.visible){
+        m.visible=true; m.g.visible=true; m.x=HRS.mt.x; m.z=HRS.mt.z; m.rot=HRS.mt.rot;
+        m.state=HRS.mt.st?'chase':'patrol'; m.stun=HRS.mt.stun; m.lean=0; m.t=0; m.stepT=0; m.growlT=1.2; m.twitchT=0.4; m.twitchZ=0.1;
+        HR.monSpawned=true;
+        hrSfx('scream'); shake=Math.max(shake,0.30);
+        message('走廊尽头……有什么东西，拖着脚走过来了。', true);
+      }
+    }else{
+      HRS.mt=null;
+      if(HR.mon&&HR.mon.visible&&!HR.dying){ HR.mon.visible=false; HR.mon.g.visible=false; }
+    }
+    if(msg.gh&&!HRS.ghostSeen){ HRS.ghostSeen=true; message('队长被它拖走了……现在只能靠我们自己了', true); }
+  }
+  /* ---------- 房主端：收客人的请求 ---------- */
+  function hrNetMsg(msg){
+    var from=msg._from;
+    if(!from) return;
+    if(HRS.role==='h'){
+      if(!HR.active||gameState!=='playing') return;
+      if(msg.k==='pk'){
+        if(HR.dying||HR.escaping||HR.phase>=2) return;   /* 注意：HRS.ghost（房主已死旁观）时仍要受理客人的请求 */
+        var it=HR.items[msg.i|0];
+        if(!it||it.taken){ hrSend({k:'dny',to:from,why:0}); return; }
+        var r=remote.get(from); if(!r) return;
+        if(Math.hypot(r.mesh.position.x-it.x,r.mesh.position.z-it.z)>3.4){ hrSend({k:'dny',to:from,why:1}); return; }
+        hrPick(it);
+      }else if(msg.k==='ex'){
+        if(HR.dying||HR.escaping||HR.phase>=2) return;   /* 注意：HRS.ghost（房主已死旁观）时仍要受理客人的请求 */
+        var r2=remote.get(from); if(!r2) return;
+        if(Math.hypot(r2.mesh.position.x-EXIT_X,r2.mesh.position.z-EXIT_Z)>4.4) return;
+        if(HR.fragments<3){ hrSend({k:'dny',to:from,why:2}); return; }
+        hrTryExit();
+      }else if(msg.k==='sht'){
+        if(HR.dying||HR.phase>=2) return;
+        var r3=remote.get(from); if(!r3) return;
+        var rx=r3.mesh.position.x, rz=r3.mesh.position.z;
+        var mm=HR.mon;
+        if(mm&&mm.visible&&mm.stun<=0){
+          var dm=Math.hypot(mm.x-rx,mm.z-rz);
+          if(HR.phase<1&&mm.state!=='chase'&&dm<17){
+            /* 客人开枪把它的注意力引过去 */
+            mm.state='chase'; mm.loseT=0; mm.path=null; mm.alert=false;
+            hrSfx('sting'); shake=Math.max(shake,0.2);
+            message('枪声把它引过去了！', true);
+          }
+          if(msg.hit&&dm<28) hrStunMonsterFrom(rx,rz);
+        }
+      }else if(msg.k==='quit'){
+        if(!HRS.dead[from]){
+          HRS.dead[from]=1;
+          var r4=remote.get(from);
+          if(r4){ r4.dead=true; r4.gone=true; setRemotePose(r4,'down'); updateRemoteBar(r4); }
+          message((r4?r4.name:'队友')+' 退出了这一局', true);
+        }
+      }
+    }else if(HRS.role==='g'){
+      if(msg.to&&msg.to!==myId) return;
+      if(msg.k==='s') hrGuestOnState(msg);
+      else if(msg.k==='ct'){
+        if(msg.to===myId&&HR.active&&gameState==='playing'&&!HR.dying&&!HR.escaping&&HR.phase<2&&!HRS.gEnd){
+          HRS.gEnd=1; hrCatchPlayer();
+        }
+      }else if(msg.k==='dny'){
+        if(msg.to!==myId) return;
+        if(msg.why===0) message('手慢了，被队友先拿走了', true);
+        else if(msg.why===1) message('离太远了，走近点再拿', true);
+        else if(msg.why===2){ hrSfx('buzz'); message('电梯没反应……还差 '+(3-HR.fragments)+' 张病历碎片当门禁', true); }
+      }else if(msg.k==='qth'){
+        if(HR.active&&gameState==='playing'&&!HRS.gEnd){ HRS.gEnd=1; hrGuestHostQuit(); }
+      }
+    }
+  }
+  /* 房主被抓：不结算，转「旁观」——人死了，但这一局的模拟和广播还是他负责 */
+  function hrEnterGhost(){
+    HRS.ghost=true; HRS.ghostEnded=false;
+    HR.dying=false; HR.dieT=0; HRX.dieHit=false; HRX.cineFade=0; HRX.dieYaw=null;
+    try{
+      if(HRX.black) HRX.black.style.opacity=0;
+      var rd=$('horrorRed'); if(rd) rd.style.opacity=0;
+      if(hrTorch){ hrTorch.intensity=0; hrTorch.visible=false; }
+      if(typeof flashlight!=='undefined'&&flashlight) flashlight.intensity=0;
+    }catch(e){}
+    hrHideOverlays();
+    var g=$('hrGhostTip'); if(g) g.classList.add('on');
+    hrSfx('creak');
+    hrNetForceSnap();
+  }
+  function hrGhostTick(dt,t){
+    hrLightsTick(dt,t);
+    hrAnimTick(dt,t);
+    hrUpdateFx(dt,0,t);
+    try{ if(HRX.black) HRX.black.style.opacity=0; }catch(e){}
+    /* 电梯门继续走完 */
+    if(HR.doorAnim>0&&HR.phase!==2){
+      HR.doorAnim=Math.min(1,HR.doorAnim+dt/0.8);
+      hrGuestDoor(HR.doorAnim);
+      if(HR.doorAnim>=1&&!HR.escaped){
+        HR.escaped=true; HR.phase=2;
+        hrSfx('ding'); shake=Math.max(shake,0.08);
+        hrNetForceSnap();      /* 先把"赢了"这一帧发出去，客人那边直接进胜利运镜 */
+        HRS.ghostEnded=false;   /* 有人逃出去了：作废之前"全灭"的挂起判定 */
+        hrTimer(1.6,function(){ if(HR.active&&!HRS.ghostEnded){ HRS.ghostEnded=true; hrGhostFinish(true); } });
+      }
+    }
+    if(HR.mon) hrMonsterTick(dt);
+    /* 旁观镜头：绕着它转，看它继续在走廊里找人 */
+    var m=HR.mon;
+    if(m&&m.visible){
+      var ang=t*0.22+0.6;
+      camera.position.set(m.x+Math.sin(ang)*4.6, 2.9+Math.sin(t*0.5)*0.25, m.z+Math.cos(ang)*4.6);
+      camera.lookAt(m.x,1.25,m.z);
+    }
+    var alive=0;
+    if(typeof remote!=='undefined'&&remote) remote.forEach(function(r,id){ if(!HRS.dead[id]&&!r.dead&&!r.gone) alive++; });
+    HRS.ghostAlive=alive;
+    var g=$('hrGhostTip');
+    if(g&&g.classList.contains('on')){
+      var s2=$('hrGhostSub');
+      if(s2){
+        var txt=(alive>0?('队友还活着：'+alive+' 人 · 他们从电梯逃出去，你才算没白死'):'七楼又安静下来了……');
+        if(s2.textContent!==txt) s2.textContent=txt;
+      }
+    }
+    if(alive>0&&!HR.escaped) HRS.ghostEnded=false;   /* 队友又连回来了/还在局里：别误判全灭 */
+    if(alive<=0&&!HR.escaped&&!HRS.ghostEnded){
+      HRS.ghostEnded=true;
+      hrTimer(1.4,function(){
+        if(!HR.active||HR.escaped) return;
+        var now=0; try{ remote.forEach(function(r,id){ if(!HRS.dead[id]&&!r.dead&&!r.gone) now++; }); }catch(e){}
+        if(now<=0) hrGhostFinish(false);
+      });
+    }
+  }
+  function hrGhostFinish(teamEscaped){
+    if(player.dead||player.won) return;
+    hrNetForceSnap();
+    horrorFinish(false);
+    var et=$('endTitle'), ex=$('endText'), rb=$('restartBtn');
+    if(et) et.textContent=teamEscaped?'队友逃出了七楼':'全员留在了七楼';
+    if(ex){
+      var L=teamEscaped
+        ? ['电梯门合上的声音从走廊尽头传来。','你的手电还亮着，躺在他们没有回头看的拐角。','<b class="hr-red">「留下来的人，病都会好。」</b>','&nbsp;','——你是队长，但这一次你没走出七楼。']
+        : ['最后一声枪响之后，走廊里只剩下拖沓的脚步声。','<b class="hr-red">「七楼的人，一个都不许走。」</b>','&nbsp;','这一晚，没有人离开七楼。'];
+      var mins=Math.floor(HR.t/60), secs=Math.floor(HR.t%60), tm=mins+':'+(secs<10?'0':'')+secs;
+      var html='';
+      for(var i=0;i<L.length;i++){ html+='<span class="hr-cine-line" style="animation-delay:'+(0.45+i*0.85)+'s">'+L[i]+'</span>'; }
+      html+='<span class="hr-cine-line hr-cine-stat" style="animation-delay:'+(0.45+L.length*0.85)+'s">恐怖模式 · 联机 · '+(teamEscaped?'队友逃出':'全员留下')+' · 病历碎片 '+HR.fragments+'/3 · 存活 '+tm+'</span>';
+      ex.innerHTML=html;
+    }
+    if(rb) rb.textContent='再闯一次七楼';
+  }
+  function hrGuestHostQuit(){
+    if(!HR.active||player.dead||player.won) return;
+    horrorFinish(false);
+    var et=$('endTitle'), ex=$('endText'), rb=$('restartBtn');
+    if(et) et.textContent='房主结束了这一局';
+    if(ex) ex.innerHTML='<span class="hr-cine-line">房主退出了七楼，这一局就地解散。</span><span class="hr-cine-line" style="animation-delay:.6s">回房间等他点「开始」，或者换个人当房主。</span>';
+    if(rb) rb.textContent='回房间';
+  }
+  /* 房主：所有活着的人（自己 + 客人），怪物追最近的、抓最近的 */
+  function hrAliveTargets(){
+    var arr=[];
+    if(!HRS.ghost&&!HR.dying&&!player.dead&&!HR.escaping&&HR.phase<2) arr.push({id:null,x:player.pos.x,z:player.pos.z,local:true});
+    if(typeof remote!=='undefined'&&remote&&remote.size){
+      remote.forEach(function(r,id){
+        if(HRS.dead[id]||r.dead||r.gone||!r.mesh) return;
+        arr.push({id:id,x:r.mesh.position.x,z:r.mesh.position.z,local:false});
+      });
+    }
+    return arr;
+  }
   /* ---------- 怪物逐帧 ---------- */
   function hrMonsterTick(dt){
     var m=HR.mon; if(!m||!m.visible) return;
+    if(hrIsGuest()){
+      /* 客人端：怪物完全按房主快照插值，不跑 AI，也不判抓人 */
+      if(HR.dying) return;
+      var gt=HRS.mt;
+      if(!gt){ m.visible=false; m.g.visible=false; HR.monDist=999; return; }
+      var gk=Math.min(1,dt*10);
+      m.x+=(gt.x-m.x)*gk; m.z+=(gt.z-m.z)*gk;
+      m.rot=hrAngLerp(m.rot,gt.rot,gk);
+      m.state=gt.st?'chase':'patrol';
+      if(gt.stun>0) m.stun=Math.max(gt.stun,m.stun-dt); else m.stun=Math.max(0,m.stun-dt);
+      HR.monDist=Math.hypot(player.pos.x-m.x,player.pos.z-m.z);
+      m.stepT=(m.stepT||0)-dt;
+      if(m.stepT<=0){ m.stepT=(m.state==='chase'||HR.phase>=1)?0.40:0.86; if(HR.monDist<15) hrSfx('step',Math.max(0.05,0.30*(1-HR.monDist/15))); }
+      if(m.state==='chase'||HR.phase>=1){ m.growlT=(m.growlT||0)-dt; if(m.growlT<=0){ m.growlT=3.0+Math.random()*4.0; if(HR.monDist<18) hrSfx('growl'); } }
+      hrMonsterPose(m,dt,HR.monDist);
+      return;
+    }
     var px=player.pos.x, pz=player.pos.z;
-    var d=Math.hypot(px-m.x,pz-m.z);
+    var tgts=hrAliveTargets();
+    var near=null, nd=1e9;
+    for(var ti=0;ti<tgts.length;ti++){ var tdd=Math.hypot(tgts[ti].x-m.x,tgts[ti].z-m.z); if(tdd<nd){ nd=tdd; near=tgts[ti]; } }
+    if(near){ px=near.x; pz=near.z; }
+    var d=near?nd:Math.hypot(px-m.x,pz-m.z);
     HR.monDist=d;
     if(m.stun>0){
       m.stun=Math.max(0,m.stun-dt);
+      hrMonsterPose(m,dt,d);
+      return;
+    }
+    if(!near){
+      /* 没活人可追了：就在原地慢慢挪，等这一局收场 */
+      m.state=(HR.phase>=1?'chase':'patrol');
+      m.path=null;
+      var wp0=HR_PATROL[m.wp]||HR_PATROL[0];
+      var vx0=wp0[0]-m.x, vz0=wp0[1]-m.z, vl0=Math.hypot(vx0,vz0);
+      if(vl0>0.05){
+        var ux0=vx0/vl0, uz0=vz0/vl0, st0=1.22*dt;
+        if(!hrBlocked(m.x+ux0*st0,m.z,m.r)) m.x+=ux0*st0;
+        if(!hrBlocked(m.x,m.z+uz0*st0,m.r)) m.z+=uz0*st0;
+        m.rot=hrAngLerp(m.rot,Math.atan2(ux0,uz0),Math.min(1,dt*4));
+      }
       hrMonsterPose(m,dt,d);
       return;
     }
@@ -22339,7 +22799,23 @@ syncSettingsUI(); updateHud();
     m.stepT-=dt;
     if(m.stepT<=0){ m.stepT=chase?0.40:0.86; if(d<15){ hrSfx('step',Math.max(0.05,0.30*(1-d/15))); } }
     if(chase){ m.growlT-=dt; if(m.growlT<=0){ m.growlT=3.0+Math.random()*4.0; if(d<18) hrSfx('growl'); } }
-    if(d<1.28&&!HR.escaping&&!HR.dying&&gameState==='playing'&&!player.dead) hrCatchPlayer();
+    if(d<1.28&&!HR.escaping&&!HR.dying&&gameState==='playing'){
+      /* 3.127 联机：谁在它手边谁倒霉——房主本地人直接演死亡运镜；客人由房主判定后发 ct 让他自己演 */
+      for(var ci=0;ci<tgts.length;ci++){
+        var ctg=tgts[ci];
+        if(Math.hypot(ctg.x-m.x,ctg.z-m.z)>=1.28) continue;
+        if(ctg.local){ if(!player.dead) hrCatchPlayer(); }
+        else if(!HRS.dead[ctg.id]){
+          HRS.dead[ctg.id]=1;
+          var cr0=remote.get(ctg.id);
+          if(cr0){ cr0.dead=true; cr0.gone=true; setRemotePose(cr0,'down'); updateRemoteBar(cr0); cr0.t=performance.now(); }
+          hrSend({k:'ct',to:ctg.id});
+          hrSfx('scream'); hrSfx('growl'); shake=Math.max(shake,0.5);
+          message('队友 '+(cr0?cr0.name:'')+' 被它拖走了……', true);
+        }
+        break;
+      }
+    }
     hrMonsterPose(m,dt,d);
   }
   function hrMonsterPose(m,dt,d){
@@ -22389,6 +22865,7 @@ syncSettingsUI(); updateHud();
   /* ---------- 每帧总控（由 animate 渲染前调用） ---------- */
   function horrorTick(dt){
     if(gameMode!=='horror') return;
+    try{ hrNetFrame(); }catch(e){}
     if(!HR.envApplied&&HR.envSaved){ /* 被恢复过 */ }
     var playing=(gameState==='playing'&&!player.dead&&!player.won);
     try{ hrAudioTick(dt,playing); }catch(e){}
@@ -22399,6 +22876,7 @@ syncSettingsUI(); updateHud();
     }
     HR.t+=dt;
     var t=HR.t;
+    try{ hrHostNetTick(dt); }catch(e){ window.__hrErr=String(e&&e.stack||e); }
     /* 开场自动关门（14 秒后自动开始，不等点击） */
     if(HR.intro){ HR.introT-=dt; hrIntroCam(HR.introT); if(HR.introT<=0) hrCloseIntro(); }
     /* 定时器 */
@@ -22409,10 +22887,14 @@ syncSettingsUI(); updateHud();
     if(HR.dying){
       HR.dieT-=dt;
       hrDeathCine(dt);
-      if(HR.dieT<=0){ horrorFinish(false); }
+      if(HR.dieT<=0){
+        if(HRS.role==='h'&&!HRS.ghost&&hrHostLinked()) hrEnterGhost();   /* 3.127 联机：房主被抓不结算，转旁观继续跑这一局 */
+        else horrorFinish(false);
+      }
       return;
     }
     if(HRX.winT>0){ hrWinCine(dt); hrLightsTick(dt,t); return; }
+    if(HRS.ghost){ hrGhostTick(dt,t); return; }
     /* 灯光 */
     hrLightsTick(dt,t);
     /* 手电 */
@@ -22450,7 +22932,7 @@ syncSettingsUI(); updateHud();
     /* 怪物 */
     if(HR.mon) hrMonsterTick(dt);
     /* 电梯门动画 */
-    if(HR.doorAnim>0&&HR.phase!==2){
+    if(!hrIsGuest()&&HR.doorAnim>0&&HR.phase!==2){
       HR.doorAnim=Math.min(1,HR.doorAnim+dt/0.8);
       var dk=1-Math.pow(1-HR.doorAnim,3);
       if(HR.doorL) HR.doorL.position.z=-11.7-0.93*dk;
@@ -22592,6 +23074,13 @@ syncSettingsUI(); updateHud();
         tb.onclick=function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } hrToggleTorch(); };
         tb.ontouchstart=function(ev){ ev.stopPropagation(); };
       }
+      try{
+        if(!$('hrGhostTip')){
+          var gt=document.createElement('div'); gt.id='hrGhostTip';
+          gt.innerHTML='<div class="hr-ghost-title">你被留在了七楼</div><div class="hr-ghost-sub" id="hrGhostSub">正在旁观队友……</div>';
+          document.body.appendChild(gt);
+        }
+      }catch(e){}
       drawScareFace();
     }catch(e){}
   }
@@ -22609,8 +23098,23 @@ syncSettingsUI(); updateHud();
   window.__hrInteract=hrInteract;
   window.__hrToggleTorch=hrToggleTorch;
   window.__hrTest={ buildPath:hrBuildPath, spawnMonster:hrSpawnMonster, finalChase:hrFinalChase, pick:hrPick, findAction:hrFindAction, blocked:hrBlocked };
+  window.__hrNetMsg=hrNetMsg;   /* 主脚本收到 type:'hr' 的消息就往这里塞 */
+  window.__hrt={ HRS:HRS, send:hrSend, enterGhost:hrEnterGhost, guestState:hrGuestOnState, fragUp:hrGuestFragUp, snapNow:hrNetForceSnap };
   window.__hrx={ X:HRX, hq:hrHqToggle, post:hrPostInit, amb:hrAmbientEvent };
 })();
+window.__plDenied=false;
+function hrTryLock(){
+  if(isTouch) return;
+  try{
+    if(typeof renderer==='undefined'||!renderer||!renderer.domElement) return;
+    if(typeof renderer.domElement.requestPointerLock!=='function'){ window.__plDenied=true; return; }
+    window.__plDenied=false;
+    var p=renderer.domElement.requestPointerLock();
+    /* 3.125：只有浏览器根本不支持指针锁定时才退回“自由鼠标”模式；没用户手势/刚按过 ESC 的临时失败不算，点一下画面就能重新锁定 */
+    if(p&&p.catch) p.catch(function(){});
+  }catch(e){}
+}
+
 window.__plDenied=false;
 function hrTryLock(){
   if(isTouch) return;
