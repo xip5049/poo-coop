@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.124 -->
+<!-- 版本编号：3.125 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.124]</title>
+<title>屎命召唤：机长突围 2 [3.125]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1534,9 +1534,118 @@ body:not(.exLive) #exQuitBtn.hide{display:none!important}
   body:not(.exLive) #exQuitBtn{left:auto!important;right:8px!important;top:104px!important;bottom:auto!important;width:72px!important;height:26px!important;line-height:24px!important;padding:0 4px!important;font-size:11px!important;border-radius:6px!important}
 }
 </style>
+
+<style>
+/* ================= 3.125 恐怖模式「零点病房 · 七楼」 ================= */
+body.horrorMode #minimap, body.horrorMode #waveTag, body.horrorMode #waveSub,
+body.horrorMode #killText, body.horrorMode #partText, body.horrorMode #pvpBar,
+body.horrorMode #bossBar, body.horrorMode #btnKnife, body.horrorMode #btnSwap,
+body.horrorMode #exInspBtn, body.horrorMode #bagBtn, body.horrorMode #exSkillBtn,
+body.horrorMode #inspTag, body.horrorMode #panel, body.horrorMode #weapon,
+body.horrorMode #hint, body.horrorMode #btnMark, body.horrorMode #btnGrenade,
+body.horrorMode #btnTrap, body.horrorMode #btnSlide, body.horrorMode #btnSkill1,
+body.horrorMode #btnSkill2, body.horrorMode #btnSkill3, body.horrorMode #exMapBtn,
+body.horrorMode #btnVoice, body.horrorMode #voicePanel, body.horrorMode #btnRescue,
+body.horrorMode #exQuitPop, body.horrorMode #rangeGunPanel, body.horrorMode #rangeCfgPanel,
+body.horrorMode #btnRangeGun, body.horrorMode #btnRangeCfg, body.horrorMode #btnKnife{display:none!important}
+body.horrorMode #exQuitBtn{left:auto!important;right:10px!important;top:10px!important;bottom:auto!important;width:auto!important;height:auto!important;min-width:0!important;padding:7px 13px!important;font-size:13px!important;line-height:1.25!important;border-radius:8px!important;z-index:26!important;background:rgba(122,20,18,.72)!important;border:1px solid #b0453c!important;color:#ffdcd6!important}
+body.touch-mode.horrorMode #exQuitBtn{padding:5px 9px!important;font-size:12px!important}
+body.horrorMode #btnPause{z-index:26!important;background:rgba(20,24,28,.65)!important;border-color:rgba(150,170,180,.35)!important;color:#dfe8ec!important}
+body.horrorMode #crosshair{opacity:.55}
+#hrQuitPauseBtn{display:none!important;border-color:#a33!important;color:#ffd9d9!important}
+body.horrorMode #hrQuitPauseBtn{display:block!important}
+#horrorVig,#horrorRed,#horrorGrain{position:fixed;inset:0;pointer-events:none;display:none}
+body.horrorMode #horrorVig,body.horrorMode #horrorRed,body.horrorMode #horrorGrain{display:block}
+#horrorVig{z-index:5;background:radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.96) 100%);opacity:.8}
+#horrorRed{z-index:6;background:radial-gradient(ellipse at center, rgba(120,0,0,0) 36%, rgba(140,0,0,.55) 76%, rgba(90,0,0,.88) 100%);opacity:0}
+#horrorGrain{z-index:7;opacity:.07;background-repeat:repeat;mix-blend-mode:screen;animation:hrGrainShift .42s steps(2) infinite}
+@keyframes hrGrainShift{0%{background-position:0 0}25%{background-position:-37px 21px}50%{background-position:19px -44px}75%{background-position:-12px -17px}100%{background-position:0 0}}
+#horrorHud{display:none;position:fixed;inset:0;z-index:22;pointer-events:none}
+#horrorHud.on{display:block}
+#hrObjWrap{position:fixed;left:50%;top:8px;transform:translateX(-50%);text-align:center;max-width:72vw}
+#hrObj{font-size:15px;letter-spacing:1px;color:#ece5d8;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 18px rgba(180,40,40,.35);background:rgba(0,0,0,.34);padding:5px 14px;border-radius:4px;border-top:1px solid rgba(200,60,50,.5);border-bottom:1px solid rgba(200,60,50,.18);white-space:nowrap}
+#hrFragRow{margin-top:4px;font-size:12px;color:#c9dcf0;letter-spacing:1px;text-shadow:0 0 8px rgba(0,0,0,.95);white-space:nowrap}
+#hrBatRow{position:fixed;left:50%;top:66px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:11px;color:#d8d2c4;background:rgba(0,0,0,.34);padding:3px 10px;border-radius:10px}
+#hrBatBar{width:86px;height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;display:block}
+#hrBatFill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd76a,#fff3c4);transition:width .2s linear}
+#hrBatRow.low #hrBatFill{background:#ff5a4a}
+#hrPrompt{position:fixed;left:50%;bottom:15%;transform:translateX(-50%);font-size:14px;color:#eef4f6;background:rgba(4,8,10,.74);border:1px solid rgba(160,200,220,.3);padding:6px 14px;border-radius:6px;white-space:nowrap;display:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#hrPrompt.on{display:block}
+#hrLockTip{position:fixed;left:50%;top:36%;transform:translateX(-50%);font-size:13px;color:#ffd9d0;background:rgba(10,4,4,.62);padding:6px 14px;border-radius:6px;border:1px dashed rgba(255,120,100,.5);display:none;white-space:nowrap}
+#hrLockTip.on{display:block}
+body.touch-mode #hrLockTip{display:none!important}
+#horrorSub{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(720px,92vw);z-index:23;display:none;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.82),rgba(3,5,7,.92));border-top:1px solid rgba(200,60,50,.45);border-bottom:1px solid rgba(200,60,50,.2);border-radius:6px;padding:12px 18px 13px;box-shadow:0 0 34px rgba(0,0,0,.7)}
+#horrorSub.on{display:block;animation:hrSubIn .35s ease}
+@keyframes hrSubIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#hrSubTitle{font-size:13px;letter-spacing:5px;color:#d8584c;margin-bottom:6px;text-shadow:0 0 10px rgba(180,40,30,.5)}
+#hrSubBody{font-size:15px;line-height:1.8;color:#e8e1d2;white-space:pre-line;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#horrorJumpscare{position:fixed;inset:0;z-index:27;display:none;background:#000;overflow:hidden;pointer-events:none}
+#horrorJumpscare.on{display:block;animation:hrScareShake .09s steps(2) infinite}
+#hrScareCv{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.25) brightness(.95)}
+@keyframes hrScareShake{0%{transform:translate(0,0) scale(1.04)}50%{transform:translate(-7px,5px) scale(1.07)}100%{transform:translate(5px,-6px) scale(1.04)}}
+#horrorIntro{position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%, #151b22 0%, #06080b 55%, #010203 100%);color:#ddd6c8;padding:22px;text-align:center}
+#horrorIntro.on{display:flex}
+#hrIntroCard{max-width:640px;width:100%}
+.hr-intro-tag{font-size:11px;letter-spacing:4px;color:#b8544a;margin-bottom:10px}
+#horrorIntro h1{font-size:30px;letter-spacing:6px;margin:0 0 18px;color:#efe8da;text-shadow:0 0 18px rgba(200,60,50,.35);font-weight:900}
+.hr-intro-lines p{margin:9px 0;font-size:15px;line-height:1.85;color:#cfc8ba;opacity:0;animation:hrIntroLine .7s ease forwards}
+@keyframes hrIntroLine{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+#hrIntroGo{margin-top:22px;background:rgba(120,22,18,.78);border:1px solid #c0564c;color:#ffe9e2;font-size:16px;letter-spacing:4px;padding:11px 32px;border-radius:6px;cursor:pointer}
+#hrIntroGo:hover{background:rgba(160,32,26,.92)}
+.hr-intro-foot{margin-top:16px;font-size:11px;color:#7c8288;letter-spacing:1px;line-height:1.8}
+#hrTorchBtn{display:none;position:fixed;left:14px;bottom:200px;width:56px;height:56px;border-radius:50%;z-index:16;background:rgba(205,175,80,.3);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+body.touch-mode.horrorMode #hrTorchBtn{display:flex}
+#hrTorchBtn.off{background:rgba(40,44,50,.55);opacity:.8}
+@media (orientation:landscape){
+  #hrTorchBtn{left:12px;bottom:56%;width:50px;height:50px;font-size:20px}
+}
+@media (max-height:520px){
+  #horrorIntro h1{font-size:22px;margin-bottom:8px}
+  .hr-intro-lines p{font-size:12px;margin:4px 0}
+  #hrIntroGo{margin-top:10px;padding:7px 22px;font-size:13px}
+  .hr-intro-foot{margin-top:8px;font-size:10px}
+  #horrorSub{bottom:3%;padding:7px 12px;width:min(560px,86vw)}
+  #hrSubTitle{font-size:11px;margin-bottom:3px}
+  #hrSubBody{font-size:12px;line-height:1.55}
+  #hrObj{font-size:13px;padding:4px 10px}
+  #hrFragRow{font-size:10px}
+  #hrBatRow{top:54px}
+}
+body.touch-mode #horrorSub{bottom:26%;width:92vw}
+body.touch-mode #hrPrompt{bottom:27%;font-size:12px}
+body.touch-mode #horrorSub{padding:8px 12px}
+body.touch-mode #hrSubBody{font-size:13px}
+body.touch-mode #hrSubTitle{font-size:11px}
+body.touch-mode.portrait-mode #horrorSub,body.touch-mode.portrait-mode #hrPrompt{bottom:30%}
+</style>
 </head>
 <body class="in-menu">
 <div id="game"></div>
+<div id="horrorVig"></div>
+<div id="horrorRed"></div>
+<div id="horrorGrain"></div>
+<div id="horrorHud">
+  <div id="hrObjWrap">
+    <div id="hrObj">目标：找到 3 张病历碎片 0/3</div>
+    <div id="hrFragRow"></div>
+  </div>
+  <div id="hrBatRow"><span>🔦</span><div id="hrBatBar"><i id="hrBatFill"></i></div><span id="hrBatTxt">100%</span></div>
+  <div id="hrPrompt"></div>
+  <div id="hrLockTip">点击画面锁定鼠标视角 · 按 ESC 暂停</div>
+</div>
+<div id="horrorSub"><div id="hrSubTitle"></div><div id="hrSubBody"></div></div>
+<div id="horrorJumpscare"><canvas id="hrScareCv" width="720" height="405"></canvas></div>
+<div id="horrorIntro">
+  <div id="hrIntroCard">
+    <div class="hr-intro-tag">XIP 特别行动 · 恐怖模式</div>
+    <h1>零点病房 · 七楼</h1>
+    <div class="hr-intro-lines" id="hrIntroLines"></div>
+    <button id="hrIntroGo" type="button">推门进去</button>
+    <div class="hr-intro-foot">电脑：WASD 移动 · 点击画面锁定鼠标 · 左键开火（只能击退它） · 右键机瞄 · E 交互 · R 换弹 · 1 急救包 · T 手电 · ESC 暂停<br>手机：左下摇杆 · 右下开火 · 交互键拾取/启动电梯 · 左下 🔦 开关手电　建议戴耳机</div>
+  </div>
+</div>
+<button id="hrTorchBtn" type="button" title="手电">🔦</button>
+
 <div id="damage"></div>
 <div id="lowHp"></div>
 <div id="stimFx"></div>
@@ -1653,7 +1762,7 @@ body:not(.exLive) #exQuitBtn.hide{display:none!important}
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.124</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.125</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1705,6 +1814,10 @@ body:not(.exLive) #exQuitBtn.hide{display:none!important}
   <div class="modeGroup">
     <div class="modeGroupTitle">🎯 训练</div>
     <button class="menu-btn alt" id="btnRange" style="border-color:#2ecc71;color:#9ff5c4;line-height:1.25">训练场 · 靶场<span style="display:block;font-size:11px;opacity:.85">人偶靶子打不倒 · 39 种武器随便换着试</span></button>
+  </div>
+  <div class="modeGroup">
+    <div class="modeGroupTitle">👻 恐怖 · 单人</div>
+    <button class="menu-btn alt" id="btnHorror" style="border-color:#b03a2e;color:#ffb3a8;line-height:1.25">零点病房 · 七楼<span style="display:block;font-size:11px;opacity:.85">单人恐怖模式 · 手电 · 氛围光影 · 剧情 · 别回头</span></button>
   </div>
   <button class="menu-btn ghost back" id="modeBack">返回</button>
 </div>
@@ -1796,6 +1909,7 @@ body:not(.exLive) #exQuitBtn.hide{display:none!important}
     </select>
   </div>
   <button class="menu-btn" id="btnRestart" style="display:none">重开这一局</button>
+  <button class="menu-btn ghost" id="hrQuitPauseBtn">🚪 退出本局 · 回主菜单</button>
   <button class="menu-btn ghost back" id="settingsBack">返回</button>
 </div>
 
@@ -2062,7 +2176,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.124";
+const VERSION="3.125";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -3521,8 +3635,9 @@ function exKnifeSampleRigid(actKey, t, tHit, tbl){
 }
 /* 3.124 有手指与拇指的解剖学拳头：局部 +X=腕到肘、+Y=食指/拇指侧(柄轴朝刃端)、+Z=掌心法线(右手模板，左手镜像 Z) */
 const HAND_ANCHOR_LOCAL = [-0.070, 0, 0.010];
-function exHandAnchorLocal(side){ return new THREE.Vector3(-0.070, 0, 0.010*((side===-1)?-1:1)); }
+function exHandAnchorLocal(side){ return new THREE.Vector3(0.048, 0, 0); }   /* 3.125 旧方块手：握点落在方块臂前段掌心 */
 function exSculptHand(g, side){
+  return; /* 3.125 停用雕刻手：保留旧方块臂 */
   if(!g || g.userData.sculpted) return;
   g.userData.sculpted = true;
   g.userData.handSide = side;
@@ -3621,6 +3736,7 @@ function exPlaceHandAnatomic(hand, side, gripAxisWorld, elbowHintWorld, gripWorl
   hand.updateMatrixWorld(true);
 }
 function exSleeveFitExact(hand){
+  return; /* 3.125 旧方块手：保留整根方块小臂+袖口，不再压成 3cm 短腕 */
   try{
     if(!hand || !hand.userData || !hand.userData.arm) return;
     if(hand.userData.pengParts && hand.userData.pengParts[0] && hand.userData.pengParts[0].visible) return;
@@ -3815,7 +3931,7 @@ function exBuildSkinGear(h, s){
   }catch(e){}
 }
 
-try{ exSculptHand(handR,1); exSculptHand(handL,-1); }catch(e){}
+/* 3.125 用户要求：手不用改，回到 3.123 的旧方块手臂风格（不再雕刻手指） */
 function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   if(curWpn!=='tknife'||!handR||!KNIFE_FX.root){
     if(handR&&handR.userData.longSleeve) handR.userData.longSleeve.visible=false;
@@ -3831,7 +3947,7 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     handR.add(wp);
     handR.userData.wristPivot=wp; handR.userData.longSleeve=ls;
   }
-  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=false;
+  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true;
   if(handR.userData.wristPivot && !(typeof EX_INS!=='undefined'&&EX_INS.on)){
     const _wq=handR.userData.wristPivot.quaternion, _iq=new THREE.Quaternion();
     _wq.slerp(_iq, Math.min(1, dt*14)); if(Math.abs(_wq.w-1)<1e-4) _wq.set(0,0,0,1);
@@ -3863,7 +3979,7 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   try{ if(typeof gunLight!=='undefined'&&gunLight) gunLight.intensity=0.55; }catch(e){}
 
   const hv=(typeof exKnifeKind==='function'&&exKnifeKind()==='heavy');
-  const _hsHand=(portrait?1.0:1.06)*(hv?1.03:1.0);
+  const _hsHand=(portrait?0.54:0.60)*(hv?0.92:1.0);   /* 3.125 旧方块手手部尺寸（刀的世界尺寸仍按 _wsT 固定，不变） */
   handR.scale.setScalar(_hsHand);
   handR.add(gunRoot);
   gunRoot.position.set(0.05,0,0); gunRoot.quaternion.copy(_kfGripQ); gunRoot.scale.setScalar(1);
@@ -3923,6 +4039,8 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     _fwdC=_kv([-0.64,0.64,-0.42]); _faceC=_kv([0.16,0.30,0.94]); _gripL=new THREE.Vector3(0,0,0.014); _tipV=new THREE.Vector3(0,0,-0.39);
     _exH=_kv([0.309936,-0.285254,-0.906956]); _eyH=_kv([-0.641413,0.641413,-0.420927]); _ezH=_kv([0.701805,0.712194,0.015831]);
   }
+  /* 3.125 旧方块手：持刀手臂统一朝屏幕右下出画（3.123 构图），仅滚转手部朝向；刀在相机空间里的朝向/位置仍由 _fwdC/_faceC 决定，1:1 尺寸不变 */
+  _exH=_kv([0.78,-0.62,0.06]); _eyH=_kv([-0.10,0.62,0.78]);
   _eyH.addScaledVector(_exH,-_eyH.dot(_exH)).normalize(); _ezH.crossVectors(_exH,_eyH).normalize();
   const _ezK=_fwdC.clone().negate().normalize();
   const _eyK=_faceC.clone().addScaledVector(_ezK,-_faceC.dot(_ezK)).normalize();
@@ -3932,17 +4050,17 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
   if(off){ Q0.premultiply(new THREE.Quaternion().setFromEuler(_kfEuler.set(off.brx||0,off.bry||0,off.brz||0,'YXZ'))); }
   const qGripK=Q0.clone().invert().multiply(_qKnifeCam);
   gunRoot.quaternion.copy(qGripK); gunRoot.scale.setScalar(1);
-  const _aH=new THREE.Vector3(-0.070,0,0.010);
-  gunRoot.position.copy(_aH).sub(_gripL.clone().multiplyScalar(KNIFE_FX.root.scale.x).applyQuaternion(qGripK));
+  const _aH=exHandAnchorLocal(1);   /* 3.125 旧方块手锚点 */
+  gunRoot.position.copy(_aH).multiplyScalar(handR.scale.x).sub(_gripL.clone().multiplyScalar(KNIFE_FX.root.scale.x).applyQuaternion(qGripK));
   gunRoot.userData.meleeAim=true; gunRoot.userData.basePos=gunRoot.position.clone();
   const xTipInHand=gunRoot.position.clone().add(_tipV.clone().multiplyScalar(KNIFE_FX.root.scale.x).applyQuaternion(qGripK));
-  const pTipH=xTipInHand.clone().sub(_aH);
+  const pTipH=xTipInHand.clone().sub(_aH.clone().multiplyScalar(handR.scale.x));
   const _sxIdle=portrait?(w*0.69):(w*0.70), _syIdle=portrait?(h*0.60):(h*0.69), _zcIdle=-0.40;
   const _pId=exKnifePixelToVm(_sxIdle,_syIdle,_zcIdle);
   window.__knifeIdleAnchor=[_sxIdle,_syIdle,_zcIdle];
   viewModel.position.set(_pId[0],_pId[1],_pId[2]); viewModel.rotation.set(0,0,0); viewModel.quaternion.identity(); viewModel.scale.setScalar(1);
   if(handR.userData.wristPivot) handR.userData.wristPivot.quaternion.set(0,0,0,1);
-  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=false;
+  if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true;
   const P=new THREE.Vector3(_pId[0],_pId[1],_pId[2]);
   let Q=Q0.clone();
 
@@ -4017,8 +4135,8 @@ function exKnifeFrame(dt, mt, mvxBob, mvyBob){
     if(handR.userData.wristPivot) handR.userData.wristPivot.quaternion.set(0,0,0,1);
     try{ viewModel.updateMatrixWorld(true); scene.updateMatrixWorld(true); }catch(e){}
     try{ exKnifeTwoHandLeft(); exSleeveFitExact(handR); }catch(e){}
-    if(handR.userData.longSleeve) handR.userData.longSleeve.visible=false;
-  }else{ window.__exKnifePhLabel=''; exKnifeTwoHandLeft(); exSleeveFitExact(handR); if(handR.userData.longSleeve) handR.userData.longSleeve.visible=false; }
+    if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true;
+  }else{ window.__exKnifePhLabel=''; exKnifeTwoHandLeft(); exSleeveFitExact(handR); if(handR.userData.longSleeve) handR.userData.longSleeve.visible=true; }
 }
 
 const _hbX=new THREE.Vector3(), _hbY=new THREE.Vector3(), _hbZ=new THREE.Vector3(), _hbM=new THREE.Matrix4();
@@ -4054,6 +4172,7 @@ function exCamPtScreen(sx,sy,D){
   return new THREE.Vector3(((sx/W)*2-1)*hW, (-(sy/H)*2+1)*hH, -D);
 }
 function exResetSleeve(hand){
+  return; /* 3.125 旧方块手 */
   try{
     if(!hand||!hand.userData||!hand.userData.arm) return;
     const sl=hand.userData.arm[2];
@@ -4065,6 +4184,7 @@ function exResetSleeve(hand){
   }catch(e){}
 }
 function exSleeveFit(hand){
+  return; /* 3.125 旧方块手 */
   if(typeof exSleeveFitExact==='function'){ exSleeveFitExact(hand); return; }
   try{
     if(!hand||!hand.visible||!hand.userData||!hand.userData.arm) return;
@@ -4160,7 +4280,7 @@ function applyGrip(key){
   gunRoot.updateMatrixWorld(true);
 
   /* 4. 右手与左手：解剖学握持（拇指沿柄轴朝上、四指环绕真握把/护木、短腕袖口延伸出屏） */
-  const hsWorldR=isPist?0.96:1.02;
+  const hsWorldR=isPist?0.70:0.72;   /* 3.125 旧方块手尺寸 */
   const gripAxisR=yAxisW.clone().normalize();
   const elbowHintRW=new THREE.Vector3(0.58,-0.80,0.46).applyQuaternion(camQW).normalize();
   const gripRW=wrap.localToWorld(new THREE.Vector3(mg.r[0],mg.r[1],mg.r[2]));
@@ -4172,7 +4292,7 @@ function applyGrip(key){
 
   if(g.two){
     handL.visible=true;
-    const hsWorldL=1.0;
+    const hsWorldL=0.68;   /* 3.125 旧方块手尺寸 */
     const gripAxisL=dirW.clone().normalize();
     const elbowHintLW=new THREE.Vector3(-0.62,-0.80,0.46).applyQuaternion(camQW).normalize();
     const L_world=wrap.localToWorld(new THREE.Vector3(mg.l[0],mg.l[1],mg.l[2])).addScaledVector(yAxisW,-0.012);
@@ -6576,6 +6696,8 @@ function buildRangeMap(){
 }
 function useMap(kind){
   /* 3.88：平台/斜坡/撤离点跟着地图切换（只有搜打撤 2.0 的地图有二楼和专用撤离点） */
+  if(kind!=='horror'&&typeof window.__hrLeaveMap==='function'){ try{ window.__hrLeaveMap(); }catch(e){} }
+  if(kind==='horror'&&typeof window.__hrUseMap==='function'){ try{ window.__hrUseMap(); }catch(e){} return; }
   platforms.length=0; ramps.length=0;
   if(kind==='range'){
     buildRangeMap();
@@ -9822,6 +9944,7 @@ function lookDir(){
 }
 
 addEventListener('keydown',e=>{
+  if(window.__HR&&window.__HR.active&&window.__HR.intro&&gameMode==='horror'){ return; }   /* 3.125 开场剧情期间锁键盘，别在黑暗里乱走 */
   keys[e.code]=true;
   /* ===== 3.113 键位统一恢复 2.06 原标准（所有模式同一套，不再暗改）：仅新增无人占用的 Tab 开关搜打撤背包 ===== */
   if(e.code==='Tab'&&gameMode==='extract'&&gameState==='playing'){
@@ -9836,11 +9959,11 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyQ') throwGrenade();
   if(e.code==='KeyX') throwPigTrap();
   if(e.code==='KeyC'&&!e.repeat) startSlide();
-  if(e.code==='KeyF'&&!e.repeat){ if(gameState==='playing'&&(gameMode==='extract'||curWpn==='tknife')&&typeof exInspectStart==='function') exInspectStart(); else useSkill(0); }
-  if(e.code==='KeyG'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exOpSkill==='function') exOpSkill(); else useSkill(1); }
-  if(e.code==='KeyH'&&!e.repeat) useSkill(2);
+  if(e.code==='KeyF'&&!e.repeat){ if(gameMode==='horror'){} else if(gameState==='playing'&&(gameMode==='extract'||curWpn==='tknife')&&typeof exInspectStart==='function') exInspectStart(); else useSkill(0); }
+  if(e.code==='KeyG'&&!e.repeat){ if(gameMode==='extract'&&gameState==='playing'&&typeof exOpSkill==='function') exOpSkill(); else if(gameMode!=='horror') useSkill(1); }
+  if(e.code==='KeyH'&&!e.repeat&&gameMode!=='horror') useSkill(2);
   if(e.code==='Escape'){ if(typeof exBigMapOpen!=='undefined'&&exBigMapOpen()){ exBigMapClose(); return; } if(typeof bagOpen!=='undefined'&&bagOpen){ exCloseLoot(); return; } if(gameState==="playing")pauseGame(); else if(gameState==="paused")resumeGame(); }
-  if(e.code==='KeyT'&&!e.repeat&&gameState==='playing') doMark();
+  if(e.code==='KeyT'&&!e.repeat&&gameState==='playing'){ if(gameMode==='horror'&&typeof window.__hrToggleTorch==='function') window.__hrToggleTorch(); else doMark(); }
   if(e.code==='KeyB'&&!e.repeat&&gameState==='playing') swapAltWeapon();
   if(e.code==='KeyM'&&!e.repeat&&gameMode==='extract'&&gameState==='playing'){ if(typeof exBigMapToggle==='function') exBigMapToggle(); }
   if(e.code==='KeyV'&&!e.repeat&&gameState==='playing') toggleVoice();
@@ -9850,6 +9973,7 @@ addEventListener('keyup',e=>keys[e.code]=false);
 let mouseDown=false;
 addEventListener('mousemove',e=>{
   if(isTouch) return;
+  if(window.__HR&&window.__HR.active&&gameMode==='horror'&&!locked&&!window.__plDenied) return;   /* 3.125 恐怖模式：没锁定鼠标前不转视角，点画面先锁定 */
   applyLook(e.movementX||0,e.movementY||0);
 });
 addEventListener('mousedown',e=>{
@@ -9857,6 +9981,7 @@ addEventListener('mousedown',e=>{
   if(e.target&&e.target.tagName&&e.target.tagName!=='CANVAS') return;   /* 3.108：点 HUD 按钮不再误开枪（锁鼠标时事件打在 canvas 上照常开火） */
   if(typeof bagOpen!=='undefined'&&bagOpen) return;
   if(typeof EX_MAP_OPEN!=='undefined'&&EX_MAP_OPEN) return;
+  if(gameMode==='horror'&&!locked&&!window.__plDenied){ if(e.button===0||e.button===2){ e.preventDefault(); if(typeof hrTryLock==='function') hrTryLock(); return; } }   /* 3.125 电脑端恐怖：第一下点击只锁定鼠标，不浪费子弹 */
   if(e.button===0){ mouseDown=true; shoot(); }
   else if(e.button===2){ e.preventDefault(); if(exCanZoom()){ pushAim=true; scopeOn(); } else exAdsOn(); }   /* 右键：带镜的枪开镜；没镜就是机瞄 / 红点 ADS */
 });
@@ -9865,9 +9990,20 @@ addEventListener('contextmenu',e=>{ if(!isTouch&&gameState==="playing") e.preven
 
 let locked=false;
 renderer.domElement.addEventListener('click',()=>{
-  if(!isTouch&&gameState==="playing"&&document.body.requestPointerLock) renderer.domElement.requestPointerLock();
+  if(!isTouch&&gameState==="playing"){
+    if(gameMode==='horror'&&typeof hrTryLock==='function'){ hrTryLock(); return; }
+    if(document.body.requestPointerLock) renderer.domElement.requestPointerLock();
+  }
 });
-document.addEventListener('pointerlockchange',()=>{ locked=document.pointerLockElement===renderer.domElement; });
+document.addEventListener('pointerlockchange',()=>{
+  const _wasLocked=locked;
+  locked=document.pointerLockElement===renderer.domElement;
+  if(locked) window.__plDenied=false;
+  /* 3.125 电脑端恐怖模式：锁定的鼠标被系统放掉（按 ESC / 切窗口）就自动暂停，点“继续行动”重新锁定；开场剧情不暂停 */
+  if(_wasLocked&&!locked&&gameMode==='horror'&&gameState==='playing'&&window.__HR&&window.__HR.active&&!window.__HR.intro&&!window.__HR.dying&&!window.__HR.escaping&&!player.dead&&!player.won){
+    try{ pauseGame(); }catch(e){}
+  }
+});
 
 /* 摇杆 */
 const joy={active:false,dx:0,dy:0,id:null};
@@ -10153,7 +10289,7 @@ function updateEvents(dt){
   }
   if(stampedeT>0) stampedeT-=dt;
   /* 房主定时摇事件 */
-  if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'&&gameState==='playing'&&!player.dead){
+  if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'&&gameMode!=='horror'&&gameState==='playing'&&!player.dead){
     eventTimer-=dt;
     if(eventTimer<=0){
       eventTimer=105+Math.random()*45;   /* 别太密：一分半到两分半一次 */
@@ -12326,6 +12462,7 @@ function shoot(){
   }
   if(player.ammo<=0){ reload(); return; }
   player.ammo--; player.fireCd=60/w.rpm;
+  try{ if(typeof window.__hrShoot==='function') window.__hrShoot(); }catch(e){}
   const dir=lookDir();
   const origin=camera.position.clone().add(dir.clone().multiplyScalar(.9));
   const pellets=w.pellets||1;
@@ -12431,6 +12568,7 @@ function nearInteractive(){
   for(const s of stims){ if(nearItem(s,2)){pickup=true;break;} }
   if(gameMode==='extract'&&!exPower&&Math.hypot(p.x-EX_SWITCH_POS.x,p.z-EX_SWITCH_POS.z)<2.8&&(p.y-1.7)<1.6) pickup=true;   /* 3.89 配电闸 */
   if(SIEGE.on&&SIEGE.near) pickup=true;   /* 搜集油模式的油桶/门/木箱/电闸/发电机 */
+  if(gameMode==='horror'&&typeof window.__hrNear==='function'){ try{ if(window.__hrNear()) pickup=true; }catch(e){} }
   return {rescue,pickup};
 }
 function doRescue(){
@@ -12444,6 +12582,7 @@ function doRescue(){
   message("附近没有倒地的队友");
 }
 function interact(){
+  if(gameMode==='horror'){ try{ if(typeof window.__hrInteract==='function') window.__hrInteract(); }catch(e){} return; }
   /* 3.91 搜打撤：站在容器旁按交互 = 打开容器逐格搜索 */
   if(gameMode==='extract'&&typeof exNearBox==='function'){
     const _bx=exNearBox();
@@ -13227,7 +13366,7 @@ function exApplyCharSkinHands(){
       let c=s.body; if(role==='skin') c=(s.head!=null?s.head:s.body); else if(role==='cuff') c=(s.cuff!=null?s.cuff:s.body); else c=(s.sleeve!=null?s.sleeve:s.body);
       m.color.setHex(c); m.transparent=!!s.ghost; m.opacity=s.ghost?(role==='skin'?.62:.55):1;
     });
-    if(typeof exBuildSkinGear==='function') exBuildSkinGear(h,s);
+    /* 3.125 旧方块手：干员 3D 手部装备件会悬在手腕外，停用（配色照常生效） */
   });
 }
 /* ===== 3.100 军需抽奖重做：一抽定生死 —— 中了才给一款，没中空手而归、不返还；连续不中触发保底，保底只给固定的那一款 ===== */
@@ -13830,7 +13969,7 @@ function exAdsPoseCompute(){
       };
       const qHR=mkQHand(upGunW, new THREE.Vector3(0.56,-0.84,0.45));
       const QhAdsLocal=hpQW.clone().invert().multiply(qHR);
-      const hws=isPist?0.96:1.02;
+      const hws=isPist?0.70:0.72;   /* 3.125 旧方块手尺寸（与 applyGrip 保持一致） */
       const hAdsScaleLocal=hws/hpS;
       const PhAdsW=gripWorldTarget.clone().sub(exHandAnchorLocal(1).multiplyScalar(hws).applyQuaternion(qHR));
       const PhAdsLocal=holdPivot.worldToLocal(PhAdsW.clone());
@@ -13844,7 +13983,7 @@ function exAdsPoseCompute(){
       }else if(foreWorld){
         const qHL=mkQHand(fwdGunW, new THREE.Vector3(-0.60,-0.84,0.45));
         QhLAdsLocal=hpQW.clone().invert().multiply(qHL);
-        const hwsL=1.0;
+        const hwsL=0.68;   /* 3.125 旧方块手尺寸 */
         hLAdsScaleLocal=hwsL/(viewModel.getWorldScale(new THREE.Vector3()).x||1);
         const PhLW=foreWorld.clone().addScaledVector(upGunW,-0.010).sub(exHandAnchorLocal(-1).multiplyScalar(hwsL).applyQuaternion(qHL));
         PhLAdsLocal=holdPivot.worldToLocal(PhLW);
@@ -15959,6 +16098,7 @@ function exNoise(x,z,r){
 }
 /* ===== 退出本局 ===== */
 function exQuitAsk(){
+  if(gameMode==='horror'&&typeof window.__hrCleanup==='function'){ try{ window.__hrCleanup(false); }catch(e){} }
   if(gameState!=='playing'&&gameState!=='paused') return;
   if(gameMode==='extract'){
     if(gameState!=='playing') return;
@@ -18436,7 +18576,7 @@ function animate(){
     }
 
     /* 波次推进（主机权威；客人跟随主机 zstate 的波次）；死斗没有尸潮 */
-    if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'){
+    if(myRole!=='guest'&&!pvpMode()&&gameMode!=='range'&&gameMode!=='extract'&&gameMode!=='horror'){
       if(!breakState&&remainingZombies()===0&&bossPending){
         bossPending=false;
         spawnBossEmerge(bossKindForWave(wave));
@@ -18587,6 +18727,7 @@ function animate(){
   if(isTouch&&gameMode==='extract'){ const _ib=document.getElementById('exInspBtn'); if(_ib&&_ib.textContent!=='🔍 检视') _ib.textContent='🔍 检视'; }
   /* 3.93 搜打撤：准星扩散刻度 / 干员技能冷却 / buff —— 统一在渲染前每帧跑一次（单机、房主、客人都走这里） */
   if(gameMode==='extract'&&gameState==='playing'&&!orientHold&&typeof exTick92==='function'){ try{ exTick92(dt); }catch(e){} }
+  try{ if(typeof window.__hrTick==='function') window.__hrTick(typeof dt==='number'?dt:0.016); }catch(e){ window.__hrErr=String(e&&e.stack||e); }
   renderer.render(scene,camera);
   if(worldClearPending){ worldClearPending=false; clearTransientWorld(); }
 }
@@ -18604,7 +18745,9 @@ animate();
 function hintForMode(){
   const h=document.getElementById('hint'); if(!h) return;
   const charExtra=(myChar==='hog'?' · X 屎雷':(myChar==='reddog'?' · C 滑铲':''));
-  if(gameMode==='extract'){
+  if(gameMode==='horror'){
+    h.innerHTML='WASD 移动 · 左键 开火（只能击退它） · 右键 机瞄 · E 交互 · R 换弹 · 1 急救包 · T 手电 · Shift 跑 · 空格 跳 · ESC 暂停';
+  }else if(gameMode==='extract'){
     h.innerHTML='左键 射击 · 右键 机瞄 · E 搜索/拉闸 · R 换弹 · Tab 背包 · M 地图 · 3 拔刀 · F 检视 · B 换枪 · 1 药 · Q 雷 · G 技能 · V 开麦 · Shift 跑 · 空格 跳'+charExtra;
   }else{
     h.innerHTML='左键 射击 · 右键 开镜/机瞄 · E 交互 · R 换弹 · 3 拔刀(F检视) · F/G/H 技能 · B 换枪 · 1 药 · Q 雷 · T 标点 · Shift 跑 · 空格 跳'+charExtra;
@@ -18626,6 +18769,7 @@ function showGameUI(on){
   /* 撤离条不跟大开关走：只有真在撤离时才由撤离逻辑显示，否则开局会留一个空框 */
   const ex=document.getElementById('extract');
   if(ex){ ex.classList.add('hide'); if(!on) ex.textContent=''; }
+  if(!on&&typeof window.__hrCleanup==='function'){ try{ window.__hrCleanup(false); }catch(e){} }
 }
 /* 重开一局：清丧尸、把道具刷新回来、把玩家状态归零（不重载页面，联机房间不掉） */
 function resetWorldForRestart(){
@@ -18675,6 +18819,8 @@ function resetPlayerForStart(){
   const be=document.getElementById('bleedTip'); if(be) be.style.display='none';
 }
 function startGame(mode,assign,horde,guns,cfg){
+  try{ if(typeof window.__hrSceneRestore==='function') window.__hrSceneRestore(); }catch(e){}
+  if(mode==='horror'&&inCoop()){ toast('恐怖模式只能单人玩，先退出联机房间'); return; }
   if(mode!=='range') window.__rangeTrialSkin=null;
   if(mode==='pvp'&&(!inCoop()||remote.size===0)){
     toast("死斗至少要 2 个人：先建房等队友进来，再选“死斗”开始");
@@ -18695,7 +18841,7 @@ function startGame(mode,assign,horde,guns,cfg){
   try{ clearAllMarks(); }catch(e){}
   initAudio(); bgmWarm(); gameState="playing";
   /* 地图按模式切：普通/无尽用 2.07 老图，机场搜集油和死斗用机场图，训练场用专用靶场走廊 */
-  useMap((mode==='siege'||mode==='pvp')?'airport':(mode==='extract'?'extract':(mode==='range'?'range':'old')));
+  useMap((mode==='horror')?'horror':((mode==='siege'||mode==='pvp')?'airport':(mode==='extract'?'extract':(mode==='range'?'range':'old'))));
   resetWorldForRestart(); resetPlayerForStart();
   /* 3.62 靶场：雾拉远才看得到 40 米外的靶；老图/机场地上的补给、油桶、撤离圈先收起来，别在走廊里穿帮 */
   if(mode==='range'){
@@ -18704,7 +18850,7 @@ function startGame(mode,assign,horde,guns,cfg){
     setRangeClutter(true);
   }else{
     if(rangeFogSaved){ scene.fog.near=rangeFogSaved.n; scene.fog.far=rangeFogSaved.f; rangeFogSaved=null; }
-    setRangeClutter(false);
+    setRangeClutter(mode==='horror');
   }
   /* 3.88 搜打撤 2.0 街区太大（100 米），雾拉远才看得见东北角的撤离光柱 */
   if(mode==='extract'){
@@ -18784,11 +18930,12 @@ function startGame(mode,assign,horde,guns,cfg){
   showGameUI(true);
   /* 竖屏开局时如果没触发 resize，横屏提示层根本不会出来，界面直接被挤成一条 */
   setTimeout(()=>{ checkOrient(); fitViewModel(); }, 150);
-  if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else if(mode==='extract'){ startExtract(); } else { startWave(1); }
+  if(mode==='horror'){ if(typeof window.__hrStart==='function') window.__hrStart(); } else if(mode==='pvp'){ startPvp(); } else if(mode==='range'){ startRange(); } else if(mode==='extract'){ startExtract(); } else { startWave(1); }
   if(mode!=='extract'){ try{ setExtractLoot(false); }catch(e){}   /* 3.87：别的模式把搜打撤额外的物资收起来 */
     try{ exPower=false; exWindowLeft=0; exMatchLeft=0; exSetBeam(false); exSetSwitchVisual(false); }catch(e){} }   /* 3.89：离开搜打撤把电闸/光柱也复位 */
+  if(mode==='horror'){ try{ setRangeClutter(true); }catch(e){} }
   updateHud();
-  if(!isTouch){
+  if(!isTouch&&mode!=='horror'){
     try{
       const pl=renderer.domElement.requestPointerLock();
       /* 被队友拉进对局时没有点击手势，浏览器会拒绝锁定鼠标 */
@@ -19067,7 +19214,7 @@ function openSettings(from){
 }
 function closeSettings(){
   document.getElementById('settings').classList.add('hide');
-  if(settingsFrom==="pause"){ gameState="playing"; }
+  if(settingsFrom==="pause"){ gameState="playing"; if(gameMode==="horror"&&window.__HR&&window.__HR.active&&!window.__HR.intro){ setTimeout(function(){ if(gameMode==="horror"&&gameState==="playing"&&window.__HR&&window.__HR.active&&!window.__HR.intro&&typeof window.__hrTryLock==="function"){ try{ window.__hrTryLock(); }catch(e){} } }, 1500); } }
   else{ document.getElementById('menu').classList.remove('hide'); }
 }
 function pauseGame(){ if(gameState!=="playing")return; scopeOff(); gameState="paused"; openSettings("pause"); if(document.exitPointerLock) document.exitPointerLock(); }
@@ -19965,6 +20112,1532 @@ document.getElementById('rotateGo').onclick=()=>{
 };
 
 syncSettingsUI(); updateHud();
+</script>
+<script>
+/* =====================================================================
+   3.125 恐怖模式「零点病房 · 七楼」：医院七楼地图 / 氛围灯光 / 合成恐怖音效 / 怪物 AI / 三段病例剧情
+   ===================================================================== */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var EXIT_X=14.45, EXIT_Z=-11.2;
+  var HR={
+    active:false, phase:0, fragments:0, torchOn:true, battery:100, san:100,
+    intro:false, introT:0, subT:0, t:0, threat:0, envSaved:false, envApplied:false,
+    escaping:false, dying:false, dieT:0, doorAnim:0, escaped:false, finalT:0,
+    monSpawned:false, mon:null, items:[], lights:[],
+    timers:[], heartT:0, creakT:6, whisperT:14, aud:null, audDuck:-1,
+    monDist:999, doorL:null, doorR:null, doorLight:null, doorPanel:null,
+    err:null
+  };
+  window.__HR=HR;
+  var horrorGroup=null, horrorCols=[];
+  var HR_PATROL=[[0,14],[0,8],[0,2],[0,-4],[0,-10],[0,-15]];
+  var HR_NODES={
+    C14:[0,14], C8:[0,8], C2:[0,2], Cm4:[0,-4], Cm10:[0,-10], Cm15:[0,-15],
+    DW1:[-1.9,12.5], DW2:[-1.9,2.0], DW3:[-1.9,-10.5],
+    DE1:[1.9,12.5], DE2:[1.9,2.0], DE3:[1.9,-10.5],
+    W1:[-8,12.5], W2:[-8,2.0], W3:[-8,-10.5], E1:[8,12.5], E2:[8,2.0], E3:[9,-11.2]
+  };
+  var HR_ADJ={
+    C14:['C8','DW1','DE1'], C8:['C14','C2'], C2:['C8','Cm4','DW2','DE2'], Cm4:['C2','Cm10'],
+    Cm10:['Cm4','Cm15','DW3','DE3'], Cm15:['Cm10'],
+    DW1:['C14','W1'], W1:['DW1'], DW2:['C2','W2'], W2:['DW2'], DW3:['Cm10','W3'], W3:['DW3'],
+    DE1:['C14','E1'], E1:['DE1'], DE2:['C2','E2'], E2:['DE2'], DE3:['Cm10','E3'], E3:['DE3']
+  };
+  var HR_INTRO_LINES=[
+    '仁爱医院旧病栋 · 7 楼 · 02:47',
+    '三年前，这一层收治了 12 个「睡不着的孩子」。',
+    '后来灯灭了，再没有人下来过。',
+    '你带着一把手电和一把旧手枪，从电梯间摸了进来。',
+    '目标：找到 3 张病历碎片，重启东侧电梯，离开这里。'
+  ];
+
+  /* ---------- 工具：画布贴图 ---------- */
+  function makeTex(w,h,draw,rx,ry){
+    try{
+      var c=document.createElement('canvas'); c.width=w; c.height=h;
+      var g=c.getContext('2d'); draw(g,w,h);
+      var t=new THREE.CanvasTexture(c);
+      if(rx||ry){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx||1,ry||1); }
+      return t;
+    }catch(e){ return null; }
+  }
+  function rand(a,b){ return a+Math.random()*(b-a); }
+
+  function makeFloorTex(){
+    return makeTex(256,256,function(g,w,h){
+      g.fillStyle='#202526'; g.fillRect(0,0,w,h);
+      for(var i=0;i<4;i++) for(var j=0;j<4;j++){
+        var x=i*64, y=j*64;
+        g.fillStyle=(i+j)%2?'#252b2b':'#1e2425';
+        g.fillRect(x+1,y+1,62,62);
+        g.strokeStyle='rgba(8,10,10,.85)'; g.lineWidth=3; g.strokeRect(x,y,64,64);
+        g.fillStyle='rgba(70,66,52,.10)'; g.fillRect(x+4,y+4,56,56);
+      }
+      for(var k=0;k<34;k++){
+        var sx=Math.random()*w, sy=Math.random()*h, r=rand(4,22);
+        var gr=g.createRadialGradient(sx,sy,0,sx,sy,r);
+        gr.addColorStop(0,'rgba(8,8,7,'+rand(.18,.42).toFixed(2)+')'); gr.addColorStop(1,'rgba(8,8,7,0)');
+        g.fillStyle=gr; g.beginPath(); g.arc(sx,sy,r,0,6.3); g.fill();
+      }
+      for(var d=0;d<6;d++){
+        var dx=Math.random()*w, dy=Math.random()*h;
+        g.fillStyle='rgba(46,12,10,'+rand(.25,.5).toFixed(2)+')';
+        g.beginPath(); g.ellipse(dx,dy,rand(4,14),rand(3,9),Math.random()*3,0,6.3); g.fill();
+      }
+    },8,9);
+  }
+  function makeWallTex(){
+    return makeTex(256,256,function(g,w,h){
+      var gr=g.createLinearGradient(0,0,0,h);
+      gr.addColorStop(0,'#3b4144'); gr.addColorStop(.55,'#2f3538'); gr.addColorStop(1,'#22272a');
+      g.fillStyle=gr; g.fillRect(0,0,w,h);
+      for(var i=0;i<26;i++){
+        var x=Math.random()*w, y=Math.random()*h, r=rand(8,40);
+        var rg=g.createRadialGradient(x,y,0,x,y,r);
+        rg.addColorStop(0,'rgba(10,12,12,'+rand(.12,.34).toFixed(2)+')'); rg.addColorStop(1,'rgba(10,12,12,0)');
+        g.fillStyle=rg; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill();
+      }
+      for(var s=0;s<18;s++){
+        var sx=Math.random()*w, sy=Math.random()*h*.4, len=rand(20,110);
+        g.strokeStyle='rgba(18,16,12,'+rand(.10,.28).toFixed(2)+')'; g.lineWidth=rand(1,3);
+        g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+rand(-4,4),sy+len); g.stroke();
+      }
+      g.fillStyle='rgba(12,14,14,.5)'; g.fillRect(0,h-26,w,26);
+      g.fillStyle='rgba(120,130,130,.07)'; g.fillRect(0,0,w,5);
+    },3,1);
+  }
+  function makeCeilTex(){
+    return makeTex(128,128,function(g,w,h){
+      g.fillStyle='#14171a'; g.fillRect(0,0,w,h);
+      g.strokeStyle='rgba(40,46,50,.6)'; g.lineWidth=2;
+      g.strokeRect(2,2,w-4,h-4);
+      for(var i=0;i<7;i++){
+        var x=Math.random()*w, y=Math.random()*h, r=rand(8,26);
+        g.fillStyle='rgba(0,0,0,'+rand(.15,.36).toFixed(2)+')'; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill();
+      }
+    },8,9);
+  }
+  function makeTextTex(text,color,fontPx,sub){
+    var W=512, H=256;
+    return makeTex(W,H,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      g.textAlign='center'; g.textBaseline='middle';
+      g.fillStyle=color||'#6a0f0f';
+      g.font='900 '+(fontPx||96)+'px "KaiTi","STKaiti","Microsoft YaHei",sans-serif';
+      try{ g.shadowColor='rgba(40,0,0,.7)'; g.shadowBlur=8; }catch(e){}
+      var lines=String(text).split('\n');
+      for(var i=0;i<lines.length;i++){
+        g.fillText(lines[i], w/2, h/2+(i-(lines.length-1)/2)*(fontPx||96)*1.06);
+      }
+      g.shadowBlur=0;
+      if(sub){ g.font='700 24px sans-serif'; g.fillStyle='rgba(90,20,18,.6)'; g.fillText(sub,w/2,h-22); }
+      /* 斑驳做旧 */
+      g.globalCompositeOperation='destination-out';
+      for(var k=0;k<90;k++){
+        g.fillStyle='rgba(0,0,0,'+rand(.1,.55).toFixed(2)+')';
+        g.beginPath(); g.arc(Math.random()*w,Math.random()*h,rand(1,9),0,6.3); g.fill();
+      }
+      g.globalCompositeOperation='source-over';
+    });
+  }
+  function makeHandTex(){
+    return makeTex(128,128,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      g.fillStyle='rgba(110,12,10,.82)';
+      g.beginPath(); g.ellipse(64,74,24,28,0,0,6.3); g.fill();
+      for(var i=0;i<4;i++){
+        var a=-1.05+i*0.36;
+        var fx=64+Math.cos(a)*34, fy=74+Math.sin(a)*34;
+        g.save(); g.translate(fx,fy); g.rotate(a+Math.PI/2);
+        g.beginPath(); g.ellipse(0,0,6,19,0,0,6.3); g.fill(); g.restore();
+      }
+      g.beginPath(); g.ellipse(30,72,7,17,-0.7,0,6.3); g.fill();
+      /* 往下拖的血痕 */
+      for(var t=0;t<5;t++){
+        g.fillStyle='rgba(96,10,8,.5)';
+        g.fillRect(48+t*8,92,3,rand(12,34));
+      }
+    });
+  }
+
+  /* ---------- 建图 ---------- */
+  function buildHorrorMap(){
+    if(horrorGroup) return;
+    horrorGroup=new THREE.Group(); horrorGroup.name='horrorGroup'; horrorGroup.visible=false; scene.add(horrorGroup);
+    var G=horrorGroup;
+    var floorTex=makeFloorTex(), wallTex=makeWallTex(), ceilTex=makeCeilTex();
+    var floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.92,metalness:.03});
+    var wallMat=new THREE.MeshStandardMaterial({map:wallTex,roughness:.96,metalness:.02});
+    var ceilMat=new THREE.MeshStandardMaterial({map:ceilTex,roughness:.98,metalness:0});
+    var trimMat=new THREE.MeshStandardMaterial({color:0x1a1e21,roughness:.9});
+    var metalMat=new THREE.MeshStandardMaterial({color:0x5c656c,roughness:.48,metalness:.72});
+    var rustMat=new THREE.MeshStandardMaterial({color:0x53372a,roughness:.88,metalness:.35});
+    var sheetMat=new THREE.MeshStandardMaterial({color:0x9aa4a6,roughness:.96,metalness:0});
+    var sheetDirty=new THREE.MeshStandardMaterial({color:0x677174,roughness:.98,metalness:0});
+    var woodMat=new THREE.MeshStandardMaterial({color:0x3b2c21,roughness:.9,metalness:.03});
+    var paleMat=new THREE.MeshStandardMaterial({color:0xbdb7aa,roughness:.9,metalness:0});
+    var bloodMat=new THREE.MeshStandardMaterial({color:0x420a0a,roughness:.7,metalness:.05});
+    var darkMat=new THREE.MeshStandardMaterial({color:0x0d1012,roughness:.9,metalness:.1});
+    var glassMat=new THREE.MeshBasicMaterial({color:0x101c2b});
+    var curtainMat=new THREE.MeshStandardMaterial({color:0x76827f,roughness:.95,transparent:true,opacity:.62,side:THREE.DoubleSide});
+
+    function box(w,h,d,x,y,z,mat,opt){
+      opt=opt||{};
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      m.position.set(x,y,z);
+      if(opt.ry) m.rotation.y=opt.ry;
+      if(opt.rx) m.rotation.x=opt.rx;
+      if(opt.rz) m.rotation.z=opt.rz;
+      m.castShadow=!!opt.cast; m.receiveShadow=opt.recv!==false;
+      (opt.parent||G).add(m);
+      if(opt.solid!==false&&!opt.ry&&!opt.rx&&!opt.rz) horrorCols.push({x:x,z:z,hw:w/2,hd:d/2,h:y+h/2,y0:opt.y0||0});
+      return m;
+    }
+    function decal(text,color,x,y,z,ry,w,h,fontPx){
+      var tex=makeTextTex(text,color,fontPx);
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.86,depthWrite:false}));
+      m.position.set(x,y,z); m.rotation.y=ry||0; m.renderOrder=3; G.add(m); return m;
+    }
+    function handTexDecal(x,y,z,ry,sz){
+      var tex=makeHandTex();
+      var m=new THREE.Mesh(new THREE.PlaneGeometry(sz||.5,(sz||.5)*1.4),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.8,depthWrite:false}));
+      m.position.set(x,y,z); m.rotation.y=ry||0; m.renderOrder=3; G.add(m); return m;
+    }
+
+    /* 地面 / 天花板 */
+    var floor=new THREE.Mesh(new THREE.PlaneGeometry(32.6,36.6),floorMat);
+    floor.rotation.x=-Math.PI/2; floor.position.y=0; floor.receiveShadow=true; G.add(floor);
+    var ceil=new THREE.Mesh(new THREE.PlaneGeometry(32.6,36.6),ceilMat);
+    ceil.rotation.x=Math.PI/2; ceil.position.y=3.3; G.add(ceil);
+
+    /* 外墙（内表面 ±16 / ±18） */
+    box(0.34,3.5,36.7,-16.17,1.75,0,wallMat,{cast:false});
+    box(0.34,3.5,36.7,16.17,1.75,0,wallMat,{cast:false});
+    box(32.7,3.5,0.34,0,1.75,-18.17,wallMat,{cast:false});
+    box(32.7,3.5,0.34,0,1.75,18.17,wallMat,{cast:false});
+
+    /* 走廊隔墙 x=±1.8（留 3 个门洞：z 11.2~13.8 / 0.7~3.3 / -12.0~-9.0） */
+    function wallSegX(x,z1,z2){
+      var len=z2-z1, cz=(z1+z2)/2;
+      box(0.22,3.3,len,x,1.65,cz,wallMat,{cast:false});
+    }
+    [[-18,-12],[-9,0.7],[3.3,11.2],[13.8,18]].forEach(function(sg){ wallSegX(-1.8,sg[0],sg[1]); wallSegX(1.8,sg[0],sg[1]); });
+    /* 房间隔墙 z=8 与 z=-4 */
+    [[8,-16,-1.9],[8,1.9,16],[-4,-16,-1.9],[-4,1.9,16]].forEach(function(sg){
+      var len=sg[2]-sg[1], cx=(sg[1]+sg[2])/2;
+      box(len,3.3,0.22,cx,1.65,sg[0],wallMat,{cast:false});
+    });
+    /* 踢脚线只做走廊两侧（纯装饰） */
+    [-1.69,1.69].forEach(function(x){ box(0.02,0.18,31.6,x,0.09,3.8,trimMat,{solid:false,recv:false}); });
+
+    /* ===== 走廊 ===== */
+    /* 担架床（西侧靠墙） */
+    (function(){
+      var gx=-1.24,gz=6.4;
+      box(0.74,0.10,1.94,gx,0.66,gz,metalMat,{cast:true,solid:false});
+      box(0.70,0.16,1.84,gx,0.79,gz,sheetDirty,{cast:true,solid:false});
+      box(0.60,0.09,0.72,gx-0.02,0.90,gz+0.5,sheetMat,{cast:true,solid:false});
+      for(var i=0;i<4;i++){
+        var lx=gx+(i%2?0.29:-0.29), lz=gz+(i<2?0.75:-0.75);
+        box(0.05,0.62,0.05,lx,0.31,lz,metalMat,{cast:false,solid:false});
+      }
+      box(0.05,0.05,1.75,gx-0.29,0.59,gz,metalMat,{solid:false});
+      box(0.05,0.05,1.75,gx+0.29,0.59,gz,metalMat,{solid:false});
+      horrorCols.push({x:gx,z:gz,hw:0.37,hd:0.97,h:0.9,y0:0});
+      /* 盖尸布下的人形隆起 */
+      var lump=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),sheetMat);
+      lump.scale.set(0.62,0.18,1.62); lump.position.set(gx,0.90,gz+0.1); lump.castShadow=true; G.add(lump);
+      handTexDecal(1.72,1.1,5.4,-Math.PI/2,0.42);
+    })();
+
+    /* 轮椅（走廊东侧） */
+    function wheelchair(x,z,ry){
+      var w=new THREE.Group(); w.position.set(x,0,z); w.rotation.y=ry; G.add(w);
+      var seat=box(0.46,0.06,0.46,0,0.52,0,darkMat,{parent:w,cast:true,solid:false});
+      var back=box(0.46,0.52,0.05,0,0.82,-0.22,darkMat,{parent:w,cast:true,solid:false});
+      box(0.05,0.5,0.05,-0.24,0.3,-0.2,metalMat,{parent:w,solid:false});
+      box(0.05,0.5,0.05,0.24,0.3,-0.2,metalMat,{parent:w,solid:false});
+      var wg=new THREE.CylinderGeometry(0.27,0.27,0.04,14);
+      var wl=new THREE.Mesh(wg,metalMat); wl.rotation.z=Math.PI/2; wl.position.set(-0.29,0.28,-0.12); wl.castShadow=true; w.add(wl);
+      var wr=wl.clone(); wr.position.x=0.29; w.add(wr);
+      horrorCols.push({x:x,z:z,hw:0.32,hd:0.34,h:0.95,y0:0});
+    }
+    wheelchair(1.12,-2.7,-0.5);
+    /* 走廊 IV 架 */
+    (function(){
+      var x=1.15,z=9.5;
+      box(0.03,1.75,0.03,x,0.9,z,metalMat,{solid:false,cast:false});
+      var b=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.16,0.06,10),metalMat); b.position.set(x,0.04,z); G.add(b);
+      box(0.26,0.03,0.03,x,1.74,z,metalMat,{solid:false});
+      var bag=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.2,0.05),new THREE.MeshStandardMaterial({color:0xa9c4c0,transparent:true,opacity:.6,roughness:.4}));
+      bag.position.set(x+0.11,1.58,z); G.add(bag);
+      horrorCols.push({x:x,z:z,hw:0.13,hd:0.13,h:1.1,y0:0});
+    })();
+    /* 地上散落病历纸 */
+    for(var dp=0;dp<16;dp++){
+      var px=rand(-1.45,1.45), pz=rand(-16,16);
+      if(Math.abs(pz-6.4)<1.4&&px<0) continue;
+      var pp=box(rand(0.16,0.24),0.004,rand(0.2,0.3),px,0.012,pz,new THREE.MeshStandardMaterial({color:0x9d9685,roughness:1}),{solid:false,recv:false});
+      pp.rotation.y=rand(0,6.28);
+    }
+
+    /* ===== 3 号病房 W1（x -16..-1.9, z 8..18） ===== */
+    function bed(x,z,rot){
+      var b=new THREE.Group(); b.position.set(x,0,z); b.rotation.y=rot||0; G.add(b);
+      box(2.0,0.12,0.92,0,0.48,0,metalMat,{parent:b,cast:true,solid:false});
+      box(1.9,0.15,0.82,0,0.62,0,sheetMat,{parent:b,cast:true,solid:false});
+      box(0.48,0.10,0.62,-0.68,0.74,0,sheetDirty,{parent:b,cast:true,solid:false});
+      box(1.25,0.06,0.84,0.3,0.73,0,sheetDirty,{parent:b,cast:true,solid:false});
+      box(0.08,0.46,0.92,-0.98,0.66,0,darkMat,{parent:b,cast:true,solid:false});
+      for(var i=0;i<4;i++){
+        box(0.05,0.46,0.05,(i<2?-0.9:0.9),(0.23),(i%2?0.39:-0.39),metalMat,{parent:b,cast:false,solid:false});
+      }
+      var hw=(Math.abs(Math.sin(rot||0))>0.5)?0.52:1.06, hd=(Math.abs(Math.sin(rot||0))>0.5)?1.06:0.52;
+      horrorCols.push({x:x,z:z,hw:hw,hd:hd,h:0.82,y0:0});
+      return b;
+    }
+    bed(-13.0,15.2,0);
+    bed(-13.0,10.3,0);
+    /* 床头柜 + 病历碎片一 */
+    box(0.6,0.7,0.5,-11.5,0.35,13.35,woodMat,{cast:true});
+    box(0.66,0.05,0.56,-11.5,0.73,13.35,woodMat,{cast:false,solid:false});
+    /* 吊帘轨道 + 破帘 */
+    box(0.05,0.05,8.4,-10.2,3.02,12.5,metalMat,{solid:false,cast:false});
+    var cu1=box(0.03,2.35,1.5,-10.2,1.75,11.6,curtainMat,{solid:false,cast:false});
+    cu1.renderOrder=2;
+    /* 窗户（西墙冷光） + 被封死的另一半 */
+    box(0.05,1.55,2.1,-15.96,2.0,14.6,glassMat,{solid:false,recv:false});
+    box(0.06,1.55,0.07,-15.93,2.0,14.6,trimMat,{solid:false});
+    box(0.06,0.07,2.1,-15.93,2.0,14.6,trimMat,{solid:false});
+    var moonRay=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.2),new THREE.MeshBasicMaterial({color:0x162740,transparent:true,opacity:.10,depthWrite:false}));
+    moonRay.rotation.x=-Math.PI/2; moonRay.position.set(-13.3,0.58,14.6); G.add(moonRay);
+    decal('3床\n别睡','rgba(120,14,12,.85)',-15.94,1.55,10.3,Math.PI/2,3.2,1.8,86);
+    handTexDecal(-15.95,1.35,12.1,Math.PI/2,0.46);
+
+    /* ===== 手术室 W2（z -4..8） ===== */
+    /* 手术台 */
+    box(0.9,0.42,0.6,-9.2,0.21,2.2,metalMat,{cast:true});
+    box(2.15,0.14,0.86,-9.2,0.85,2.2,metalMat,{cast:true});
+    box(2.02,0.07,0.78,-9.2,0.95,2.2,sheetDirty,{cast:true,solid:false});
+    var blood1=box(1.05,0.01,0.5,-9.05,0.992,2.2,bloodMat,{solid:false,recv:false});
+    /* 无影灯（红灯） */
+    var lampArm=box(0.06,1.0,0.06,-9.2,2.75,2.2,metalMat,{solid:false,cast:false});
+    var lampDisc=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.58,0.14,18),darkMat);
+    lampDisc.position.set(-9.2,2.28,2.2); G.add(lampDisc);
+    var orLight=new THREE.PointLight(0xc21a12,0.55,8.5); orLight.position.set(-9.2,2.12,2.2); G.add(orLight);
+    HR.lights.push({light:orLight,base:0.55,mode:'red',phase:1.3});
+    for(var li=0;li<6;li++){
+      var la=li/6*Math.PI*2;
+      var bulbs=new THREE.Mesh(new THREE.CircleGeometry(0.075,8),new THREE.MeshBasicMaterial({color:0x57100d}));
+      bulbs.rotation.x=Math.PI/2; bulbs.position.set(-9.2+Math.cos(la)*0.28,2.2,2.2+Math.sin(la)*0.28); G.add(bulbs);
+    }
+    /* 器械车 + 病历碎片二 */
+    box(0.72,0.82,0.5,-6.9,0.41,2.2,metalMat,{cast:true});
+    box(0.78,0.05,0.56,-6.9,0.85,2.2,metalMat,{solid:false});
+    /* 药品柜 */
+    box(1.15,2.0,0.5,-13.2,1.0,7.28,woodMat,{cast:true});
+    box(1.15,2.0,0.5,-10.6,1.0,7.28,woodMat,{cast:true});
+    box(0.04,1.7,0.02,-13.2,1.05,7.02,new THREE.MeshBasicMaterial({color:0x0c151a}),{solid:false,recv:false});
+    /* 洗手池 */
+    box(1.7,0.82,0.72,-15.6,0.41,2.2,paleMat,{cast:true});
+    box(1.3,0.05,0.46,-15.6,0.86,2.2,darkMat,{solid:false,recv:false});
+    /* 吊帘 */
+    box(0.04,2.3,1.6,-12.0,1.8,4.9,curtainMat,{solid:false,cast:false});
+    box(0.04,2.3,1.3,-7.6,1.8,4.4,curtainMat,{solid:false,cast:false});
+    /* IV 架 x2 */
+    [[-7.8,4.4],[-11.6,0.2]].forEach(function(p){
+      box(0.03,1.75,0.03,p[0],0.9,p[1],metalMat,{solid:false,cast:false});
+      var b=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.15,0.06,10),metalMat); b.position.set(p[0],0.04,p[1]); G.add(b);
+    });
+    decal('零号方案\n02:47','rgba(122,12,10,.86)',-15.93,1.85,0.6,Math.PI/2,3.6,2.2,84);
+    handTexDecal(-15.94,1.45,5.0,Math.PI/2,0.52);
+    handTexDecal(-1.93,1.5,4.6,Math.PI/2,0.46);
+
+    /* ===== 储藏室 W3（z -18..-4） ===== */
+    function shelf(x,z){
+      box(0.5,1.95,1.85,x,0.975,z,rustMat,{cast:true});
+      for(var i=0;i<3;i++){
+        box(0.6,0.05,1.7,x+0.02,0.5+i*0.62,z,metalMat,{solid:false});
+        box(0.4,0.32,0.5,x+0.03,0.70+i*0.62,z-0.4,new THREE.MeshStandardMaterial({color:0x5d5443,roughness:.95}),{solid:false,cast:true});
+        box(0.36,0.28,0.42,x+0.03,0.66+i*0.62,z+0.35,new THREE.MeshStandardMaterial({color:0x4a4034,roughness:.95}),{solid:false,cast:true});
+      }
+    }
+    shelf(-15.45,-6.8); shelf(-15.45,-10.5); shelf(-15.45,-14.2);
+    /* 木箱（电池一 / 急救包） */
+    box(1.0,0.8,1.0,-12.0,0.4,-12.6,woodMat,{cast:true});
+    box(0.9,0.7,0.9,-11.85,0.35,-15.2,woodMat,{cast:true});
+    /* 盖布推车（像停尸车） */
+    box(1.9,0.10,0.8,-8.4,0.7,-5.9,metalMat,{cast:true,solid:false});
+    var lump2=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),sheetMat);
+    lump2.scale.set(1.7,0.24,0.68); lump2.position.set(-8.4,0.82,-5.9); lump2.castShadow=true; G.add(lump2);
+    box(0.55,0.18,0.42,-8.95,1.03,-5.9,sheetMat,{cast:true,solid:false});
+    for(var l3=0;l3<4;l3++){
+      box(0.05,0.62,0.05,-8.4+(l3%2?0.8:-0.8),0.31,-5.9+(l3<2?0.32:-0.32),metalMat,{solid:false});
+    }
+    horrorCols.push({x:-8.4,z:-5.9,hw:0.97,hd:0.42,h:0.95,y0:0});
+    /* 水桶拖把 */
+    var bucket=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.16,0.36,12),new THREE.MeshStandardMaterial({color:0x3c4a52,roughness:.6,metalness:.4}));
+    bucket.position.set(-5.4,0.18,-8.6); bucket.castShadow=true; G.add(bucket);
+    box(0.035,1.5,0.035,-5.2,0.78,-8.5,woodMat,{solid:false,ry:.1});
+    decal('不是医生','rgba(118,12,10,.85)',-15.93,1.75,-9.4,Math.PI/2,3.4,1.5,92);
+    handTexDecal(-1.93,1.4,-8.2,-Math.PI/2,0.5);
+
+    /* ===== 护士站 E1（x 1.9..16, z 8..18） ===== */
+    /* 护士站柜台（L 型） */
+    box(6.8,1.05,0.66,7.95,0.525,14.05,new THREE.MeshStandardMaterial({color:0x4c5456,roughness:.8}),{cast:true});
+    box(6.9,0.08,0.78,7.95,1.09,14.05,woodMat,{cast:true,solid:false});
+    box(0.62,1.05,2.0,11.55,0.525,13.3,new THREE.MeshStandardMaterial({color:0x4c5456,roughness:.8}),{cast:true});
+    box(0.74,0.08,2.1,11.55,1.09,13.3,woodMat,{cast:true,solid:false});
+    /* 柜台后工作台 + 显示器 */
+    box(2.4,0.76,0.8,7.8,0.38,12.55,woodMat,{cast:true});
+    var mon1=box(0.52,0.36,0.05,7.2,1.14,12.55,darkMat,{solid:false,cast:false});
+    var m1s=box(0.44,0.28,0.012,7.2,1.14,12.51,new THREE.MeshBasicMaterial({color:0x1d3a4b}),{solid:false,recv:false});
+    var mon2=box(0.52,0.36,0.05,8.35,1.14,12.55,darkMat,{solid:false,cast:false});
+    var m2s=box(0.44,0.28,0.012,8.35,1.14,12.51,new THREE.MeshBasicMaterial({color:0x18303c}),{solid:false,recv:false});
+    var e1Light=new THREE.PointLight(0x9ac0d8,0.42,6.5); e1Light.position.set(7.8,2.3,12.6); G.add(e1Light);
+    HR.lights.push({light:e1Light,base:0.42,mode:'buzz',phase:2.2,panelMat:new THREE.MeshBasicMaterial({color:0xa8c8da}),baseCol:new THREE.Color(0xa8c8da),panel:null});
+    /* 病历碎片三在柜台台面上（靠前边缘，玩家站在柜台外就能拿） */
+    /* 档案柜 */
+    box(0.55,1.9,1.2,15.55,0.95,15.6,metalMat,{cast:true});
+    box(0.55,1.9,1.2,15.55,0.95,14.1,metalMat,{cast:true});
+    /* 输液架 / 推椅 */
+    box(0.03,1.7,0.03,4.2,0.85,11.2,metalMat,{solid:false});
+    decal('护士站','rgba(96,160,170,.55)',1.69,2.42,12.5,-Math.PI/2,3.2,1.0,96);
+    decal('她们还在\n看着你','rgba(120,12,10,.82)',15.94,1.85,11.2,-Math.PI/2,3.6,2.0,88);
+    handTexDecal(15.93,1.4,9.0,-Math.PI/2,0.5);
+
+    /* ===== 治疗室 E2（z -4..8） ===== */
+    /* 病床 */
+    bed(13.6,6.1,0);
+    /* 治疗台 + 电池二 */
+    box(1.2,0.82,0.62,8.2,0.41,3.8,paleMat,{cast:true});
+    box(1.26,0.05,0.66,8.2,0.85,3.8,metalMat,{solid:false});
+    /* 浴缸 */
+    box(1.9,0.62,0.86,12.6,0.31,2.2,paleMat,{cast:true});
+    box(1.7,0.06,0.66,12.6,0.58,2.2,new THREE.MeshStandardMaterial({color:0x14181a,roughness:.4}),{solid:false,recv:false});
+    /* 轮椅 & 吊帘 */
+    wheelchair(5.3,5.6,0.9);
+    box(0.04,2.3,1.4,6.4,1.8,1.0,curtainMat,{solid:false});
+    box(0.04,2.3,1.4,10.6,1.8,6.4,curtainMat,{solid:false});
+    var e2b=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.16,0.06,10),metalMat); e2b.position.set(11.4,0.04,4.9); G.add(e2b);
+    box(0.03,1.72,0.03,11.4,0.86,4.9,metalMat,{solid:false});
+    decal('别回头','rgba(122,12,10,.86)',15.94,1.9,0.4,-Math.PI/2,3.2,1.4,104);
+    handTexDecal(1.92,1.45,5.0,Math.PI/2,0.48);
+
+    /* ===== 电梯厅 E3（z -18..-4） ===== */
+    /* 电梯门框（东墙 x=16） */
+    box(0.36,2.75,0.34,15.84,1.375,-12.32,metalMat,{solid:false});
+    box(0.36,2.75,0.34,15.84,1.375,-10.08,metalMat,{solid:false});
+    box(0.36,0.42,2.62,15.84,2.48,-11.2,metalMat,{solid:false});
+    /* 电梯内部亮光背景 */
+    var liftBack=new THREE.Mesh(new THREE.PlaneGeometry(2.0,2.25),new THREE.MeshBasicMaterial({color:0xffdfae}));
+    liftBack.position.set(15.985,1.14,-11.2); liftBack.rotation.y=-Math.PI/2; G.add(liftBack);
+    /* 两扇电梯门 */
+    function makeDoor(z){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(0.09,2.25,1.0),new THREE.MeshStandardMaterial({color:0x7c858b,roughness:.35,metalness:.85}));
+      m.position.set(15.86,1.14,z); m.castShadow=false; G.add(m); return m;
+    }
+    HR.doorL=makeDoor(-11.7); HR.doorR=makeDoor(-10.7);
+    HR.doorLight=new THREE.PointLight(0xffdfae,0,6); HR.doorLight.position.set(14.6,1.6,-11.2); G.add(HR.doorLight);
+    /* 呼梯面板 */
+    box(0.08,0.34,0.2,15.93,1.3,-9.72,darkMat,{solid:false});
+    HR.doorPanel=box(0.03,0.07,0.07,15.88,1.35,-9.72,new THREE.MeshBasicMaterial({color:0xff3b30}),{solid:false,recv:false});
+    var panelGlow=new THREE.PointLight(0xff4038,0.25,3); panelGlow.position.set(15.5,1.4,-9.72); G.add(panelGlow); HR.panelGlow=panelGlow;
+    /* 候诊椅 */
+    box(1.8,0.12,0.5,4.6,0.46,-16.6,new THREE.MeshStandardMaterial({color:0x3a4c52,roughness:.8}),{cast:true});
+    box(1.8,0.55,0.1,4.6,0.78,-16.86,new THREE.MeshStandardMaterial({color:0x3a4c52,roughness:.8}),{solid:false,cast:true});
+    box(0.08,0.42,0.44,3.75,0.21,-16.6,metalMat,{solid:false});
+    box(0.08,0.42,0.44,5.45,0.21,-16.6,metalMat,{solid:false});
+    /* 枯盆栽 */
+    var pot=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.16,0.4,10),new THREE.MeshStandardMaterial({color:0x4f3d33,roughness:.9}));
+    pot.position.set(12.6,0.2,-15.6); pot.castShadow=true; G.add(pot);
+    for(var lf=0;lf<5;lf++){
+      box(0.02,0.85,0.02,12.6+rand(-.1,.1),0.78,-15.6+rand(-.1,.1),new THREE.MeshStandardMaterial({color:0x2e2a1c,roughness:1}),{solid:false,rz:rand(-.5,.5)});
+    }
+    decal('7F 电梯','rgba(150,170,175,.6)',15.93,2.82,-11.2,-Math.PI/2,3.4,0.9,92);
+    handTexDecal(15.93,1.5,-6.4,-Math.PI/2,0.46);
+
+    /* ===== 走廊吸顶灯 ===== */
+    function ceilLamp(x,z,opt){
+      opt=opt||{};
+      var mat=new THREE.MeshBasicMaterial({color:opt.color||0xbfe2ff});
+      var baseCol=mat.color.clone();
+      var panel=new THREE.Mesh(new THREE.PlaneGeometry(1.45,0.24),mat);
+      panel.rotation.x=Math.PI/2; panel.position.set(x,3.24,z); G.add(panel);
+      box(1.6,0.08,0.36,x,3.28,z,trimMat,{solid:false,recv:false});
+      var L={mode:opt.mode||'dead', base:opt.base||0, panelMat:mat, baseCol:baseCol, phase:rand(0,10), light:null, panel:panel, seed:Math.random()*100};
+      if(opt.base>0){
+        var pl=new THREE.PointLight(opt.color||0xbfe2ff,opt.base,opt.dist||7); pl.position.set(x,2.86,z); G.add(pl); L.light=pl;
+      }
+      HR.lights.push(L);
+      return L;
+    }
+    ceilLamp(0,14.5,{mode:'steady',base:0.62,dist:8,color:0xbfe2ff});
+    ceilLamp(0,8.4,{mode:'flicker',base:0.55,dist:7.5,color:0xc8e4ff});
+    ceilLamp(0,2.4,{mode:'dead'});
+    ceilLamp(0,-3.6,{mode:'buzz',base:0.52,dist:7.5,color:0xc8e4ff});
+    ceilLamp(0,-9.4,{mode:'dead'});
+    ceilLamp(0,-15.1,{mode:'dead'});
+    /* 走廊尽头红色应急灯 */
+    (function(){
+      var pl=new THREE.PointLight(0xff2a22,0.42,7.5); pl.position.set(0,2.7,-14.4); G.add(pl);
+      HR.lights.push({light:pl,base:0.42,mode:'red',phase:0.4});
+      var lp=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.14,0.1),new THREE.MeshBasicMaterial({color:0x8a120e}));
+      lp.position.set(0,2.95,-17.95); G.add(lp);
+    })();
+    /* 电梯厅绿色出口灯 */
+    (function(){
+      var pl=new THREE.PointLight(0x2fe07a,0.22,5); pl.position.set(12.5,2.5,-15.2); G.add(pl);
+      HR.lights.push({light:pl,base:0.22,mode:'green',phase:1.9});
+      var sg=new THREE.Mesh(new THREE.BoxGeometry(0.66,0.24,0.06),new THREE.MeshBasicMaterial({color:0x2ea55a}));
+      sg.position.set(12.5,2.86,-15.3); G.add(sg);
+    })();
+
+    /* ===== 可拾取物 ===== */
+    var glowTex=makeTex(64,64,function(g,w,h){
+      var gr=g.createRadialGradient(32,32,0,32,32,32);
+      gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(.35,'rgba(190,225,255,.45)'); gr.addColorStop(1,'rgba(140,190,255,0)');
+      g.fillStyle=gr; g.fillRect(0,0,w,h);
+    });
+    function addItem(id,kind,name,x,y,z,color){
+      var g=new THREE.Group(); g.position.set(x,y,z);
+      var mesh;
+      if(kind==='frag'){
+        mesh=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.02,0.25),new THREE.MeshBasicMaterial({color:0xe2d8b8}));
+        mesh.rotation.y=0.4; mesh.rotation.z=0.06;
+        var seal=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.012,0.1),new THREE.MeshBasicMaterial({color:0x9c2822}));
+        seal.position.set(0.08,0.016,-0.04); mesh.add(seal);
+      }else if(kind==='battery'){
+        mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.17,10),new THREE.MeshBasicMaterial({color:0x7cf0a4}));
+        mesh.rotation.z=1.2;
+      }else{
+        mesh=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.16,0.16),new THREE.MeshBasicMaterial({color:0xe6e2da}));
+        var cross1=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.04,0.012),new THREE.MeshBasicMaterial({color:0xc2322b}));
+        cross1.position.set(0,0.0,0.085); mesh.add(cross1);
+        var cross2=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.12,0.012),new THREE.MeshBasicMaterial({color:0xc2322b}));
+        cross2.position.set(0,0.0,0.085); mesh.add(cross2);
+      }
+      g.add(mesh);
+      var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:color||0x9fd8ff,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+      sp.scale.set(0.95,0.95,1); g.add(sp);
+      var ring=new THREE.Mesh(new THREE.RingGeometry(0.26,0.33,26),new THREE.MeshBasicMaterial({color:color||0x9fd8ff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2; ring.position.y=-0.06; g.add(ring);
+      G.add(g);
+      HR.items.push({id:id,kind:kind,name:name,x:x,y:y,z:z,baseY:y,group:g,mesh:mesh,sprite:sp,ring:ring,taken:false,tag:rand(0,6)});
+    }
+    addItem('fragA','frag','病历碎片·一',-11.5,0.86,13.35,0xffe2a0);
+    addItem('fragB','frag','病历碎片·二',-6.9,0.98,2.2,0xffe2a0);
+    addItem('fragC','frag','病历碎片·三',7.8,1.18,14.05,0xffe2a0);
+    addItem('bat1','battery','手电电池',-12.0,0.94,-12.6,0x7cf0a4);
+    addItem('bat2','battery','手电电池',8.2,0.93,3.8,0x7cf0a4);
+    addItem('med1','med','急救包',-11.85,0.84,-15.2,0xff9b8a);
+
+    /* 灰尘粒子 */
+    (function(){
+      var n=300, pos=new Float32Array(n*3);
+      for(var i=0;i<n;i++){ pos[i*3]=rand(-15.5,15.5); pos[i*3+1]=rand(0.2,3.1); pos[i*3+2]=rand(-17.4,17.4); }
+      var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xcfd8de,size:0.03,transparent:true,opacity:.42,depthWrite:false}));
+      pts.name='hrDust'; G.add(pts); HR.dust=pts;
+    })();
+
+    /* 怪物 */
+    buildMonster(G);
+    HR.mapBuilt=true;
+  }
+
+  function buildMonster(G){
+    var g=new THREE.Group(); g.rotation.order='YXZ'; g.visible=false;
+    var gown=new THREE.MeshStandardMaterial({color:0x1a2024,roughness:.96,metalness:0});
+    var skin=new THREE.MeshStandardMaterial({color:0xb7b0a2,roughness:.82,metalness:0});
+    var dark=new THREE.MeshStandardMaterial({color:0x0b0d0f,roughness:.9});
+    var metal=new THREE.MeshStandardMaterial({color:0x6f777d,roughness:.4,metalness:.75});
+    var eyeMat=new THREE.MeshBasicMaterial({color:0xff2a22});
+    function bx(parent,w,h,d,x,y,z,mat){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=false; parent.add(m); return m;
+    }
+    var legL=new THREE.Group(); legL.position.set(-0.13,1.02,0); g.add(legL);
+    bx(legL,0.17,1.02,0.19,0,-0.51,0,gown);
+    bx(legL,0.18,0.09,0.30,0,-1.0,0.06,skin);
+    var legR=legL.clone(); legR.position.x=0.13; g.add(legR);
+    var torso=new THREE.Group(); torso.position.y=1.35; g.add(torso);
+    bx(torso,0.52,0.82,0.30,0,0.18,0,gown);
+    bx(torso,0.60,0.70,0.34,0,-0.22,0,gown);
+    bx(torso,0.46,0.05,0.32,0,-0.57,0,dark);
+    bx(torso,0.30,0.30,0.02,0,0.22,0.158,new THREE.MeshStandardMaterial({color:0x380c0c,roughness:.85}));
+    bx(torso,0.68,0.14,0.24,0,0.60,0,gown);
+    bx(torso,0.13,0.16,0.13,0,0.72,0,skin);
+    var head=new THREE.Group(); head.position.set(0,0.95,0.02); torso.add(head);
+    var hl=new THREE.Mesh(new THREE.SphereGeometry(0.175,14,12),skin);
+    hl.scale.set(0.92,1.18,0.96); hl.castShadow=true; head.add(hl);
+    bx(head,0.34,0.16,0.26,0,0.15,-0.03,dark);
+    bx(head,0.36,0.34,0.10,0,0.02,-0.14,dark);
+    bx(head,0.15,0.08,0.06,-0.07,0.02,0.155,dark);
+    bx(head,0.15,0.08,0.06,0.07,0.02,0.155,dark);
+    var eL=new THREE.Mesh(new THREE.SphereGeometry(0.027,8,8),eyeMat); eL.position.set(-0.068,0.02,0.186); head.add(eL);
+    var eR=eL.clone(); eR.position.x=0.068; head.add(eR);
+    bx(head,0.12,0.03,0.03,0,-0.075,0.168,dark);
+    bx(head,0.11,0.018,0.025,0,-0.095,0.165,new THREE.MeshBasicMaterial({color:0x140404}));
+    function mkArm(side){
+      var a=new THREE.Group(); a.position.set(0.36*side,1.88,0); g.add(a);
+      bx(a,0.13,0.98,0.14,0,-0.48,0,gown);
+      bx(a,0.11,0.19,0.12,0,-1.03,0.02,skin);
+      for(var i=0;i<3;i++) bx(a,0.028,0.16,0.03,(i-1)*0.038,-1.19,0.03,skin);
+      if(side>0){ var pipe=bx(a,0.045,1.25,0.045,0.04,-1.05,0.10,metal); pipe.rotation.x=0.28; }
+      return a;
+    }
+    var armL=mkArm(-1), armR=mkArm(1);
+    G.add(g);
+    HR.mon={
+      g:g, torso:torso, head:head, legL:legL, legR:legR, armL:armL, armR:armR, eyeMat:eyeMat,
+      visible:false, x:0, z:-15.5, r:0.36, rot:Math.PI, state:'dormant', stun:0, alert:false,
+      loseT:0, path:null, pathT:0, wp:5, wpDir:-1, lean:0, t:0, stuckT:0
+    };
+  }
+
+  /* ---------- 接口：地图切换 ---------- */
+  function hrUseMap(){
+    try{
+      if(typeof oldGroup!=='undefined'&&oldGroup) oldGroup.visible=false;
+      if(typeof rangeGroup!=='undefined'&&rangeGroup) rangeGroup.visible=false;
+      if(typeof extractGroup!=='undefined'&&extractGroup) extractGroup.visible=false;
+      if(typeof airportGroup!=='undefined'&&airportGroup) airportGroup.visible=false;
+      if(typeof airportProps!=='undefined'&&airportProps) airportProps.visible=false;
+    }catch(e){}
+    if(!horrorGroup||!HR.mapBuilt) buildHorrorMap();
+    horrorGroup.visible=true;
+    colliders=horrorCols;
+    try{ if(typeof evac!=='undefined'&&evac) evac.visible=false; if(typeof evacLight!=='undefined'&&evacLight) evacLight.visible=false; }catch(e){}
+    mapKind='horror';
+  }
+  function hrLeaveMap(){
+    if(horrorGroup) horrorGroup.visible=false;
+    try{ if(typeof evac!=='undefined'&&evac) evac.visible=true; if(typeof evacLight!=='undefined'&&evacLight) evacLight.visible=true; }catch(e){}
+  }
+
+  /* ---------- 灯光特效 & 手电 ---------- */
+  var hrTorch=null, hrTorchTgt=null, hrFill=null;
+  function ensureTorch(){
+    if(hrTorch) return;
+    try{
+      hrTorch=new THREE.SpotLight(0xfff0d2,2.4,27,0.50,0.62,1.15);
+      hrTorch.position.set(0.15,-0.13,-0.05);
+      hrTorchTgt=new THREE.Object3D(); hrTorchTgt.position.set(0,0,-1.0);
+      camera.add(hrTorch); camera.add(hrTorchTgt);
+      hrTorch.target=hrTorchTgt; hrTorch.visible=false;
+      hrTorch.shadow.mapSize.set(512,512);
+      hrTorch.shadow.camera.near=0.15; hrTorch.shadow.camera.far=26; hrTorch.shadow.bias=-0.002;
+      hrFill=new THREE.PointLight(0xffe8cc,0.0,5.5); hrFill.position.set(0.08,-0.10,-0.12); camera.add(hrFill);
+    }catch(e){ hrTorch=null; }
+  }
+
+  function hrApplyEnv(){
+    ensureTorch();
+    if(!HR.envSaved){
+      var amb=null;
+      try{ scene.children.forEach(function(o){ if(o.isAmbientLight) amb=o; }); }catch(e){}
+      HR.saved={
+        bg: (scene.background&&scene.background.getHex)?scene.background.getHex():0x101316,
+        fogColor: scene.fog&&scene.fog.color?scene.fog.color.getHex():0x101316,
+        fogNear: scene.fog?scene.fog.near:11, fogFar: scene.fog?scene.fog.far:50,
+        hemi: hemi.intensity, hemiC: hemi.color.getHex(), hemiG: hemi.groundColor.getHex(),
+        sun: sun.intensity, sunCast: sun.castShadow,
+        amb: amb?amb.intensity:0.56, ambRef: amb,
+        fl: flashlight.intensity, flDist: flashlight.distance, flColor: flashlight.color.getHex(),
+        ground: ground.visible, grid: grid.visible
+      };
+      HR.envSaved=true;
+    }
+    try{
+      scene.background=new THREE.Color(0x020305);
+      scene.fog=new THREE.Fog(0x030508,1.5,23);
+      hemi.intensity=0.14; hemi.color.setHex(0x2b3647); hemi.groundColor.setHex(0x040506);
+      sun.intensity=0.0; sun.castShadow=false;
+      if(HR.saved.ambRef) HR.saved.ambRef.intensity=0.07;
+      flashlight.intensity=0.9; flashlight.distance=12;
+      ground.visible=false; grid.visible=false;
+      if(hrTorch){
+        hrTorch.visible=true;
+        hrTorch.castShadow=!!(renderer.shadowMap&&renderer.shadowMap.enabled&&settings&&settings.shadow&&!isTouch);
+        if(hrTorch.shadow&&hrTorch.shadow.mapSize) hrTorch.shadow.mapSize.set(512,512);
+      }
+      HR.envApplied=true;
+    }catch(e){}
+    if(document.body) document.body.classList.add('horrorMode');
+  }
+  function hrSceneRestore(){
+    if(!HR.envSaved){ HR.envApplied=false; return; }
+    var sv=HR.saved;
+    try{
+      scene.background=new THREE.Color(sv.bg);
+      scene.fog=new THREE.Fog(sv.fogColor,sv.fogNear,sv.fogFar);
+      hemi.intensity=sv.hemi; hemi.color.setHex(sv.hemiC); hemi.groundColor.setHex(sv.hemiG);
+      sun.intensity=sv.sun; sun.castShadow=sv.sunCast;
+      if(sv.ambRef) sv.ambRef.intensity=sv.amb;
+      flashlight.intensity=sv.fl; flashlight.distance=sv.flDist; flashlight.color.setHex(sv.flColor);
+      ground.visible=sv.ground; grid.visible=sv.grid;
+    }catch(e){}
+    if(hrTorch){ hrTorch.visible=false; hrTorch.castShadow=false; }
+    if(hrFill){ hrFill.intensity=0; }
+    HR.envSaved=false; HR.envApplied=false;
+    if(document.body) document.body.classList.remove('horrorMode');
+  }
+
+  /* 吸顶灯闪烁 */
+  function hrLightsTick(dt,time){
+    var chaseOut=HR.phase>=1;
+    for(var i=0;i<HR.lights.length;i++){
+      var L=HR.lights[i]; if(!L) continue;
+      var k=1;
+      if(L.mode==='dead'){
+        k=0;
+        if(L.panelMat&&L.baseCol){ L.panelMat.color.copy(L.baseCol).multiplyScalar(0.12); }
+        continue;
+      }
+      if(chaseOut){
+        if(L.mode==='red'){ k=0.75+0.35*Math.sin(time*8+L.phase); }
+        else if(L.mode==='green'){ k=0.5+0.2*Math.sin(time*2+L.phase); }
+        else if(L.mode==='flicker'||L.mode==='buzz'){ k=(Math.random()<0.86)?0.04:(Math.random()<0.5?0.32:0.05); }
+        else { k=0.10; }
+      }else{
+        if(L.mode==='steady'){ k=0.86+0.08*Math.sin(time*3+L.phase)+(Math.random()<0.012?0.35:0); }
+        else if(L.mode==='flicker'){ k=(Math.random()<0.80)?(0.55+Math.random()*0.35):(Math.random()<0.4?0.05:0.28); }
+        else if(L.mode==='buzz'){ k=0.70+Math.sin(time*31+L.phase)*0.10+Math.sin(time*5.3+L.phase)*0.12; if(Math.random()<0.05) k*=0.3; }
+        else if(L.mode==='red'){ k=0.55+0.45*Math.sin(time*2.6+L.phase); }
+        else if(L.mode==='green'){ k=0.8+0.2*Math.sin(time*1.7+L.phase); }
+      }
+      k=Math.max(0,Math.min(1.4,k));
+      if(L.light) L.light.intensity=L.base*k;
+      if(L.panelMat){
+        if(L.panel){ L.panel.visible=true; }
+        if(L.baseCol) L.panelMat.color.copy(L.baseCol).multiplyScalar(Math.max(0.06,k));
+      }
+    }
+    if(HR.doorLight){ HR.doorLight.intensity=Math.max(HR.doorLight.intensity*0.9, HR.doorAnim>0.01?1.15*Math.min(1,HR.doorAnim):0); }
+    if(hrFill){ hrFill.intensity=HR.torchOn?0.22:0.0; }
+  }
+
+  /* ---------- 合成恐怖音效 ---------- */
+  function hrAudioStart(){
+    hrAudioStop();
+    if(!settings||settings.sound===false) return;
+    try{ if(typeof initAudio==='function') initAudio(); }catch(e){}
+    if(!audioCtx) return;
+    try{
+      if(audioCtx.state==='suspended'){ try{ audioCtx.resume(); }catch(e){} }
+      var t=audioCtx.currentTime;
+      var A={nodes:[], master:null, drone:null, noiseG:null, noiseF:null, droneG:null};
+      var mas=audioCtx.createGain(); mas.gain.value=0.0001; mas.connect(audioCtx.destination); A.master=mas;
+      var dg=audioCtx.createGain(); dg.gain.value=0.42; dg.connect(mas);
+      var lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=150; lp.Q.value=1.1; lp.connect(dg);
+      var o1=audioCtx.createOscillator(); o1.type='sine'; o1.frequency.value=41; o1.connect(lp);
+      var o2=audioCtx.createOscillator(); o2.type='triangle'; o2.frequency.value=57.5; var g2=audioCtx.createGain(); g2.gain.value=.32; o2.connect(g2); g2.connect(lp);
+      var o3=audioCtx.createOscillator(); o3.type='sine'; o3.frequency.value=82.4; var g3=audioCtx.createGain(); g3.gain.value=.11; o3.connect(g3); g3.connect(lp);
+      var lfo=audioCtx.createOscillator(); lfo.type='sine'; lfo.frequency.value=0.07; var lg=audioCtx.createGain(); lg.gain.value=0.14; lfo.connect(lg); lg.connect(dg.gain);
+      o1.start(t); o2.start(t); o3.start(t); lfo.start(t);
+      var len=Math.floor(audioCtx.sampleRate*2.4), buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), data=buf.getChannelData(0);
+      var last=0;
+      for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; data[i]=last*3.0; }
+      var ns=audioCtx.createBufferSource(); ns.buffer=buf; ns.loop=true;
+      var nf=audioCtx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=270; nf.Q.value=0.8;
+      var ng=audioCtx.createGain(); ng.gain.value=0.06;
+      ns.connect(nf); nf.connect(ng); ng.connect(mas); ns.start(t);
+      A.nodes=[o1,o2,o3,lfo,ns]; A.drone=lp; A.droneG=dg; A.noiseF=nf; A.noiseG=ng;
+      mas.gain.setValueAtTime(0.0001,t);
+      mas.gain.exponentialRampToValueAtTime(0.42,t+1.4);
+      HR.aud=A; HR.audDuck=0.42;
+    }catch(e){ HR.aud=null; }
+  }
+  function hrAudioStop(){
+    var A=HR.aud; HR.aud=null; HR.audDuck=-1;
+    if(!A||!audioCtx) return;
+    try{ A.master.gain.cancelScheduledValues(audioCtx.currentTime); A.master.gain.setTargetAtTime(0.0001,audioCtx.currentTime,0.08); }catch(e){}
+    try{ A.nodes.forEach(function(n){ try{ n.stop(audioCtx.currentTime+0.35); }catch(e){} }); }catch(e){}
+    setTimeout(function(){ try{ A.master.disconnect(); }catch(e){} },500);
+  }
+  function hrAudioTick(dt,playing){
+    var A=HR.aud; if(!A||!audioCtx) return;
+    try{
+      var t=audioCtx.currentTime;
+      var want=playing?0.42:0.06;
+      if(HR.audDuck!==want){ HR.audDuck=want; A.master.gain.setTargetAtTime(want,t,0.22); }
+      var th=HR.threat||0;
+      if(A.drone) A.drone.frequency.setTargetAtTime(120+th*280+(HR.phase>=1?80:0),t,0.3);
+      if(A.noiseG) A.noiseG.gain.setTargetAtTime(0.05+th*0.15,t,0.4);
+    }catch(e){}
+  }
+  function hrSfx(kind){
+    if(!settings||settings.sound===false||!audioCtx) return;
+    try{
+      var t=audioCtx.currentTime;
+      var out=(HR.aud&&HR.aud.master)?HR.aud.master:audioCtx.destination;
+      function tone(type,f0,f1,dur,vol,dl){
+        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type=type; o.frequency.setValueAtTime(f0,t+dl);
+        if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(18,f1),t+dl+dur);
+        g.gain.setValueAtTime(0.0001,t+dl);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),t+dl+Math.min(0.03,dur*0.25));
+        g.gain.exponentialRampToValueAtTime(0.0001,t+dl+dur);
+        o.connect(g); g.connect(out); o.start(t+dl); o.stop(t+dl+dur+0.06);
+      }
+      function noise(dur,vol,f0,f1,q){
+        var n=Math.floor(audioCtx.sampleRate*dur);
+        if(n<=0) return;
+        var b=audioCtx.createBuffer(1,n,audioCtx.sampleRate), d=b.getChannelData(0);
+        for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+        var s=audioCtx.createBufferSource(); s.buffer=b;
+        var f=audioCtx.createBiquadFilter(); f.type='bandpass'; f.Q.value=q||1;
+        f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(Math.max(30,f1||f0),t+dur);
+        var g=audioCtx.createGain(); g.gain.setValueAtTime(Math.max(0.0002,vol),t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        s.connect(f); f.connect(g); g.connect(out); s.start(t);
+      }
+      if(kind==='clicks'){ tone('square',900,700,0.03,0.05,0); tone('square',480,400,0.025,0.04,0.055); }
+      else if(kind==='pick'){ tone('sine',520,780,0.16,0.09,0); tone('sine',780,1040,0.22,0.06,0.09); }
+      else if(kind==='buzz'){ tone('sawtooth',110,88,0.3,0.07,0); }
+      else if(kind==='ding'){ tone('sine',880,880,0.5,0.08,0); tone('sine',1320,1320,0.7,0.035,0.02); }
+      else if(kind==='hit'){ noise(0.14,0.18,900,200,1.2); tone('sine',120,58,0.18,0.11,0); }
+      else if(kind==='creak'){
+        var o=audioCtx.createOscillator(), g=audioCtx.createGain(), f=audioCtx.createBiquadFilter();
+        o.type='sawtooth'; o.frequency.setValueAtTime(70+Math.random()*40,t); o.frequency.linearRampToValueAtTime(140+Math.random()*80,t+0.55);
+        f.type='bandpass'; f.frequency.value=520; f.Q.value=6;
+        g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.04,t+0.1); g.gain.exponentialRampToValueAtTime(0.0001,t+0.72);
+        o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t+0.8);
+      }
+      else if(kind==='scream'){ noise(0.9,0.26,300,2200,2.2); tone('sawtooth',240,760,0.5,0.14,0); tone('sawtooth',760,180,0.7,0.11,0.42); tone('square',60,40,1.1,0.09,0); }
+      else if(kind==='sting'){ tone('sawtooth',1200,140,0.35,0.12,0); noise(0.3,0.12,400,2000,1.5); }
+    }catch(e){}
+  }
+  function hrThump(vol){
+    if(!settings||settings.sound===false||!audioCtx) return;
+    try{
+      var t=audioCtx.currentTime, out=(HR.aud&&HR.aud.master)?HR.aud.master:audioCtx.destination;
+      function th(dl,v){
+        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(64,t+dl); o.frequency.exponentialRampToValueAtTime(35,t+dl+0.16);
+        g.gain.setValueAtTime(0.0001,t+dl); g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v),t+dl+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dl+0.25);
+        o.connect(g); g.connect(out); o.start(t+dl); o.stop(t+dl+0.3);
+      }
+      th(0,vol); th(0.19,vol*0.72);
+    }catch(e){}
+  }
+
+  /* ---------- HUD / 剧情字幕 ---------- */
+  function hrSetText(el,txt){ if(el&&el.textContent!==txt) el.textContent=txt; }
+  function hrUpdateHud(){
+    try{
+      var obj=$('hrObj'), fr=$('hrFragRow'), bat=$('hrBatFill'), bt=$('hrBatTxt'), row=$('hrBatRow');
+      var txt;
+      if(HR.phase>=2) txt='目标：正在进入电梯……';
+      else if(HR.phase>=1) txt='快跑！去东侧「电梯厅」（地图右侧）';
+      else txt='搜查 7 楼：找到 3 张病历碎片  '+HR.fragments+'/3';
+      hrSetText(obj,txt);
+      if(fr){
+        var s='';
+        for(var i=0;i<3;i++) s+=(i<HR.fragments?'●':'○');
+        var amm=(typeof player!=='undefined'&&player)?((player.ammo|0)+'/'+(player.reserve|0)):'-';
+        var medN=(typeof player!=='undefined'&&player)?(player.meds|0):0;
+        hrSetText(fr,'病历碎片  '+s+'   ·   手电 '+(HR.torchOn?'开':'关')+'   ·   子弹 '+amm+'   ·   急救包 '+medN);
+      }
+      var p=Math.max(0,Math.round(HR.battery));
+      if(bat) bat.style.width=p+'%';
+      hrSetText(bt,p+'%');
+      if(row) row.classList.toggle('low',p<20);
+    }catch(e){}
+  }
+  function hrSub(title,body,dur){
+    var el=$('horrorSub'); if(!el) return;
+    hrSetText($('hrSubTitle'),title||'');
+    hrSetText($('hrSubBody'),body||'');
+    el.classList.add('on');
+    HR.subT=dur||9;
+  }
+  function hrHideOverlays(){
+    try{
+      ['horrorSub','horrorIntro','horrorJumpscare'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('on'); });
+      var hh=$('horrorHud'); if(hh) hh.classList.remove('on');
+      var pr=$('hrPrompt'); if(pr) pr.classList.remove('on');
+      var lt=$('hrLockTip'); if(lt) lt.classList.remove('on');
+    }catch(e){}
+  }
+  function hrTimer(t,fn){ HR.timers.push({t:t,fn:fn}); }
+
+  /* 画恐惧闪脸 */
+  function drawScareFace(){
+    var cv=$('hrScareCv'); if(!cv||cv._drawn) return; cv._drawn=true;
+    try{
+      var g=cv.getContext('2d'), w=cv.width, h=cv.height;
+      g.fillStyle='#020202'; g.fillRect(0,0,w,h);
+      for(var i=0;i<9000;i++){
+        var v=Math.random();
+        g.fillStyle=v<0.55?'rgba(160,170,170,'+rand(.05,.25).toFixed(2)+')':(v<0.85?'rgba(90,10,10,'+rand(.08,.3).toFixed(2)+')':'rgba(240,240,240,'+rand(.04,.16).toFixed(2)+')');
+        g.fillRect(Math.random()*w,Math.random()*h,rand(1,5),rand(1,2));
+      }
+      var cx=w/2, cy=h*0.50;
+      var grd=g.createRadialGradient(cx,cy,20,cx,cy,250);
+      grd.addColorStop(0,'#d8d1c0'); grd.addColorStop(0.55,'#a49c8b'); grd.addColorStop(1,'rgba(15,14,13,0)');
+      g.fillStyle=grd; g.beginPath(); g.ellipse(cx,cy,168,224,0,0,6.3); g.fill();
+      /* 黑发 */
+      g.fillStyle='#050505';
+      g.beginPath(); g.ellipse(cx,cy-190,186,110,0,Math.PI,0); g.fill();
+      g.fillRect(cx-186,cy-195,30,250); g.fillRect(cx+156,cy-195,30,250);
+      /* 黑洞眼窝 */
+      g.fillStyle='#010101';
+      g.beginPath(); g.ellipse(cx-66,cy-36,38,54,0.18,0,6.3); g.fill();
+      g.beginPath(); g.ellipse(cx+66,cy-36,38,54,-0.18,0,6.3); g.fill();
+      g.fillStyle='#f4f0e4';
+      g.beginPath(); g.arc(cx-54,cy-30,5,0,6.3); g.fill();
+      g.beginPath(); g.arc(cx+78,cy-30,5,0,6.3); g.fill();
+      /* 裂开的嘴 */
+      g.fillStyle='#050202';
+      g.beginPath(); g.ellipse(cx,cy+98,66,46,0,0,6.3); g.fill();
+      g.fillStyle='#c9c0aa';
+      for(var t=0;t<7;t++){ g.fillRect(cx-52+t*15,cy+66,9,rand(16,30)); }
+      for(var t2=0;t2<6;t2++){ g.fillRect(cx-44+t2*15,cy+112,8,rand(12,24)); }
+      g.strokeStyle='rgba(70,8,8,.7)'; g.lineWidth=5;
+      g.beginPath(); g.moveTo(cx-10,cy+140); g.lineTo(cx+8,cy+215); g.stroke();
+    }catch(e){}
+  }
+
+  /* ---------- 开局 / 清理 / 结算 ---------- */
+  function resetDoors(){
+    if(HR.doorL) HR.doorL.position.z=-11.7;
+    if(HR.doorR) HR.doorR.position.z=-10.7;
+    if(HR.doorLight) HR.doorLight.intensity=0;
+    if(HR.doorPanel) HR.doorPanel.material.color.setHex(0xff3b30);
+    if(HR.panelGlow){ HR.panelGlow.color.setHex(0xff4038); HR.panelGlow.intensity=0.25; }
+  }
+  function startHorror(){
+    ensureTorch();
+    if(!horrorGroup||!HR.mapBuilt) buildHorrorMap();
+    hrLeaveMapToHorror();
+    HR.active=true; HR.phase=0; HR.fragments=0; HR.torchOn=true; HR.battery=100; HR.san=100;
+    HR.timers=[]; HR.intro=true; HR.introT=14; HR.escaping=false; HR.dying=false; HR.dieT=0;
+    HR.doorAnim=0; HR.escaped=false; HR.finalT=0; HR.subT=0; HR.heartT=0; HR.creakT=5+Math.random()*5;
+    HR.whisperT=16+Math.random()*10; HR.t=0; HR.threat=0; HR.monDist=999; HR.monSpawned=false;
+    HR.audDuck=-1; HR.err=null;
+    try{ if(!isTouch&&document.pointerLockElement){ document.exitPointerLock(); } }catch(e){}
+    try{ hrAudioTick(0,false); }catch(e){}
+    for(var i=0;i<HR.items.length;i++){ HR.items[i].taken=false; HR.items[i].group.visible=true; HR.items[i].baseY=HR.items[i].y; }
+    resetDoors();
+    if(HR.mon){ HR.mon.visible=false; HR.mon.g.visible=false; HR.mon.state='dormant'; HR.mon.stun=0; HR.mon.path=null; HR.mon.alert=false; HR.mon.loseT=0; }
+    hrApplyEnv();
+    try{ ground.visible=false; grid.visible=false; }catch(e){}
+    sanity=100; sanCollapseT=0; hallucT=0; blackoutT=0; clearHallucinations();
+    var bo=$('blackout'); if(bo) bo.style.opacity=0;
+    /* 玩家初始状态：一把旧手枪 6+6，一支手电，1 个急救包 */
+    player.pos.set(0,1.7,15.2); player.yaw=0; player.pitch=0; player.vy=0;
+    camera.position.copy(player.pos); camera.rotation.set(0,0,0);
+    player.hp=100; player.stamina=100; player.speed=4.2; player.downed=false; player.dead=false; player.won=false;
+    player.meds=1; player.grenades=0; player.traps=0; player.stim=0; player.rage=0;
+    try{ curWpn='pistol'; player.ammo=6; player.reserve=12; buildGunModel('pistol'); fitViewModel(); applyGrip('pistol'); }catch(e){}
+    /* 覆盖层 & 开场字幕 */
+    document.body.classList.add('horrorMode');
+    hrHideOverlays();
+    var hh=$('horrorHud'); if(hh) hh.classList.add('on');
+    try{ var qb0=document.getElementById('exQuitBtn'); if(qb0) qb0.style.visibility=''; }catch(e){}
+    var linesEl=$('hrIntroLines');
+    if(linesEl){
+      linesEl.innerHTML='';
+      for(var li=0;li<HR_INTRO_LINES.length;li++){
+        var p=document.createElement('p'); p.textContent=HR_INTRO_LINES[li]; p.style.animationDelay=(0.15+li*0.42)+'s'; linesEl.appendChild(p);
+      }
+    }
+    var intro=$('horrorIntro'); if(intro) intro.classList.add('on');
+    var tbtn=$('hrTorchBtn'); if(tbtn) tbtn.classList.remove('off');
+    hrUpdateHud();
+    hrAudioStart();
+  }
+  function hrLeaveMapToHorror(){
+    try{
+      if(typeof oldGroup!=='undefined'&&oldGroup) oldGroup.visible=false;
+      if(typeof rangeGroup!=='undefined'&&rangeGroup) rangeGroup.visible=false;
+      if(typeof extractGroup!=='undefined'&&extractGroup) extractGroup.visible=false;
+      if(typeof airportGroup!=='undefined'&&airportGroup) airportGroup.visible=false;
+      if(typeof airportProps!=='undefined'&&airportProps) airportProps.visible=false;
+    }catch(e){}
+    if(horrorGroup) horrorGroup.visible=true;
+    if(horrorCols&&horrorCols.length){ colliders=horrorCols; }
+    mapKind='horror';
+  }
+  function hrCloseIntro(){
+    if(!HR.intro) return;
+    HR.intro=false; HR.introT=0;
+    var intro=$('horrorIntro'); if(intro) intro.classList.remove('on');
+    hrSfx('creak'); shake=Math.max(shake,0.12);
+    message('先找 3 张病历碎片：3号病房、手术室、护士站', true);
+    if(!isTouch){ try{ hrTryLock(); }catch(e){} }
+    hrUpdateHud();
+  }
+  function hrToggleTorch(){
+    if(!HR.active||gameState!=='playing'||player.dead||player.won) return;
+    if(!HR.torchOn&&HR.battery<=0){ message('手电一点电都没了，找电池', true); return; }
+    HR.torchOn=!HR.torchOn;
+    hrSfx('clicks');
+    var b=$('hrTorchBtn'); if(b) b.classList.toggle('off',!HR.torchOn);
+    hrUpdateHud();
+  }
+  function hrCleanup(keepScene){
+    HR.active=false; HR.dying=false; HR.escaping=false; HR.intro=false;
+    HR.timers=[]; HR.threat=0;
+    try{ hrAudioStop(); }catch(e){}
+    hrHideOverlays();
+    if(HR.mon){ HR.mon.visible=false; if(HR.mon.g) HR.mon.g.visible=false; HR.mon.state='dormant'; }
+    try{ if(hrTorch) hrTorch.visible=false; if(hrFill) hrFill.intensity=0; }catch(e){}
+    if(document.body) document.body.classList.remove('horrorMode');
+    if(!keepScene) hrSceneRestore();
+  }
+  function horrorFinish(won){
+    if(player.dead||player.won) return;
+    HR.active=false; HR.escaping=false; HR.dying=false;
+    try{ hrAudioStop(); }catch(e){}
+    hrHideOverlays();
+    if(HR.mon){ HR.mon.visible=false; HR.mon.g.visible=false; }
+    player.deathCause='horror';
+    endGame(won);
+    try{ stopWinBgm(); stopFailBgm(); }catch(e){}
+    var et=$('endTitle'), ex=$('endText'), rb=$('restartBtn');
+    if(et) et.textContent=won?'你逃出了七楼':'你留在了七楼';
+    if(ex){
+      if(won){
+        ex.innerHTML='电梯门在身后合上。走廊里的脚步声停在门外——没有敲门，只有一声很轻的：<br><b style="color:#ffb3a8">「爸，我冷。」</b><br><br>'+
+          '第二天清晨，你在一楼大厅的长椅上醒来，手里攥着三张泛黄的病历。<br>病历上的日期，是三年前。<br>'+
+          '<span style="color:#9fb0bf">恐怖模式 · 逃出成功 · 用时 '+Math.floor(HR.t)+' 秒</span>';
+      }else{
+        ex.innerHTML='手电滚到墙角，光柱最后照到的，是一双没有穿鞋的脚。<br>'+
+          '<b style="color:#ff9b8a">「别怕。林医生说，留下来的人，病都会好。」</b><br><br>'+
+          '七楼的灯又亮了。<br><span style="color:#9fb0bf">恐怖模式 · 失败 · 找到病历碎片 '+HR.fragments+'/3 · 存活 '+Math.floor(HR.t)+' 秒</span>';
+      }
+    }
+    if(rb) rb.textContent=won?'再闯一次七楼':'再试一次';
+    try{ document.body.classList.remove('horrorMode'); }catch(e){}
+    try{ var qb=document.getElementById('exQuitBtn'); if(qb) qb.style.visibility='hidden'; }catch(e){}
+  }
+
+  /* ---------- 拾取 / 交互 ---------- */
+  function hrFindAction(){
+    if(!HR.active||HR.phase>=2) return null;
+    var px=player.pos.x, pz=player.pos.z;
+    var best=null, bd=2.25;
+    for(var i=0;i<HR.items.length;i++){
+      var it=HR.items[i]; if(it.taken) continue;
+      var d=Math.hypot(it.x-px,it.z-pz);
+      if(d<bd){
+        bd=d;
+        best={type:'item',item:it,label:(isTouch?'':'[E] ')+(it.kind==='frag'?'拾取 ':'拿走 ')+it.name};
+      }
+    }
+    var de=Math.hypot(EXIT_X-px,EXIT_Z-pz);
+    if(de<2.7&&(!best||de<bd+0.3)){
+      best={type:'exit',label:(isTouch?'':'[E] ')+(HR.fragments>=3?'启动电梯 · 离开七楼':'电梯锁着 · 还差 '+(3-HR.fragments)+' 张病历碎片')};
+    }
+    return best;
+  }
+  function hrNear(){
+    if(!HR.active||HR.intro||HR.dying||HR.escaping) return false;
+    var a=hrFindAction();
+    if(!a) return false;
+    if(isTouch&&a.type==='exit') return true;
+    return true;
+  }
+  function hrInteract(){
+    if(gameState!=='playing'||!HR.active||HR.intro||HR.dying||HR.escaping) return;
+    var act=hrFindAction(); if(!act) return;
+    if(act.type==='item') hrPick(act.item);
+    else if(act.type==='exit') hrTryExit();
+  }
+  function hrPick(it){
+    if(!it||it.taken) return;
+    it.taken=true; it.group.visible=false;
+    if(it.kind==='frag'){
+      HR.fragments++;
+      hrSfx('pick'); shake=Math.max(shake,0.08);
+      if(HR.fragments===1){
+        hrSub('病历碎片 · 一 / 3',
+          '「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n背面用铅笔写着一行小字：爸爸说，只要配合治疗，就能回家。',11);
+        hrTimer(1.7,function(){ if(HR.active&&HR.fragments===1) hrSpawnMonster(); });
+      }else if(HR.fragments===2){
+        hrSub('病历碎片 · 二 / 3',
+          '「手术记录：02:47，零号方案第二阶段。患者生命体征平稳，全程未使用麻醉。」\n「备注：她的眼睛一直是睁着的。」',11);
+        if(HR.mon&&HR.mon.visible){ HR.mon.alert=true; }
+        hrSfx('sting');
+        hrTimer(1.4,function(){ if(HR.active&&HR.fragments===2) message('它加快了脚步……别在走廊里停留', true); });
+      }else if(HR.fragments>=3){
+        hrSub('病历碎片 · 三 / 3',
+          '「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，七楼的人一个都不许走。」\n「如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」',11);
+        if(HR.doorPanel) HR.doorPanel.material.color.setHex(0x4dff88);
+        if(HR.panelGlow){ HR.panelGlow.color.setHex(0x4dff88); HR.panelGlow.intensity=0.4; }
+        hrTimer(2.1,function(){ if(HR.active&&HR.fragments>=3&&HR.phase<1) hrFinalChase(); });
+      }
+      hrUpdateHud();
+    }else if(it.kind==='battery'){
+      HR.battery=Math.min(100,HR.battery+45);
+      hrSfx('pick');
+      message('手电电池 +45%（现在 '+Math.round(HR.battery)+'%）', true);
+      hrUpdateHud();
+    }else{
+      player.meds=Math.min(3,(player.meds||0)+1);
+      hrSfx('pick');
+      message('急救包 +1（按 1 使用）', true);
+    }
+  }
+  function hrTryExit(){
+    if(HR.escaping||HR.phase>=2) return;
+    if(HR.fragments<3){
+      hrSfx('buzz');
+      message('电梯没反应……还差 '+(3-HR.fragments)+' 张病历碎片当门禁', true);
+      return;
+    }
+    HR.escaping=true; HR.doorAnim=0.001;
+    hrSfx('ding');
+    message('电梯门开了——快进去！', true);
+    hrUpdateHud();
+  }
+
+  /* ---------- 怪物 AI ---------- */
+  function hrBlocked(x,z,r){
+    var cs=colliders;
+    for(var i=0;i<cs.length;i++){
+      var c=cs[i];
+      if(x>c.x-c.hw-r&&x<c.x+c.hw+r&&z>c.z-c.hd-r&&z<c.z+c.hd+r) return true;
+    }
+    return false;
+  }
+  function hrLOS(x1,z1,x2,z2){
+    var dx=x2-x1, dz=z2-z1, dist=Math.hypot(dx,dz);
+    var steps=Math.ceil(dist/0.6);
+    for(var i=1;i<steps;i++){
+      var t=i/steps;
+      if(hrBlocked(x1+dx*t,z1+dz*t,0.02)) return false;
+    }
+    return true;
+  }
+  function hrBfs(from,to){
+    if(from===to) return [to];
+    var q=[from], prev={}; prev[from]=null;
+    while(q.length){
+      var cur=q.shift(), nb=HR_ADJ[cur]||[];
+      for(var i=0;i<nb.length;i++){
+        if(prev[nb[i]]===undefined){
+          prev[nb[i]]=cur; q.push(nb[i]);
+          if(nb[i]===to){ var out=[], n=to; while(n){ out.unshift(n); n=prev[n]; } return out; }
+        }
+      }
+    }
+    return [from,to];
+  }
+  function hrNearestNode(x,z){
+    var names;
+    if(Math.abs(x)<1.7){ names=['C14','C8','C2','Cm4','Cm10','Cm15']; }
+    else if(x<0){
+      var rw=z>8.05?'W1':(z>-4.05?'W2':'W3'); var dw=rw==='W1'?'DW1':(rw==='W2'?'DW2':'DW3'); names=[rw,dw];
+    }else{
+      var re=z>8.05?'E1':(z>-4.05?'E2':'E3'); var de=re==='E1'?'DE1':(re==='E2'?'DE2':'DE3'); names=[re,de];
+    }
+    var best=names[0], bd=1e9;
+    for(var i=0;i<names.length;i++){
+      var p=HR_NODES[names[i]], d=Math.hypot(p[0]-x,p[1]-z);
+      if(d<bd){ bd=d; best=names[i]; }
+    }
+    return best;
+  }
+  function hrBuildPath(mx,mz,px,pz){
+    var from=hrNearestNode(mx,mz), to=hrNearestNode(px,pz);
+    var names=hrBfs(from,to);
+    var out=[];
+    for(var i=0;i<names.length;i++){ var p=HR_NODES[names[i]]; if(p) out.push({x:p[0],z:p[1]}); }
+    out.push({x:px,z:pz});
+    return out;
+  }
+  function hrAngLerp(a,b,k){
+    var d=b-a; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI)d+=Math.PI*2;
+    return a+d*k;
+  }
+  function hrPatrolNearest(x,z){
+    var b=5,bd=1e9;
+    for(var i=0;i<HR_PATROL.length;i++){
+      var d=Math.abs(HR_PATROL[i][1]-z);
+      if(d<bd){ bd=d; b=i; }
+    }
+    return b;
+  }
+  function hrSpawnMonster(){
+    var m=HR.mon; if(!m||HR.phase>=1) return;
+    m.visible=true; m.g.visible=true; m.state='patrol'; m.stun=0; m.alert=false;
+    m.x=0; m.z=-15.4; m.rot=0; m.wp=5; m.wpDir=-1; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0; m.lean=0; m.t=0;
+    HR.monSpawned=true;
+    hrSfx('scream'); shake=Math.max(shake,0.30);
+    message('走廊尽头……有什么东西，拖着脚走过来了。', true);
+  }
+  function hrFinalChase(){
+    var m=HR.mon; if(!m) return;
+    HR.phase=1; HR.finalT=0;
+    var tz=player.pos.z+9; if(tz>15.2) tz=15.2; if(tz<-15) tz=-15;
+    m.visible=true; m.g.visible=true; m.state='chase'; m.stun=0; m.alert=false;
+    m.x=0; m.z=tz; m.rot=0; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0;
+    HR.san=Math.max(HR.san,62); player.stamina=100;
+    hrSfx('scream'); shake=Math.max(shake,0.45);
+    message('电梯门禁解开了——它就在你身后，快跑！', true);
+    hrUpdateHud();
+  }
+  function hrCatchPlayer(){
+    if(HR.dying||HR.escaping||HR.phase>=2) return;
+    HR.dying=true; HR.dieT=0.9;
+    hrSfx('scream'); shake=Math.max(shake,0.9);
+    drawScareFace();
+    var js=$('horrorJumpscare'); if(js) js.classList.add('on');
+    message('……它抓住你了', true);
+  }
+  function hrStunMonster(){
+    var m=HR.mon; if(!m||!m.visible) return;
+    m.stun=2.6; m.stunT=2.6;
+    m.loseT=0; m.path=null;
+    if(HR.phase<1){ m.state='patrol'; m.alert=false; m.wp=hrPatrolNearest(m.x,m.z); m.path=null; }
+    var dir=lookDir();
+    var bx=m.x+dir.x*0.9, bz=m.z+dir.z*0.9;
+    if(!hrBlocked(bx,m.z,m.r)) m.x=bx;
+    if(!hrBlocked(m.x,bz,m.r)) m.z=bz;
+    hrSfx('hit'); shake=Math.max(shake,0.32);
+    HR.san=Math.max(22,HR.san-6);
+    message('子弹只是让它歪了一下——趁现在，跑！', true);
+  }
+  function hrShoot(){
+    if(!HR.active||HR.phase>=2||HR.escaping) return;
+    var m=HR.mon; if(!m) return;
+    if(m.visible&&m.stun<=0){
+      var dir=lookDir(), o=camera.position;
+      var tx=m.x-o.x, ty=1.45-o.y, tz=m.z-o.z;
+      var t=tx*dir.x+ty*dir.y+tz*dir.z;
+      if(t>0.4&&t<30){
+        var px=o.x+dir.x*t, py=o.y+dir.y*t, pz=o.z+dir.z*t;
+        var dperp=Math.sqrt((px-m.x)*(px-m.x)+(pz-m.z)*(pz-m.z)+(py-1.36)*(py-1.36));
+        if(dperp<0.66){ hrStunMonster(); }
+      }
+    }
+    if(m.visible&&HR.phase<1&&m.state!=='chase'){ m.alert=true; }
+  }
+
+  /* ---------- 怪物逐帧 ---------- */
+  function hrMonsterTick(dt){
+    var m=HR.mon; if(!m||!m.visible) return;
+    var px=player.pos.x, pz=player.pos.z;
+    var d=Math.hypot(px-m.x,pz-m.z);
+    HR.monDist=d;
+    if(m.stun>0){
+      m.stun=Math.max(0,m.stun-dt);
+      hrMonsterPose(m,dt,d);
+      return;
+    }
+    if(HR.phase>=1){
+      m.state='chase'; HR.finalT+=dt;
+    }else if(m.state==='chase'){
+      if(d>26){ m.state='patrol'; m.path=null; m.wp=hrPatrolNearest(m.x,m.z); m.wpDir=(Math.random()<0.5?1:-1); }
+      else{
+        var los=hrLOS(m.x,m.z,px,pz);
+        if(los&&d<22) m.loseT=0; else m.loseT+=dt;
+        if(m.loseT>4.5){ m.state='patrol'; m.path=null; m.loseT=0; m.wp=hrPatrolNearest(m.x,m.z); m.wpDir=(Math.random()<0.5?1:-1); }
+      }
+    }else{
+      var rr=HR.torchOn?15.5:8.5;
+      if(m.alert||(d<rr&&hrLOS(m.x,m.z,px,pz))){
+        m.state='chase'; m.loseT=0; m.path=null; m.alert=false;
+        hrSfx('sting'); shake=Math.max(shake,0.24);
+        message('它看见你了——跑！', true);
+      }
+    }
+    var chase=(m.state==='chase')||HR.phase>=1;
+    var spd;
+    if(HR.phase>=1) spd=4.72+Math.min(1.1,HR.finalT*0.045);
+    else if(chase) spd=3.45+HR.fragments*0.25;
+    else spd=1.22;
+    var tx,tz;
+    if(chase){
+      m.pathT-=dt;
+      if(m.pathT<=0||!m.path||!m.path.length){ m.pathT=0.35; m.path=hrBuildPath(m.x,m.z,px,pz); }
+      while(m.path.length>1&&Math.hypot(m.path[0].x-m.x,m.path[0].z-m.z)<0.55) m.path.shift();
+      var tp=m.path[0]||{x:px,z:pz};
+      tx=tp.x; tz=tp.z;
+    }else{
+      var wp=HR_PATROL[m.wp];
+      if(Math.hypot(wp[0]-m.x,wp[1]-m.z)<0.5){
+        m.wp+=m.wpDir;
+        if(m.wp>=HR_PATROL.length){ m.wp=HR_PATROL.length-1; m.wpDir=-1; }
+        if(m.wp<0){ m.wp=0; m.wpDir=1; }
+        wp=HR_PATROL[m.wp];
+      }
+      tx=wp[0]; tz=wp[1];
+    }
+    var vx=tx-m.x, vz=tz-m.z, vl=Math.hypot(vx,vz);
+    if(vl>0.01){
+      var ux=vx/vl, uz=vz/vl, step=spd*dt;
+      var nx=m.x+ux*step, nz=m.z+uz*step;
+      var moved=false;
+      if(!hrBlocked(nx,m.z,m.r)){ m.x=nx; moved=true; }
+      if(!hrBlocked(m.x,nz,m.r)){ m.z=nz; moved=true; }
+      if(!moved){
+        var sx=-uz*step*0.75, sz=ux*step*0.75;
+        if(!hrBlocked(m.x+sx,m.z+sz,m.r)){ m.x+=sx; m.z+=sz; m.stuckT=(m.stuckT||0)+dt; }
+        else if(!hrBlocked(m.x-sx,m.z-sz,m.r)){ m.x-=sx; m.z-=sz; m.stuckT=(m.stuckT||0)+dt; }
+        else m.stuckT=(m.stuckT||0)+dt;
+      }else m.stuckT=0;
+      m.rot=hrAngLerp(m.rot,Math.atan2(ux,uz),Math.min(1,dt*5.5));
+    }
+    if(m.stuckT>2.6&&HR.phase>=1){
+      m.x=0; m.z=Math.max(-14,Math.min(14,m.z)); m.stuckT=0; m.path=null;
+    }
+    if(d<1.28&&!HR.escaping&&!HR.dying&&gameState==='playing'&&!player.dead) hrCatchPlayer();
+    hrMonsterPose(m,dt,d);
+  }
+  function hrMonsterPose(m,dt,d){
+    m.t+=dt;
+    var g=m.g;
+    var chase=(m.state==='chase')||HR.phase>=1;
+    var k=Math.min(1,dt*8);
+    var targetLean=(m.stun>0?0.95:(chase?0.28:0.06));
+    m.lean+=(targetLean-m.lean)*k;
+    var bob=chase?Math.sin(m.t*11)*0.035:Math.sin(m.t*3.4)*0.015;
+    g.position.set(m.x, bob-(m.stun>0?0.30:0), m.z);
+    g.rotation.y=m.rot; g.rotation.x=m.lean;
+    if(m.stun>0){
+      m.armL.rotation.x+=((-0.15)-m.armL.rotation.x)*k;
+      m.armR.rotation.x+=((-0.15)-m.armR.rotation.x)*k;
+      m.legL.rotation.x=0; m.legR.rotation.x=0;
+      m.head.rotation.x=0.5;
+    }else{
+      var sw=Math.sin(m.t*(chase?11:4.5));
+      m.legL.rotation.x=sw*(chase?0.75:0.42);
+      m.legR.rotation.x=-sw*(chase?0.75:0.42);
+      m.armL.rotation.x+=((chase?-1.15+sw*0.18:0.06+sw*0.12)-m.armL.rotation.x)*k;
+      m.armR.rotation.x+=((chase?-1.25-sw*0.18:0.04-sw*0.12)-m.armR.rotation.x)*k;
+      m.head.rotation.x=chase?-0.12:Math.sin(m.t*1.3)*0.1;
+      m.head.rotation.z=chase?Math.sin(m.t*5.5)*0.10:0.16;
+    }
+    try{ m.eyeMat.color.setHex(m.stun>0?0x5a7f9a:0xff2a22); }catch(e){}
+  }
+
+  /* ---------- 每帧总控（由 animate 渲染前调用） ---------- */
+  function horrorTick(dt){
+    if(gameMode!=='horror') return;
+    if(!HR.envApplied&&HR.envSaved){ /* 被恢复过 */ }
+    var playing=(gameState==='playing'&&!player.dead&&!player.won);
+    try{ hrAudioTick(dt,playing); }catch(e){}
+    if(!HR.active){ return; }
+    if(!playing){
+      if(gameState==='over'){ hrHideOverlays(); }
+      return;
+    }
+    HR.t+=dt;
+    var t=HR.t;
+    /* 开场自动关门（14 秒后自动开始，不等点击） */
+    if(HR.intro){ HR.introT-=dt; if(HR.introT<=0) hrCloseIntro(); }
+    /* 定时器 */
+    for(var ti=HR.timers.length-1;ti>=0;ti--){
+      var tm=HR.timers[ti]; tm.t-=dt;
+      if(tm.t<=0){ HR.timers.splice(ti,1); try{ tm.fn(); }catch(e){} }
+    }
+    if(HR.dying){
+      HR.dieT-=dt;
+      shake=Math.max(shake,0.25);
+      if(HR.dieT<=0){ horrorFinish(false); }
+      return;
+    }
+    /* 灯光 */
+    hrLightsTick(dt,t);
+    /* 手电 */
+    if(HR.torchOn){
+      HR.battery=Math.max(0,HR.battery-dt*0.50);
+      if(HR.battery<=0){
+        HR.torchOn=false;
+        var tb=$('hrTorchBtn'); if(tb) tb.classList.add('off');
+        message('手电没电了！摸黑找电池，或者先躲起来', true);
+        hrUpdateHud();
+      }
+    }
+    if(hrTorch&&hrFill){
+      if(HR.torchOn){
+        var low=HR.battery<18;
+        var kk=1;
+        if(low) kk=(Math.random()<0.82?0.62+Math.random()*0.38:0.12);
+        if(HR.phase>=1&&Math.random()<0.035) kk*=0.35;
+        hrTorch.visible=true; hrTorch.intensity=2.5*kk;
+        flashlight.intensity=0.85*kk+(HR.phase>=1?0.08:0);
+      }else{
+        hrTorch.intensity=0; hrTorch.visible=false;
+        flashlight.intensity=0.05;
+      }
+    }
+    /* 拾取物光环 */
+    for(var ii=0;ii<HR.items.length;ii++){
+      var it=HR.items[ii]; if(it.taken) continue;
+      it.mesh.rotation.y+=dt*0.9;
+      it.group.position.y=it.baseY+Math.sin(t*2.1+it.tag)*0.035;
+      if(it.sprite&&it.sprite.material) it.sprite.material.opacity=0.40+0.20*Math.sin(t*2.6+it.tag);
+    }
+    /* 怪物 */
+    if(HR.mon) hrMonsterTick(dt);
+    /* 电梯门动画 */
+    if(HR.doorAnim>0&&HR.phase!==2){
+      HR.doorAnim=Math.min(1,HR.doorAnim+dt/0.8);
+      var dk=1-Math.pow(1-HR.doorAnim,3);
+      if(HR.doorL) HR.doorL.position.z=-11.7-0.93*dk;
+      if(HR.doorR) HR.doorR.position.z=-10.7+0.93*dk;
+      if(HR.doorLight) HR.doorLight.intensity=1.2*dk;
+      if(HR.doorAnim>=1&&!HR.escaped){
+        HR.escaped=true; HR.phase=2;
+        hrTimer(0.35,function(){ if(HR.active&&gameState==='playing') horrorFinish(true); });
+        hrUpdateHud();
+      }
+    }
+    /* 提示与交互文字 */
+    var act=hrFindAction();
+    var pr=$('hrPrompt');
+    if(pr){
+      if(act&&!HR.escaping&&!HR.intro){
+        var lab=act.label;
+        if(isTouch&&act.type==='exit') lab='点右边「交互」键：'+lab;
+        else if(isTouch) lab='点右边「交互」键：'+lab;
+        if(pr.textContent!==lab) pr.textContent=lab;
+        pr.classList.add('on');
+      }else pr.classList.remove('on');
+    }
+    /* 字幕计时 */
+    if(HR.subT>0){ HR.subT-=dt; if(HR.subT<=0){ var se=$('horrorSub'); if(se) se.classList.remove('on'); } }
+    /* 威胁值 / 心跳 / 滤镜 */
+    var m=HR.mon, th=0;
+    if(m&&m.visible&&m.stun<=0){
+      var d=HR.monDist;
+      if(m.state==='chase'||HR.phase>=1) th=Math.max(0,Math.min(1,1-(d-1.2)/15));
+      else th=Math.max(0,Math.min(0.45,0.45-d/22));
+    }
+    HR.threat=th;
+    hrUpdateFx(dt,th,t);
+    /* 理智（沿用原版理智条显示） */
+    var sd=0;
+    if(!HR.torchOn) sd-=0.9;
+    if(HR.phase>=1) sd-=1.4;
+    if(th>0.35) sd-=2.0*th;
+    if(th<0.12) sd+=1.6;
+    HR.san=Math.max(24,Math.min(100,HR.san+sd*dt));
+    sanity=HR.san;
+    /* 环境随机声 */
+    HR.creakT-=dt;
+    if(HR.creakT<=0){ HR.creakT=6+Math.random()*9; if(Math.random()<0.55) hrSfx('creak'); else hrThump(0.16+Math.random()*0.12); }
+    if(HR.phase>=1){
+      HR.whisperT-=dt;
+      if(HR.whisperT<=0){ HR.whisperT=7+Math.random()*6; hrSfx('sting'); }
+    }
+    /* 时不时闪一下灯 */
+    if(HR.dust){ HR.dust.position.y=Math.sin(t*0.35)*0.06; HR.dust.position.x=Math.cos(t*0.2)*0.05; }
+    /* HUD */
+    hrUpdateHud();
+    var lt=$('hrLockTip');
+    if(lt){
+      if(!isTouch&&gameState==='playing'&&!locked&&!HR.intro&&!(window.__HR&&window.__HR.escaping)) lt.classList.add('on');
+      else lt.classList.remove('on');
+    }
+    /* 电梯门禁面板呼吸 */
+    if(HR.panelGlow&&HR.panelGlow.color&&HR.fragments>=3&&HR.phase<1){
+      HR.panelGlow.intensity=0.3+0.18*Math.sin(t*4);
+    }
+  }
+  function hrUpdateFx(dt,th,time){
+    try{
+      var vig=$('horrorVig'), red=$('horrorRed'), grain=$('horrorGrain');
+      if(vig) vig.style.opacity=(0.80+0.10*th-(HR.torchOn?0.16:0)).toFixed(3);
+      if(red){
+        var r=th*0.85+(HR.phase>=1?0.10:0)+(HR.san<42?(42-HR.san)/42*0.35:0)+(HR.dying?0.5:0);
+        red.style.opacity=Math.max(0,Math.min(0.96,r)).toFixed(3);
+      }
+      if(grain) grain.style.opacity=(0.055+th*0.22+(HR.phase>=1?0.05:0)).toFixed(3);
+      var sfx=document.getElementById('sanFx'); if(sfx) sfx.style.opacity=((100-HR.san)/100*0.16).toFixed(3);
+      if(HR.threat>0.12){
+        HR.heartT-=dt;
+        if(HR.heartT<=0){
+          HR.heartT=1.15-HR.threat*0.72;
+          hrThump(0.20+HR.threat*0.30);
+        }
+      }
+      /* 恐惧时轻微镜头抖（写进 shake 由主循环应用） */
+      if(th>0.55) shake=Math.max(shake,0.05*th);
+      /* 低理智低语 */
+      if(HR.threat<0.2&&HR.san<52&&HR.subT<=0){
+        HR.whisperT=(HR.whisperT||12)-dt;
+        if(HR.whisperT<=0){
+          HR.whisperT=13+Math.random()*10;
+          var lines=['……七楼……别开灯……','……爸爸……我冷……','……它就在走廊里……','……别回头……','……留下来……病就好了……'];
+          hrSub('','<span style="opacity:.82">'+lines[Math.floor(Math.random()*lines.length)]+'</span>',3.4);
+        }
+      }
+    }catch(e){}
+  }
+
+  /* ---------- 初始化 DOM 依赖（grain 贴图 / 按钮绑定） ---------- */
+  function initDom(){
+    try{
+      var g=$('horrorGrain');
+      if(g){
+        var c=document.createElement('canvas'); c.width=120; c.height=120;
+        var x=c.getContext('2d'), im=x.createImageData(120,120);
+        for(var i=0;i<im.data.length;i+=4){
+          var v=Math.random()<0.5?255:0;
+          im.data[i]=v; im.data[i+1]=v; im.data[i+2]=v; im.data[i+3]=Math.floor(Math.random()*110);
+        }
+        x.putImageData(im,0,0);
+        try{ g.style.backgroundImage='url('+c.toDataURL('image/png')+')'; }catch(e){}
+      }
+      var go=$('hrIntroGo'); if(go) go.onclick=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); hrCloseIntro(); };
+      var hq=$('hrQuitPauseBtn');
+      if(hq) hq.onclick=function(ev){
+        if(ev&&ev.preventDefault) ev.preventDefault();
+        try{ hrCleanup(false); }catch(e){}
+        try{ var st=$('settings'); if(st) st.classList.add('hide'); }catch(e){}
+        try{ if(typeof exQuitAsk==='function') exQuitAsk(); }catch(e){}
+      };
+      var tb=$('hrTorchBtn');
+      if(tb){
+        tb.onclick=function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } hrToggleTorch(); };
+        tb.ontouchstart=function(ev){ ev.stopPropagation(); };
+      }
+      drawScareFace();
+    }catch(e){}
+  }
+  initDom();
+
+  /* ---------- 导出 ---------- */
+  window.__hrStart=startHorror;
+  window.__hrUseMap=hrUseMap;
+  window.__hrLeaveMap=hrLeaveMap;
+  window.__hrSceneRestore=hrSceneRestore;
+  window.__hrCleanup=hrCleanup;
+  window.__hrTick=horrorTick;
+  window.__hrShoot=hrShoot;
+  window.__hrNear=hrNear;
+  window.__hrInteract=hrInteract;
+  window.__hrToggleTorch=hrToggleTorch;
+  window.__hrTest={ buildPath:hrBuildPath, spawnMonster:hrSpawnMonster, finalChase:hrFinalChase, pick:hrPick, findAction:hrFindAction, blocked:hrBlocked };
+})();
+window.__plDenied=false;
+function hrTryLock(){
+  if(isTouch) return;
+  try{
+    if(typeof renderer==='undefined'||!renderer||!renderer.domElement) return;
+    if(typeof renderer.domElement.requestPointerLock!=='function'){ window.__plDenied=true; return; }
+    window.__plDenied=false;
+    var p=renderer.domElement.requestPointerLock();
+    /* 3.125：只有浏览器根本不支持指针锁定时才退回“自由鼠标”模式；没用户手势/刚按过 ESC 的临时失败不算，点一下画面就能重新锁定 */
+    if(p&&p.catch) p.catch(function(){});
+  }catch(e){}
+}
+
+(function(){
+  try{
+    window.__hrTryLock=hrTryLock;
+    var b=document.getElementById('btnHorror');
+    if(b) b.onclick=function(){ if(inCoop()){ toast('恐怖模式只能单人玩（先退出联机房间）'); return; } startGame('horror'); };
+  }catch(e){}
+})();
+
 </script>
 </body>
 </html>
