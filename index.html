@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.144 -->
+<!-- 版本编号：3.145 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.144]</title>
+<title>屎命召唤：机长突围 2 [3.145]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -681,13 +681,39 @@
     #btnScope{right:14px;bottom:300px;width:52px;height:52px;font-size:11px}
   }
 
-  /* ===== 自定义键位 ===== */
-  #keyEditBar{position:fixed;left:0;top:0;right:0;z-index:190;display:flex;align-items:center;justify-content:center;gap:8px;
-    padding:6px 10px;background:rgba(10,10,12,.86);border-bottom:1px solid #333;color:#eee;font-size:12px}
+  /* ===== 3.145 自定义键位（重做：所有触屏键可见可拖、拖动不被 !important 布局挡住、横竖屏分别保存、重叠提醒） ===== */
+  #keyEditBar{position:fixed;left:0;top:0;right:0;z-index:190;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    padding:7px 10px;background:rgba(8,11,15,.94);border-bottom:1px solid #33424f;color:#e8f1f7;font-size:12px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
   #keyEditBar.hide{display:none}
-  #keyEditBar .ke-tip{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.keyedit .touch{outline:2px dashed rgba(255,255,255,.6);outline-offset:2px;touch-action:none;z-index:120}
-  body.keyedit #crosshair,body.keyedit #hint{display:none!important}
+  #keyEditBar .ke-tip{opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(58vw,560px)}
+  #keyEditBar .ke-ori{font-size:11px;color:#8fe0ff;border:1px solid #2b5a78;background:rgba(35,95,130,.25);padding:2px 8px;border-radius:99px}
+  #keyEditBar .ke-pick{max-width:136px;height:27px;background:#121b23;color:#d3e9f7;border:1px solid #35566f;border-radius:7px;font-size:11px;padding:1px 4px;outline:none}
+  #keyEditShade{position:fixed;inset:0;z-index:105;background:
+    radial-gradient(ellipse at 50% 44%,rgba(22,34,44,.92) 0%,rgba(6,9,13,.975) 62%,rgba(2,3,5,.995) 100%);
+    pointer-events:none}
+  #keyEditShade.hide{display:none}
+  #keyEditShade::before{content:"";position:absolute;inset:52px 14px 14px 14px;border:1px dashed rgba(120,170,200,.22);border-radius:16px;
+    background-image:linear-gradient(rgba(120,170,200,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,200,.055) 1px,transparent 1px);
+    background-size:44px 44px}
+  #keyEditShade::after{content:"安全区 · 把常用键放在拇指够得到的位置";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+    font-size:10px;letter-spacing:1px;color:rgba(150,190,215,.42);white-space:nowrap}
+  body.keyedit #game,body.keyedit #horrorVig,body.keyedit #horrorRed,body.keyedit #horrorGrain,body.keyedit #horrorHud,
+  body.keyedit #horrorSub,body.keyedit #horrorJumpscare,body.keyedit #horrorIntro,body.keyedit #crosshair,body.keyedit #hint,
+  body.keyedit .hud:not(#toast),body.keyedit #exQuitBtn,body.keyedit #exMapBtn,body.keyedit #bagBtn,body.keyedit #exInspBtn,body.keyedit #exSkillBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  body.keyedit #toast{z-index:260!important}
+  body.keyedit .touch,body.keyedit #hrTorchBtn{outline:2px dashed rgba(170,215,240,.62);outline-offset:2px;touch-action:none;
+    z-index:120!important;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4)}
+  body.keyedit .touch.ke-drag,body.keyedit #hrTorchBtn.ke-drag{outline:3px solid #ffd76a!important;z-index:155!important;
+    box-shadow:0 0 0 4px rgba(255,215,106,.22),0 0 26px rgba(255,190,70,.5),0 6px 18px rgba(0,0,0,.55)!important;filter:brightness(1.12)}
+  body.keyedit .touch.ke-overlap,body.keyedit #hrTorchBtn.ke-overlap{outline-color:#ff5f52!important}
+  body.keyedit .touch.ke-drag.ke-overlap,body.keyedit #hrTorchBtn.ke-drag.ke-overlap{outline-color:#ff5f52!important}
+  body.keyedit #btnSkill1::before,body.keyedit #btnSkill2::before,body.keyedit #btnSkill3::before,
+  body.keyedit #joyMove::before,body.keyedit #btnKnife::before,body.keyedit #hrTorchBtn::before{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#101a22;border:1px solid #3b607c;color:#bfe6ff;
+    font-size:9px;line-height:1.2;padding:1px 5px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:2}
+  body.keyedit #btnSkill1::before{content:"技能1"} body.keyedit #btnSkill2::before{content:"技能2"} body.keyedit #btnSkill3::before{content:"技能3"}
+  body.keyedit #joyMove::before{content:"移动"} body.keyedit #btnKnife::before{content:"近战"} body.keyedit #hrTorchBtn::before{content:"手电 · 恐怖"}
+  body.keyedit #btnRun::after,body.keyedit #btnJump::after{content:""}
 /* ===== 3.91 搜打撤基地 / 容器搜索 / 退出按钮 ===== */
   #exQuitBtn{position:fixed;left:122px;top:12px;z-index:30;background:rgba(120,20,20,.62);border:1px solid #a33;color:#ffd9d9;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
   @media (max-width:900px),(max-height:480px){ #exQuitBtn{left:auto;right:8px;top:132px;padding:5px 9px;font-size:12px;border-radius:6px} }
@@ -1711,7 +1737,7 @@ body.horrorMode:not(.touch-mode) #horrorHud.on #hrPcKeys{display:block;position:
     <div class="hr-intro-foot">电脑：WASD 移动 · 鼠标转视角（点击任意处 / 空格 推门） · 左键开火（只能击退它） · 右键机瞄 · Shift 跑 · 空格 跳 · E 交互 · F 手电（T 也行） · R 换弹 · 1 急救包 · ESC 暂停<br>手机：左下摇杆 · 右下开火 · 交互键拾取/启动电梯 · 左下 🔦 开关手电　建议戴耳机</div>
   </div>
 </div>
-<button id="hrTorchBtn" type="button" title="手电">🔦</button>
+<button id="hrTorchBtn" class="touch" type="button" title="手电">🔦</button>
 
 <div id="damage"></div>
 <div id="lowHp"></div>
@@ -1829,7 +1855,7 @@ body.horrorMode:not(.touch-mode) #horrorHud.on #hrPcKeys{display:block;position:
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.144</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.145</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -1945,7 +1971,9 @@ body.horrorMode:not(.touch-mode) #horrorHud.on #hrPcKeys{display:block;position:
 </div>
 
 <div id="keyEditBar" class="hide">
-  <span class="ke-tip">拖动按钮摆到顺手的位置</span>
+  <span class="ke-tip" id="keTip">拖动按钮摆到顺手的位置</span>
+  <span class="ke-ori" id="keOrient">横屏布局</span>
+  <select id="kePick" class="ke-pick" title="快速选择要调的键"><option value="">快速选择键…</option></select>
   <button class="mini-btn" id="keyEditReset">恢复默认</button>
   <button class="mini-btn" id="keyEditCancel">取消</button>
   <button class="mini-btn" id="keyEditSave" style="background:#2e7d32;border-color:#66bb6a;color:#fff">保存</button>
@@ -2374,7 +2402,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.144";
+const VERSION="3.145";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -19605,90 +19633,235 @@ function pauseGame(){ if(gameState!=="playing")return; scopeOff(); gameState="pa
 function resumeGame(){ closeSettings(); }
 document.getElementById('settingBtn').onclick=()=>openSettings("menu");
 document.getElementById('settingsBack').onclick=closeSettings;
-/* ===== 自定义键位：拖动触屏按钮摆位置，存本机，转屏/换设备比例也跟着缩放 ===== */
-let keyLayout=null;
-try{ keyLayout=JSON.parse(localStorage.getItem('poo2_keys')||'null'); }catch(e){ keyLayout=null; }
-let keyEdit=false, keyDrag=null, keyMoved=new Set(), keyEditHadMenu=false;
-function keyLayoutEls(){ return Array.prototype.slice.call(document.querySelectorAll('.touch')); }
+/* ===== 3.145 自定义键位（重做）：所有触屏键（含手电）可见可拖；拖动用 !important 覆盖安全布局；
+   横屏/竖屏分开保存；重叠提醒；取消/重置不误提交；电脑端改为固定键位说明 ===== */
+let keyLayoutV2={landscape:{},portrait:{}};
+(function(){
+  try{
+    const raw=JSON.parse(localStorage.getItem('poo2_keys')||'null');
+    if(raw&&raw.v===2){ keyLayoutV2.landscape=raw.landscape||{}; keyLayoutV2.portrait=raw.portrait||{}; }
+    else if(raw&&typeof raw==='object'){
+      Object.keys(raw).forEach(function(k){ if(raw[k]&&typeof raw[k].x==='number'){ keyLayoutV2.landscape[k]=raw[k]; keyLayoutV2.portrait[k]=raw[k]; } });
+    }
+  }catch(e){}
+})();
+let keyEdit=false, keyDrag=null, keyMoved=new Set(), keyEditHadMenu=false, keyEditBackup=null, keyWasReset=false, keyEditShade=null;
+const keyEditOrig=new WeakMap();
+const KEY_LAYOUT_NAMES={joyMove:'移动摇杆',btnFire:'开火',btnReload:'换弹',btnMed:'打药',btnInteract:'交互 / 拾取',btnRescue:'救援',btnMark:'标点',btnGrenade:'手雷',btnScope:'开镜',btnKnife:'近战刀',btnSwap:'换枪',btnTrap:'屎雷',btnSlide:'滑铲',btnRun:'奔跑',btnJump:'跳跃',btnSkill1:'技能 1',btnSkill2:'技能 2',btnSkill3:'技能 3',hrTorchBtn:'手电（恐怖模式）'};
+function keyOrient(){ return window.innerWidth>window.innerHeight?'landscape':'portrait'; }
+function keyOrientLabel(){ return keyOrient()==='landscape'?'横屏布局':'竖屏布局'; }
+function keyLayoutEls(){ return Array.prototype.slice.call(document.querySelectorAll('.touch, #hrTorchBtn')); }
+function keyElName(el){ return KEY_LAYOUT_NAMES[el.id]||el.id; }
+function keyLayoutClearStyle(el){
+  ['left','top','right','bottom','transform'].forEach(function(p){ el.style.removeProperty(p); });
+}
 function applyKeyLayout(){
+  const cur=keyLayoutV2[keyOrient()]||{};
   keyLayoutEls().forEach(function(el){
-    const f=keyLayout&&keyLayout[el.id];
+    const f=cur[el.id];
     if(f){
       el.style.setProperty('left',(f.x*100).toFixed(2)+'%','important'); el.style.setProperty('top',(f.y*100).toFixed(2)+'%','important');
       el.style.setProperty('right','auto','important'); el.style.setProperty('bottom','auto','important'); el.style.setProperty('transform','translate(-50%,-50%)','important');
     }else{
-      el.style.left=''; el.style.top=''; el.style.right=''; el.style.bottom=''; el.style.transform='';
+      keyLayoutClearStyle(el);
     }
   });
 }
+function keyEditTip(txt){ const e=document.getElementById('keTip'); if(e) e.textContent=txt; }
+function keyEditUpdateOrient(){ const e=document.getElementById('keOrient'); if(e) e.textContent=keyOrientLabel(); }
+function keyEditForceShow(){
+  keyLayoutEls().forEach(function(el){
+    if(!keyEditOrig.has(el)){
+      const o={};
+      ['display','visibility','opacity','pointer-events'].forEach(function(p){ o[p]=[el.style.getPropertyValue(p),el.style.getPropertyPriority(p)]; });
+      keyEditOrig.set(el,o);
+    }
+    el.style.setProperty('display','flex','important');
+    el.style.setProperty('visibility','visible','important');
+    el.style.setProperty('opacity','1','important');
+    el.style.setProperty('pointer-events','auto','important');
+  });
+}
+function keyEditRestoreShow(){
+  keyLayoutEls().forEach(function(el){
+    const o=keyEditOrig.get(el);
+    if(o){
+      ['display','visibility','opacity','pointer-events'].forEach(function(p){
+        const v=o[p]||['',''];
+        if(v[0]) el.style.setProperty(p,v[0],v[1]); else el.style.removeProperty(p);
+      });
+      keyEditOrig.delete(el);
+    }
+    el.classList.remove('ke-drag','ke-overlap');
+    if(!keyDrag||keyDrag.el!==el) el.style.removeProperty('z-index');
+  });
+}
+function keyEditFillPick(){
+  const sel=document.getElementById('kePick'); if(!sel) return;
+  sel.innerHTML='<option value="">快速选择键…</option>';
+  keyLayoutEls().forEach(function(el){
+    if(!el.id) return;
+    const o=document.createElement('option'); o.value=el.id; o.textContent=keyElName(el); sel.appendChild(o);
+  });
+  sel.value='';
+}
+function keyEditBringFront(el){
+  keyLayoutEls().forEach(function(o){ if(o!==el) o.style.removeProperty('z-index'); });
+  if(el) el.style.setProperty('z-index','150','important');
+}
+function keyEditOverlapScan(){
+  const pairs=[];
+  if(!keyEdit) return pairs;
+  const els=keyLayoutEls().filter(function(el){ const r=el.getBoundingClientRect(); return r.width>1&&r.height>1; });
+  const rects=els.map(function(el){ return {el:el,r:el.getBoundingClientRect()}; });
+  const bad=new Set();
+  for(let i=0;i<rects.length;i++) for(let j=i+1;j<rects.length;j++){
+    const a=rects[i].r, b=rects[j].r;
+    const ox=Math.min(a.right,b.right)-Math.max(a.left,b.left)-3;
+    const oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)-3;
+    if(ox>0&&oy>0){
+      const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
+      const rr=(Math.min(a.width,a.height)+Math.min(b.width,b.height))/2*0.78;
+      if(Math.hypot(dx,dy)<rr){ bad.add(rects[i].el); bad.add(rects[j].el); pairs.push([keyElName(rects[i].el),keyElName(rects[j].el)]); }
+    }
+  }
+  rects.forEach(function(o){ o.el.classList.toggle('ke-overlap',bad.has(o.el)&&!o.el.classList.contains('ke-drag')); });
+  return pairs;
+}
+function keyEditRefreshOverlap(draggingEl){
+  const pairs=keyEditOverlapScan();
+  if(keyDrag&&draggingEl){
+    keyEditTip('正在移动：'+keyElName(draggingEl)+' · '+keyOrientLabel()+(pairs.length?' · 红框表示重叠':''));
+  }
+}
 function startKeyEdit(){
-  if(!document.body.classList.contains('touch-mode')){ toast('自定义键位只在手机触屏上可用'); return; }
-  keyEdit=true; keyMoved=new Set(); keyDrag=null;
+  if(!document.body.classList.contains('touch-mode')){
+    toast('电脑端键位固定为标准键位（WASD / Shift / 空格 / E / F / R / 1 / ESC）');
+    return;
+  }
+  if(keyEdit) return;
+  keyEdit=true; keyMoved=new Set(); keyDrag=null; keyWasReset=false;
+  try{ keyEditBackup=JSON.parse(JSON.stringify(keyLayoutV2)); }catch(e){ keyEditBackup={landscape:{},portrait:{}}; }
   keyEditHadMenu=document.body.classList.contains('in-menu');
   document.body.classList.remove('in-menu');
   document.body.classList.add('keyedit');
   document.getElementById('settings').classList.add('hide');
+  if(!keyEditShade){ keyEditShade=document.createElement('div'); keyEditShade.id='keyEditShade'; keyEditShade.className='keyedit hide'; document.body.appendChild(keyEditShade); }
+  keyEditShade.classList.remove('hide');
   document.getElementById('keyEditBar').classList.remove('hide');
+  keyEditUpdateOrient();
   applyKeyLayout();
+  keyEditForceShow();
+  keyEditFillPick();
+  keyEditRefreshOverlap();
+  keyEditTip('拖动按钮摆位置 · 横竖屏分开保存');
 }
 function stopKeyEdit(save){
+  if(!keyEdit) return;
   if(save){
-    const m=Object.assign({},keyLayout||{});
+    const ori=keyOrient();
+    const prev=keyWasReset?{}:Object.assign({},keyLayoutV2[ori]||{});
     keyMoved.forEach(function(id){
       const el=document.getElementById(id); if(!el) return;
       const r=el.getBoundingClientRect(); if(r.width<1) return;
-      m[id]={x:+(((r.left+r.width/2)/innerWidth).toFixed(3)), y:+(((r.top+r.height/2)/innerHeight).toFixed(3))};
+      prev[id]={x:+(((r.left+r.width/2)/Math.max(1,window.innerWidth)).toFixed(3)), y:+(((r.top+r.height/2)/Math.max(1,window.innerHeight)).toFixed(3))};
     });
-    keyLayout=m;
-    try{ localStorage.setItem('poo2_keys',JSON.stringify(m)); }catch(e){}
-    toast('键位已保存');
-  }else{
+    keyLayoutV2[ori]=prev;
+    try{ localStorage.setItem('poo2_keys',JSON.stringify({v:2,landscape:keyLayoutV2.landscape,portrait:keyLayoutV2.portrait})); }catch(e){}
+    keyEditRestoreShow();
+    keyEdit=false; keyDrag=null;
     applyKeyLayout();
+    toast('键位已保存（'+(ori==='landscape'?'横屏':'竖屏')+'布局）');
+  }else{
+    if(keyEditBackup) keyLayoutV2=keyEditBackup;
+    keyEditRestoreShow();
+    keyEdit=false; keyDrag=null;
+    applyKeyLayout();
+    toast('已取消，键位没改');
   }
-  keyEdit=false; keyDrag=null;
   document.body.classList.remove('keyedit');
   if(keyEditHadMenu) document.body.classList.add('in-menu');
   document.getElementById('keyEditBar').classList.add('hide');
+  if(keyEditShade) keyEditShade.classList.add('hide');
   document.getElementById('settings').classList.remove('hide');
 }
 function resetKeyLayout(){
-  keyLayout=null; keyMoved=new Set();
-  try{ localStorage.removeItem('poo2_keys'); }catch(e){}
-  applyKeyLayout();
+  if(keyEdit){
+    keyWasReset=true; keyMoved=new Set(); keyDrag=null;
+    keyLayoutEls().forEach(function(el){ keyLayoutClearStyle(el); el.classList.remove('ke-drag','ke-overlap'); el.style.removeProperty('z-index'); });
+    setTimeout(function(){ if(keyEdit){ keyEditRefreshOverlap(); } },0);
+    keyEditTip('已恢复默认 · 点「保存」才会生效');
+  }else{
+    keyLayoutV2={landscape:{},portrait:{}};
+    try{ localStorage.removeItem('poo2_keys'); }catch(e){}
+    applyKeyLayout();
+    toast('已恢复默认键位');
+  }
 }
+document.addEventListener('pointerdown',function(e){
+  if(!keyEdit) return;
+  const el=e.target&&e.target.closest?e.target.closest('.touch, #hrTorchBtn'):null; if(!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const r=el.getBoundingClientRect();
+  keyEditBringFront(el);
+  keyDrag={el:el,id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2),moved:false};
+  el.classList.add('ke-drag'); el.classList.remove('ke-overlap');
+  try{ el.setPointerCapture(e.pointerId); }catch(_){}
+  keyEditTip('正在移动：'+keyElName(el)+' · '+keyOrientLabel());
+},true);
+document.addEventListener('pointermove',function(e){
+  if(!keyEdit||!keyDrag||e.pointerId!==keyDrag.id) return;
+  e.preventDefault(); e.stopPropagation();
+  const el=keyDrag.el, w=el.offsetWidth||44, h=el.offsetHeight||44;
+  const barEl=document.getElementById('keyEditBar');
+  const topMin=(barEl&&barEl.offsetHeight?barEl.offsetHeight:44)+h/2+6;
+  let cx=e.clientX-keyDrag.ox, cy=e.clientY-keyDrag.oy;
+  cx=Math.max(w/2+4,Math.min(window.innerWidth-w/2-4,cx));
+  cy=Math.max(topMin,Math.min(window.innerHeight-h/2-4,cy));
+  /* 3.145：必须带 important，3.114 安全布局给很多键写了 left/right/bottom !important，旧版普通内联样式拖不动 */
+  el.style.setProperty('left',cx+'px','important'); el.style.setProperty('top',cy+'px','important');
+  el.style.setProperty('right','auto','important'); el.style.setProperty('bottom','auto','important');
+  el.style.setProperty('transform','translate(-50%,-50%)','important');
+  keyMoved.add(el.id); keyDrag.moved=true;
+  keyEditRefreshOverlap(el);
+},true);
+const endKeyDrag=function(e){
+  if(!keyDrag||e.pointerId!==keyDrag.id) return;
+  const el=keyDrag.el; try{ el.releasePointerCapture(e.pointerId); }catch(_){}
+  el.classList.remove('ke-drag');
+  keyDrag=null;
+  if(keyEdit){ keyEditRefreshOverlap(); keyEditTip('松手放下 · 点「保存」完成'); }
+};
+document.addEventListener('pointerup',endKeyDrag,true);
+document.addEventListener('pointercancel',endKeyDrag,true);
+document.addEventListener('click',function(e){
+  if(!keyEdit) return;
+  if(e.target&&e.target.closest&&e.target.closest('.touch, #hrTorchBtn')){ e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+window.addEventListener('resize',function(){ if(keyEdit){ keyEditUpdateOrient(); return; } applyKeyLayout(); });
+window.addEventListener('orientationchange',function(){ if(keyEdit){ keyEditUpdateOrient(); return; } setTimeout(applyKeyLayout,120); });
 (function(){
-  const b=document.getElementById('setBtnKeys'); if(b) b.onclick=startKeyEdit;
+  const b=document.getElementById('setBtnKeys');
+  if(b){
+    if(!document.body.classList.contains('touch-mode')) b.textContent='键位说明（PC 固定）';
+    b.onclick=function(){
+      if(document.body.classList.contains('touch-mode')){ startKeyEdit(); return; }
+      const hb=document.getElementById('setBtnHelp'); if(hb) hb.click();
+      toast('电脑端键位固定为标准键位：WASD 移动 · Shift 跑 · 空格 跳 · E 交互 · F 手电 · R 换弹 · 1 急救包 · ESC 暂停（手机触屏键位可在手机上自定义）');
+    };
+  }
   const bs=document.getElementById('keyEditSave'); if(bs) bs.onclick=function(){ stopKeyEdit(true); };
   const bc=document.getElementById('keyEditCancel'); if(bc) bc.onclick=function(){ stopKeyEdit(false); };
-  const br=document.getElementById('keyEditReset'); if(br) br.onclick=function(){ resetKeyLayout(); toast('已恢复默认键位'); };
-  document.addEventListener('pointerdown',function(e){
-    if(!keyEdit) return;
-    const el=e.target&&e.target.closest?e.target.closest('.touch'):null; if(!el) return;
-    e.preventDefault(); e.stopPropagation();
-    const r=el.getBoundingClientRect();
-    keyDrag={el:el,id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2)};
-    try{ el.setPointerCapture(e.pointerId); }catch(_){}
-  },true);
-  document.addEventListener('pointermove',function(e){
-    if(!keyEdit||!keyDrag||e.pointerId!==keyDrag.id) return;
-    e.preventDefault();
-    const el=keyDrag.el, w=el.offsetWidth||44, h=el.offsetHeight||44;
-    let cx=e.clientX-keyDrag.ox, cy=e.clientY-keyDrag.oy;
-    cx=Math.max(w/2-6,Math.min(innerWidth-w/2+6,cx));
-    cy=Math.max(h/2-2,Math.min(innerHeight-h/2+6,cy));
-    el.style.left=cx+'px'; el.style.top=cy+'px'; el.style.right='auto'; el.style.bottom='auto';
-    el.style.transform='translate(-50%,-50%)';
-    keyMoved.add(el.id);
-  },true);
-  const endDrag=function(e){
-    if(!keyDrag||e.pointerId!==keyDrag.id) return;
-    const el=keyDrag.el; try{ el.releasePointerCapture(e.pointerId); }catch(_){}
-    keyDrag=null;
+  const br=document.getElementById('keyEditReset'); if(br) br.onclick=function(){ resetKeyLayout(); };
+  const kp=document.getElementById('kePick');
+  if(kp) kp.onchange=function(){
+    if(!keyEdit||!kp.value) return;
+    const el=document.getElementById(kp.value); if(!el) return;
+    keyEditBringFront(el);
+    el.classList.remove('ke-overlap'); el.classList.add('ke-drag');
+    keyEditTip('已置顶选中：'+keyElName(el)+' · 直接拖动它');
+    setTimeout(function(){ if(el){ el.classList.remove('ke-drag'); if(keyEdit) keyEditRefreshOverlap(); } },1100);
   };
-  document.addEventListener('pointerup',endDrag,true);
-  document.addEventListener('pointercancel',endDrag,true);
-  window.addEventListener('resize',applyKeyLayout);
-  window.addEventListener('orientationchange',function(){ setTimeout(applyKeyLayout,120); });
   applyKeyLayout();
 })();
 
@@ -20811,10 +20984,10 @@ syncSettingsUI(); updateHud();
     try{ for(var k=1;k<=4;k++) document.body.classList.remove('hrMood'+k); if(ch>=1&&ch<=4) document.body.classList.add('hrMood'+ch); }catch(e){}
     try{
       if(scene.fog){
-        if(ch===1){ scene.fog.color.setHex(0x030508); scene.fog.far=27; hemi.color.setHex(0x2b3647); }
-        else if(ch===2){ scene.fog.color.setHex(0x04100c); scene.fog.far=24; hemi.color.setHex(0x23463c); }
-        else if(ch===3){ scene.fog.color.setHex(0x100405); scene.fog.far=20; hemi.color.setHex(0x3d2222); }
-        else { scene.fog.color.setHex(0x0b0412); scene.fog.far=22; hemi.color.setHex(0x35284c); }
+        if(ch===1){ scene.fog.color.setHex(0x03070b); scene.fog.far=30; hemi.color.setHex(0x2b3d4d); if(HRX.grade) HRX.grade.set(0.78,1.00,1.14); }
+        else if(ch===2){ scene.fog.color.setHex(0x03110d); scene.fog.far=25; hemi.color.setHex(0x1f4a3f); if(HRX.grade) HRX.grade.set(0.72,1.06,0.99); }
+        else if(ch===3){ scene.fog.color.setHex(0x110506); scene.fog.far=21; hemi.color.setHex(0x432224); if(HRX.grade) HRX.grade.set(1.08,0.82,0.80); }
+        else { scene.fog.color.setHex(0x0b0616); scene.fog.far=23; hemi.color.setHex(0x392b54); if(HRX.grade) HRX.grade.set(0.92,0.80,1.14); }
       }
     }catch(e){}
     try{
@@ -20840,59 +21013,330 @@ syncSettingsUI(); updateHud();
   }
   function rand(a,b){ return a+Math.random()*(b-a); }
 
+  /* ===== 3.145 病栋材质升级：高分辨率水磨石/旧瓷砖、起皮墙面、矿棉板吊顶 + 辅助贴图 ===== */
   function makeFloorTex(){
-    return makeTex(256,256,function(g,w,h){
-      g.fillStyle='#202526'; g.fillRect(0,0,w,h);
+    return makeTex(512,512,function(g,w,h){
+      g.fillStyle='#080b0c'; g.fillRect(0,0,w,h);
+      var T=128;
       for(var i=0;i<4;i++) for(var j=0;j<4;j++){
-        var x=i*64, y=j*64;
-        g.fillStyle=(i+j)%2?'#252b2b':'#1e2425';
-        g.fillRect(x+1,y+1,62,62);
-        g.strokeStyle='rgba(8,10,10,.85)'; g.lineWidth=3; g.strokeRect(x,y,64,64);
-        g.fillStyle='rgba(70,66,52,.10)'; g.fillRect(x+4,y+4,56,56);
+        var x=i*T, y=j*T, alt=(i+j)%2;
+        var base=alt?'#2b3b3c':'#223031';
+        g.fillStyle=base; g.fillRect(x+3,y+3,T-6,T-6);
+        // 水磨石细颗粒
+        for(var sp=0;sp<150;sp++){
+          var sx=x+4+Math.random()*(T-8), sy=y+4+Math.random()*(T-8);
+          var bright=Math.random();
+          g.fillStyle=bright<0.55?'rgba(110,140,138,'+(0.05+Math.random()*0.12).toFixed(2)+')':(bright<0.8?'rgba(8,12,13,'+(0.12+Math.random()*0.22).toFixed(2)+')':'rgba(150,160,140,'+(0.04+Math.random()*0.10).toFixed(2)+')');
+          var r=0.6+Math.random()*1.9; g.beginPath(); g.arc(sx,sy,r,0,6.3); g.fill();
+        }
+        // 瓷砖倒角高光 / 污垢阴影
+        g.strokeStyle='rgba(150,180,175,.10)'; g.lineWidth=2; g.beginPath(); g.moveTo(x+4,y+5); g.lineTo(x+T-4,y+5); g.moveTo(x+5,y+4); g.lineTo(x+5,y+T-4); g.stroke();
+        g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=3; g.beginPath(); g.moveTo(x+T-4,y+6); g.lineTo(x+T-4,y+T-4); g.lineTo(x+6,y+T-4); g.stroke();
+        // 边角污渍 / 磨痕
+        if(Math.random()<0.55){
+          var gr=g.createRadialGradient(x+T*Math.random(),y+T*Math.random(),2,x+T/2,y+T/2,T*.62);
+          gr.addColorStop(0,'rgba(8,10,8,.38)'); gr.addColorStop(1,'rgba(8,10,8,0)'); g.fillStyle=gr; g.fillRect(x+3,y+3,T-6,T-6);
+        }
+        for(var sc=0;sc<3;sc++){
+          g.strokeStyle='rgba(160,180,170,'+(0.03+Math.random()*0.05).toFixed(2)+')'; g.lineWidth=1+Math.random();
+          g.beginPath(); var ax=x+8+Math.random()*(T-16), ay=y+8+Math.random()*(T-16);
+          g.moveTo(ax,ay); g.lineTo(ax+Math.random()*34-17,ay+Math.random()*24-12); g.stroke();
+        }
       }
-      for(var k=0;k<34;k++){
-        var sx=Math.random()*w, sy=Math.random()*h, r=rand(4,22);
-        var gr=g.createRadialGradient(sx,sy,0,sx,sy,r);
-        gr.addColorStop(0,'rgba(8,8,7,'+rand(.18,.42).toFixed(2)+')'); gr.addColorStop(1,'rgba(8,8,7,0)');
-        g.fillStyle=gr; g.beginPath(); g.arc(sx,sy,r,0,6.3); g.fill();
+      // 裂缝
+      for(var ck=0;ck<5;ck++){
+        g.strokeStyle='rgba(3,6,7,.55)'; g.lineWidth=1+Math.random()*1.3; g.beginPath();
+        var cx=Math.random()*w, cy=Math.random()*h; g.moveTo(cx,cy);
+        for(var seg=0;seg<5;seg++){ cx+=Math.random()*50-25; cy+=Math.random()*50-25; g.lineTo(cx,cy); }
+        g.stroke();
       }
-      for(var d=0;d<6;d++){
-        var dx=Math.random()*w, dy=Math.random()*h;
-        g.fillStyle='rgba(46,12,10,'+rand(.25,.5).toFixed(2)+')';
-        g.beginPath(); g.ellipse(dx,dy,rand(4,14),rand(3,9),Math.random()*3,0,6.3); g.fill();
+      // 陈年血渍 / 污渍
+      for(var b2=0;b2<7;b2++){
+        var bx=Math.random()*w, by=Math.random()*h, br=rand(8,30);
+        var rg=g.createRadialGradient(bx,by,0,bx,by,br);
+        rg.addColorStop(0,'rgba(66,10,8,'+rand(.25,.55).toFixed(2)+')'); rg.addColorStop(.7,'rgba(40,8,7,'+rand(.12,.25).toFixed(2)+')'); rg.addColorStop(1,'rgba(20,5,4,0)');
+        g.fillStyle=rg; g.beginPath(); g.ellipse(bx,by,br,br*rand(.5,.9),rand(0,3),0,6.3); g.fill();
+      }
+    },8,9);
+  }
+  function makeFloorRoughTex(){
+    return makeTex(256,256,function(g,w,h){
+      g.fillStyle='#b4b4b4'; g.fillRect(0,0,w,h);
+      var T=64;
+      for(var i=0;i<4;i++) for(var j=0;j<4;j++){
+        var v=Math.floor(rand(132,205));
+        g.fillStyle='rgb('+v+','+v+','+v+')'; g.fillRect(i*T+2,j*T+2,T-4,T-4);
+      }
+      // 拖把水痕 / 潮气：粗糙度降低 => 灯光下反光更亮
+      for(var k=0;k<14;k++){
+        var x=Math.random()*w, y=Math.random()*h, rx=rand(16,70), ry=rand(8,28);
+        var rg=g.createRadialGradient(x,y,0,x,y,rx);
+        rg.addColorStop(0,'rgba(46,46,46,.75)'); rg.addColorStop(1,'rgba(120,120,120,0)');
+        g.fillStyle=rg; g.save(); g.translate(x,y); g.scale(1,ry/rx); g.translate(-x,-y); g.beginPath(); g.arc(x,y,rx,0,6.3); g.fill(); g.restore();
+      }
+      for(var m=0;m<40;m++){
+        g.strokeStyle='rgba(70,70,70,'+rand(.12,.3).toFixed(2)+')'; g.lineWidth=rand(1,4);
+        var my=Math.random()*h; g.beginPath(); g.moveTo(0,my); g.bezierCurveTo(w*.3,my+rand(-8,8),w*.7,my+rand(-8,8),w,my+rand(-6,6)); g.stroke();
       }
     },8,9);
   }
   function makeWallTex(){
-    return makeTex(256,256,function(g,w,h){
+    return makeTex(512,512,function(g,w,h){
       var gr=g.createLinearGradient(0,0,0,h);
-      gr.addColorStop(0,'#3b4144'); gr.addColorStop(.55,'#2f3538'); gr.addColorStop(1,'#22272a');
+      gr.addColorStop(0,'#3d5250'); gr.addColorStop(.45,'#334544'); gr.addColorStop(1,'#22302f');
       g.fillStyle=gr; g.fillRect(0,0,w,h);
-      for(var i=0;i<26;i++){
-        var x=Math.random()*w, y=Math.random()*h, r=rand(8,40);
+      // 旧漆起皮 / 露出的水泥
+      for(var p2=0;p2<22;p2++){
+        var px=Math.random()*w, py=Math.random()*h*.72, rw=rand(14,70), rh=rand(10,46);
+        g.fillStyle='rgba('+(60+Math.random()*18|0)+','+(62+Math.random()*16|0)+','+(58+Math.random()*16|0)+','+rand(.35,.75).toFixed(2)+')';
+        g.beginPath(); g.ellipse(px,py,rw,rh,rand(-.6,.6),0,6.3); g.fill();
+        g.strokeStyle='rgba(18,24,24,.45)'; g.lineWidth=1.5; g.stroke();
+      }
+      // 潮气霉斑
+      for(var i=0;i<42;i++){
+        var x=Math.random()*w, y=Math.random()*h, r=rand(8,46);
         var rg=g.createRadialGradient(x,y,0,x,y,r);
-        rg.addColorStop(0,'rgba(10,12,12,'+rand(.12,.34).toFixed(2)+')'); rg.addColorStop(1,'rgba(10,12,12,0)');
+        var green=Math.random()<.35;
+        rg.addColorStop(0,green?'rgba(20,36,26,'+rand(.16,.34).toFixed(2)+')':'rgba(8,14,15,'+rand(.12,.32).toFixed(2)+')'); rg.addColorStop(1,'rgba(8,14,14,0)');
         g.fillStyle=rg; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill();
       }
-      for(var s=0;s<18;s++){
-        var sx=Math.random()*w, sy=Math.random()*h*.4, len=rand(20,110);
-        g.strokeStyle='rgba(18,16,12,'+rand(.10,.28).toFixed(2)+')'; g.lineWidth=rand(1,3);
-        g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+rand(-4,4),sy+len); g.stroke();
+      // 从天花板往下淌的水痕
+      for(var s2=0;s2<26;s2++){
+        var sx=Math.random()*w, sy=Math.random()*h*.25, len=rand(40,220);
+        var lg=g.createLinearGradient(0,sy,0,sy+len);
+        lg.addColorStop(0,'rgba(12,18,16,'+rand(.22,.48).toFixed(2)+')'); lg.addColorStop(1,'rgba(12,18,16,0)');
+        g.strokeStyle=lg; g.lineWidth=rand(1.5,5); g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+rand(-5,5),sy+len); g.stroke();
       }
-      g.fillStyle='rgba(12,14,14,.5)'; g.fillRect(0,h-26,w,26);
-      g.fillStyle='rgba(120,130,130,.07)'; g.fillRect(0,0,w,5);
-    },3,1);
+      // 细裂纹
+      for(var c2=0;c2<8;c2++){
+        g.strokeStyle='rgba(10,14,14,.5)'; g.lineWidth=rand(.8,1.8); g.beginPath();
+        var cx=Math.random()*w, cy=Math.random()*h; g.moveTo(cx,cy);
+        for(var k2=0;k2<4;k2++){ cx+=rand(-26,26); cy+=rand(8,40); g.lineTo(cx,cy); } g.stroke();
+      }
+      // 墙根发黑 + 细微喷涂颗粒
+      var bg=g.createLinearGradient(0,h-80,0,h);
+      bg.addColorStop(0,'rgba(8,12,12,0)'); bg.addColorStop(1,'rgba(6,10,10,.6)'); g.fillStyle=bg; g.fillRect(0,h-80,w,80);
+      for(var n=0;n<1200;n++){
+        g.fillStyle=Math.random()<.5?'rgba(190,205,200,.035)':'rgba(0,0,0,.06)';
+        g.fillRect(Math.random()*w,Math.random()*h,1,1);
+      }
+    },2,1.25);
   }
   function makeCeilTex(){
-    return makeTex(128,128,function(g,w,h){
-      g.fillStyle='#14171a'; g.fillRect(0,0,w,h);
-      g.strokeStyle='rgba(40,46,50,.6)'; g.lineWidth=2;
-      g.strokeRect(2,2,w-4,h-4);
-      for(var i=0;i<7;i++){
-        var x=Math.random()*w, y=Math.random()*h, r=rand(8,26);
-        g.fillStyle='rgba(0,0,0,'+rand(.15,.36).toFixed(2)+')'; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill();
+    return makeTex(512,512,function(g,w,h){
+      g.fillStyle='#0c1011'; g.fillRect(0,0,w,h);
+      var T=256;
+      for(var i=0;i<2;i++) for(var j=0;j<2;j++){
+        var x=i*T, y=j*T;
+        g.fillStyle=(i+j)%2?'#2c3838':'#283333'; g.fillRect(x+7,y+7,T-14,T-14);
+        // 矿棉板孔洞
+        for(var p=0;p<260;p++){
+          g.fillStyle='rgba(8,12,12,'+rand(.25,.6).toFixed(2)+')';
+          var px=x+10+Math.random()*(T-20), py=y+10+Math.random()*(T-20);
+          g.fillRect(px,py,rand(1,3),rand(1,3));
+        }
+        // 水渍 / 霉圈
+        if(Math.random()<0.8){
+          var sx=x+T*rand(.25,.75), sy=y+T*rand(.25,.75), rr=rand(24,74);
+          var rg=g.createRadialGradient(sx,sy,rr*.25,sx,sy,rr);
+          rg.addColorStop(0,'rgba(44,34,20,.36)'); rg.addColorStop(.75,'rgba(28,24,16,.22)'); rg.addColorStop(.92,'rgba(70,56,34,.34)'); rg.addColorStop(1,'rgba(20,16,10,0)');
+          g.fillStyle=rg; g.beginPath(); g.arc(sx,sy,rr,0,6.3); g.fill();
+        }
       }
+      // 金属龙骨网格
+      g.strokeStyle='rgba(92,104,102,.75)'; g.lineWidth=6;
+      for(var k=0;k<=2;k++){ g.beginPath(); g.moveTo(k*T,0); g.lineTo(k*T,h); g.moveTo(0,k*T); g.lineTo(w,k*T); g.stroke(); }
+      g.strokeStyle='rgba(8,10,10,.8)'; g.lineWidth=2;
+      for(var k3=0;k3<=2;k3++){ g.beginPath(); g.moveTo(k3*T+3,0); g.lineTo(k3*T+3,h); g.moveTo(0,k3*T+3); g.lineTo(w,k3*T+3); g.stroke(); }
     },8,9);
+  }
+  function makeTileTex(){
+    return makeTex(512,512,function(g,w,h){
+      g.fillStyle='#1d2827'; g.fillRect(0,0,w,h);
+      var cols=10, rows=7, tw=w/cols, th=h/rows;
+      for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+        var x=c*tw, y=r*th, shade=rand(-9,9)|0;
+        var rr=112+shade, gg=134+shade, bb=126+shade;
+        var gr=g.createLinearGradient(x,y,x+tw*.6,y+th);
+        gr.addColorStop(0,'rgb('+(rr+12)+','+(gg+13)+','+(bb+11)+')');
+        gr.addColorStop(.5,'rgb('+rr+','+gg+','+bb+')');
+        gr.addColorStop(1,'rgb('+(rr-15)+','+(gg-13)+','+(bb-13)+')');
+        g.fillStyle=gr; g.fillRect(x+2,y+2,tw-4,th-4);
+        g.fillStyle='rgba(228,240,234,.12)'; g.fillRect(x+3,y+3,tw-6,2);
+        g.fillStyle='rgba(8,14,14,.28)'; g.fillRect(x+3,y+th-5,tw-6,2);
+        /* 细小釉面裂痕 / 霉点 */
+        if(Math.random()<.22){
+          g.strokeStyle='rgba(24,34,32,.5)'; g.lineWidth=1; g.beginPath();
+          var ax=x+rand(5,tw-5), ay=y+rand(4,th-4); g.moveTo(ax,ay); g.lineTo(ax+rand(-8,8),ay+rand(5,14)); g.stroke();
+        }
+        if(Math.random()<.38){
+          var sx=x+tw*rand(.2,.8), sy=y+th*rand(.2,.85), sr=rand(4,13);
+          var rg=g.createRadialGradient(sx,sy,0,sx,sy,sr);
+          rg.addColorStop(0,'rgba(28,42,34,'+rand(.12,.3).toFixed(2)+')'); rg.addColorStop(1,'rgba(28,42,34,0)');
+          g.fillStyle=rg; g.beginPath(); g.arc(sx,sy,sr,0,6.3); g.fill();
+        }
+        /* 偶发缺角 */
+        if(Math.random()<.035){ g.fillStyle='rgba(20,22,20,.8)'; g.beginPath(); g.moveTo(x+tw,y+th); g.lineTo(x+tw-rand(7,14),y+th); g.lineTo(x+tw,y+th-rand(6,12)); g.closePath(); g.fill(); }
+      }
+      /* 墙裙底边潮气发黑 */
+      var bg=g.createLinearGradient(0,h-70,0,h);
+      bg.addColorStop(0,'rgba(10,16,14,0)'); bg.addColorStop(1,'rgba(8,12,10,.42)'); g.fillStyle=bg; g.fillRect(0,h-70,w,70);
+      for(var k=0;k<120;k++){ g.fillStyle='rgba(10,16,14,'+rand(.04,.16).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(1,3),rand(2,8)); }
+    },1,1);
+  }
+  function makeShaftTex(){
+    return makeTex(128,256,function(g,w,h){
+      var img=g.createImageData(w,h), d=img.data;
+      for(var y=0;y<h;y++) for(var x=0;x<w;x++){
+        var u=((x+0.5)/w-0.5)*2, v=(y+0.5)/h;
+        var spread=0.12+0.80*v;
+        var inside=1-Math.abs(u)/spread; inside=Math.max(0,Math.min(1,inside));
+        var fall=Math.pow(1-v,1.35), topFade=Math.min(1,v*20);
+        var a=Math.pow(inside,1.85)*fall*topFade;
+        a*=0.84+0.16*Math.sin(x*0.52+v*3.4);
+        var i=(y*w+x)*4; d[i]=255; d[i+1]=255; d[i+2]=255; d[i+3]=Math.round(Math.max(0,Math.min(1,a))*255);
+      }
+      g.putImageData(img,0,0);
+    });
+  }
+  function makePeelTex(){
+    return makeTex(256,256,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      /* 不规则墙皮剥落块：外层深色描边、中层湿水泥、内层露砖/霉斑 */
+      var pts=[];
+      for(var i=0;i<14;i++){ var a=i/14*6.283, rr=rand(72,112); pts.push([128+Math.cos(a)*rr*rand(.75,1.05),128+Math.sin(a)*rr*rand(.62,.95)]); }
+      function blob(scale,color,dy){
+        g.fillStyle=color; g.beginPath();
+        for(var k=0;k<pts.length;k++){ var p=pts[k], x=128+(p[0]-128)*scale, y=128+(p[1]-128)*scale+(dy||0); if(k===0)g.moveTo(x,y); else g.lineTo(x,y); }
+        g.closePath(); g.fill();
+      }
+      blob(1.02,'rgba(10,14,14,.55)',0);
+      blob(0.93,'rgba(86,88,80,.72)',1);
+      blob(0.72,'rgba(64,66,60,.6)',3);
+      /* 横向砖缝 */
+      g.save(); g.beginPath(); for(var q=0;q<pts.length;q++){ var pp=pts[q]; if(q===0)g.moveTo(128+(pp[0]-128)*.66,128+(pp[1]-128)*.66); else g.lineTo(128+(pp[0]-128)*.66,128+(pp[1]-128)*.66); } g.closePath(); g.clip();
+      g.strokeStyle='rgba(30,30,26,.55)'; g.lineWidth=3;
+      for(var y2=40;y2<230;y2+=26){ g.beginPath(); g.moveTo(0,y2); g.lineTo(w,y2); g.stroke(); }
+      g.restore();
+      /* 裂缝 */
+      g.strokeStyle='rgba(8,10,10,.65)'; g.lineWidth=2; g.beginPath();
+      var cx=128, cy=128; g.moveTo(cx,cy); for(var s2=0;s2<5;s2++){ cx+=rand(-40,40); cy+=rand(10,36); g.lineTo(cx,cy); } g.stroke();
+      /* 往下淌的灰水 */
+      for(var d2=0;d2<7;d2++){
+        var dx=rand(80,180), dy=rand(170,220), dl=rand(18,46);
+        var lg=g.createLinearGradient(0,dy,0,dy+dl);
+        lg.addColorStop(0,'rgba(12,18,16,.45)'); lg.addColorStop(1,'rgba(12,18,16,0)');
+        g.strokeStyle=lg; g.lineWidth=rand(2,5); g.beginPath(); g.moveTo(dx,dy); g.lineTo(dx+rand(-4,4),dy+dl); g.stroke();
+      }
+    });
+  }
+  function makePuddleTex(){
+    return makeTex(128,128,function(g,w,h){
+      g.fillStyle='#000'; g.fillRect(0,0,w,h);
+      var gr=g.createRadialGradient(64,64,4,64,64,60);
+      gr.addColorStop(0,'#fff'); gr.addColorStop(.68,'#e8e8e8'); gr.addColorStop(.86,'#5a5a5a'); gr.addColorStop(1,'#000');
+      g.fillStyle=gr; g.save(); g.translate(64,64); g.scale(1.0,0.74); g.translate(-64,-64); g.beginPath(); g.arc(64,64,60,0,6.3); g.fill(); g.restore();
+      g.globalCompositeOperation='destination-out';
+      for(var i=0;i<8;i++){ var a=Math.random()*6.28, r=rand(42,58); g.beginPath(); g.arc(64+Math.cos(a)*r,64+Math.sin(a)*r*0.75,rand(5,16),0,6.3); g.fill(); }
+      g.globalCompositeOperation='source-over';
+    });
+  }
+  function makeRainTex(){
+    return makeTex(128,256,function(g,w,h){
+      var gr=g.createLinearGradient(0,0,0,h);
+      gr.addColorStop(0,'#0b1a2c'); gr.addColorStop(.6,'#060e18'); gr.addColorStop(1,'#03070c');
+      g.fillStyle=gr; g.fillRect(0,0,w,h);
+      // 远处楼影 / 树影
+      g.fillStyle='rgba(2,5,9,.85)';
+      for(var b=0;b<7;b++){ var bw=rand(10,26), bh=rand(30,110); g.fillRect(b*18-4+rand(-4,4),h-bh,bw*2,bh); }
+      for(var i=0;i<70;i++){
+        var x=Math.random()*w, y=Math.random()*h, len=rand(14,70), a=rand(.12,.48);
+        g.strokeStyle='rgba(170,205,235,'+a.toFixed(2)+')'; g.lineWidth=rand(.7,1.8);
+        g.beginPath(); g.moveTo(x,y); g.lineTo(x-rand(1,4),y+len); g.stroke();
+      }
+      for(var j=0;j<50;j++){
+        g.fillStyle='rgba(190,220,245,'+rand(.1,.32).toFixed(2)+')';
+        g.beginPath(); g.arc(Math.random()*w,Math.random()*h,rand(.5,1.6),0,6.3); g.fill();
+      }
+    },1.8,1.2);
+  }
+  function makeConeTex(){
+    return makeTex(32,128,function(g,w,h){
+      var gr=g.createLinearGradient(0,0,0,h);
+      gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(.28,'rgba(220,235,255,.55)'); gr.addColorStop(.62,'rgba(190,220,255,.16)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=gr; g.fillRect(0,0,w,h);
+      for(var i=0;i<24;i++){ g.fillStyle='rgba(255,255,255,'+rand(.02,.08).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(1,3),rand(6,24)); }
+    },1,1);
+  }
+  function makeTapeTex(){
+    return makeTex(256,64,function(g,w,h){
+      g.fillStyle='#d8b336'; g.fillRect(0,0,w,h);
+      g.fillStyle='#181a18';
+      for(var i=-2;i<8;i++){ g.beginPath(); g.moveTo(i*42,0); g.lineTo(i*42+22,0); g.lineTo(i*42-10,h); g.lineTo(i*42-32,h); g.closePath(); g.fill(); }
+      g.fillStyle='rgba(216,179,54,.86)'; g.fillRect(0,15,w,34);
+      g.fillStyle='#141614'; g.font='900 24px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText('隔离区 · 禁止通行',w/2,h/2+1);
+      for(var k=0;k<36;k++){ g.fillStyle='rgba(20,18,12,'+rand(.08,.26).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(2,9),rand(1,4)); }
+    });
+  }
+  function makeCanLabelTex(){
+    return makeTex(256,128,function(g,w,h){
+      g.fillStyle='#b05a24'; g.fillRect(0,0,w,h);
+      g.fillStyle='#d9b449'; g.fillRect(0,0,w,18); g.fillRect(0,h-18,w,18);
+      g.fillStyle='#7a1e16'; g.fillRect(0,42,w,52);
+      g.fillStyle='#f1e3bd'; g.font='900 40px "Microsoft YaHei","SimHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText('猪屎肉',w/2,68);
+      g.font='700 12px sans-serif'; g.fillStyle='#2a1a10'; g.fillText('仁爱医院 · 机长夜班特供',w/2,28); g.fillText('净含量 250g',w/2,104);
+      for(var i=0;i<50;i++){ g.fillStyle='rgba(40,20,8,'+rand(.1,.3).toFixed(2)+')'; g.beginPath(); g.arc(Math.random()*w,Math.random()*h,rand(1,5),0,6.3); g.fill(); }
+    });
+  }
+  function makePosterTex(kind){
+    return makeTex(256,360,function(g,w,h){
+      g.fillStyle='#d8d5c4'; g.fillRect(0,0,w,h);
+      g.strokeStyle='#6f756e'; g.lineWidth=6; g.strokeRect(4,4,w-8,h-8);
+      g.fillStyle='#7d2a24'; g.fillRect(0,0,w,54);
+      g.fillStyle='#f2eee0'; g.font='900 30px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      if(kind==='wash'){
+        g.fillText('七步洗手法',w/2,28);
+        g.fillStyle='#263238'; g.font='700 17px sans-serif';
+        var steps=['1 掌心对掌心','2 手心对手背','3 十指交叉','4 弯曲指关节','5 拇指旋转揉搓','6 指尖并拢','7 手腕清洗'];
+        for(var i=0;i<7;i++){ g.fillStyle='rgba(52,83,92,.22)'; g.beginPath(); g.arc(36,88+i*36,13,0,6.3); g.fill(); g.fillStyle='#283438'; g.textAlign='left'; g.fillText(steps[i],60,90+i*36); }
+        g.fillStyle='#7d2a24'; g.font='700 14px sans-serif'; g.textAlign='center'; g.fillText('仁爱医院 院感科',w/2,h-24);
+      }else if(kind==='notice'){
+        g.fillText('住院须知',w/2,28);
+        g.fillStyle='#2b3336'; g.font='700 16px sans-serif'; g.textAlign='left';
+        var lines=['· 晚 21:00 后请勿离开病房','· 听到走廊喊名字不要答应','· 夜间查房只查一次','· 通风管道内有异响属正常','· 如发现灯全部熄灭，请原地蹲下','· 不要回应没有影子的人','· 特供罐头由机长统一发放'];
+        for(var j=0;j<lines.length;j++) g.fillText(lines[j],22,86+j*35);
+        g.fillStyle='rgba(120,20,16,.75)'; g.font='700 15px sans-serif'; g.textAlign='center'; g.fillText('违反者后果自负',w/2,h-24);
+      }else if(kind==='can'){
+        g.fillText('特供罐头领取规定',w/2,28);
+        g.fillStyle='#2b3336'; g.font='700 15px sans-serif'; g.textAlign='left';
+        var li=['1. 每名患儿每日一罐猪屎肉罐头','2. 只能由机长亲自签收发放','3. 罐底编号须与床号一致','4. 空罐请放回床头柜，不要丢弃','5. 第 13 罐暂不发放，留档','6. 实验未结束前，任何人不得下楼'];
+        for(var k=0;k<li.length;k++) g.fillText(li[k],16,84+k*36);
+        g.strokeStyle='rgba(130,30,24,.7)'; g.lineWidth=5; g.strokeRect(60,300,136,32); g.fillStyle='rgba(130,30,24,.82)'; g.font='900 20px sans-serif'; g.textAlign='center'; g.fillText('林国栋 签',128,316);
+      }else if(kind==='plan'){
+        g.fillText('7F 平面示意',w/2,28);
+        g.strokeStyle='#2e4b52'; g.lineWidth=3; g.fillStyle='rgba(110,150,158,.16)';
+        g.fillRect(24,80,208,220); g.strokeRect(24,80,208,220);
+        g.fillStyle='rgba(140,170,176,.65)';
+        g.fillRect(112,80,32,220);
+        g.fillStyle='#2b464d'; g.font='700 14px sans-serif'; g.textAlign='center';
+        g.fillText('3号病房',68,132); g.fillText('手术室',68,198); g.fillText('储藏室',68,262);
+        g.fillText('护士站',168,132); g.fillText('治疗室',168,198); g.fillText('电梯厅',168,262);
+        g.fillStyle='#7d2a24'; g.font='900 16px sans-serif'; g.fillText('▲ 电梯（禁行）',168,86);
+      }else{
+        g.fillText('消防安全责任牌',w/2,28);
+        g.fillStyle='#2b3336'; g.font='700 16px sans-serif'; g.textAlign='left';
+        var ls=['楼层：7F 住院部','安全出口：东侧电梯厅','消防栓：走廊东墙 z=2.9','疏散引导员：林国栋','夜间值班电话：内线 0247'];
+        for(var q=0;q<ls.length;q++) g.fillText(ls[q],20,88+q*38);
+        g.fillStyle='rgba(120,20,16,.7)'; g.font='900 18px sans-serif'; g.textAlign='center'; g.fillText('火警 119',w/2,h-28);
+      }
+      // 旧纸泛黄 / 水渍 / 虫蛀
+      var vg=g.createRadialGradient(w/2,h*.45,h*.2,w/2,h/2,h*.72);
+      vg.addColorStop(0,'rgba(60,46,24,0)'); vg.addColorStop(1,'rgba(50,36,16,.46)');
+      g.fillStyle=vg; g.fillRect(0,0,w,h);
+      for(var d=0;d<28;d++){ g.fillStyle='rgba(70,56,30,'+rand(.1,.26).toFixed(2)+')'; g.beginPath(); g.arc(Math.random()*w,Math.random()*h,rand(1,8),0,6.3); g.fill(); }
+    });
   }
   function makeTextTex(text,color,fontPx,sub){
     var W=512, H=256;
@@ -20946,8 +21390,10 @@ syncSettingsUI(); updateHud();
     mBright:null, mBlur:null, mComp:null, orig:null,
     swings:[], drips:[], fogs:[], screens:[], bloodMsgs:[],
     storm:null, stormT:10, lightning:0, ambT:16, surge:0, cineFade:0, winT:0,
+    grade:null, rains:[], embers:null, winRays:null, leds:[], radios:[],
     dieHit:false, hqBtn:null, black:null, screenT:0
   };
+  HRX.grade=new THREE.Vector3(0.80,1.00,1.12);
   var hrMuzzle=null, hrMuzzleT=0;
 
   /* ---------- 3.126 贴图素材 ---------- */
@@ -21040,7 +21486,7 @@ syncSettingsUI(); updateHud();
   ].join('\n');
   var HRX_COMP=[
     'uniform sampler2D tScene; uniform sampler2D tBloom; uniform vec2 uRes; uniform float uTime;',
-    'uniform float uFear; uniform float uDying; uniform float uChase; uniform float uFade; uniform float uExposure;',
+    'uniform float uFear; uniform float uDying; uniform float uChase; uniform float uFade; uniform float uExposure; uniform vec3 uGrade;',
     'varying vec2 vUv;',
     'float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
     'void main(){',
@@ -21063,7 +21509,7 @@ syncSettingsUI(); updateHud();
     '  col*=uExposure;',
     '  col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);',
     '  col=pow(col,vec3(1.04+uFear*0.10));',
-    '  col=mix(col,col*vec3(0.84,1.0,1.10),0.38);',
+    '  col=mix(col,col*uGrade,0.46);',
     '  col+=vec3(0.010,0.017,0.026)*(1.0-l);',
     '  float vig=smoothstep(0.98,0.26,r+uFear*0.14);',
     '  col*=mix(1.0,vig,0.55+uFear*0.20+uChase*0.10);',
@@ -21096,7 +21542,7 @@ syncSettingsUI(); updateHud();
       P.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null); P.quad.frustumCulled=false; P.pScene.add(P.quad);
       P.mBright=new THREE.ShaderMaterial({uniforms:{tScene:{value:null},uTexel:{value:new THREE.Vector2(1/bw,1/bh)}},vertexShader:HRX_VS,fragmentShader:HRX_BRIGHT,depthTest:false,depthWrite:false});
       P.mBlur=new THREE.ShaderMaterial({uniforms:{tSrc:{value:null},uDir:{value:new THREE.Vector2()}},vertexShader:HRX_VS,fragmentShader:HRX_BLUR,depthTest:false,depthWrite:false});
-      P.mComp=new THREE.ShaderMaterial({uniforms:{tScene:{value:null},tBloom:{value:null},uRes:{value:new THREE.Vector2(w,h)},uTime:{value:0},uFear:{value:0},uDying:{value:0},uChase:{value:0},uFade:{value:0},uExposure:{value:HRX.exposure}},vertexShader:HRX_VS,fragmentShader:HRX_COMP,depthTest:false,depthWrite:false});
+      P.mComp=new THREE.ShaderMaterial({uniforms:{tScene:{value:null},tBloom:{value:null},uRes:{value:new THREE.Vector2(w,h)},uTime:{value:0},uFear:{value:0},uDying:{value:0},uChase:{value:0},uFade:{value:0},uExposure:{value:HRX.exposure},uGrade:{value:HRX.grade}},vertexShader:HRX_VS,fragmentShader:HRX_COMP,depthTest:false,depthWrite:false});
       P.postReady=true;
       HR.postErr=null;
     }catch(e){ P.postOff=true; HR.postErr='init:'+String(e&&e.stack||e); }
@@ -21230,6 +21676,34 @@ syncSettingsUI(); updateHud();
       hrMuzzleT=Math.max(0,hrMuzzleT-dt);
     }
     if(HR.dust&&HR.dust.material) HR.dust.material.opacity=0.30+0.14*Math.sin(t*0.9);
+    /* 3.145：雨窗雨丝 / 雷雨窗光 / 电台呼吸灯 / 焚化炉余烬 */
+    for(i=0;i<HRX.rains.length;i++){
+      var rn=HRX.rains[i]; if(rn.tex) rn.tex.offset.y=(t*rn.spd)%1;
+    }
+    if(HRX.winRays){
+      var lf=1+HRX.lightning*2.4;
+      for(i=0;i<HRX.winRays.length;i++){
+        var wr=HRX.winRays[i];
+        if(wr.mat) wr.mat.opacity=wr.base*(0.80+0.16*Math.sin(t*1.25+i*1.7)+0.55*lf*0.5);
+      }
+    }
+    if(HRX.leds){
+      for(i=0;i<HRX.leds.length;i++){
+        var ld=HRX.leds[i];
+        if(ld.mat) ld.mat.opacity=0.22+0.78*Math.pow(Math.abs(Math.sin(t*ld.sp+ld.ph)),5);
+      }
+    }
+    if(HRX.embers&&HRX.embers.geo){
+      var EM=HRX.embers, ea=EM.geo.attributes.position.array;
+      for(i=0;i<EM.meta.length;i++){
+        var em=EM.meta[i];
+        var up=((t*em.sp+em.ph)%1.0);
+        ea[i*3]=EM.base[i*3]+Math.sin(t*1.6+em.ph*2)*em.amp;
+        ea[i*3+1]=0.18+up*2.5;
+        ea[i*3+2]=EM.base[i*3+2]+Math.cos(t*1.25+em.ph)*em.amp*0.8;
+      }
+      EM.geo.attributes.position.needsUpdate=true;
+    }
     if(HRX.black) HRX.black.style.opacity=Math.max(0,Math.min(1,HRX.cineFade||0)).toFixed(3);
   }
   function hrAmbientEvent(){
@@ -21345,10 +21819,26 @@ syncSettingsUI(); updateHud();
     if(horrorGroup) return;
     horrorGroup=new THREE.Group(); horrorGroup.name='horrorGroup'; horrorGroup.visible=false; scene.add(horrorGroup);
     var G=horrorGroup;
-    var floorTex=makeFloorTex(), wallTex=makeWallTex(), ceilTex=makeCeilTex();
-    var floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.92,metalness:.03});
-    var wallMat=new THREE.MeshStandardMaterial({map:wallTex,roughness:.96,metalness:.02});
-    var ceilMat=new THREE.MeshStandardMaterial({map:ceilTex,roughness:.98,metalness:0});
+    var floorTex=makeFloorTex(), floorRough=makeFloorRoughTex(), wallTex=makeWallTex(), ceilTex=makeCeilTex(), tileTex=makeTileTex();
+    var floorMat=new THREE.MeshStandardMaterial({map:floorTex,bumpMap:floorTex,bumpScale:.028,roughnessMap:floorRough,roughness:1.0,metalness:.10,color:0xe4ecea});
+    var wallMat=new THREE.MeshStandardMaterial({map:wallTex,bumpMap:wallTex,bumpScale:.045,roughness:.88,metalness:.04,color:0xd6e2df});
+    var ceilMat=new THREE.MeshStandardMaterial({map:ceilTex,bumpMap:ceilTex,bumpScale:.03,roughness:.95,metalness:.02});
+    var tileMat=new THREE.MeshStandardMaterial({map:tileTex,bumpMap:tileTex,bumpScale:.03,roughness:.30,metalness:.10,color:0x93a8a1});
+    var lampHouseMat=new THREE.MeshStandardMaterial({color:0x4c585a,roughness:.52,metalness:.55});
+    var lampReflMat=new THREE.MeshStandardMaterial({color:0x889994,roughness:.4,metalness:.35});
+    var shaftTex=makeShaftTex(), peelTex=makePeelTex();
+    var railMat=new THREE.MeshStandardMaterial({color:0x55706c,roughness:.42,metalness:.38});
+    var railDark=new THREE.MeshStandardMaterial({color:0x172223,roughness:.5,metalness:.45});
+    var coneFadeTex=makeConeTex(), puddleTex=makePuddleTex(), rainTex=makeRainTex(), tapeTex=makeTapeTex(), canTex=makeCanLabelTex();
+    function softShaft(x,z,color,op,sy){
+      var matS=new THREE.MeshBasicMaterial({color:color,map:shaftTex,transparent:true,opacity:(op||0.05)*2.25,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+      var geo=new THREE.PlaneGeometry(2.9,2.95);
+      var grp=new THREE.Group(); var s=sy||1; grp.position.set(x,0.24+1.44*s,z); grp.scale.set(s,s,s);
+      var aM=new THREE.Mesh(geo,matS); aM.renderOrder=4; grp.add(aM);
+      var bM=new THREE.Mesh(geo,matS); bM.rotation.y=Math.PI/2; bM.renderOrder=4; grp.add(bM);
+      G.add(grp); return grp;
+    }
+    HRX.rains.length=0; HRX.embers=null; HRX.winRays=[]; HRX.leds=[]; HRX.radios=[];
     var trimMat=new THREE.MeshStandardMaterial({color:0x1a1e21,roughness:.9});
     var metalMat=new THREE.MeshStandardMaterial({color:0x5c656c,roughness:.48,metalness:.72});
     var rustMat=new THREE.MeshStandardMaterial({color:0x53372a,roughness:.88,metalness:.35});
@@ -21358,7 +21848,7 @@ syncSettingsUI(); updateHud();
     var paleMat=new THREE.MeshStandardMaterial({color:0xbdb7aa,roughness:.9,metalness:0});
     var bloodMat=new THREE.MeshStandardMaterial({color:0x420a0a,roughness:.7,metalness:.05});
     var darkMat=new THREE.MeshStandardMaterial({color:0x0d1012,roughness:.9,metalness:.1});
-    var glassMat=new THREE.MeshBasicMaterial({color:0x101c2b});
+    var glassMat=new THREE.MeshBasicMaterial({color:0x0c1828});
     var curtainMat=new THREE.MeshStandardMaterial({color:0x4d5856,roughness:.95,transparent:true,opacity:.55,side:THREE.DoubleSide});
 
     function box(w,h,d,x,y,z,mat,opt){
@@ -21586,6 +22076,50 @@ syncSettingsUI(); updateHud();
     decal('她们还在\n看着你','rgba(120,12,10,.82)',15.94,1.85,11.2,-Math.PI/2,3.6,2.0,88);
     handTexDecal(15.93,1.4,9.0,-Math.PI/2,0.5);
 
+    /* 3.145：护士站南墙（进门左手边）文化墙 + 药品柜 */
+    (function(){
+      var slg=makeTex(1024,140,function(g,w,h){
+        g.clearRect(0,0,w,h); g.textAlign='center'; g.textBaseline='middle';
+        g.fillStyle='rgba(92,138,134,.62)'; g.font='900 78px "Microsoft YaHei",sans-serif';
+        g.fillText('仁爱医院  ·  以病人为中心',w/2,58);
+        g.fillStyle='rgba(150,52,40,.55)'; g.font='700 30px "Microsoft YaHei",sans-serif';
+        g.fillText('严谨 · 求精 · 微笑服务 · 夜间查房请轻声',w/2,116);
+        for(var i=0;i<40;i++){ g.fillStyle='rgba(40,50,48,'+rand(.04,.12).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(4,26),rand(1,5)); }
+      });
+      var slgM=new THREE.Mesh(new THREE.PlaneGeometry(4.6,0.62),new THREE.MeshBasicMaterial({map:slg,transparent:true,opacity:.85}));
+      slgM.position.set(8.9,2.55,8.165); G.add(slgM);
+      /* 墙挂药品柜（玻璃门 + 药瓶） */
+      var cabX=9.5, cabW=2.3, cabH=.86, cabY=1.55, cabZ=8.335;
+      var cabBodyM=new THREE.MeshStandardMaterial({color:0x7c8b88,roughness:.52,metalness:.28});
+      /* 用四边框 + 深色背板，玻璃后面能看到药瓶 */
+      box(cabW,.07,.36,cabX,cabY+cabH/2,cabZ,cabBodyM,{solid:false,cast:false});
+      box(cabW,.07,.36,cabX,cabY-cabH/2,cabZ,cabBodyM,{solid:false,cast:false});
+      box(.07,cabH,.36,cabX-cabW/2,cabY,cabZ,cabBodyM,{solid:false,cast:false});
+      box(.07,cabH,.36,cabX+cabW/2,cabY,cabZ,cabBodyM,{solid:false,cast:false});
+      box(cabW-.14,cabH-.12,.03,cabX,cabY,cabZ-.165,new THREE.MeshStandardMaterial({color:0x1d2827,roughness:.85}),{solid:false,cast:false});
+      box(cabW-.08,.04,.30,cabX,cabY-.42,cabZ+.01,darkMat,{solid:false});
+      box(cabW-.08,.04,.30,cabX,cabY+.42,cabZ+.01,darkMat,{solid:false});
+      box(cabW-.08,.04,.30,cabX,cabY,cabZ+.01,darkMat,{solid:false});
+      /* 玻璃门 + 把手 */
+      box(cabW-.07,cabH-.06,.02,cabX,cabY,cabZ+.185,new THREE.MeshStandardMaterial({color:0x5d898f,roughness:.12,metalness:.25,transparent:true,opacity:.16}),{solid:false,recv:false});
+      box(.035,.18,.035,cabX-.07,cabY,cabZ+.21,metalMat,{solid:false});
+      box(.035,.18,.035,cabX+.07,cabY,cabZ+.21,metalMat,{solid:false});
+      box(.03,cabH-.08,.03,cabX,cabY,cabZ+.20,trimMat,{solid:false});
+      /* 药瓶 */
+      var bottleCols=[0xa34a32,0x3e7f8a,0xc9b16a,0x6a8a54,0x9c7ab0];
+      for(var r=0;r<2;r++) for(var c=0;c<9;c++){
+        var bm=new THREE.MeshStandardMaterial({color:bottleCols[(r*3+c)%5],roughness:.45,metalness:.05});
+        var bt=new THREE.Mesh(new THREE.CylinderGeometry(.05,.055,rand(.14,.2),8),bm);
+        bt.position.set(cabX-0.9+c*0.225, cabY+(r===0?-0.19:0.21), cabZ+.04); G.add(bt);
+        var cp=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.035,8),new THREE.MeshBasicMaterial({color:0xd9d6c8}));
+        cp.position.set(bt.position.x,bt.position.y+.11,bt.position.z); G.add(cp);
+      }
+      /* 更衣柜门牌 / 护士站信箱 */
+      var boxM=new THREE.MeshStandardMaterial({color:0x5e6664,roughness:.6,metalness:.25});
+      box(.45,.3,.28,5.1,1.06,8.29,boxM,{solid:false});
+      box(.42,.05,.26,5.1,1.22,8.29,woodMat,{solid:false});
+    })();
+
     /* ===== 治疗室 E2（z -4..8） ===== */
     /* 病床 */
     bed(13.6,6.1,0);
@@ -21642,10 +22176,18 @@ syncSettingsUI(); updateHud();
       opt=opt||{};
       var mat=new THREE.MeshBasicMaterial({color:opt.color||0xbfe2ff});
       var baseCol=mat.color.clone();
-      var panel=new THREE.Mesh(new THREE.PlaneGeometry(1.45,0.24),mat);
-      panel.rotation.x=Math.PI/2; panel.position.set(x,3.24,z); G.add(panel);
-      box(1.6,0.08,0.36,x,3.28,z,trimMat,{solid:false,recv:false});
-      var L={mode:opt.mode||'dead', origMode:opt.mode||'dead', tag:opt.tag||'', base:opt.base||0, panelMat:mat, baseCol:baseCol, phase:rand(0,10), light:null, panel:panel, seed:Math.random()*100};
+      /* 3.145：双灯管 + 金属灯槽 + 反光罩 + 吊杆，不再是孤零零一块亮片 */
+      var tubeGeo=new THREE.PlaneGeometry(1.30,0.072);
+      var t1=new THREE.Mesh(tubeGeo,mat); t1.rotation.x=Math.PI/2; t1.position.set(x,3.212,z-0.088); G.add(t1);
+      var t2=new THREE.Mesh(tubeGeo,mat); t2.rotation.x=Math.PI/2; t2.position.set(x,3.212,z+0.088); G.add(t2);
+      box(1.62,0.075,0.39,x,3.275,z,lampHouseMat,{solid:false,recv:false});
+      box(1.52,0.02,0.32,x,3.238,z,lampReflMat,{solid:false,recv:false});
+      box(0.055,0.10,0.41,x-0.80,3.265,z,trimMat,{solid:false,recv:false});
+      box(0.055,0.10,0.41,x+0.80,3.265,z,trimMat,{solid:false,recv:false});
+      box(0.025,0.2,0.025,x-0.52,3.175,z,trimMat,{solid:false,recv:false});
+      box(0.025,0.2,0.025,x+0.52,3.175,z,trimMat,{solid:false,recv:false});
+      var panel=t1;
+      var L={mode:opt.mode||'dead', origMode:opt.mode||'dead', tag:opt.tag||'', base:opt.base||0, panelMat:mat, baseCol:baseCol, phase:rand(0,10), light:null, panel:panel, tubes:[t1,t2], seed:Math.random()*100};
       if(opt.base>0){
         var pl=new THREE.PointLight(opt.color||0xbfe2ff,opt.base,opt.dist||7); pl.position.set(x,2.86,z); G.add(pl); L.light=pl;
       }
@@ -22000,13 +22542,7 @@ syncSettingsUI(); updateHud();
 
     /* --- 体积光锥（吸顶灯下的光雾） --- */
     (function(){
-      var coneGeo=new THREE.CylinderGeometry(0.10,1.55,2.9,16,1,true);
-      function lightCone(x,z,color,op,sy){
-        var matC=new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op||0.05,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
-        var mC=new THREE.Mesh(coneGeo,matC);
-        mC.position.set(x,1.5,z); if(sy){ mC.scale.set(sy,sy,sy); mC.position.y=0.2+1.45*sy; }
-        mC.renderOrder=4; G.add(mC); return mC;
-      }
+      function lightCone(x,z,color,op,sy){ return softShaft(x,z,color,op,sy); }
       lightCone(0,14.5,0xbfe2ff,0.050);
       lightCone(0,8.4,0xc8e4ff,0.048);
       lightCone(0,-3.6,0xc8e4ff,0.045);
@@ -22031,6 +22567,15 @@ syncSettingsUI(); updateHud();
       var hang=new THREE.Group(); hang.position.set(0,3.25,9.8); G.add(hang);
       box(0.012,0.42,0.012,0,-0.21,0,metalMat,{parent:hang,solid:false,recv:false});
       box(0.92,0.3,0.03,0,-0.57,0,new THREE.MeshStandardMaterial({color:0x16303e,roughness:.85}),{parent:hang,solid:false});
+      var hTex2=makeTex(512,160,function(g,w,h){
+        g.fillStyle='#132b38'; g.fillRect(0,0,w,h); g.strokeStyle='#6f8f9c'; g.lineWidth=6; g.strokeRect(4,4,w-8,h-8);
+        g.fillStyle='#d9e6ea'; g.font='900 44px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+        g.fillText('7F 住院部  ·  病房 / 手术室 →',w/2,h/2+2);
+        for(var q=0;q<30;q++){ g.fillStyle='rgba(8,14,16,'+rand(.05,.2).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(2,14),rand(1,4)); }
+      });
+      var hSm=new THREE.MeshBasicMaterial({map:hTex2});
+      var hsp=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.27),hSm); hsp.position.set(0,-0.57,0.017); hang.add(hsp);
+      var hsb=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.27),hSm); hsb.position.set(0,-0.57,-0.017); hsb.rotation.y=Math.PI; hang.add(hsb);
       HRX.swings.push({obj:hang,axis:'x',base:0,amp:0.08,speed:0.8,phase:0.4});
       /* 走廊输液架上的袋子 */
       var ivg=new THREE.Group(); ivg.position.set(1.26,1.72,9.5); G.add(ivg);
@@ -22069,12 +22614,7 @@ syncSettingsUI(); updateHud();
       var iceM=new THREE.MeshBasicMaterial({color:0x9fe0ff});
       var emberM=new THREE.MeshBasicMaterial({color:0xff5a18});
       var oilM=new THREE.MeshBasicMaterial({color:0x05080b,transparent:true,opacity:.82});
-      var coneGeo2=new THREE.CylinderGeometry(0.10,1.55,2.9,16,1,true);
-      function wCone(x,z,color,op,sy){
-        var mc=new THREE.Mesh(coneGeo2,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op||0.05,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
-        mc.position.set(x,1.5,z); if(sy){ mc.scale.set(sy,sy,sy); mc.position.y=0.2+1.45*sy; }
-        mc.renderOrder=4; G.add(mc); return mc;
-      }
+      function wCone(x,z,color,op,sy){ return softShaft(x,z,color,op,sy); }
       function wFog(x,z,w,d,op,color){
         var tx=makeFogTex();
         var mf=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:tx,color:color||0x8fb6cc,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));
@@ -22398,6 +22938,587 @@ syncSettingsUI(); updateHud();
       handTexDecal(1.93,1.45,-30.4,Math.PI/2,0.5);
       handTexDecal(15.94,1.5,-19.4,-Math.PI/2,0.46);
       decal('它在炉子里','rgba(150,30,10,.8)',15.94,2.1,-25.9,-Math.PI/2,2.8,0.7,74);
+    })();
+
+    /* =====================================================================
+       3.145 场景 3A 化：病栋专属视觉风格（冷青瓷砖 / 防撞扶手 / 积水反光 / 雨夜窗 /
+       吊顶梁管 / 医用气体面板 / 老旧海报 / 猪屎肉罐头堆 / 机长更衣角 / 焚化炉余烬）
+       ===================================================================== */
+    (function(){
+      var G2=G;
+      function instBoxes(mat, items, opts){
+        opts=opts||{};
+        try{
+          if(!items||!items.length) return null;
+          var im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,items.length);
+          var dm=new THREE.Object3D();
+          for(var i=0;i<items.length;i++){
+            var it=items[i];
+            dm.position.set(it[0],it[1],it[2]);
+            dm.rotation.set(it[6]||0,it[7]||0,it[8]||0);
+            dm.scale.set(it[3],it[4],it[5]); dm.updateMatrix(); im.setMatrixAt(i,dm.matrix);
+          }
+          im.instanceMatrix.needsUpdate=true; im.castShadow=!!opts.cast; im.receiveShadow=opts.recv!==false; G2.add(im); return im;
+        }catch(e){ return null; }
+      }
+
+      /* ---- 1. 走廊/病房墙裙 + 防撞扶手（InstancedMesh，一次绘制） ---- */
+      var tileItems=[], railItems=[], trimItems=[];
+      function addPanelRun(axis, fixed, a1, a2, faceDir){
+        if(a2-a1<0.4) return;
+        var len=a2-a1, n=Math.max(1,Math.round(len/2.15)), sl=len/n;
+        for(var i=0;i<n;i++){
+          var c=a1+sl*(i+0.5), pw=sl-0.02;
+          if(axis==='z') tileItems.push([fixed+faceDir*0.018,0.585,c,0.045,1.11,pw]);
+          else tileItems.push([c,0.585,fixed+faceDir*0.018,pw,1.11,0.045]);
+        }
+        var mid=(a1+a2)/2;
+        if(axis==='z'){
+          railItems.push([fixed+faceDir*0.075,1.165,mid,0.07,0.085,len]);
+          railItems.push([fixed+faceDir*0.105,0.93,mid,0.075,0.14,len]);
+          trimItems.push([fixed+faceDir*0.07,1.225,mid,0.05,0.032,len]);
+        }else{
+          railItems.push([mid,1.165,fixed+faceDir*0.075,len,0.085,0.07]);
+          railItems.push([mid,0.93,fixed+faceDir*0.105,len,0.14,0.075]);
+          trimItems.push([mid,1.225,fixed+faceDir*0.07,len,0.032,0.05]);
+        }
+      }
+      var corrRuns=[[-48.10,-26],[-23,-18],[-18,-12],[-9,0.7],[3.3,11.2],[13.8,18]];
+      corrRuns.forEach(function(sg){
+        addPanelRun('z',1.69,sg[0]+0.04,sg[1]-0.04,-1);
+        addPanelRun('z',-1.69,sg[0]+0.04,sg[1]-0.04,1);
+      });
+      /* 病房隔墙（z=8 / z=-4 / z=-18 / z=-32.06 / 外墙内侧） */
+      addPanelRun('x',8.11,-15.9,-2.02,1); addPanelRun('x',8.11,2.02,15.9,1);            /* 北侧房间朝北面 */
+      addPanelRun('x',-3.89,-15.9,-2.02,1); addPanelRun('x',-3.89,2.02,15.9,1);          /* 手术室/治疗室南墙 */
+      addPanelRun('x',-4.11,-15.9,-2.02,-1); addPanelRun('x',-4.11,2.3,15.9,-1);         /* 储藏室/电梯厅北墙 */
+      addPanelRun('x',-17.89,-15.9,-2.02,1); addPanelRun('x',-17.89,2.3,15.9,1);         /* 储藏室/电梯厅南墙 */
+      addPanelRun('x',-18.11,-15.9,-2.02,-1); addPanelRun('x',-18.11,2.02,15.9,-1);      /* 太平间/锅炉房北墙 */
+      addPanelRun('x',-32.06,-15.9,-2.02,1); addPanelRun('x',-32.06,2.02,15.9,1);        /* 太平间/锅炉房南墙 */
+      addPanelRun('x',18.0,-15.9,-2.02,-1); addPanelRun('x',18.0,2.02,15.9,-1);          /* 最北外墙 */
+      addPanelRun('z',-16.0,-31.9,17.9,1);                                               /* 西外墙内侧 */
+      addPanelRun('z',16.0,-31.9,-12.5,-1); addPanelRun('z',16.0,-9.9,17.9,-1);           /* 东外墙（避开电梯门） */
+      addPanelRun('x',-48.0,-1.66,1.66,1); addPanelRun('x',18.0,-1.66,1.66,-1);           /* 走廊南北端 */
+      instBoxes(tileMat,tileItems);
+      instBoxes(railMat,railItems);
+      instBoxes(railDark,trimItems);
+
+      /* ---- 2. 吊顶横梁 / 喷淋管 / 线槽 / 医用气体面板 ---- */
+      var concM=new THREE.MeshStandardMaterial({color:0x263335,roughness:.94,metalness:.03});
+      var beamItems=[];
+      [15.4,9.2,3.0,-3.2,-9.4,-15.6,-21.8,-28.0,-34.2,-40.4,-46.4].forEach(function(z){ beamItems.push([0,3.14,z,3.52,0.17,0.16]); });
+      instBoxes(concM,beamItems);
+      /* 红色消防喷淋主管 + 下垂喷头 */
+      var sprinkM=new THREE.MeshStandardMaterial({color:0x6b2a25,roughness:.48,metalness:.55});
+      [-1.46,1.46].forEach(function(x){
+        var p=new THREE.Mesh(new THREE.CylinderGeometry(0.036,0.036,64.4,8),sprinkM);
+        p.rotation.x=Math.PI/2; p.position.set(x,3.015,-15.05); G2.add(p);
+      });
+      var sprHead=[];
+      for(var sz=-44;sz<=14;sz+=5.8){ sprHead.push([-1.46,2.93,sz,0.045,0.11,0.045]); sprHead.push([1.46,2.93,sz,0.045,0.11,0.045]); }
+      instBoxes(metalMat,sprHead);
+      /* 走廊墙上的线管 + 接线盒 */
+      var condM=new THREE.MeshStandardMaterial({color:0x596568,roughness:.5,metalness:.55});
+      var condItems=[];
+      corrRuns.forEach(function(sg){
+        var len=sg[1]-sg[0]-0.1, cz=(sg[0]+sg[1])/2;
+        if(len<0.6) return;
+        condItems.push([1.665,2.62,cz,0.055,0.055,len]);
+        condItems.push([-1.665,2.62,cz,0.055,0.055,len]);
+      });
+      instBoxes(condM,condItems);
+      var jboxItems=[];
+      [[1.64,10.5],[-1.64,9.1],[1.64,4.0],[-1.64,0.2],[1.64,-7.6],[-1.64,-13.8],[1.64,-20.0],[-1.64,-22.2],[1.64,-29.0],[-1.64,-35.4],[1.64,-41.6],[-1.64,-44.8],[1.64,-15.0]].forEach(function(p){
+        jboxItems.push([p[0],2.62,p[1],0.14,0.22,0.28]);
+      });
+      instBoxes(railDark,jboxItems);
+      /* 墙上医用气体终端面板（氧气/负压/压缩空气） */
+      var plateM=new THREE.MeshStandardMaterial({color:0xaab6ae,roughness:.45,metalness:.35});
+      var portG=new THREE.MeshBasicMaterial({color:0x3ea36a});
+      var portW=new THREE.MeshBasicMaterial({color:0xd6d0ba});
+      var portR=new THREE.MeshBasicMaterial({color:0xa84a3c});
+      var plateItems=[], pgItems=[], pwItems=[], prItems=[];
+      function gasPanel(side,z){
+        var x=side*1.652;
+        plateItems.push([x,1.49,z,0.045,0.36,0.30]);
+        pgItems.push([x-side*0.03,1.57,z-0.065,0.03,0.075,0.075]);
+        prItems.push([x-side*0.03,1.57,z+0.065,0.03,0.075,0.075]);
+        pwItems.push([x-side*0.03,1.44,z,0.03,0.09,0.15]);
+      }
+      [[1,10.6],[-1,9.4],[1,-5.0],[-1,-15.6],[1,-15.2],[-1,-21.3],[1,-27.2],[-1,-29.8],[1,-36.2],[-1,-39.4],[1,-44.0]].forEach(function(p){ gasPanel(p[0],p[1]); });
+      /* 病房/室内也装几组 */
+      [[-6.5,8.24,1],[-11.0,8.24,1],[5.0,8.24,1],[11.8,8.24,1],[-5.5,-4.0,-1],[-11.5,-4.0,-1],[5.0,-4.0,-1],[-5.0,-18.0,-1],[-10.5,-18.0,-1],[5.8,-18.0,1]].forEach(function(p){
+        var z=p[1], side=p[2];
+        plateItems.push([p[0],1.49,z+side*0.035,0.30,0.36,0.045]);
+        pgItems.push([p[0]-0.065,1.57,z+side*0.065,0.075,0.075,0.03]);
+        prItems.push([p[0]+0.065,1.57,z+side*0.065,0.075,0.075,0.03]);
+        pwItems.push([p[0],1.44,z+side*0.065,0.15,0.09,0.03]);
+      });
+      instBoxes(plateM,plateItems); instBoxes(portG,pgItems); instBoxes(portR,prItems); instBoxes(portW,pwItems);
+
+      /* ---- 3. 地面积水（低粗糙度反光） + 小心地滑牌 ---- */
+      var puddleMat=new THREE.MeshStandardMaterial({color:0x0b191d,roughness:.06,metalness:.35,transparent:true,opacity:.64,alphaMap:puddleTex,depthWrite:false});
+      var pgeo=new THREE.PlaneGeometry(1,1);
+      [[0.45,10.2,1.9,1.25,.4],[-0.35,6.4,1.5,1.0,1.1],[0.2,-0.9,2.0,1.3,.2],[0.6,-8.7,1.7,1.2,2.1],[-0.45,-15.7,1.8,1.1,.7],[0.25,-23.2,1.6,1.1,1.9],[-0.35,-32.8,1.9,1.2,.4],[0.1,-42.4,1.6,1.0,1.2],[-9.0,2.6,2.2,1.4,.8],[11.2,-25.1,2.0,1.4,.3],[-8.2,13.4,1.7,1.1,1.5],[7.2,-15.4,1.8,1.2,.5]].forEach(function(p){
+        var m=new THREE.Mesh(pgeo,puddleMat); m.rotation.x=-Math.PI/2; m.rotation.z=p[4]; m.scale.set(p[2],p[3],1); m.position.set(p[0],0.018,p[1]); m.renderOrder=1; G2.add(m);
+      });
+      (function(){
+        var sg=new THREE.Group(); sg.position.set(-1.08,0,-4.8); sg.rotation.y=0.24; G2.add(sg);
+        var ym=new THREE.MeshStandardMaterial({color:0xd4ae38,roughness:.55,metalness:.1});
+        var p1=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.62,0.028),ym); p1.position.set(0,0.31,0.075); p1.rotation.x=-0.2; p1.castShadow=true; sg.add(p1);
+        var p2=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.62,0.028),ym); p2.position.set(0,0.31,-0.075); p2.rotation.x=0.2; p2.castShadow=true; sg.add(p2);
+        var tt=makeTex(128,160,function(g,w,h){
+          g.clearRect(0,0,w,h); g.fillStyle='rgba(18,18,14,.95)'; g.textAlign='center'; g.font='900 34px sans-serif';
+          g.fillText('小心',64,42); g.fillText('地滑',64,84);
+          g.beginPath(); g.moveTo(64,96); g.lineTo(42,130); g.lineTo(86,130); g.closePath(); g.fill();
+          g.fillStyle='#d4ae38'; g.fillRect(59,106,10,15);
+        });
+        var lp=new THREE.Mesh(new THREE.PlaneGeometry(0.29,0.36),new THREE.MeshBasicMaterial({map:tt,transparent:true}));
+        lp.position.set(0,0.33,0.109); lp.rotation.x=-0.2; sg.add(lp);
+        horrorCols.push({x:-1.08,z:-4.8,hw:.2,hd:.19,h:.62,y0:0});
+      })();
+
+      /* ---- 4. 雨夜窗（雨丝贴图 + 窗框/铁栅 + 地面冷光斑） ---- */
+      function rainWindow(side,z,w,h){
+        var x=side*15.93;
+        var rg=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:rainTex,transparent:true,opacity:.94}));
+        rg.position.set(x,2.02,z); rg.rotation.y=side<0?Math.PI/2:-Math.PI/2; G2.add(rg);
+        box(0.10,0.12,w+0.26,side*15.90,2.02+h/2+0.06,z,trimMat,{solid:false});
+        box(0.10,0.12,w+0.26,side*15.90,2.02-h/2-0.06,z,trimMat,{solid:false});
+        box(0.17,0.09,w+0.34,side*15.86,2.02-h/2-0.16,z,metalMat,{solid:false});
+        box(0.10,h+0.12,0.10,side*15.90,2.02,z-w/2-0.05,trimMat,{solid:false});
+        box(0.10,h+0.12,0.10,side*15.90,2.02,z+w/2+0.05,trimMat,{solid:false});
+        box(0.07,h,0.045,side*15.905,2.02,z,trimMat,{solid:false});
+        box(0.07,0.045,w,side*15.905,2.02,z,trimMat,{solid:false});
+        for(var b=0;b<4;b++) box(0.032,h+0.06,0.032,side*15.86,2.02,z-w/2+0.22+b*(w-0.44)/3,rustMat,{solid:false});
+        /* 窗光在室内地面 / 空气中的冷色光斑 */
+        var rayMat=new THREE.MeshBasicMaterial({color:0x4f88bd,map:coneFadeTex,transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending});
+        var ray=new THREE.Mesh(new THREE.PlaneGeometry(w*1.25,3.2),rayMat); ray.rotation.x=-Math.PI/2; ray.position.set(side*13.6,0.53,z); G2.add(ray);
+        HRX.winRays.push({mat:rayMat,base:.12});
+        var shaftMat=new THREE.MeshBasicMaterial({color:0x5d96c8,map:coneFadeTex,transparent:true,opacity:.06,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+        var shaft=new THREE.Mesh(new THREE.PlaneGeometry(w*1.35,3.1),shaftMat); shaft.position.set(side*14.62,1.55,z); shaft.rotation.y=Math.PI/2; shaft.rotation.z=side>0?-0.14:0.14; G2.add(shaft);
+        HRX.winRays.push({mat:shaftMat,base:.06});
+      }
+      rainWindow(-1,14.6,2.0,1.5);
+      rainWindow(-1,5.8,1.2,1.45);
+      rainWindow(1,10.8,1.5,1.38);
+      rainWindow(1,6.4,1.4,1.4);
+      rainWindow(1,-20.7,1.4,1.35);
+      HRX.rains.push({tex:rainTex,spd:.52});
+
+      /* ---- 5. 病栋宣传海报 / 制度牌（发黄旧纸） ---- */
+      function poster(kind,x,y,z,ry,w,h){
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:makePosterTex(kind),roughness:.86,metalness:0,side:THREE.DoubleSide}));
+        m.position.set(x,y,z); m.rotation.y=ry||0; if(Math.random()<0.45) m.rotation.z=(Math.random()-0.5)*0.055; m.renderOrder=3; G2.add(m);
+        /* 胶带角 */
+        var tm=new THREE.MeshBasicMaterial({color:0xb8b08a,transparent:true,opacity:.5});
+        var t1=new THREE.Mesh(new THREE.PlaneGeometry(0.12,0.04),tm); t1.position.set(x,y+h/2-0.03,z); t1.rotation.y=ry||0; t1.rotation.z=0.3; G2.add(t1);
+        return m;
+      }
+      poster('wash',1.662,1.74,9.62,-Math.PI/2,0.92,1.30);
+      poster('notice',-1.662,1.74,-15.2,Math.PI/2,0.94,1.32);
+      poster('can',1.662,1.72,-5.15,-Math.PI/2,0.90,1.27);
+      poster('plan',-1.662,1.70,-0.25,Math.PI/2,0.86,1.21);
+      poster('fire',1.662,1.80,-19.15,-Math.PI/2,0.92,1.30);
+      poster('plan',11.9,1.82,17.93,Math.PI,0.95,1.34);
+      poster('can',-3.55,1.82,-17.84,0,0.90,1.27);
+      poster('wash',-15.94,1.86,-9.8,Math.PI/2,0.90,1.27);
+      poster('notice',15.94,1.80,13.0,-Math.PI/2,0.88,1.24);
+      poster('fire',15.94,1.82,-15.9,-Math.PI/2,0.86,1.21);
+
+      /* ---- 6. 儿童病房身高尺（贴在 3 号病房内侧墙） ---- */
+      (function(){
+        var hTex=makeTex(128,512,function(g,w,h){
+          g.fillStyle='#d7d2bd'; g.fillRect(0,0,w,h);
+          g.strokeStyle='rgba(120,110,88,.5)'; g.lineWidth=4; g.strokeRect(2,2,w-4,h-4);
+          g.fillStyle='#6a6552'; g.font='700 15px sans-serif'; g.textAlign='left';
+          for(var i=0;i<16;i++){ var y=h-28-i*29; g.fillRect(20,y,22,2); if(i%2===0) g.fillText((90+i*5)+'cm',48,y+5); }
+          g.strokeStyle='rgba(150,50,36,.75)'; g.lineWidth=3; g.beginPath(); g.moveTo(86,h-190); g.lineTo(104,h-190); g.stroke();
+          g.fillStyle='rgba(130,40,30,.85)'; g.font='700 13px sans-serif'; g.fillText('小雨',92,h-176);
+          g.strokeStyle='rgba(50,90,120,.75)'; g.beginPath(); g.moveTo(86,h-360); g.lineTo(104,h-360); g.stroke();
+          g.fillStyle='rgba(40,70,100,.85)'; g.fillText('阿杰',92,h-346);
+        });
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(0.46,1.72),new THREE.MeshStandardMaterial({map:hTex,roughness:.9}));
+        m.position.set(-1.915,1.15,9.4); m.rotation.y=-Math.PI/2; G2.add(m);
+      })();
+
+      /* ---- 7. 猪屎肉罐头：木箱堆 + 护士站台面 + 地面散罐（InstancedMesh） ---- */
+      (function(){
+        var canGeo=new THREE.CylinderGeometry(0.078,0.078,0.185,12,1,true);
+        var capGeo=new THREE.CircleGeometry(0.078,12);
+        var sideMat=new THREE.MeshStandardMaterial({map:canTex,roughness:.42,metalness:.28,emissive:0x3a1a08,emissiveIntensity:.28});
+        var capMat=new THREE.MeshStandardMaterial({color:0xb7b5a6,roughness:.3,metalness:.72});
+        var spots=[];
+        function pile(cx,cy,cz,cols,rows,rot){
+          for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+            var dx=(c-(cols-1)/2)*0.185, dz=(r-(rows-1)/2)*0.185;
+            var nx=dx*Math.cos(rot||0)-dz*Math.sin(rot||0), nz=dx*Math.sin(rot||0)+dz*Math.cos(rot||0);
+            spots.push([cx+nx,cy+0.094,cz+nz,rot||0]);
+          }
+        }
+        pile(-11.85,0.70,-15.2,2,2,0.22);   /* 储藏室木箱顶 */
+        pile(-12.62,0,-13.15,2,2,0.45);     /* 地面一摞 */
+        pile(-12.95,0,-13.92,3,1,0.18);
+        pile(5.55,1.13,13.9,2,1,0.12);      /* 护士站柜台 */
+        pile(-3.3,0.50,-6.4,3,2,0.12);      /* 物资箱顶 */
+        pile(-3.05,0,-8.45,2,2,0.35);        /* 储藏室门口地面一堆 */
+        pile(-3.05,0.185,-8.45,1,1,0.35);
+        var body=new THREE.InstancedMesh(canGeo,sideMat,spots.length);
+        var caps=new THREE.InstancedMesh(capGeo,capMat,spots.length);
+        var dm=new THREE.Object3D();
+        for(var i=0;i<spots.length;i++){
+          var sp=spots[i];
+          dm.position.set(sp[0],sp[1],sp[2]); dm.rotation.set(0,sp[3],0); dm.scale.set(1,1,1); dm.updateMatrix(); body.setMatrixAt(i,dm.matrix);
+          dm.position.set(sp[0],sp[1]+0.094,sp[2]); dm.rotation.set(-Math.PI/2,0,0); dm.updateMatrix(); caps.setMatrixAt(i,dm.matrix);
+        }
+        body.instanceMatrix.needsUpdate=true; caps.instanceMatrix.needsUpdate=true; G2.add(body); G2.add(caps);
+        /* 储藏室补给箱（罐头堆下面） */
+        box(0.92,0.5,0.68,-3.3,0.25,-6.4,woodMat,{cast:true});
+        horrorCols.push({x:-3.3,z:-6.4,hw:.47,hd:.35,h:.55,y0:0});
+        box(0.98,0.05,0.74,-3.3,0.51,-6.4,woodMat,{solid:false});
+        var csTex=makeTex(512,160,function(g,w,h){
+          g.fillStyle='#b9873f'; g.fillRect(0,0,w,h);
+          g.strokeStyle='#5e3c18'; g.lineWidth=8; g.strokeRect(4,4,w-8,h-8);
+          g.fillStyle='#3c1f0c'; g.textAlign='center'; g.textBaseline='middle';
+          g.font='900 44px "Microsoft YaHei",sans-serif'; g.fillText('特供物资 · 猪屎肉罐头',w/2,58);
+          g.font='700 27px "Microsoft YaHei",sans-serif'; g.fillText('仁爱医院 7F  |  机长签收  |  每人限领一罐',w/2,112);
+          for(var d2=0;d2<40;d2++){ g.fillStyle='rgba(50,28,10,'+rand(.06,.2).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(2,10),rand(1,4)); }
+        });
+        var cs=new THREE.Mesh(new THREE.PlaneGeometry(0.78,0.26),new THREE.MeshStandardMaterial({map:csTex,roughness:.85}));
+        cs.position.set(-2.82,0.27,-6.4); cs.rotation.y=Math.PI/2; G2.add(cs);
+        /* 散落的空罐 / 压扁罐 */
+        for(var e2=0;e2<5;e2++){
+          var ec=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.15,8),capMat);
+          ec.rotation.z=Math.PI/2; ec.rotation.y=rand(0,6); ec.position.set(-12.0+rand(-.55,.55),.056,-14.1+rand(-.7,.7)); G2.add(ec);
+        }
+        var flat=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.025,0.11),sideMat); flat.position.set(-11.2,0.02,-12.9); flat.rotation.y=.6; G2.add(flat);
+      })();
+
+      /* ---- 8. 机长夜班更衣角（储藏室南墙）：飞行服 / 机长帽 / 飞行日志 / 标牌 ---- */
+      (function(){
+        var navy=new THREE.MeshStandardMaterial({color:0x1b2838,roughness:.86});
+        var navyD=new THREE.MeshStandardMaterial({color:0x101924,roughness:.9});
+        var gold=new THREE.MeshStandardMaterial({color:0xb8963a,roughness:.32,metalness:.68});
+        var prof=new THREE.Group(); prof.position.set(-5.9,0,-17.78); G2.add(prof);
+        /* 衣架横杆 + 挂钩 */
+        box(1.02,.035,.035,0,2.07,0,metalMat,{parent:prof,solid:false});
+        box(.28,.03,.03,-.20,2.02,.02,metalMat,{parent:prof,solid:false,rz:0.35});
+        box(.28,.03,.03,.20,2.02,.02,metalMat,{parent:prof,solid:false,rz:-0.35});
+        /* 飞行服：肩部/躯干/袖子（袖子微张）/衣摆 */
+        box(.56,.76,.11,0,1.68,0,navy,{parent:prof,solid:false,cast:true});
+        var slL=box(.17,.72,.11,-.37,1.66,0,navy,{parent:prof,solid:false,cast:true,rz:0.10});
+        var slR=box(.17,.72,.11,.37,1.66,0,navy,{parent:prof,solid:false,cast:true,rz:-0.10});
+        box(.34,.16,.12,0,1.32,0,navyD,{parent:prof,solid:false});
+        /* 翻领 + 拉链 + 口袋盖 */
+        box(.12,.20,.02,-.10,1.94,.062,navyD,{parent:prof,solid:false,rz:0.32});
+        box(.12,.20,.02,.10,1.94,.062,navyD,{parent:prof,solid:false,rz:-0.32});
+        box(.022,.66,.016,0,1.67,.065,gold,{parent:prof,solid:false});
+        box(.14,.035,.018,-.17,1.52,.066,gold,{parent:prof,solid:false});
+        box(.14,.035,.018,.17,1.52,.066,gold,{parent:prof,solid:false});
+        /* 肩章 / 袖章 / 胸牌 */
+        box(.16,.04,.12,-.30,2.045,.01,gold,{parent:prof,solid:false});
+        box(.16,.04,.12,.30,2.045,.01,gold,{parent:prof,solid:false});
+        box(.15,.04,.02,-.39,1.83,.062,gold,{parent:prof,solid:false});
+        box(.15,.04,.02,.39,1.83,.062,gold,{parent:prof,solid:false});
+        box(.17,.055,.02,.13,1.80,.064,gold,{parent:prof,solid:false});
+        box(.05,.07,.14,-.46,2.06,0,metalMat,{parent:prof,solid:false});
+        box(.05,.07,.14,.46,2.06,0,metalMat,{parent:prof,solid:false});
+        /* 机长帽 */
+        var capG=new THREE.Group(); capG.position.set(-4.95,2.26,-17.76); G2.add(capG);
+        var capM2=new THREE.MeshStandardMaterial({color:0x18222e,roughness:.72});
+        var crown=new THREE.Mesh(new THREE.CylinderGeometry(.185,.195,.12,14),capM2); crown.position.y=.06; capG.add(crown);
+        var capTop=new THREE.Mesh(new THREE.CylinderGeometry(.205,.185,.045,14),capM2); capTop.position.y=.14; capG.add(capTop);
+        var brim=new THREE.Mesh(new THREE.BoxGeometry(.25,.02,.14),new THREE.MeshStandardMaterial({color:0x07090b,roughness:.4})); brim.position.set(0,.03,.23); capG.add(brim);
+        var emb=new THREE.Mesh(new THREE.CircleGeometry(.042,10),gold); emb.position.set(0,.082,.186); capG.add(emb);
+        /* 更衣角暖光小灯（唯一新增真实光源，作为剧情地标） */
+        var warmM=new THREE.MeshBasicMaterial({color:0xffc37a});
+        var wl=new THREE.Mesh(new THREE.BoxGeometry(.26,.07,.07),warmM); wl.position.set(-5.9,2.64,-17.84); G2.add(wl);
+        var cl=new THREE.PointLight(0xffb066,0.62,5.2); cl.position.set(-5.8,2.46,-17.35); G2.add(cl);
+        HR.lights.push({light:cl,base:0.62,mode:'flicker',phase:1.2,tag:'closet'});
+
+        var plq=makeTex(512,128,function(g,w,h){
+          g.fillStyle='#101c28'; g.fillRect(0,0,w,h);
+          g.strokeStyle='#b8963a'; g.lineWidth=8; g.strokeRect(5,5,w-10,h-10);
+          g.fillStyle='#e3c877'; g.textAlign='center'; g.textBaseline='middle';
+          g.font='900 52px "Microsoft YaHei",sans-serif'; g.fillText('机长 · 林国栋',w/2,46);
+          g.font='700 26px "Microsoft YaHei",sans-serif'; g.fillStyle='#b9cbd4'; g.fillText('夜班更衣柜 · 7F 值班',w/2,98);
+        });
+        var plqM=new THREE.Mesh(new THREE.PlaneGeometry(1.16,0.29),new THREE.MeshStandardMaterial({map:plq,roughness:.55,metalness:.25}));
+        plqM.position.set(-5.9,2.43,-17.845); G2.add(plqM);
+        var flt=makeTex(512,128,function(g,w,h){
+          g.fillStyle='#5e1c12'; g.fillRect(0,0,w,h);
+          g.strokeStyle='#e6b08a'; g.lineWidth=6; g.strokeRect(4,4,w-8,h-8);
+          g.fillStyle='#ffe0c0'; g.textAlign='center'; g.textBaseline='middle';
+          g.font='900 40px "Microsoft YaHei",sans-serif'; g.fillText('7F 航班 · 02:47',w/2,44);
+          g.font='700 22px "Microsoft YaHei",sans-serif'; g.fillText('目的地：太平间（单程）',w/2,94);
+        });
+        var fltM=new THREE.Mesh(new THREE.PlaneGeometry(0.86,0.215),new THREE.MeshStandardMaterial({map:flt,roughness:.75}));
+        fltM.position.set(-4.55,1.86,-17.845); G2.add(fltM);
+        /* 小桌 + 飞行日志 */
+        box(.58,.06,.38,-5.0,1.02,-17.48,woodMat,{solid:false});
+        var bk=new THREE.Mesh(new THREE.BoxGeometry(.27,.045,.36),new THREE.MeshStandardMaterial({color:0x2e2a22,roughness:.92}));
+        bk.position.set(-5.06,1.085,-17.46); bk.rotation.y=.25; G2.add(bk);
+        var pg=new THREE.Mesh(new THREE.PlaneGeometry(.22,.30),new THREE.MeshBasicMaterial({color:0xc9c1aa}));
+        pg.rotation.x=-Math.PI/2; pg.rotation.z=.25; pg.position.set(-5.06,1.111,-17.46); G2.add(pg);
+      })();
+
+      /* ---- 9. 走廊壁挂电视（雪花屏）+ 护士站呼叫电台（红灯呼吸）---- */
+      (function(){
+        box(1.06,0.66,0.10,1.64,2.42,6.6,railDark,{solid:false});
+        var tv=new THREE.Mesh(new THREE.PlaneGeometry(0.94,0.54),makeScreenMat(96,64,'static'));
+        tv.position.set(1.585,2.42,6.6); tv.rotation.y=-Math.PI/2; G2.add(tv);
+        box(0.06,0.3,0.04,1.66,2.42,6.25,trimMat,{solid:false});
+        /* 护士站电台 */
+        box(0.36,0.17,0.24,10.05,1.18,13.86,darkMat,{cast:false});
+        box(0.26,0.07,0.02,10.02,1.22,13.72,new THREE.MeshBasicMaterial({color:0x40555e}),{solid:false});
+        var ledMat=new THREE.MeshBasicMaterial({color:0xff3b2e,transparent:true,opacity:.9});
+        var led=new THREE.Mesh(new THREE.CircleGeometry(0.018,10),ledMat); led.position.set(10.18,1.245,13.73); G2.add(led);
+        HRX.leds.push({mat:ledMat,sp:3.1,ph:0.3,base:0xff3b2e});
+        box(0.012,0.34,0.012,10.22,1.42,13.9,metalMat,{solid:false,rz:-0.15});
+        decal('呼叫总台 · 7F','rgba(220,210,185,.8)',10.05,1.44,13.871,0,0.55,0.12,46);
+      })();
+
+      /* ---- 10. 锅炉房焚化炉：烧不化的空罐 + 余烬火星粒子 ---- */
+      (function(){
+        var burntM=new THREE.MeshStandardMaterial({color:0x1b1513,roughness:.78,metalness:.45});
+        for(var i=0;i<10;i++){
+          var bc=new THREE.Mesh(new THREE.CylinderGeometry(.058,.058,.15,8),burntM);
+          bc.position.set(11.75+rand(-.6,.6),.07+(i>6?.12:0),-29.35+rand(-.45,.45));
+          bc.rotation.set(rand(-.4,.4),rand(0,6),Math.PI/2+rand(-.25,.25)); G2.add(bc);
+        }
+        for(var k=0;k<8;k++){
+          var em=new THREE.Mesh(new THREE.SphereGeometry(.032,6,6),new THREE.MeshBasicMaterial({color:0xff6a1a,transparent:true,opacity:.85}));
+          em.position.set(12.92+rand(-.1,.1),.3+rand(0,.55),-28.56+rand(0,.74)); G2.add(em);
+        }
+        var n=64, pos=new Float32Array(n*3), meta=[];
+        for(var p=0;p<n;p++){
+          var bx=12.9+rand(-.5,.75), by=.28+rand(0,.5), bz=-28.2+rand(-.55,.55);
+          pos[p*3]=bx; pos[p*3+1]=by; pos[p*3+2]=bz;
+          meta.push({y0:by, sp:rand(.25,.7), ph:rand(0,3), amp:rand(.12,.35)});
+        }
+        var geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+        var matP=new THREE.PointsMaterial({color:0xff8a2a,size:.06,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,map:makeFogTex()});
+        var pts=new THREE.Points(geo,matP); G2.add(pts); HRX.embers={pts:pts,geo:geo,base:pos.slice(0),meta:meta};
+      })();
+
+      /* ---- 11. 病房儿童风铃 + 床头名牌 + 水机 ---- */
+      (function(){
+        var mob=new THREE.Group(); mob.position.set(-6.4,2.92,16.1); G2.add(mob);
+        box(.02,.32,.02,0,-.16,0,metalMat,{parent:mob,solid:false});
+        box(.86,.024,.024,0,-.33,0,woodMat,{parent:mob,solid:false});
+        var starM=new THREE.MeshStandardMaterial({color:0xc8b36a,roughness:.6,emissive:0x302408,emissiveIntensity:.4});
+        for(var i=0;i<5;i++){
+          var sx=-0.36+i*0.18, sh=0.18+((i*13)%3)*0.07;
+          box(.008,sh,.008,sx,-.33-sh/2,0,railDark,{parent:mob,solid:false});
+          var st=new THREE.Mesh(new THREE.OctahedronGeometry(.045,0),starM); st.position.set(sx,-.37-sh,0); mob.add(st);
+        }
+        HRX.swings.push({obj:mob,axis:'z',base:0,amp:0.075,speed:0.55,phase:1.8});
+        /* 床头床号卡 */
+        decal('7F-01','rgba(196,74,52,.9)',-11.9,1.05,17.93,Math.PI,0.8,0.22,64);
+        decal('7F-03','rgba(196,74,52,.9)',-13.0,1.05,17.93,Math.PI,0.8,0.22,64);
+        decal('7F-12','rgba(196,74,52,.9)',-6.4,1.05,17.93,Math.PI,0.8,0.22,64);
+        /* 电梯厅饮水机 */
+        box(.42,1.02,.42,10.35,.51,-17.58,paleMat,{cast:true});
+        var bottle=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.42,12),new THREE.MeshStandardMaterial({color:0x5d93a8,transparent:true,opacity:.55,roughness:.25}));
+        bottle.position.set(10.35,1.23,-17.58); G2.add(bottle);
+        horrorCols.push({x:10.35,z:-17.58,hw:.23,hd:.23,h:1.0,y0:0});
+      })();
+
+      /* ---- 12. 手术室走廊红灯 / 门牌补充 ---- */
+      (function(){
+        box(0.58,0.18,0.07,-1.67,2.60,2.0,railDark,{solid:false});
+        var redM=new THREE.MeshBasicMaterial({color:0xd23a2a});
+        var rp=new THREE.Mesh(new THREE.PlaneGeometry(0.48,0.10),redM); rp.position.set(-1.63,2.60,2.0); rp.rotation.y=Math.PI/2; G2.add(rp);
+      })();
+    })();
+
+    /* =====================================================================
+       3.145 场景 3A 化（二）：隔离胶带 / 安全出口灯 / 墙皮剥落 / 通风口 /
+       护士站公告栏 / 电梯楼层灯 / 病栋生活痕迹
+       ===================================================================== */
+    (function(){
+      var G2=G;
+      function instBoxes2(mat, items, opts){
+        opts=opts||{};
+        try{
+          if(!items.length) return null;
+          var im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,items.length);
+          var dm=new THREE.Object3D();
+          for(var i=0;i<items.length;i++){
+            var it=items[i]; dm.position.set(it[0],it[1],it[2]); dm.rotation.set(it[6]||0,it[7]||0,it[8]||0);
+            dm.scale.set(it[3],it[4],it[5]); dm.updateMatrix(); im.setMatrixAt(i,dm.matrix);
+          }
+          im.instanceMatrix.needsUpdate=true; im.castShadow=!!opts.cast; im.receiveShadow=opts.recv!==false; G2.add(im); return im;
+        }catch(e){ return null; }
+      }
+
+      /* ---- 1. 黄黑隔离胶带（撕边、斜贴、封电梯/封走廊） ---- */
+      var tapeStripTex=makeTex(512,128,function(g,w,h){
+        g.clearRect(0,0,w,h);
+        g.save(); g.beginPath();
+        g.moveTo(10,22); g.lineTo(500,12); g.lineTo(506,40); g.lineTo(494,64); g.lineTo(504,102); g.lineTo(16,112); g.lineTo(8,88); g.lineTo(20,62); g.closePath(); g.clip();
+        g.fillStyle='#cbaa34'; g.fillRect(0,0,w,h);
+        g.fillStyle='#161816';
+        for(var i=-2;i<10;i++){ g.beginPath(); g.moveTo(i*52,0); g.lineTo(i*52+24,0); g.lineTo(i*52-28,h); g.lineTo(i*52-52,h); g.closePath(); g.fill(); }
+        g.fillStyle='rgba(206,174,58,.9)'; g.fillRect(0,36,w,56);
+        g.fillStyle='#121410'; g.font='900 40px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+        g.fillText('隔离区 · 禁止通行 · QUARANTINE',w/2,66);
+        for(var k=0;k<80;k++){ g.fillStyle='rgba(30,24,10,'+rand(.06,.2).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,rand(2,12),rand(1,4)); }
+        g.restore();
+      });
+      var tapeStripMat=new THREE.MeshBasicMaterial({map:tapeStripTex,transparent:true,opacity:.94,side:THREE.DoubleSide,depthWrite:false});
+      function tape(x,y,z,ry,w,h,rz){
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),tapeStripMat); m.position.set(x,y,z); m.rotation.y=ry||0; m.rotation.z=rz||0; m.renderOrder=4; G2.add(m); return m;
+      }
+      tape(15.78,1.62,-11.2,-Math.PI/2,2.95,.38,0.13);
+      tape(15.78,1.10,-11.2,-Math.PI/2,2.95,.30,-0.19);
+      tape(0,2.34,-17.6,0,3.32,.32,0.06);
+      tape(0,2.38,-31.2,0,3.32,.28,-0.07);
+      tape(-1.56,2.28,-10.5,Math.PI/2,2.55,.26,0.10);
+
+      /* ---- 2. 安全出口指示灯（冷绿发光 + 光晕） ---- */
+      function exitSign(x,y,z,arrow){
+        var tex=makeTex(256,84,function(g,w,h){
+          g.fillStyle='#04110a'; g.fillRect(0,0,w,h);
+          g.strokeStyle='#2f8f55'; g.lineWidth=5; g.strokeRect(3,3,w-6,h-6);
+          g.fillStyle='#7dffa8'; g.font='900 38px "Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+          g.fillText('安全出口 EXIT '+arrow,w/2,h/2+2);
+        });
+        var grp=new THREE.Group(); grp.position.set(x,y,z); G2.add(grp);
+        box(.96,.32,.09,0,0,0,railDark,{parent:grp,solid:false});
+        var p=new THREE.Mesh(new THREE.PlaneGeometry(.88,.25),new THREE.MeshBasicMaterial({map:tex})); p.position.set(0,0,.048); grp.add(p);
+        box(.028,.34,.028,-.36,.31,0,metalMat,{parent:grp,solid:false});
+        box(.028,.34,.028,.36,.31,0,metalMat,{parent:grp,solid:false});
+        var glow=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.1),new THREE.MeshBasicMaterial({map:makeFogTex(),color:0x45d47e,transparent:true,opacity:.26,depthWrite:false,blending:THREE.AdditiveBlending}));
+        glow.position.set(0,0,.07); grp.add(glow);
+      }
+      exitSign(0,2.82,-23.5,'↓');
+      exitSign(0,2.82,-43.2,'→');
+
+      /* ---- 3. 墙皮剥落 / 霉墙斑块 ---- */
+      var peelMat=new THREE.MeshStandardMaterial({map:peelTex,transparent:true,opacity:.92,roughness:.94,metalness:0,depthWrite:false});
+      function peel(x,y,z,ry,w,h,rz){
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),peelMat); m.position.set(x,y,z); m.rotation.y=ry||0; m.rotation.z=rz||0; m.renderOrder=3; G2.add(m); return m;
+      }
+      peel(1.652,2.62,8.0,-Math.PI/2,1.5,.98,0.12);
+      peel(-1.652,2.58,5.6,Math.PI/2,1.35,.86,-0.1);
+      peel(1.652,2.64,-15.0,-Math.PI/2,1.6,1.02,0.08);
+      peel(-1.652,2.55,-6.2,Math.PI/2,1.3,.82,0.18);
+      peel(1.652,2.62,-20.4,-Math.PI/2,1.5,.95,-0.12);
+      peel(-1.652,2.60,-27.4,Math.PI/2,1.25,.84,0.1);
+      peel(-15.93,2.62,12.2,Math.PI/2,1.55,.96,0.05);
+      peel(-15.93,2.60,-2.4,Math.PI/2,1.5,.92,-0.14);
+      peel(15.93,2.62,16.2,-Math.PI/2,1.4,.88,0.16);
+      peel(15.93,2.58,-24.6,-Math.PI/2,1.5,.9,-0.06);
+      peel(1.652,2.68,-40.6,-Math.PI/2,1.35,.86,0.12);
+
+      /* ---- 4. 走廊/房间通风口 ---- */
+      var ventFrame=[], ventSlat=[];
+      function vent(side,z,y){
+        var x=side*1.648;
+        ventFrame.push([x,y,z,0.06,0.44,0.68]);
+        for(var i=0;i<5;i++) ventSlat.push([x-side*0.038,y-0.15+i*0.075,z,0.03,0.045,0.58]);
+      }
+      [[1,10.95],[-1,7.75],[1,-1.7],[-1,-14.2],[1,-16.8],[-1,-35.2],[1,-41.4],[1,14.7]].forEach(function(p){ vent(p[0],p[1],2.72); });
+      /* 室内通风口：按墙面方向直接放盒子 */
+      [[-8.0,2.78,17.985,0,2],[8.8,2.78,-3.905,0,2],[-15.985,2.78,-13.2,1,0],[15.985,2.78,-26.0,1,0]].forEach(function(p){
+        var wallV=[p[0],p[1],p[2]], alongX=p[3];
+        if(alongX){
+          ventFrame.push([p[0],p[1],p[2],0.06,0.42,0.66]);
+          for(var k=0;k<5;k++) ventSlat.push([p[0]+(p[2]>0?-0.035:0.035),p[1]-0.14+k*0.07,p[2],0.03,0.045,0.56]);
+        }else{
+          ventFrame.push([p[0],p[1],p[2],0.66,0.42,0.06]);
+          for(var k2=0;k2<5;k2++) ventSlat.push([p[0],p[1]-0.14+k2*0.07,p[2]+(p[2]<0?0.035:-0.035),0.56,0.045,0.03]);
+        }
+      });
+      instBoxes2(railDark,ventFrame);
+      instBoxes2(railMat,ventSlat);
+
+      /* ---- 5. 护士站软木公告栏（值班表 / 病危通知 / 儿童画） ---- */
+      (function(){
+        var cTex=makeTex(512,280,function(g,w,h){
+          g.fillStyle='#9b7b50'; g.fillRect(0,0,w,h);
+          for(var n=0;n<1600;n++){ g.fillStyle='rgba('+(60+Math.random()*90|0)+','+(45+Math.random()*60|0)+','+(25+Math.random()*40|0)+','+rand(.12,.35).toFixed(2)+')'; g.fillRect(Math.random()*w,Math.random()*h,2,2); }
+          g.strokeStyle='#3c2a14'; g.lineWidth=14; g.strokeRect(0,0,w,h);
+          function note(x,y,nw,nh,rot,col,lines,red){
+            g.save(); g.translate(x+nw/2,y+nh/2); g.rotate(rot);
+            g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(-nw/2+4,-nh/2+5,nw,nh);
+            g.fillStyle=col; g.fillRect(-nw/2,-nh/2,nw,nh);
+            g.fillStyle=red?'#8a1c16':'#33414a'; g.textAlign='left'; g.textBaseline='top'; g.font=(red?'900 18px ':'700 15px ')+'"Microsoft YaHei",sans-serif';
+            for(var l=0;l<lines.length;l++) g.fillText(lines[l],-nw/2+8,-nh/2+10+l*20);
+            g.fillStyle=red?'#c0392b':'#4a6f8a'; g.beginPath(); g.arc(0,-nh/2+6,5,0,6.3); g.fill();
+            g.restore();
+          }
+          note(22,20,150,110,-0.05,'#ece7d4',['7F 夜班值班表','02:00 林国栋 查房','02:47 封存 13 号罐','03:00 停电梯'],false);
+          note(190,16,150,132,0.04,'#f5d5cc',['病危通知','3 床 小雨','禁止离开病房','无陪护人签字'],true);
+          note(360,24,132,92,-0.03,'#dfe8d9',['领罐登记','1床 ✓ 2床 ✓','3床 待签收','机长：林国栋'],false);
+          note(34,150,190,104,0.03,'#efe5c7',['儿童画：我的病房','太阳、7个窗户、','穿白衣服的人','（没有画脸）'],false);
+          note(246,164,230,94,-0.03,'#e9e4d2',['告示：电梯只下不上','如需转院，请等机长','的通知。夜间请勿应答','走廊里喊你名字的人。'],false);
+          /* 儿童画涂鸦 */
+          g.save(); g.translate(128,196); g.strokeStyle='rgba(160,50,36,.8)'; g.lineWidth=3;
+          g.beginPath(); g.arc(-50,-26,12,0,6.3); g.stroke(); g.beginPath(); g.moveTo(-50,-14); g.lineTo(-50,14); g.moveTo(-64,0); g.lineTo(-36,0); g.moveTo(-50,14); g.lineTo(-62,32); g.moveTo(-50,14); g.lineTo(-38,32); g.stroke();
+          g.strokeStyle='rgba(40,72,110,.8)'; g.beginPath(); g.arc(20,-28,13,0,6.3); g.stroke(); g.beginPath(); g.moveTo(20,-15); g.lineTo(20,16); g.moveTo(4,0); g.lineTo(36,0); g.moveTo(20,16); g.lineTo(8,34); g.moveTo(20,16); g.lineTo(32,34); g.stroke();
+          g.restore();
+        });
+        var bm=new THREE.MeshStandardMaterial({map:cTex,roughness:.9});
+        var bp=new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.1),bm); bp.position.set(8.18,1.86,17.93); bp.rotation.y=Math.PI; G2.add(bp);
+        box(2.16,.09,.08,8.18,2.44,17.92,woodMat,{solid:false});
+        box(2.16,.09,.08,8.18,1.28,17.92,woodMat,{solid:false});
+        box(.09,1.25,.08,7.14,1.86,17.92,woodMat,{solid:false});
+        box(.09,1.25,.08,9.22,1.86,17.92,woodMat,{solid:false});
+      })();
+
+      /* ---- 6. 电梯楼层 LED 指示 ---- */
+      (function(){
+        box(0.08,0.30,0.82,15.94,2.58,-11.2,railDark,{solid:false});
+        var t=makeTex(256,96,function(g,w,h){
+          g.fillStyle='#090403'; g.fillRect(0,0,w,h);
+          g.fillStyle='#ff4a32'; g.font='900 60px monospace'; g.textAlign='center'; g.textBaseline='middle';
+          g.fillText('▼ 7',w/2,h/2+3);
+          g.fillStyle='rgba(255,90,50,.22)'; g.fillRect(0,h-14,w,4);
+        });
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.24),new THREE.MeshBasicMaterial({map:t}));
+        m.position.set(15.895,2.58,-11.2); m.rotation.y=-Math.PI/2; G2.add(m);
+        var gm=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.9),new THREE.MeshBasicMaterial({map:makeFogTex(),color:0xff4028,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}));
+        gm.position.set(15.85,2.58,-11.2); gm.rotation.y=-Math.PI/2; G2.add(gm);
+      })();
+
+      /* ---- 7. 走廊杂物：纸箱 / 便盆 / 拖把桶 / 医疗废物桶 ---- */
+      (function(){
+        /* 走廊北段靠墙纸箱堆 */
+        box(.46,.36,.42,1.26,.18,15.7,woodMat,{cast:true});
+        box(.36,.28,.34,1.22,.50,15.72,woodMat,{solid:false});
+        var paperM=new THREE.MeshStandardMaterial({color:0xbcb291,roughness:.95});
+        box(.5,.38,.44,1.25,.19,16.15,paperM,{cast:true});
+        horrorCols.push({x:1.26,z:15.92,hw:.27,hd:.48,h:.68,y0:0});
+        /* 医疗废物桶（黄色） */
+        var bioM=new THREE.MeshStandardMaterial({color:0xb7a23a,roughness:.6});
+        var bio=new THREE.Mesh(new THREE.CylinderGeometry(.18,.16,.5,12),bioM); bio.position.set(-1.28,.25,-13.2); G2.add(bio);
+        var lid=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.06,12),new THREE.MeshStandardMaterial({color:0x9b8a2f,roughness:.55})); lid.position.set(-1.28,.53,-13.2); G2.add(lid);
+        horrorCols.push({x:-1.28,z:-13.2,hw:.19,hd:.19,h:.56,y0:0});
+        var mark=new THREE.Mesh(new THREE.PlaneGeometry(.2,.13),new THREE.MeshBasicMaterial({map:makeTex(128,84,function(g,w,h){ g.clearRect(0,0,w,h); g.fillStyle='#16140e'; g.font='900 30px sans-serif'; g.textAlign='center'; g.fillText('医疗废物',w/2,38); g.strokeStyle='#16140e'; g.lineWidth=5; g.strokeRect(10,44,108,28); }),transparent:true}));
+        mark.position.set(-1.092,.30,-13.2); mark.rotation.y=Math.PI/2; G2.add(mark);
+        /* 水桶 + 拖把 */
+        var bucket=new THREE.Mesh(new THREE.CylinderGeometry(.17,.14,.32,10),new THREE.MeshStandardMaterial({color:0x516a63,roughness:.7})); bucket.position.set(1.28,.16,12.6); G2.add(bucket);
+        var mop=box(.035,1.35,.035,1.38,.75,12.52,woodMat,{solid:false,rz:-0.16}); mop.rotation.x=0.12;
+        /* 药箱推车 / 输液瓶（护士站入口） */
+        box(.5,.42,.4,-1.3,.21,4.2,paperM,{cast:true});
+        box(.4,.16,.3,-1.28,.50,4.2,woodMat,{solid:false});
+      })();
+
+      /* ---- 8. 手术室器械盘 + 无菌绿布 ---- */
+      (function(){
+        var greenM=new THREE.MeshStandardMaterial({color:0x355a4c,roughness:.86});
+        var tray=box(0.78,0.035,0.5,-7.9,0.98,1.25,metalMat,{solid:false});
+        var cloth=box(0.72,0.02,0.44,-7.9,1.005,1.25,greenM,{solid:false,rz:0.03});
+        var toolM=new THREE.MeshStandardMaterial({color:0xc8d0cc,roughness:.32,metalness:.8});
+        for(var i=0;i<5;i++){ box(.028,.014,.26,-8.14+i*0.11,1.03,1.25+((i%2)?.04:-.03),toolM,{solid:false,ry:0.12*i}); }
+        var bowl=new THREE.Mesh(new THREE.CylinderGeometry(.11,.075,.06,12),toolM); bowl.position.set(-7.62,1.045,1.16); G2.add(bowl);
+        /* 手术台旁边的踏脚凳 */
+        box(.42,.05,.34,-8.1,.22,3.0,metalMat,{solid:false}); box(.38,.05,.3,-8.1,.5,3.0,greenM,{solid:false});
+        box(.04,.48,.04,-8.27,.25,2.88,metalMat,{solid:false}); box(.04,.48,.04,-7.93,.25,2.88,metalMat,{solid:false});
+        box(.04,.48,.04,-8.27,.25,3.12,metalMat,{solid:false}); box(.04,.48,.04,-7.93,.25,3.12,metalMat,{solid:false});
+      })();
     })();
 
     /* ===== 可拾取物 ===== */
