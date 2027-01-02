@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.142 -->
+<!-- 版本编号：3.143 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.142]</title>
+<title>屎命召唤：机长突围 2 [3.143]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1829,7 +1829,7 @@ body.horrorMode:not(.touch-mode) #horrorHud.on #hrPcKeys{display:block;position:
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.142</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.143</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2343,7 +2343,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.142";
+const VERSION="3.143";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -20477,6 +20477,7 @@ syncSettingsUI(); updateHud();
 (function(){
   var $=function(id){ return document.getElementById(id); };
   var EXIT_X=14.45, EXIT_Z=-11.2;
+  var LOCK_X=3.05, LOCK_Z=-9.15, LOCK_RADIUS=2.15;
   var HR={
     active:false, phase:0, fragments:0, torchOn:true, battery:100, san:100,
     intro:false, introT:0, subT:0, t:0, threat:0, envSaved:false, envApplied:false,
@@ -20486,7 +20487,9 @@ syncSettingsUI(); updateHud();
     monDist:999, doorL:null, doorR:null, doorLight:null, doorPanel:null,
     err:null,
     diff:'normal', ch:1, captured:false, capT:0, capDone:0, capNeed:0, capBack:null, capSafe:0, teammatesCap:[], spawnKick:0,
-    keyOpen:false, radioT:0
+    keyOpen:false, radioT:0,
+    lockActive:false, lockT:0, lockUsed:false,
+    monT:0, monRestT:0, monVisits:0, capOrder:[], capStep:0
   };
   window.__HR=HR;
   var horrorGroup=null, horrorCols=[];
@@ -20495,62 +20498,63 @@ syncSettingsUI(); updateHud();
   var HR_SAVE_KEY='poo2_hr_prog_v1';
   var HR_DIFF_ORDER=['easy','normal','hard','nightmare'];
   var HR_DIFFS={
-    easy:{id:'easy',name:'简单',color:'#3ee27c',tag:'第一次进七楼 · 适合练胆',spd:0.80,san:0.62,bat:0.72,alert:0.74,catch:1.50,tasks:2,grace:1.5},
-    normal:{id:'normal',name:'普通',color:'#ece7da',tag:'原汁原味 · 标准七楼',spd:1.00,san:1.00,bat:1.00,alert:1.00,catch:1.28,tasks:3,grace:1.0},
-    hard:{id:'hard',name:'困难',color:'#ffb02e',tag:'它跑得更快 · 灯灭得更早',spd:1.16,san:1.32,bat:1.22,alert:1.28,catch:1.45,tasks:3,grace:0.78},
-    nightmare:{id:'nightmare',name:'噩梦',color:'#ff3b5c',tag:'不可能 · 它几乎不给你喘息',spd:1.30,san:1.72,bat:1.45,alert:1.62,catch:1.62,tasks:4,grace:0.58}
+    easy:{id:'easy',name:'简单',color:'#3ee27c',tag:'第一次进七楼 · 适合练胆',spd:0.80,san:0.62,bat:0.72,alert:0.74,catch:1.50,tasks:3,grace:1.5,code:'12',visit:13,rest:30},
+    normal:{id:'normal',name:'普通',color:'#ece7da',tag:'原汁原味 · 标准七楼',spd:1.00,san:1.00,bat:1.00,alert:1.00,catch:1.28,tasks:3,grace:1.0,code:'24',visit:17,rest:24},
+    hard:{id:'hard',name:'困难',color:'#ffb02e',tag:'它跑得更快 · 灯灭得更早',spd:1.16,san:1.32,bat:1.22,alert:1.28,catch:1.45,tasks:4,grace:0.78,code:'36',visit:21,rest:19},
+    nightmare:{id:'nightmare',name:'噩梦',color:'#ff3b5c',tag:'不可能 · 它几乎不给你喘息',spd:1.30,san:1.72,bat:1.45,alert:1.62,catch:1.62,tasks:4,grace:0.58,code:'48',visit:25,rest:15}
   };
+  function hrCurCode(){ var d=HR_DIFFS[HR.diff]||HR_DIFFS.normal; return String(d.code||'24'); }
   var HR_CH=[
     {id:1,title:'零点病房 · 七楼',short:'零点病房',tag:'第一章',
      hint:'先找 3 张病历碎片：3号病房、手术室、护士站',
      goalName:'病历碎片',goalOne:'张',goalText:'搜查 7 楼：找到 3 张病历碎片',
      runText:'快跑！去东侧「电梯厅」输入门禁密码',exitLabel:'输入门禁密码 · 离开七楼',
-     earlySpawn:0, code:'247', scramble:'472',
-     keyHint:'按 碎片一→碎片二→碎片三 的顺序输入三位门禁密码（数字藏在三张病历的字幕里）',
+     earlySpawn:0,
+     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
      radio:['……机长……你终于回来了……','……小雨每天都趴在门口问你今天来不来……','……她说，罐头只剩最后一罐了……','……电梯门禁是她走的那一分钟……'],
      intro:['仁爱医院旧病栋 · 7 楼 · 02:47','三年前，机长每夜都开着物资机，往这一层送特供的猪屎肉罐头。','7F-03 的林小雨总问：「机长，最后一罐吃完，你就带我回家吗？」','后来电梯锁死了，机长没能接走她——那晚的记忆，他一点也想不起来。','今晚对讲机里只有一句：「机长，罐头吃完了。」','目标：找回 3 张病历碎片，重启东侧电梯，上七楼赴约。'],
-     objs:[{id:'fragA',name:'病历碎片·一',sub:['病历碎片 · 一 / 3','「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n医嘱：禁食普通餐，只许吃机长送来的「猪屎肉罐头」。她每天在病历角落写一句：机长今天来不来？\n[碎片数字：2]']},
-           {id:'fragB',name:'病历碎片·二',sub:['病历碎片 · 二 / 3','「手术记录：02:47，零号方案第二阶段。患者全程未麻醉，拒绝松开一只空罐头——猪屎肉罐头。备注：罐身上有机长写的字。」\n「备注：她的眼睛一直是睁着的，盯着走廊。签字栏里，机长的名字被划掉又描了一遍。」\n[碎片数字：4]']},
-           {id:'fragC',name:'病历碎片·三',sub:['病历碎片 · 三 / 3','「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，谁都不许走——除非机长亲自把最后一罐猪屎肉罐头送来，再亲手按下去负一层的按钮。」\n「门禁密码，是小雨走的那一分钟。如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」\n[碎片数字：7]']}],
+     objs:[{id:'fragA',name:'病历碎片·一',sub:['病历碎片 · 一 / 3','「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n医嘱：禁食普通餐，只许吃机长送来的「猪屎肉罐头」。她每天在病历角落写一句：机长今天来不来？']},
+           {id:'fragB',name:'病历碎片·二',sub:['病历碎片 · 二 / 3','「手术记录：02:47，零号方案第二阶段。患者全程未麻醉，拒绝松开一只空罐头——猪屎肉罐头。备注：罐身上有机长写的字。」\n「备注：她的眼睛一直是睁着的，盯着走廊。签字栏里，机长的名字被划掉又描了一遍。」']},
+           {id:'fragC',name:'病历碎片·三',sub:['病历碎片 · 三 / 3','「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，谁都不许走——除非机长亲自把最后一罐猪屎肉罐头送来，再亲手按下去负一层的按钮。」\n「门禁密码就写在电梯门边的便签上——那是小雨留给机长的两位数。如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」']}],
      endWin:['电梯门在身后合上。走廊里的脚步声停在门外——','没有敲门，只有一声很轻的：','<b class="hr-red">「机长……我的猪屎肉罐头呢？」</b>','第二天清晨，你在一楼大厅的长椅上醒来，手里攥着三张病历和一罐压扁的猪屎肉罐头。','罐底用记号笔写着「02:47」，还有一行歪歪扭扭的小字：爸爸说，只要机长来了，病就会好。','可你突然想不起来——三年前那晚，你到底有没有坐上那班电梯。'],
      endLose:['手电滚到墙角，光柱最后照到的，是地上一只空空的猪屎肉罐头。','<b class="hr-red">「机长，别怕。林医生说，留下来的人，病都会好。」</b>','&nbsp;','七楼的灯又亮了。']},
     {id:2,title:'太平间 · 停尸牌',short:'太平间',tag:'第二章',
      hint:'三块停尸牌散在南区：太平间门口、储藏室、锅炉房',
      goalName:'停尸牌',goalOne:'块',goalText:'下到南区：找到 3 块停尸牌',
      runText:'快跑！带着停尸牌回东侧「电梯厅」输入密码',exitLabel:'输入门禁密码 · 重启电梯',
-     earlySpawn:9, code:'307', scramble:'730',
-     keyHint:'按 停尸牌 甲→乙→丙 的顺序输入三位数（数字刻在三块牌子的字幕里）',
+     earlySpawn:9,
+     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
      radio:['……机长，太平间冷不冷？','……十二个冷柜，你数过吗……','……锅炉房的火，三年没灭过……','……最后一罐，真的是你亲手送来的吗……'],
      intro:['太平间与锅炉房 · 南翼 · 02:53','电梯猛地下坠，停在负一层。对讲机里传来林小雨的声音：「机长，你当年送来的猪屎肉罐头，被他们藏得到处都是。」','重启电梯要三块旧停尸牌：太平间门口、储藏室、锅炉房各有一块。','牌背都盖着同一个戳——「仁爱医院 · 特供猪屎肉罐头 领用」。','可你记得，七楼当年只有 12 个孩子，这里却有 13 个冷柜。','目标：找回 3 块停尸牌，回东侧电梯输入门禁密码。'],
-     objs:[{id:'bat3',name:'停尸牌·甲',sub:['停尸牌 · 甲 / 3','太平间门口：「3 号冷柜：林小雨，女，14。死亡时间 02:47。家属签字栏是空的。」\n牌子背面黏着一小块干掉的黑红肉渣——是猪屎肉罐头的封口胶。\n[牌角数字：3]']},
-           {id:'med2',name:'停尸牌·乙',sub:['停尸牌 · 乙 / 3','锅炉房焚化炉旁：一块被烧黑一半的牌子，编号「7F-00」。\n炉膛里堆满了烧不化的空罐头，铁皮上全是三个字：猪屎肉。最底下那只罐头的拉环上，挂着半张签收单——签收人一栏写着「机长」。\n[牌角数字：0]']},
-           {id:'bat1',name:'停尸牌·丙',sub:['停尸牌 · 丙 / 3','储藏室门口：牌子背面用血写着——\n「机长，别去锅炉房。那里的猪屎肉罐头是从哪儿来的，你别问。你只要记得，最后一罐，是你亲手送上来的。」\n[牌角数字：7]']}],
+     objs:[{id:'bat3',name:'停尸牌·甲',sub:['停尸牌 · 甲 / 3','太平间门口：「3 号冷柜：林小雨，女，14。死亡时间 02:47。家属签字栏是空的。」\n牌子背面黏着一小块干掉的黑红肉渣——是猪屎肉罐头的封口胶。']},
+           {id:'med2',name:'停尸牌·乙',sub:['停尸牌 · 乙 / 3','锅炉房焚化炉旁：一块被烧黑一半的牌子，编号「7F-00」。\n炉膛里堆满了烧不化的空罐头，铁皮上全是三个字：猪屎肉。最底下那只罐头的拉环上，挂着半张签收单——签收人一栏写着「机长」。']},
+           {id:'bat1',name:'停尸牌·丙',sub:['停尸牌 · 丙 / 3','储藏室门口：牌子背面用血写着——\n「机长，别去锅炉房。那里的猪屎肉罐头是从哪儿来的，你别问。你只要记得，最后一罐，是你亲手送上来的。」']}],
      endWin:['你把三块停尸牌依次贴上读卡器，电梯发出一声闷响，缓缓上升。','锅炉房的火自己灭了。灰烬里，有人用煤块写了几个字：','<b class="hr-red">「机长，你欠小雨的猪屎肉罐头，还剩两罐。」</b>','你低头看自己的手——掌心里全是三年前没洗掉的罐头铁锈味。','对讲机沙沙作响：「机长，下一层，别坐电梯。」'],
      endLose:['停尸牌散落在南区的积水里，水面上漂着几只空罐头。','<b class="hr-red">「机长，你的名牌，我给你留在冷柜里了。」</b>','&nbsp;','太平间的冷柜，多了一声轻响。']},
     {id:3,title:'手术室 · 无灯区',short:'无灯区',tag:'第三章',
      hint:'三枚保险丝：手术室主刀台、治疗室、储藏室',
      goalName:'无影灯保险丝',goalOne:'枚',goalText:'摸黑找 3 枚无影灯保险丝',
      runText:'快跑！去东侧「电梯厅」合闸并输入密码',exitLabel:'输入门禁密码 · 点亮电梯',
-     earlySpawn:6, code:'941', scramble:'149',
-     keyHint:'按 保险丝 甲→乙→丙 的顺序输入三位数（数字印在三枚保险丝的线索里）',
+     earlySpawn:6,
+     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
      radio:['……机长，你为什么没穿飞行服？','……签收单上的字，是你写的吧……','……十二份都送到了，第十三份呢……','……别怕，灯亮起来，你就想起来了……'],
      intro:['七楼手术室 · 无灯区 · 03:06','电梯停在了七楼，灯全灭了。麻醉机旁摆着半罐没吃完的猪屎肉罐头。','机长，总闸缺三枚无影灯保险丝：手术室主刀台、治疗室、储藏室。','罐身上写着「机长夜班专用」——那是三年前你亲手放下的那一罐。','走廊深处传来轮子碾过地面的声音，越来越近。','目标：找到 3 枚无影灯保险丝，恢复东侧电梯供电并输入门禁密码。'],
-     objs:[{id:'fragB',name:'保险丝·甲',sub:['无影灯保险丝 · 甲 / 3','手术室主刀台：「02:47 手术记录：零号方案第二阶段。患者全程未麻醉，手里一直攥着机长留下的罐头拉环。」\n无影灯罩上，有一圈小小的手印。\n[保险丝数字：9]']},
-           {id:'bat2',name:'保险丝·乙',sub:['无影灯保险丝 · 乙 / 3','治疗室药柜：「林院长把电梯锁死了。他说实验还没结束——十二个孩子，每天只靠机长送的猪屎肉罐头吊着命，看谁能撑到最后。」\n药柜第二层整整齐齐码着空罐头，每张标签背面都写着同一个编号：机长。\n[保险丝数字：4]']},
-           {id:'med1',name:'保险丝·丙',sub:['无影灯保险丝 · 丙 / 3','储藏室：「值班记录最后一页：只要机长还往七楼送猪屎肉罐头，实验就能继续。」\n纸角撕掉一半，剩下半句：『……除非机长亲手按下去负一层的按钮。』\n柜子最里面挂着一件旧飞行服，口袋里露出一张签收单：「已送达 12 份；第 13 份，林小雨，保留。」\n[保险丝数字：1]']}],
+     objs:[{id:'fragB',name:'保险丝·甲',sub:['无影灯保险丝 · 甲 / 3','手术室主刀台：「02:47 手术记录：零号方案第二阶段。患者全程未麻醉，手里一直攥着机长留下的罐头拉环。」\n无影灯罩上，有一圈小小的手印。']},
+           {id:'bat2',name:'保险丝·乙',sub:['无影灯保险丝 · 乙 / 3','治疗室药柜：「林院长把电梯锁死了。他说实验还没结束——十二个孩子，每天只靠机长送的猪屎肉罐头吊着命，看谁能撑到最后。」\n药柜第二层整整齐齐码着空罐头，每张标签背面都写着同一个编号：机长。']},
+           {id:'med1',name:'保险丝·丙',sub:['无影灯保险丝 · 丙 / 3','储藏室：「值班记录最后一页：只要机长还往七楼送猪屎肉罐头，实验就能继续。」\n纸角撕掉一半，剩下半句：『……除非机长亲手按下去负一层的按钮。』\n柜子最里面挂着一件旧飞行服，口袋里露出一张签收单：「已送达 12 份；第 13 份，林小雨，保留。」']}],
      endWin:['最后一枚保险丝合上，无影灯「嗡」地亮了。','手术台上躺着的不是人，是一件叠得整整齐齐的旧飞行服——和你身上这件一模一样。','胸口别着名牌：<b class="hr-red">机长。</b> 口袋里塞着半张猪屎肉罐头标签，背面写着：','——「机长，小雨说，最后一罐要跟你一起吃。」','灯光刺得你睁不开眼。你想起来了：三年前那晚，电梯里只有你一个人——是你亲手按下了「B1」。'],
      endLose:['无影灯闪了一下，又灭了，只剩麻醉机旁那半罐猪屎肉罐头微微反光。','<b class="hr-red">「灯不亮的手术，谁也走不出七楼。机长，罐头要凉了。」</b>','&nbsp;','黑暗里，手术记录自己翻了一页。']},
     {id:4,title:'终章 · 机长的罐头',short:'机长的罐头',tag:'终章',
      hint:'三罐猪屎肉罐头：3号病房、护士站、太平间门口',
      goalName:'猪屎肉罐头',goalOne:'罐',goalText:'找齐 3 罐机长的猪屎肉罐头',
      runText:'快跑！拎着罐头回东侧「电梯厅」输入最后的密码',exitLabel:'输入门禁密码 · 离开七楼',
-     earlySpawn:4, code:'703', scramble:'370',
-     keyHint:'按 罐头 一→二→三 的顺序输入三位数（数字刻在三只罐头的线索里）',
-     radio:['……机长，托盘只认三样东西……','……三罐，三个编号……','……七号，零号，三号……','……那是小雨留给你的最后一道门……'],
-     intro:['七楼 · 终章 · 03:17','林院长在电梯里留了最后一句话：「这扇门，只认机长亲手送出的最后三份东西。」','机长想起了自己藏在七楼的夜班口粮——三罐猪屎肉罐头，罐底分别印着 7F-01、7F-03、7F-12。','三年前没送完的最后一罐、护士站柜台下的一罐、还有太平间门口推车上的一罐。','这一次，电梯门禁要你亲手把最后三位编号送进去。','目标：找齐 3 罐猪屎肉罐头，回东侧电梯输入最后的门禁密码，带小雨回家。'],
-     objs:[{id:'fragA',name:'猪屎肉罐头·一',sub:['猪屎肉罐头 · 一 / 3','3 号病房床底：一罐压扁的猪屎肉罐头，罐身用马克笔写着「机长夜班专用 · 小雨收」。\n罐头还是温的。罐底编号 7F-01。\n[罐头数字：7]']},
-           {id:'fragC',name:'猪屎肉罐头·二',sub:['猪屎肉罐头 · 二 / 3','护士站柜台下：第二罐，盖子已经掀开一半。\n旁边压着张字条：『机长，吃完这罐，就该带小雨下班了。』罐底编号 7F-12。\n[罐头数字：0]']},
-           {id:'bat3',name:'猪屎肉罐头·三',sub:['猪屎肉罐头 · 三 / 3','太平间门口：第三罐端端正正摆在停尸推车上。\n标签背面写着：『给机长留的最后一罐。——林』罐底编号 7F-03，正是小雨的床号。\n[罐头数字：3]']}],
+     earlySpawn:4,
+     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
+     radio:['……机长，托盘只认三样东西……','……三罐，三个编号……','……密码只有两位数，就写在门边……','……那是小雨留给你的最后一道门……'],
+     intro:['七楼 · 终章 · 03:17','林院长在电梯里留了最后一句话：「这扇门，只认机长亲手送出的最后三份东西。」','机长想起了自己藏在七楼的夜班口粮——三罐猪屎肉罐头，罐底分别印着 7F-01、7F-03、7F-12。','三年前没送完的最后一罐、护士站柜台下的一罐、还有太平间门口推车上的一罐。','这一次，电梯门禁要你亲手输入门边的两位数密码——那是小雨留给你的最后一道门。','目标：找齐 3 罐猪屎肉罐头，回东侧电梯输入最后的门禁密码，带小雨回家。'],
+     objs:[{id:'fragA',name:'猪屎肉罐头·一',sub:['猪屎肉罐头 · 一 / 3','3 号病房床底：一罐压扁的猪屎肉罐头，罐身用马克笔写着「机长夜班专用 · 小雨收」。\n罐头还是温的。罐底编号 7F-01。']},
+           {id:'fragC',name:'猪屎肉罐头·二',sub:['猪屎肉罐头 · 二 / 3','护士站柜台下：第二罐，盖子已经掀开一半。\n旁边压着张字条：『机长，吃完这罐，就该带小雨下班了。』罐底编号 7F-12。']},
+           {id:'bat3',name:'猪屎肉罐头·三',sub:['猪屎肉罐头 · 三 / 3','太平间门口：第三罐端端正正摆在停尸推车上。\n标签背面写着：『给机长留的最后一罐。——林』罐底编号 7F-03，正是小雨的床号。']}],
      endWin:['三罐猪屎肉罐头依次摆上电梯托盘，读卡器亮起绿灯。','电梯门缓缓合上，七楼的灯一盏接一盏熄灭。走廊尽头，十二个瘦小的影子朝你挥了挥手。','你在一楼大厅醒来，怀里抱着三罐猪屎肉罐头，对讲机里终于响起熟悉的声音：','——「机长，罐头吃完了，我们都不怪你。带我回家吧。」','<b class="hr-red">零点病房 · 完</b>'],
      endLose:['三罐猪屎肉罐头滚下楼梯，在走廊里一直滚到黑暗深处。','<b class="hr-red">「机长，你的猪屎肉罐头，小雨会一直等下去。」</b>','&nbsp;','七楼的灯又亮了。']}
   ];
@@ -20629,13 +20633,13 @@ syncSettingsUI(); updateHud();
     var d='';
     for(var j=0;j<HR_DIFF_ORDER.length;j++){
       var df=HR_DIFFS[HR_DIFF_ORDER[j]], on=(HR_SEL.diff===df.id);
-      d+='<button type="button" class="hr-diff'+(on?' on':'')+'" data-diff="'+df.id+'" style="--dc:'+df.color+'"><span class="hr-diff-name" style="color:'+df.color+'">'+df.name+'</span><span class="hr-diff-tag">'+df.tag+'</span><span class="hr-diff-line">它速度 ×'+df.spd.toFixed(2)+' · 挣脱任务 '+df.tasks+' 个/60秒</span></button>';
+      d+='<button type="button" class="hr-diff'+(on?' on':'')+'" data-diff="'+df.id+'" style="--dc:'+df.color+'"><span class="hr-diff-name" style="color:'+df.color+'">'+df.name+'</span><span class="hr-diff-tag">'+df.tag+'</span><span class="hr-diff-line">速度×'+df.spd.toFixed(2)+' · 出现 '+df.visit+'s/歇 '+df.rest+'s · 隔离间 '+df.tasks+' 个</span></button>';
     }
     dfs.innerHTML=d;
     var tip=$('hrPrepTip');
     if(tip){
       var c2=HR_CH[HR_SEL.ch-1], d2=HR_DIFFS[HR_SEL.diff];
-      tip.innerHTML='当前：<b>'+c2.tag+' '+c2.title+'</b> · 难度 <b style="color:'+d2.color+'">'+d2.name+'</b>（'+d2.tag+'）<br>多人时由房主选择、全员同步；被抓会进 60 秒隔离间，超时死亡并只能观战；通关后点「继续游戏」进入下一章，队友一起复活。';
+      tip.innerHTML='当前：<b>'+c2.tag+' '+c2.title+'</b> · 难度 <b style="color:'+d2.color+'">'+d2.name+'</b>（'+d2.tag+'）<br>多人时由房主选择、全员同步；怪物每隔一阵出现一次、退走休息一阵再回来；被抓会进 60 秒隔离间，按墙上顺序拆束缚扣，拆错 -5 秒，超时死亡并只能观战；电梯门边有两位数密码便签；通关后点「继续游戏」进入下一章，队友一起复活。';
     }
   }
   window.__hrPrepOpen=function(){
@@ -20654,14 +20658,14 @@ syncSettingsUI(); updateHud();
   };
   window.__hrSel=function(ch,d){ if(ch) HR_SEL.ch=Math.max(1,Math.min(HR_CH.length,ch|0)); if(d&&HR_DIFFS[d]) HR_SEL.diff=d; if(HR_DIFFS[HR_SEL.diff]){ HR_PROG.diff=HR_SEL.diff; } };
 
-  /* ---------- 3.141 电梯门禁密码键盘 + 章节氛围 ---------- */
+  /* ---------- 3.143 电梯门禁：两位数密码，按难度不同（简单12 / 普通24 / 困难36 / 噩梦48） ---------- */
   var HR_KEY={buf:''};
   function hrKeyBuild(){
     var ov=$('hrKey'); if(ov) return ov;
     ov=document.createElement('div'); ov.id='hrKey'; ov.className='hr-key hide';
-    ov.innerHTML='<div class="hr-key-card"><div class="hr-key-tag">电梯门禁 · 3 位密码</div><h2>请输入门禁密码</h2>'+
+    ov.innerHTML='<div class="hr-key-card"><div class="hr-key-tag">电梯门禁 · 2 位密码</div><h2>请输入门禁密码</h2>'+
       '<div class="hr-key-clue" id="hrKeyClue"></div>'+
-      '<div class="hr-key-disp"><span id="hrKeyD0">_</span><span id="hrKeyD1">_</span><span id="hrKeyD2">_</span></div>'+
+      '<div class="hr-key-disp"><span id="hrKeyD0">_</span><span id="hrKeyD1">_</span></div>'+
       '<div class="hr-key-err" id="hrKeyErr"></div>'+
       '<div class="hr-key-pad" id="hrKeyPad"></div>'+
       '<div class="hr-key-btns"><button type="button" data-k="clear">清除</button><button type="button" data-k="ok" class="ok">确认</button><button type="button" data-k="close">离开面板</button></div></div>';
@@ -20679,12 +20683,13 @@ syncSettingsUI(); updateHud();
   }
   function hrKeyRender(){
     var dig=HR_KEY.buf.split('');
-    for(var i=0;i<3;i++){ var el=$('hrKeyD'+i); if(el) el.textContent=dig[i]||'_'; }
+    for(var i=0;i<2;i++){ var el=$('hrKeyD'+i); if(el) el.textContent=dig[i]||'_'; }
     if(!$('hrKeyClue')) return;
-    var CH=hrCurCh();
-    var scr=String(CH.scramble||CH.code||'');
-    var sc=''; for(var j=0;j<scr.length;j++) sc+='<b>'+scr[j]+'</b>';
-    var clue='<div class="hr-key-hint">'+CH.keyHint+'</div><div class="hr-key-digits">门禁面板上滚过的三个数字（乱序）：'+sc+'</div><div class="hr-key-pc">电脑：直接按数字键输入 · Backspace 删除 · Enter 确认 · Esc 离开</div>';
+    var DF=hrCurDiff(), code=hrCurCode();
+    var sc=''; for(var j=0;j<code.length;j++) sc+='<b>'+code[j]+'</b>';
+    var clue='<div class="hr-key-hint">电梯门边贴着一张便签：『机长，今天的门禁密码是 <b>'+code+'</b>，别按错啦。』</div>'+
+      '<div class="hr-key-digits">当前难度：<b style="color:'+DF.color+'">'+DF.name+'</b> · 密码 <b>'+code+'</b>（两位数，按顺序输入）</div>'+
+      '<div class="hr-key-pc">电脑：直接按数字键输入 · Backspace 删除 · Enter 确认 · Esc 离开</div>';
     var ce=$('hrKeyClue'); if(ce.innerHTML!==clue) ce.innerHTML=clue;
   }
   function hrKeySetErr(txt){ var e=$('hrKeyErr'); if(e) e.textContent=txt||''; }
@@ -20692,7 +20697,7 @@ syncSettingsUI(); updateHud();
     if(!HR.active||HR.intro||HR.dying||HR.escaping||HR.captured||HRS.ghost||HR.phase>=2) return;
     hrKeyBuild(); HR.keyOpen=true; HR_KEY.buf=''; hrKeySetErr(''); hrKeyRender();
     var ov=$('hrKey'); if(ov) ov.classList.remove('hide');
-    /* 3.141b：不解锁鼠标——电脑端一解锁会触发暂停菜单；保持锁定，直接按数字键输入 */
+    /* 不解锁鼠标——电脑端一解锁会触发暂停菜单；保持锁定，直接按数字键输入 */
     hrSfx('clicks');
   }
   function hrKeyClose(){
@@ -20705,24 +20710,23 @@ syncSettingsUI(); updateHud();
     if(k==='clear'){ HR_KEY.buf=''; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); return; }
     if(k==='del'){ HR_KEY.buf=HR_KEY.buf.slice(0,-1); hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); return; }
     if(k==='ok'){ hrKeySubmit(); return; }
-    if(/^[0-9]$/.test(k)&&HR_KEY.buf.length<3){ HR_KEY.buf+=k; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); }
+    if(/^[0-9]$/.test(k)&&HR_KEY.buf.length<2){ HR_KEY.buf+=k; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); }
   }
   function hrKeySubmit(){
     if(!HR.keyOpen) return;
-    var CH=hrCurCh();
-    if(HR_KEY.buf.length<3){ hrKeySetErr('请输入三位数字'); return; }
-    if(HR_KEY.buf===String(CH.code)){
+    var code=hrCurCode();
+    if(HR_KEY.buf.length<2){ hrKeySetErr('请输入两位数字'); return; }
+    if(HR_KEY.buf===code){
       hrKeyClose(); hrSfx('ding');
       message('门禁密码正确——电梯解锁了！', true);
       if(hrIsGuest()) hrSend({k:'ex'});
       else hrTryExit();
     }else{
       HR_KEY.buf='';
-      hrKeySetErr('密码错误！蜂鸣声顺着走廊传了出去……');
-      HR.san=Math.max(24,HR.san-10); HRX.surge=0.9; shake=Math.max(shake,0.32);
+      hrKeySetErr('密码错误！门禁响了一声……看一眼门边便签上的两位数');
+      HR.san=Math.max(24,HR.san-6); HRX.surge=0.6; shake=Math.max(shake,0.20);
       hrSfx('buzz'); hrKeyRender();
-      if(HR.mon&&HR.mon.visible&&HR.phase<1){ HR.mon.alert=true; }
-      message('密码错误——门禁发出刺耳蜂鸣，它被惊动了！', true);
+      message('密码错误——门边便签上写着两位数，照着再输一次。', true);
       hrUpdateHud();
     }
   }
@@ -22746,9 +22750,10 @@ syncSettingsUI(); updateHud();
       var obj=$('hrObj'), fr=$('hrFragRow'), bat=$('hrBatFill'), bt=$('hrBatTxt'), row=$('hrBatRow');
       var CH=hrCurCh(), DF=hrCurDiff();
       var objHtml;
-      if(HR.captured) objHtml='<span style="color:#ff6b5e">⛓ 隔离间！'+(HR.capT>0?HR.capT.toFixed(1):'0.0')+' 秒内拆开束缚扣 '+HR.capDone+'/'+hrCurNeed()+'</span>';
+      if(HR.captured) objHtml='<span style="color:#ff6b5e">⛓ 隔离间！'+(HR.capT>0?HR.capT.toFixed(1):'0.0')+' 秒 · 按墙上顺序拆束缚扣 '+HR.capDone+'/'+hrCurNeed()+'（拆错 -5 秒）</span>';
       else if(HR.phase>=2) objHtml='目标：正在进入电梯……';
       else if(HR.phase>=1) objHtml=CH.runText;
+      else if(HR.fragments>=3) objHtml='<span style="color:#9ff3b0">['+CH.tag+' · '+hrColorName(DF.name,DF.color)+'] 目标已齐 · 进东侧电梯厅：先用铁链锁门（60 秒）→ 输入门禁密码</span>';
       else objHtml='['+CH.tag+' · '+hrColorName(DF.name,DF.color)+'] '+CH.goalText+' '+HR.fragments+'/3';
       if(obj&&obj.innerHTML!==objHtml) obj.innerHTML=objHtml;
       if(fr){
@@ -22757,6 +22762,8 @@ syncSettingsUI(); updateHud();
         var amm=(typeof player!=='undefined'&&player)?((player.ammo|0)+'/'+(player.reserve|0)):'-';
         var medN=(typeof player!=='undefined'&&player)?(player.meds|0):0;
         var frHtml=CH.goalName+' <span style="color:#ffe2a0">'+s+'</span> · 手电 '+(HR.torchOn?'开':'关')+' · 子弹 '+amm+' · 急救包 '+medN;
+        if(HR.lockActive) frHtml+=' · <span style="color:#8ff0b0;font-weight:700">🔒 门锁 '+Math.max(0,Math.ceil(HR.lockT||0))+'s</span>';
+        else if(HR.lockUsed) frHtml+=' · <span style="color:#ff9b8a">🔓 门锁已断</span>';
         if(HR.teammatesCap&&HR.teammatesCap.length){
           var tc=[]; for(var ci=0;ci<HR.teammatesCap.length;ci++){ var e=HR.teammatesCap[ci]; tc.push('<span style="color:#ff8f7a">⛓ '+e[0]+' 剩 '+e[1]+'s</span>'); }
           frHtml+='<br>'+tc.join(' &nbsp; ');
@@ -22772,7 +22779,12 @@ syncSettingsUI(); updateHud();
         if(HR.captured){
           cb.classList.add('on');
           var ct=$('hrCapT'); var vt=(Math.max(0,HR.capT)).toFixed(1); if(ct&&ct.textContent!==vt) ct.textContent=vt;
-          var cd=$('hrCapProg'); var vp='拆开束缚扣 '+HR.capDone+' / '+hrCurNeed()+' —— 完成才能回去，超时就被永远留下'; if(cd&&cd.textContent!==vp) cd.textContent=vp;
+          var cd=$('hrCapProg');
+          var ord=[]; var co=HR.capOrder||[];
+          for(var oi=0;oi<co.length;oi++){ var oidx=co[oi]; ord.push((oi<HR.capStep?'✔':'')+(oidx+1)+'号'); }
+          var nxt=(HR.capStep<co.length)?('下一个：'+(co[HR.capStep]+1)+' 号'):'完成';
+          var vp='墙上顺序：'+(ord.length?ord.join(' → '):'—')+'　'+nxt+'　已拆 '+HR.capDone+'/'+hrCurNeed()+'（拆错顺序 -5 秒，超时永远留下）';
+          if(cd&&cd.textContent!==vp) cd.textContent=vp;
         }else cb.classList.remove('on');
       }
     }catch(e){}
@@ -22858,9 +22870,12 @@ syncSettingsUI(); updateHud();
     hrNetReset();
     if(!horrorGroup||!HR.mapBuilt) buildHorrorMap();
     hrLeaveMapToHorror();
+    hrLockBuild();
     HR.ch=Math.max(1,Math.min(HR_CH.length,HR_SEL.ch|0)); HR.diff=HR_DIFFS[HR_SEL.diff]?HR_SEL.diff:'normal';
     HR_SEL.ch=HR.ch;
     HR.captured=false; HR.capT=0; HR.capDone=0; HR.capNeed=0; HR.capBack=null; HR.capSafe=0; HR.teammatesCap=[]; HR.spawnKick=0;
+    HR.capOrder=[]; HR.capStep=0; HR.lockActive=false; HR.lockT=0; HR.lockUsed=false; HR.monT=0; HR.monRestT=0; HR.monVisits=0;
+    try{ hrLockSet(false,true); }catch(e){}
     HR.active=true; HR.phase=0; HR.fragments=0; HR.torchOn=true; HR.battery=100; HR.san=100;
     HR.timers=[]; HR.intro=true; HR.introT=14; HR.escaping=false; HR.dying=false; HR.dieT=0;
     HR.doorAnim=0; HR.escaped=false; HR.finalT=0; HR.subT=0; HR.heartT=0; HR.creakT=5+Math.random()*5;
@@ -22954,6 +22969,7 @@ syncSettingsUI(); updateHud();
     HR.active=false;
     try{ hrNetFrame(); }catch(e){}
     HR.dying=false; HR.escaping=false; HR.intro=false; HR.post=false; HR.captured=false; HR.capSafe=0; HR.teammatesCap=[];
+    try{ HR.lockActive=false; HR.lockT=0; HR.lockUsed=false; HR.monT=0; HR.monRestT=0; hrLockSet(false,true); }catch(e){}
     try{ hrKeyClose(); var cb0=$('hrCapBox'); if(cb0) cb0.classList.remove('on'); for(var mk=1;mk<=4;mk++) document.body.classList.remove('hrMood'+mk); }catch(e){}
     HR.timers=[]; HR.threat=0; HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
     if(HRX.black) HRX.black.style.opacity=0;
@@ -22968,6 +22984,7 @@ syncSettingsUI(); updateHud();
   function horrorFinish(won){
     if(player.dead||player.won) return;
     HR.active=false; HR.escaping=false; HR.dying=false; HR.post=false; HR.captured=false;
+    try{ HR.lockActive=false; HR.lockT=0; hrLockSet(false,true); }catch(e){}
     try{ var cbF=$('hrCapBox'); if(cbF) cbF.classList.remove('on'); }catch(e){}
     try{ hrNetFrame(); }catch(e){}   /* 3.127b：恐怖局一结束立刻把队友的青色光柱/血条/名牌还原 */
     HRX.winT=0; HRX.winUi=false; HRX.cineFade=0; HRX.lightning=0; HRX.surge=0;
@@ -23042,7 +23059,10 @@ syncSettingsUI(); updateHud();
       for(var ci=0;ci<HR_CAP.tasks.length&&ci<need;ci++){
         var tk=HR_CAP.tasks[ci]; if(!tk||tk.done) continue;
         var dc=Math.hypot(tk.x-px,tk.z-pz);
-        if(dc<bdC){ bdC=dc; bestC={type:'cap',idx:ci,label:(isTouch?'':'[E] ')+'拆开束缚扣 · 第 '+(HR.capDone+1)+'/'+need+' 个'}; }
+        if(dc<bdC){
+          bdC=dc; var isNxt=(HR.capOrder&&HR.capOrder[HR.capStep]===ci);
+          bestC={type:'cap',idx:ci,label:(isTouch?'':'[E] ')+'拆开 '+(ci+1)+' 号束缚扣'+(isNxt?'（下一个）':'')};
+        }
       }
       return bestC;
     }
@@ -23054,6 +23074,13 @@ syncSettingsUI(); updateHud();
         bd=d;
         best={type:'item',item:it,label:(isTouch?'':'[E] ')+(it.kind==='frag'?'拾取 ':'拿走 ')+it.name};
       }
+    }
+    /* 3.143 电梯厅门锁：进门后靠近西侧门边锁扣，集齐 3 件目标后可锁门顶 60 秒 */
+    var dlk=Math.hypot(LOCK_X-px,LOCK_Z-pz);
+    if(dlk<LOCK_RADIUS&&!hrWallBetween(px,pz,LOCK_X,LOCK_Z)&&(!best||dlk<bd+0.25)){
+      if(HR.lockActive||HR.lockUsed){ /* 已用掉或正在生效，不再出锁门提示 */ }
+      else if(HR.fragments>=3){ bd=dlk; best={type:'lock',label:(isTouch?'':'[E] ')+'用铁链锁门 · 顶住 60 秒'}; }
+      else if(!best){ bd=dlk; best={type:'lockhint',label:'门锁：集齐 3 件目标后才能锁门'}; }
     }
     var de=Math.hypot(EXIT_X-px,EXIT_Z-pz);
     if(de<2.7&&!hrWallBetween(px,pz,EXIT_X,EXIT_Z)&&(!best||de<bd+0.3)){
@@ -23075,12 +23102,32 @@ syncSettingsUI(); updateHud();
     if(HR.captured){
       if(act.type!=='cap') return;
       var tk=HR_CAP.tasks[act.idx]; if(!tk||tk.done) return;
+      var want=(HR.capOrder&&HR.capOrder.length)?HR.capOrder[HR.capStep]:-1;
+      if(act.idx!==want){
+        /* 3.143 顺序拆错：电击 -5 秒，不进度 */
+        HR.capT=Math.max(0,(HR.capT||0)-5);
+        HR.san=Math.max(24,(HR.san||0)-5); HRX.surge=0.9; shake=Math.max(shake,0.28); hrSfx('buzz');
+        message('顺序错了！被电了一下，倒计时 -5 秒——下一个该拆 '+(want+1)+' 号！', true);
+        if(HR.capT<=0) hrCapFail(); else hrUpdateHud();
+        return;
+      }
       tk.done=true;
       try{ tk.mesh.material.color.setHex(0x55d67a); tk.mesh.material.emissive.setHex(0x0d3b1c); tk.lamp.material.color.setHex(0x55d67a); tk.lamp.material.emissive.setHex(0x1a7a3a); }catch(e){}
-      HR.capDone++; hrSfx('clicks'); shake=Math.max(shake,0.10);
+      HR.capStep=(HR.capStep||0)+1; HR.capDone++;
+      hrSfx('clicks'); hrSfx('ding'); shake=Math.max(shake,0.10);
       if(HR.capDone>=hrCurNeed()) hrCapSuccess();
-      else message('拆开一个束缚扣！还差 '+(hrCurNeed()-HR.capDone)+' 个', true);
+      else message('拆开 '+(act.idx+1)+' 号束缚扣！下一个：'+(HR.capOrder[HR.capStep]+1)+' 号 · 还差 '+(hrCurNeed()-HR.capDone)+' 个', true);
       hrUpdateHud();
+      return;
+    }
+    if(act.type==='lock'){
+      if(HR.lockUsed||HR.lockActive) return;
+      if(hrIsGuest()){ hrSfx('clicks'); hrSend({k:'lk'}); }
+      else hrLockActivate();
+      return;
+    }
+    if(act.type==='lockhint'){
+      hrSfx('buzz'); message('先集齐 3 件目标，再回来用门锁顶住 60 秒。', true);
       return;
     }
     if(act.type==='exit'){
@@ -23107,7 +23154,7 @@ syncSettingsUI(); updateHud();
       var sub=(CH.objs[oi]&&CH.objs[oi].sub)||CH.objs[0].sub;
       if(HR.fragments===1){
         hrSub(sub[0],sub[1],11);
-        hrTimer(1.7,function(){ if(HR.active&&HR.fragments===1) hrSpawnMonster(); });
+        hrTimer(1.7,function(){ if(HR.active&&!HR.monSpawned&&HR.phase<1&&!HR.captured&&!HR.dying&&!HR.escaping) hrSpawnMonster(); });
       }else if(HR.fragments===2){
         hrSub(sub[0],sub[1],11);
         if(HR.mon&&HR.mon.visible){ HR.mon.alert=true; }
@@ -23115,13 +23162,13 @@ syncSettingsUI(); updateHud();
         for(var lk=0;lk<HR.lights.length;lk++){ var LK=HR.lights[lk]; if(LK.tag==='corr') LK.mode='dead'; }
         for(var bmk=0;bmk<HRX.bloodMsgs.length;bmk++){ HRX.bloodMsgs[bmk].visible=true; }
         hrSfx('sting');
-        hrTimer(1.4,function(){ if(HR.active&&HR.fragments===2) message('它加快了脚步……别在走廊里停留', true); });
+        hrTimer(1.4,function(){ if(HR.active&&HR.fragments===2) message('它迟早还会再来……别在走廊里停留太久', true); });
       }else if(HR.fragments>=3){
         HRX.surge=1.0;
         hrSub(sub[0],sub[1],11);
         if(HR.doorPanel) HR.doorPanel.material.color.setHex(0x4dff88);
         if(HR.panelGlow){ HR.panelGlow.color.setHex(0x4dff88); HR.panelGlow.intensity=0.4; }
-        hrTimer(2.1*DF.grace,function(){ if(HR.active&&HR.fragments>=3&&HR.phase<1) hrFinalChase(); });
+        hrTimer(1.8,function(){ if(HR.active&&HR.fragments>=3&&HR.phase<1&&!HR.lockActive) message('3 件都齐了！去东侧电梯厅：先用铁链锁门顶 60 秒，再输入门禁密码。', true); });
       }
       hrUpdateHud();
     }else if(it.kind==='pork'){
@@ -23323,13 +23370,120 @@ syncSettingsUI(); updateHud();
     }
     return b;
   }
+  /* ---------- 3.143 怪物周期出现：每次来一阵（visit 秒）→ 退回黑暗休息（rest 秒）→ 再来 ---------- */
+  function hrMonsterSpawnPoint(){
+    var pts=[[0,14],[0,9],[0,2],[0,-10],[0,-24],[0,-34],[0,-46]];
+    var tg=hrAliveTargets();
+    if(!tg.length) tg=[{x:player.pos.x,z:player.pos.z}];
+    var best=pts[0], bd=-1;
+    for(var i=0;i<pts.length;i++){
+      var md=1e9;
+      for(var j=0;j<tg.length;j++){ var d=Math.hypot(pts[i][0]-tg[j].x,pts[i][1]-tg[j].z); if(d<md) md=d; }
+      if(md>bd){ bd=md; best=pts[i]; }
+    }
+    return best;
+  }
   function hrSpawnMonster(){
-    var m=HR.mon; if(!m||HR.phase>=1) return;
+    var m=HR.mon; if(!m||HR.phase>=1||m.visible||hrIsGuest()) return;
+    var sp=hrMonsterSpawnPoint();
     m.visible=true; m.g.visible=true; m.state='patrol'; m.stun=0; m.alert=false;
-    m.x=0; m.z=-15.4; m.rot=0; m.wp=5; m.wpDir=-1; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0; m.lean=0; m.t=0; m.stepT=0; m.growlT=1.5; m.twitchT=0.3;
-    HR.monSpawned=true;
-    hrSfx('scream'); shake=Math.max(shake,0.30);
-    message('走廊尽头……有什么东西，拖着脚走过来了。', true);
+    m.x=sp[0]; m.z=sp[1]; m.rot=0; m.wp=hrPatrolNearest(m.x,m.z); m.wpDir=-1; m.path=null; m.pathT=0; m.loseT=0; m.stuckT=0; m.lean=0; m.t=0; m.stepT=0; m.growlT=1.5; m.twitchT=0.3;
+    m.x=sp[0]; m.z=sp[1];
+    HR.monSpawned=true; HR.monVisits=(HR.monVisits||0)+1; HR.monT=hrCurDiff().visit||17; HR.monRestT=0;
+    var first=HR.monVisits<=1;
+    hrSfx(first?'scream':'growl'); shake=Math.max(shake,first?0.30:0.16);
+    message(first?'走廊尽头……有什么东西，拖着脚走过来了。':'走廊另一头又传来拖沓的脚步声——它又来了（出现约 '+Math.round(HR.monT)+' 秒后自己会退走）。', true);
+    try{ hrNetForceSnap(); }catch(e){}
+    hrUpdateHud();
+  }
+  function hrMonsterLeave(){
+    var m=HR.mon; if(!m||!m.visible) return;
+    if(hrIsGuest()) return;
+    m.visible=false; m.g.visible=false; m.state='dormant'; m.path=null; m.alert=false; m.stun=0; m.stunT=0; m.lean=0;
+    HR.monT=0; HR.monRestT=hrCurDiff().rest||24;
+    HRX.surge=0.45; hrSfx('growl'); hrSfx('creak'); shake=Math.max(shake,0.14);
+    message('它停下脚步，慢慢退回了黑暗里……趁现在找东西，约 '+Math.round(HR.monRestT)+' 秒后它还会再来。', true);
+    try{ hrNetForceSnap(); }catch(e){}
+    hrUpdateHud();
+  }
+  function hrMonsterPeriodTick(dt){
+    if(hrIsGuest()||!HR.active||HR.phase>=1||HR.escaping||HR.dying||HR.captured) return;
+    var m=HR.mon; if(!m) return;
+    if(m.visible){
+      HR.monT=(HR.monT||0)-dt;
+      if(HR.monT<=0) hrMonsterLeave();
+    }else if(HR.monRestT>0){
+      HR.monRestT-=dt;
+      if(HR.monRestT<=0){ HR.monRestT=0; if(HR.active&&!HR.captured&&HR.phase<1&&!HR.escaping&&!HR.dying) hrSpawnMonster(); }
+    }
+  }
+
+  /* ---------- 3.143 电梯厅铁链门锁：锁上后封住电梯厅两个入口 60 秒 ---------- */
+  var HR_LK={built:false,grp:null,cols:[],led:null};
+  function hrLockBuild(){
+    if(HR_LK.built||typeof horrorGroup==='undefined'||!horrorGroup||typeof THREE==='undefined') return;
+    HR_LK.built=true;
+    var g=new THREE.Group(); g.name='hrDoorLock'; g.visible=false;
+    var mMetal=new THREE.MeshStandardMaterial({color:0x30363c,roughness:.48,metalness:.72});
+    var mRed=new THREE.MeshStandardMaterial({color:0x8a1f18,roughness:.42,metalness:.35,emissive:0x6a0d08,emissiveIntensity:1.3});
+    function bar(w,h,d,x,y,z,mat){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||mMetal); m.position.set(x,y,z); g.add(m); return m; }
+    /* 西侧走廊门洞：墙 x=1.8，门洞 z∈[-12,-9] */
+    for(var i=0;i<7;i++){ var bz=-10.5-1.32+i*0.44; bar(0.10,2.42,0.09,1.66,1.23,bz); }
+    bar(0.14,0.16,3.02,1.66,0.70,-10.5); bar(0.14,0.16,3.02,1.66,1.92,-10.5);
+    bar(0.18,0.32,0.36,1.57,1.31,-10.5,mRed);
+    bar(0.07,2.3,0.07,1.56,1.25,-11.6,new THREE.MeshStandardMaterial({color:0x8a2a1a,roughness:.6,metalness:.5}));
+    bar(0.07,2.3,0.07,1.56,1.25,-9.4,new THREE.MeshStandardMaterial({color:0x8a2a1a,roughness:.6,metalness:.5}));
+    /* 南侧锅炉房门洞：墙 z=-18，门洞 x∈[5.5,9] */
+    for(var j=0;j<8;j++){ var bx=5.68+j*0.45; bar(0.09,2.42,0.10,bx,1.23,-17.92); }
+    bar(3.22,0.16,0.14,7.25,0.70,-17.92); bar(3.22,0.16,0.14,7.25,1.92,-17.92);
+    bar(0.36,0.32,0.18,7.25,1.31,-17.84,mRed);
+    try{
+      var lg1=new THREE.PointLight(0xff3524,0.95,4.6,2); lg1.position.set(2.15,1.45,-10.5); g.add(lg1);
+      var lg2=new THREE.PointLight(0xff3524,0.95,4.6,2); lg2.position.set(7.25,1.45,-17.35); g.add(lg2);
+    }catch(e){}
+    horrorGroup.add(g);
+    /* 常驻可见的锁扣面板：贴在西侧门洞北边墙上，进门就能看见 */
+    try{
+      var pg2=new THREE.Group(); pg2.name='hrLockProp';
+      var pbox=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.40,0.30),new THREE.MeshStandardMaterial({color:0x4a2020,roughness:.5,metalness:.55})); pbox.position.set(1.96,1.34,-8.62); pg2.add(pbox);
+      var pled=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.10,0.16),new THREE.MeshStandardMaterial({color:0xff4a30,emissive:0xff2a18,emissiveIntensity:1.5})); pled.position.set(2.015,1.42,-8.62); pg2.add(pled);
+      var pchain=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.028,8,16),mMetal); pchain.position.set(2.03,1.05,-8.62); pchain.rotation.y=Math.PI/2; pg2.add(pchain);
+      var pchain2=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.024,8,16),mMetal); pchain2.position.set(2.06,0.80,-8.62); pchain2.rotation.y=Math.PI/2; pg2.add(pchain2);
+      horrorGroup.add(pg2);
+      HR_LK.prop=pg2; HR_LK.propLed=pled;
+    }catch(e){}
+    HR_LK.grp=g; HR_LK.led=mRed;
+    HR_LK.cols=[{x:1.8,z:-10.5,hw:0.38,hd:1.58,h:3.2,y0:0},{x:7.25,z:-17.95,hw:1.80,hd:0.38,h:3.2,y0:0}];
+  }
+  function hrLockSet(on,force){
+    on=!!on;
+    if(!HR_LK.built) hrLockBuild();
+    if(!force&&HR.lockActive===on){ if(HR_LK.grp) HR_LK.grp.visible=on; return; }
+    HR.lockActive=on;
+    if(HR_LK.grp) HR_LK.grp.visible=on;
+    var cols=HR_LK.cols||[];
+    var cs=(typeof horrorCols!=='undefined'&&horrorCols)?horrorCols:null;
+    var gcs=(typeof colliders!=='undefined'&&colliders)?colliders:null;
+    for(var i=0;i<cols.length;i++){
+      var c=cols[i];
+      if(on){
+        if(cs&&cs.indexOf(c)<0) cs.push(c);
+        if(gcs&&gcs!==cs&&gcs.indexOf(c)<0) gcs.push(c);
+      }else{
+        if(cs){ var k=cs.indexOf(c); if(k>=0) cs.splice(k,1); }
+        if(gcs&&gcs!==cs){ var k2=gcs.indexOf(c); if(k2>=0) gcs.splice(k2,1); }
+      }
+    }
+    try{ HR_NAV.len=-1; }catch(e){}
+  }
+  function hrLockActivate(){
+    if(!HR.active||HR.dying||HR.escaping||HR.phase>=2||HR.captured||HR.lockActive||HR.lockUsed||hrIsGuest()) return;
+    if(HR.fragments<3){ hrSfx('buzz'); message('还差 '+(3-HR.fragments)+' 件目标，现在锁门也没用。', true); return; }
+    HR.lockUsed=true; HR.lockT=60; hrLockSet(true);
+    HRX.surge=0.78; hrSfx('slam'); hrSfx('clicks'); shake=Math.max(shake,0.28);
+    message('铁链锁“咔哒”一声顶死了门！门锁能撑 60 秒——趁现在去电梯门禁输入密码！', true);
+    try{ hrNetForceSnap(); }catch(e){}
+    hrUpdateHud();
   }
   function hrFinalChase(){
     var m=HR.mon; if(!m) return;
@@ -23344,7 +23498,19 @@ syncSettingsUI(); updateHud();
     hrUpdateHud();
   }
   /* ---------- 3.139 限时 60 秒隔离间：被抓住 → 传进隔离间拆束缚扣 → 成功回来 / 超时死亡观战 ---------- */
-  var HR_CAP={x:140,z:140,built:false,light:null,light2:null,tasks:[]};
+  var HR_CAP={x:140,z:140,built:false,light:null,light2:null,tasks:[],orderCv:null,orderTex:null};
+  function hrCapDrawWall(){
+    if(!HR_CAP.orderCv||!HR_CAP.orderTex) return;
+    try{
+      var cv=HR_CAP.orderCv, g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height);
+      g.textAlign='center'; g.textBaseline='middle';
+      g.fillStyle='rgba(170,20,16,.95)'; g.font='bold 36px sans-serif'; g.fillText('60 秒 · 按墙上顺序拆',256,28);
+      var co=HR.capOrder||[], arr=[];
+      for(var i=0;i<co.length;i++) arr.push(co[i]+1);
+      g.fillStyle='rgba(255,196,80,.98)'; g.font='bold 68px sans-serif'; g.fillText(arr.length?arr.join(' → '):'—',256,88);
+      HR_CAP.orderTex.needsUpdate=true;
+    }catch(e){}
+  }
   function hrBuildCapRoom(){
     if(HR_CAP.built) return;
     HR_CAP.built=true;
@@ -23357,10 +23523,10 @@ syncSettingsUI(); updateHud();
     function wall(w,h,d,px,py,pz){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matWall); m.position.set(px,py,pz); G.add(m); }
     wall(8,3.6,0.3,X,1.8,Z-3.6); wall(8,3.6,0.3,X,1.8,Z+3.6); wall(0.3,3.6,8,X-3.85,1.8,Z); wall(0.3,3.6,8,X+3.85,1.8,Z);
     try{
-      var cv=document.createElement('canvas'); cv.width=512; cv.height=128; var c2=cv.getContext('2d');
-      c2.font='bold 64px sans-serif'; c2.fillStyle='rgba(150,18,14,.92)'; c2.textAlign='center'; c2.fillText('60 秒',256,86);
-      var tx=new THREE.CanvasTexture(cv); var dec=new THREE.Mesh(new THREE.PlaneGeometry(3.2,0.8),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
-      dec.position.set(X,2.55,Z-3.42); G.add(dec);
+      var cv=document.createElement('canvas'); cv.width=512; cv.height=128;
+      var tx=new THREE.CanvasTexture(cv); var dec=new THREE.Mesh(new THREE.PlaneGeometry(3.8,0.95),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
+      dec.position.set(X,2.86,Z-3.40); G.add(dec);
+      HR_CAP.orderCv=cv; HR_CAP.orderTex=tx;
     }catch(e){}
     var metal=new THREE.MeshStandardMaterial({color:0x4b5359,roughness:.55,metalness:.55});
     var bed=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.10,0.9),metal); bed.position.set(X,0.62,Z+0.2); G.add(bed);
@@ -23375,8 +23541,15 @@ syncSettingsUI(); updateHud();
       box.position.set(tx0,ty,tz); G.add(box);
       var lampM=new THREE.MeshStandardMaterial({color:0xff3b30,emissive:0xff2010,emissiveIntensity:1.2});
       var lamp=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.07,0.05),lampM); lamp.position.set(tx0,ty+0.34,tz+0.09); G.add(lamp);
-      HR_CAP.tasks.push({x:tx0,z:tz+0.35,mesh:box,lamp:lamp,done:false});
+      var labCv=document.createElement('canvas'); labCv.width=128; labCv.height=128; var lg=labCv.getContext('2d');
+      lg.fillStyle='rgba(12,9,9,.88)'; lg.beginPath(); lg.arc(64,64,52,0,6.3); lg.fill();
+      lg.strokeStyle='rgba(255,190,70,.95)'; lg.lineWidth=8; lg.stroke();
+      lg.fillStyle='#ffd27a'; lg.font='bold 86px sans-serif'; lg.textAlign='center'; lg.textBaseline='middle'; lg.fillText(String(ti+1),64,70);
+      var num=new THREE.Mesh(new THREE.PlaneGeometry(0.38,0.38),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(labCv),transparent:true,depthWrite:false}));
+      num.position.set(tx0,ty+0.64,tz+0.10); G.add(num);
+      HR_CAP.tasks.push({x:tx0,z:tz+0.35,mesh:box,lamp:lamp,num:num,done:false});
     }
+    hrCapDrawWall();
     horrorGroup.add(G);
     try{
       var cols=[{x:X,z:Z-3.6,hw:4.0,hd:0.35},{x:X,z:Z+3.6,hw:4.0,hd:0.35},{x:X-3.85,z:Z,hw:0.35,hd:4.0},{x:X+3.85,z:Z,hw:0.35,hd:4.0}];
@@ -23385,20 +23558,26 @@ syncSettingsUI(); updateHud();
   }
   function hrBeginCapture(needArg){
     if(HR.captured||HR.dying||HR.escaping||HR.phase>=2||HR.capSafe>0||player.dead||HRS.ghost) return;
+    try{ hrKeyClose(); }catch(e){}
     hrBuildCapRoom();
     var DF=hrCurDiff();
     HR.captured=true; HR.capT=60.0; HR.capDone=0; HR.capNeed=(needArg|0)||DF.tasks;
+    /* 3.143：随机顺序，按墙上显示的顺序拆对应编号的束缚扣；拆错电击 -5 秒 */
+    var ord=[]; for(var oi=0;oi<HR.capNeed;oi++) ord.push(oi);
+    for(var si=ord.length-1;si>0;si--){ var sj=Math.floor(Math.random()*(si+1)); var tmp=ord[si]; ord[si]=ord[sj]; ord[sj]=tmp; }
+    HR.capOrder=ord; HR.capStep=0;
     HR.capBack={x:player.pos.x,z:player.pos.z,yaw:player.yaw||0};
     for(var i=0;i<HR_CAP.tasks.length;i++){
       var tk=HR_CAP.tasks[i]; tk.done=false;
-      tk.mesh.visible=i<HR.capNeed; tk.lamp.visible=i<HR.capNeed;
+      tk.mesh.visible=i<HR.capNeed; tk.lamp.visible=i<HR.capNeed; if(tk.num) tk.num.visible=i<HR.capNeed;
       tk.mesh.material.color.setHex(0x8a8f94); tk.mesh.material.emissive.setHex(0x000000);
       tk.lamp.material.color.setHex(0xff3b30); tk.lamp.material.emissive.setHex(0xff2010);
     }
+    try{ hrCapDrawWall(); }catch(e){}
     try{ player.pos.set(HR_CAP.x,1.7,HR_CAP.z+2.3); player.yaw=0; player.pitch=0; player.vy=0; camera.position.copy(player.pos); }catch(e){}
     HRX.surge=0.9; hrSfx('scream'); hrSfx('slam'); shake=Math.max(shake,0.55);
     var pr=$('hrPrompt'); if(pr) pr.classList.remove('on');
-    message('它把你拖进了隔离间！60 秒内拆开 '+HR.capNeed+' 个束缚扣，超时就会被永远留下！', true);
+    message('它把你拖进了隔离间！60 秒内按墙上显示的顺序拆开 '+HR.capNeed+' 个束缚扣，拆错顺序 -5 秒，超时就会被永远留下！', true);
     hrUpdateHud();
   }
   function hrCapSuccess(){
@@ -23535,7 +23714,8 @@ syncSettingsUI(); updateHud();
     gEnd:0,          /* 客人端：本局已结束（被抓/房主解散），不再吃快照 */
     cap:{},          /* 房主端：被拖进隔离间的队友 id → {t:剩余秒} */
     gAlive:0,        /* 客人端：房主快照里的存活人数（观战用） */
-    capList:[]       /* 客人端：房主快照里正在隔离间的队友 [名字,剩余秒] */
+    capList:[],      /* 客人端：房主快照里正在隔离间的队友 [名字,剩余秒] */
+    monSeen:false    /* 客人端：是否已经见过怪物第一次出现 */
   };
   window.__HRS=HRS;
   function hrIsGuest(){ return HRS.role==='g'; }
@@ -23554,7 +23734,7 @@ syncSettingsUI(); updateHud();
     try{ if(typeof myRole!=='undefined'&&(myRole==='host'||myRole==='guest')) r=(myRole==='guest')?'g':'h'; }catch(e){}
     HRS.role=r; HRS.t=0; HRS.mt=null; HRS.mid=false; HRS.dead={};
     HRS.ghost=false; HRS.ghostEnded=false; HRS.ghostAlive=0; HRS.ghostSeen=false; HRS.gEnd=0;
-    HRS.cap={}; HRS.gAlive=0; HRS.capList=[];
+    HRS.cap={}; HRS.gAlive=0; HRS.capList=[]; HRS.monSeen=false;
   }
   function hrNetOnCleanup(){
     /* 还在局里就退出/回菜单：给房里的人说一声，别让客人对着一个不动的房主干等 */
@@ -23619,6 +23799,7 @@ syncSettingsUI(); updateHud();
     var al=0; if(!HRS.ghost&&!HR.dying&&!player.dead) al++;
     try{ remote.forEach(function(r,id){ if(!HRS.dead[id]&&!r.dead&&!r.gone) al++; }); }catch(e){}
     hrSend({k:'s', ph:HR.phase|0, fr:HR.fragments|0, tk:hrSnapMask(), esc:HR.escaping?1:0, da:+Math.min(1,HR.doorAnim||0).toFixed(2), mon:mon,
+      lk:+(Math.max(0,HR.lockT||0)).toFixed(1), lu:(HR.lockUsed||HR.lockActive)?1:0,
       win:((HRX.winT>0)||HR.escaped||HR.phase>=2)?1:0, go:(HR.intro?0:1), gh:HRS.ghost?1:0, cp:cp, al:al});
   }
   function hrNetForceSnap(){
@@ -23712,12 +23893,21 @@ syncSettingsUI(); updateHud();
         m.visible=true; m.g.visible=true; m.x=HRS.mt.x; m.z=HRS.mt.z; m.rot=HRS.mt.rot;
         m.state=HRS.mt.st?'chase':'patrol'; m.stun=HRS.mt.stun; m.lean=0; m.t=0; m.stepT=0; m.growlT=1.2; m.twitchT=0.4; m.twitchZ=0.1;
         HR.monSpawned=true;
-        hrSfx('scream'); shake=Math.max(shake,0.30);
-        message('走廊尽头……有什么东西，拖着脚走过来了。', true);
+        if(!HRS.monSeen){ HRS.monSeen=true; hrSfx('scream'); shake=Math.max(shake,0.30); message('走廊尽头……有什么东西，拖着脚走过来了。', true); }
+        else { hrSfx('growl'); shake=Math.max(shake,0.16); message('走廊另一头又传来拖沓的脚步声——它又来了。', true); }
       }
     }else{
       HRS.mt=null;
-      if(HR.mon&&HR.mon.visible&&!HR.dying){ HR.mon.visible=false; HR.mon.g.visible=false; }
+      if(HR.mon&&HR.mon.visible&&!HR.dying){
+        HR.mon.visible=false; HR.mon.g.visible=false; HR.mon.state='dormant'; HR.mon.path=null; HR.mon.alert=false;
+        if(HRS.monSeen){ hrSfx('creak'); shake=Math.max(shake,0.10); message('它停下脚步，退回了黑暗里……过一会儿它还会再来。', true); }
+      }
+    }
+    /* 3.143 电梯厅门锁：客人端只同步房主的倒计时/闸门阻挡 */
+    if(typeof hrLockSet==='function'){
+      var lk=+(msg.lk||0), lu=!!msg.lu;
+      if(!!HR.lockActive!==(lk>0)) hrLockSet(lk>0);
+      HR.lockT=lk>0?lk:0; HR.lockUsed=lu;
     }
     if(msg.gh&&!HRS.ghostSeen){ HRS.ghostSeen=true; message('队长被它拖走了……现在只能靠我们自己了', true); }
   }
@@ -23755,6 +23945,13 @@ syncSettingsUI(); updateHud();
           }
           if(msg.hit&&dm<28) hrStunMonsterFrom(rx,rz);
         }
+      }else if(msg.k==='lk'){
+        if(HR.dying||HR.escaping||HR.phase>=2||HR.lockActive||HR.lockUsed) return;
+        var rlk=remote.get(from); if(!rlk) return;
+        var lkx=rlk.mesh.position.x, lkz=rlk.mesh.position.z;
+        if(Math.hypot(lkx-LOCK_X,lkz-LOCK_Z)>3.1) return;
+        if(HR.fragments<3) return;
+        hrLockActivate();
       }else if(msg.k==='rv'){
         if(HRS.cap&&HRS.cap[from]){
           delete HRS.cap[from];
@@ -24113,6 +24310,17 @@ syncSettingsUI(); updateHud();
     HR.t+=dt;
     var t=HR.t;
     try{ hrCapHostTick(dt); }catch(e){}
+    /* 3.143 电梯厅门锁 60 秒倒计时（房主权威） */
+    if(!hrIsGuest()&&HR.lockActive&&!HR.dying&&!HR.escaping&&HR.phase<2){
+      HR.lockT=(HR.lockT||0)-dt;
+      if(HR.lockT<=0){
+        HR.lockT=0; hrLockSet(false);
+        hrSfx('slam'); hrSfx('scream'); shake=Math.max(shake,0.35);
+        message('铁链被撞断了——门锁撑满 60 秒，它要进来了！', true);
+        try{ hrNetForceSnap(); }catch(e){}
+        hrUpdateHud();
+      }
+    }
     try{ hrHostNetTick(dt); }catch(e){ window.__hrErr=String(e&&e.stack||e); }
     if(HR.captured){
       HR.capT-=dt;
@@ -24174,7 +24382,8 @@ syncSettingsUI(); updateHud();
     }
     /* 3.126 动态道具 / 雷光 / 滴水 / 屏幕噪点 */
     hrAnimTick(dt,t);
-    /* 怪物 */
+    /* 怪物：3.143 周期出现/退走 + 追逐 */
+    if(!HR.captured&&!HR.dying&&!HR.escaping&&HR.phase<1) hrMonsterPeriodTick(dt);
     if(HR.mon) hrMonsterTick(dt);
     /* 电梯门动画 */
     if(!hrIsGuest()&&HR.doorAnim>0&&HR.phase!==2){
@@ -24373,7 +24582,7 @@ syncSettingsUI(); updateHud();
   window.__hrToggleTorch=hrToggleTorch;
   window.__hrTest={ buildPath:hrBuildPath, spawnMonster:hrSpawnMonster, finalChase:hrFinalChase, pick:hrPick, findAction:hrFindAction, blocked:hrBlocked, navEnsure:hrNavBuild, clear:hrClear, nav:HR_NAV };
   window.__hrNetMsg=hrNetMsg;   /* 主脚本收到 type:'hr' 的消息就往这里塞 */
-  window.__hrt={ HRS:HRS, send:hrSend, enterGhost:hrEnterGhost, guestState:hrGuestOnState, fragUp:hrGuestFragUp, snapNow:hrNetForceSnap, beginCapture:hrBeginCapture, capSuccess:hrCapSuccess, capFail:hrCapFail, capRoom:HR_CAP, prepOpen:window.__hrPrepOpen, sel:HR_SEL, prog:HR_PROG, chs:HR_CH, diffs:HR_DIFFS, keyOpen:hrKeyOpen, keyClose:hrKeyClose, keyPress:hrKeyPress, keySubmit:hrKeySubmit, mood:hrApplyChapterMood, KEY:HR_KEY };
+  window.__hrt={ HRS:HRS, send:hrSend, enterGhost:hrEnterGhost, guestState:hrGuestOnState, fragUp:hrGuestFragUp, snapNow:hrNetForceSnap, beginCapture:hrBeginCapture, capSuccess:hrCapSuccess, capFail:hrCapFail, capRoom:HR_CAP, prepOpen:window.__hrPrepOpen, sel:HR_SEL, prog:HR_PROG, chs:HR_CH, diffs:HR_DIFFS, keyOpen:hrKeyOpen, keyClose:hrKeyClose, keyPress:hrKeyPress, keySubmit:hrKeySubmit, mood:hrApplyChapterMood, KEY:HR_KEY, code:hrCurCode, lock:hrLockActivate, lockSet:hrLockSet, LK:HR_LK, period:hrMonsterPeriodTick, leave:hrMonsterLeave, spawn:hrSpawnMonster };
   window.__hrx={ X:HRX, hq:hrHqToggle, post:hrPostInit, amb:hrAmbientEvent };
 })();
 window.__plDenied=false;
