@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 版本编号：3.143 -->
+<!-- 版本编号：3.144 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>屎命召唤：机长突围 2 [3.143]</title>
+<title>屎命召唤：机长突围 2 [3.144]</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1829,7 +1829,7 @@ body.horrorMode:not(.touch-mode) #horrorHud.on #hrPcKeys{display:block;position:
 
 <div id="menu" class="overlay" style="padding-bottom:14px">
   <h1>屎命召唤 2</h1>
-  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.143</span></div>
+  <div class="sub">机长突围 · 猪屎肉大作战 · v<span id="versionTag">3.144</span></div>
   <div id="annBar" class="hide" role="button"><span class="annBarTag">公告</span><span id="annBarTxt"></span><span class="annBarMore">全部 ›</span></div>
   <div class="story">
     <p>凌晨三点，货运区一柜贴着<em>「猪屎肉」</em>的罐头自己炸了。先倒的是地勤，接着整片停机坪都站起来了。</p>
@@ -2323,6 +2323,37 @@ body.touch-mode .hr-key-pc{display:none}
   .hr-key-btns button{padding:6px 0}
   .hr-key-clue{font-size:10px;padding:4px 7px}
 }
+
+/* 3.144 四象图腾记忆门禁 */
+.hr-sym-card{width:min(430px,94vw)}
+.hr-key-pips{display:flex;justify-content:center;gap:9px;margin:8px 0 3px;min-height:12px}
+.hr-key-pips i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,190,120,.55);background:rgba(0,0,0,.35);transition:all .18s}
+.hr-key-pips i.on{background:#ffd27a;border-color:#ffe3a8;box-shadow:0 0 10px rgba(255,200,90,.9)}
+.hr-key-status{min-height:15px;font-size:11px;color:#c8d4dc;letter-spacing:1px;margin:1px 0 6px}
+.hr-key-syms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0 0 4px}
+.hr-sym{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:11px 6px 9px;border-radius:11px;border:1px solid rgba(170,180,190,.26);background:radial-gradient(circle at 50% 35%,rgba(40,46,52,.92),rgba(10,12,14,.96));color:var(--sc,#ffcf7a);cursor:pointer;font-family:inherit;transition:transform .08s,box-shadow .16s,border-color .16s,opacity .2s;user-select:none;-webkit-tap-highlight-color:transparent}
+.hr-sym svg{width:42px;height:42px;display:block;filter:drop-shadow(0 0 5px rgba(0,0,0,.6))}
+.hr-sym-name{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--sc)}
+.hr-sym-key{position:absolute;right:7px;top:5px;font-size:10px;color:#8d9aa3;border:1px solid rgba(150,160,170,.35);border-radius:4px;padding:0 4px;line-height:15px}
+body.touch-mode .hr-sym-key{display:none}
+.hr-sym:active{transform:scale(.97)}
+.hr-sym.lit{border-color:var(--sc);background:radial-gradient(circle at 50% 35%,rgba(70,62,48,.95),rgba(20,16,12,.98));box-shadow:0 0 28px var(--sc),inset 0 0 22px rgba(255,220,150,.25);transform:scale(1.035)}
+.hr-key-card.sym-play .hr-sym{opacity:.68}
+.hr-key-card.sym-play .hr-sym.lit{opacity:1}
+.hr-key-card.sym-play .hr-key-btns button[data-k="replay"]{opacity:.45;pointer-events:none}
+@media (max-height:520px){
+  .hr-sym-card{width:min(560px,96vw);padding:7px 12px}
+  .hr-key-pips{margin:3px 0 1px}
+  .hr-key-status{margin:0 0 3px;font-size:10px}
+  .hr-key-syms{grid-template-columns:repeat(4,1fr);gap:6px}
+  .hr-sym{padding:5px 4px;flex-direction:row;gap:6px}
+  .hr-sym svg{width:25px;height:25px}
+  .hr-sym-name{font-size:11px;letter-spacing:1px}
+  .hr-key-card h2{font-size:15px;margin-bottom:3px}
+  .hr-key-clue{font-size:10px;padding:4px 7px}
+  .hr-key-btns{margin-top:5px}
+  .hr-key-btns button{padding:6px 0}
+}
 </style>
 <div id="hrMoodTint"></div>
 <div id="hrCapBox"><div class="hr-cap-t">⛓ <span id="hrCapT">60.0</span><small>s</small></div><div class="hr-cap-s" id="hrCapProg">拆开束缚扣 0 / 3 —— 完成才能回去，超时就被永远留下</div></div>
@@ -2343,7 +2374,7 @@ if(typeof THREE==='undefined'){
 <script>
 "use strict";
 /* 版本编号（随交付递增：2.01、2.22…） */
-const VERSION="3.143";
+const VERSION="3.144";
 try{ document.title='屎命召唤：机长突围 2 ['+VERSION+']'; }catch(e){}
 /* 全局错误兜底：以前出错就是整页黑，现在直接把原因显示出来 */
 function showFatal(msg){
@@ -20498,34 +20529,33 @@ syncSettingsUI(); updateHud();
   var HR_SAVE_KEY='poo2_hr_prog_v1';
   var HR_DIFF_ORDER=['easy','normal','hard','nightmare'];
   var HR_DIFFS={
-    easy:{id:'easy',name:'简单',color:'#3ee27c',tag:'第一次进七楼 · 适合练胆',spd:0.80,san:0.62,bat:0.72,alert:0.74,catch:1.50,tasks:3,grace:1.5,code:'12',visit:13,rest:30},
-    normal:{id:'normal',name:'普通',color:'#ece7da',tag:'原汁原味 · 标准七楼',spd:1.00,san:1.00,bat:1.00,alert:1.00,catch:1.28,tasks:3,grace:1.0,code:'24',visit:17,rest:24},
-    hard:{id:'hard',name:'困难',color:'#ffb02e',tag:'它跑得更快 · 灯灭得更早',spd:1.16,san:1.32,bat:1.22,alert:1.28,catch:1.45,tasks:4,grace:0.78,code:'36',visit:21,rest:19},
-    nightmare:{id:'nightmare',name:'噩梦',color:'#ff3b5c',tag:'不可能 · 它几乎不给你喘息',spd:1.30,san:1.72,bat:1.45,alert:1.62,catch:1.62,tasks:4,grace:0.58,code:'48',visit:25,rest:15}
+    easy:{id:'easy',name:'简单',color:'#3ee27c',tag:'第一次进七楼 · 适合练胆',spd:0.80,san:0.62,bat:0.72,alert:0.74,catch:1.50,tasks:3,grace:1.5,visit:13,rest:30,seq:[0,1,3],flash:780},
+    normal:{id:'normal',name:'普通',color:'#ece7da',tag:'原汁原味 · 标准七楼',spd:1.00,san:1.00,bat:1.00,alert:1.00,catch:1.28,tasks:3,grace:1.0,visit:17,rest:24,seq:[2,0,1,3],flash:690},
+    hard:{id:'hard',name:'困难',color:'#ffb02e',tag:'它跑得更快 · 灯灭得更早',spd:1.16,san:1.32,bat:1.22,alert:1.28,catch:1.45,tasks:4,grace:0.78,visit:21,rest:19,seq:[1,3,0,2,3],flash:610},
+    nightmare:{id:'nightmare',name:'噩梦',color:'#ff3b5c',tag:'不可能 · 它几乎不给你喘息',spd:1.30,san:1.72,bat:1.45,alert:1.62,catch:1.62,tasks:4,grace:0.58,visit:25,rest:15,seq:[3,1,0,3,2,1],flash:540}
   };
-  function hrCurCode(){ var d=HR_DIFFS[HR.diff]||HR_DIFFS.normal; return String(d.code||'24'); }
   var HR_CH=[
     {id:1,title:'零点病房 · 七楼',short:'零点病房',tag:'第一章',
      hint:'先找 3 张病历碎片：3号病房、手术室、护士站',
      goalName:'病历碎片',goalOne:'张',goalText:'搜查 7 楼：找到 3 张病历碎片',
-     runText:'快跑！去东侧「电梯厅」输入门禁密码',exitLabel:'输入门禁密码 · 离开七楼',
+     runText:'快跑！去东侧「电梯厅」启动图腾门禁',exitLabel:'启动图腾门禁 · 离开七楼',
      earlySpawn:0,
-     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
+     keyHint:'四象图腾记忆锁：看清四个符号亮起的顺序，再照着按一遍（按错会重播）',
      radio:['……机长……你终于回来了……','……小雨每天都趴在门口问你今天来不来……','……她说，罐头只剩最后一罐了……','……电梯门禁是她走的那一分钟……'],
      intro:['仁爱医院旧病栋 · 7 楼 · 02:47','三年前，机长每夜都开着物资机，往这一层送特供的猪屎肉罐头。','7F-03 的林小雨总问：「机长，最后一罐吃完，你就带我回家吗？」','后来电梯锁死了，机长没能接走她——那晚的记忆，他一点也想不起来。','今晚对讲机里只有一句：「机长，罐头吃完了。」','目标：找回 3 张病历碎片，重启东侧电梯，上七楼赴约。'],
      objs:[{id:'fragA',name:'病历碎片·一',sub:['病历碎片 · 一 / 3','「7F-03 床，林小雨，14 岁。主诉：夜里总听见走廊有人喊她名字。主治医师：林国栋。」\n医嘱：禁食普通餐，只许吃机长送来的「猪屎肉罐头」。她每天在病历角落写一句：机长今天来不来？']},
            {id:'fragB',name:'病历碎片·二',sub:['病历碎片 · 二 / 3','「手术记录：02:47，零号方案第二阶段。患者全程未麻醉，拒绝松开一只空罐头——猪屎肉罐头。备注：罐身上有机长写的字。」\n「备注：她的眼睛一直是睁着的，盯着走廊。签字栏里，机长的名字被划掉又描了一遍。」']},
-           {id:'fragC',name:'病历碎片·三',sub:['病历碎片 · 三 / 3','「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，谁都不许走——除非机长亲自把最后一罐猪屎肉罐头送来，再亲手按下去负一层的按钮。」\n「门禁密码就写在电梯门边的便签上——那是小雨留给机长的两位数。如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」']}],
+           {id:'fragC',name:'病历碎片·三',sub:['病历碎片 · 三 / 3','「值班记录（最后一页）：林院长把电梯锁死了。他说实验还没结束，谁都不许走——除非机长亲自把最后一罐猪屎肉罐头送来，再亲手按下去负一层的按钮。」\n「电梯门禁换成了四象图腾锁——看清符号亮起的顺序，再照着按一遍。如果你看到这张纸——别信走廊的灯，别回头，往电梯跑。」']}],
      endWin:['电梯门在身后合上。走廊里的脚步声停在门外——','没有敲门，只有一声很轻的：','<b class="hr-red">「机长……我的猪屎肉罐头呢？」</b>','第二天清晨，你在一楼大厅的长椅上醒来，手里攥着三张病历和一罐压扁的猪屎肉罐头。','罐底用记号笔写着「02:47」，还有一行歪歪扭扭的小字：爸爸说，只要机长来了，病就会好。','可你突然想不起来——三年前那晚，你到底有没有坐上那班电梯。'],
      endLose:['手电滚到墙角，光柱最后照到的，是地上一只空空的猪屎肉罐头。','<b class="hr-red">「机长，别怕。林医生说，留下来的人，病都会好。」</b>','&nbsp;','七楼的灯又亮了。']},
     {id:2,title:'太平间 · 停尸牌',short:'太平间',tag:'第二章',
      hint:'三块停尸牌散在南区：太平间门口、储藏室、锅炉房',
      goalName:'停尸牌',goalOne:'块',goalText:'下到南区：找到 3 块停尸牌',
-     runText:'快跑！带着停尸牌回东侧「电梯厅」输入密码',exitLabel:'输入门禁密码 · 重启电梯',
+     runText:'快跑！带着停尸牌回东侧「电梯厅」启动图腾门禁',exitLabel:'启动图腾门禁 · 重启电梯',
      earlySpawn:9,
-     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
+     keyHint:'四象图腾记忆锁：看清四个符号亮起的顺序，再照着按一遍（按错会重播）',
      radio:['……机长，太平间冷不冷？','……十二个冷柜，你数过吗……','……锅炉房的火，三年没灭过……','……最后一罐，真的是你亲手送来的吗……'],
-     intro:['太平间与锅炉房 · 南翼 · 02:53','电梯猛地下坠，停在负一层。对讲机里传来林小雨的声音：「机长，你当年送来的猪屎肉罐头，被他们藏得到处都是。」','重启电梯要三块旧停尸牌：太平间门口、储藏室、锅炉房各有一块。','牌背都盖着同一个戳——「仁爱医院 · 特供猪屎肉罐头 领用」。','可你记得，七楼当年只有 12 个孩子，这里却有 13 个冷柜。','目标：找回 3 块停尸牌，回东侧电梯输入门禁密码。'],
+     intro:['太平间与锅炉房 · 南翼 · 02:53','电梯猛地下坠，停在负一层。对讲机里传来林小雨的声音：「机长，你当年送来的猪屎肉罐头，被他们藏得到处都是。」','重启电梯要三块旧停尸牌：太平间门口、储藏室、锅炉房各有一块。','牌背都盖着同一个戳——「仁爱医院 · 特供猪屎肉罐头 领用」。','可你记得，七楼当年只有 12 个孩子，这里却有 13 个冷柜。','目标：找回 3 块停尸牌，回东侧电梯启动图腾门禁。'],
      objs:[{id:'bat3',name:'停尸牌·甲',sub:['停尸牌 · 甲 / 3','太平间门口：「3 号冷柜：林小雨，女，14。死亡时间 02:47。家属签字栏是空的。」\n牌子背面黏着一小块干掉的黑红肉渣——是猪屎肉罐头的封口胶。']},
            {id:'med2',name:'停尸牌·乙',sub:['停尸牌 · 乙 / 3','锅炉房焚化炉旁：一块被烧黑一半的牌子，编号「7F-00」。\n炉膛里堆满了烧不化的空罐头，铁皮上全是三个字：猪屎肉。最底下那只罐头的拉环上，挂着半张签收单——签收人一栏写着「机长」。']},
            {id:'bat1',name:'停尸牌·丙',sub:['停尸牌 · 丙 / 3','储藏室门口：牌子背面用血写着——\n「机长，别去锅炉房。那里的猪屎肉罐头是从哪儿来的，你别问。你只要记得，最后一罐，是你亲手送上来的。」']}],
@@ -20534,11 +20564,11 @@ syncSettingsUI(); updateHud();
     {id:3,title:'手术室 · 无灯区',short:'无灯区',tag:'第三章',
      hint:'三枚保险丝：手术室主刀台、治疗室、储藏室',
      goalName:'无影灯保险丝',goalOne:'枚',goalText:'摸黑找 3 枚无影灯保险丝',
-     runText:'快跑！去东侧「电梯厅」合闸并输入密码',exitLabel:'输入门禁密码 · 点亮电梯',
+     runText:'快跑！去东侧「电梯厅」合闸并启动图腾门禁',exitLabel:'启动图腾门禁 · 点亮电梯',
      earlySpawn:6,
-     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
+     keyHint:'四象图腾记忆锁：看清四个符号亮起的顺序，再照着按一遍（按错会重播）',
      radio:['……机长，你为什么没穿飞行服？','……签收单上的字，是你写的吧……','……十二份都送到了，第十三份呢……','……别怕，灯亮起来，你就想起来了……'],
-     intro:['七楼手术室 · 无灯区 · 03:06','电梯停在了七楼，灯全灭了。麻醉机旁摆着半罐没吃完的猪屎肉罐头。','机长，总闸缺三枚无影灯保险丝：手术室主刀台、治疗室、储藏室。','罐身上写着「机长夜班专用」——那是三年前你亲手放下的那一罐。','走廊深处传来轮子碾过地面的声音，越来越近。','目标：找到 3 枚无影灯保险丝，恢复东侧电梯供电并输入门禁密码。'],
+     intro:['七楼手术室 · 无灯区 · 03:06','电梯停在了七楼，灯全灭了。麻醉机旁摆着半罐没吃完的猪屎肉罐头。','机长，总闸缺三枚无影灯保险丝：手术室主刀台、治疗室、储藏室。','罐身上写着「机长夜班专用」——那是三年前你亲手放下的那一罐。','走廊深处传来轮子碾过地面的声音，越来越近。','目标：找到 3 枚无影灯保险丝，恢复东侧电梯供电并启动图腾门禁。'],
      objs:[{id:'fragB',name:'保险丝·甲',sub:['无影灯保险丝 · 甲 / 3','手术室主刀台：「02:47 手术记录：零号方案第二阶段。患者全程未麻醉，手里一直攥着机长留下的罐头拉环。」\n无影灯罩上，有一圈小小的手印。']},
            {id:'bat2',name:'保险丝·乙',sub:['无影灯保险丝 · 乙 / 3','治疗室药柜：「林院长把电梯锁死了。他说实验还没结束——十二个孩子，每天只靠机长送的猪屎肉罐头吊着命，看谁能撑到最后。」\n药柜第二层整整齐齐码着空罐头，每张标签背面都写着同一个编号：机长。']},
            {id:'med1',name:'保险丝·丙',sub:['无影灯保险丝 · 丙 / 3','储藏室：「值班记录最后一页：只要机长还往七楼送猪屎肉罐头，实验就能继续。」\n纸角撕掉一半，剩下半句：『……除非机长亲手按下去负一层的按钮。』\n柜子最里面挂着一件旧飞行服，口袋里露出一张签收单：「已送达 12 份；第 13 份，林小雨，保留。」']}],
@@ -20547,11 +20577,11 @@ syncSettingsUI(); updateHud();
     {id:4,title:'终章 · 机长的罐头',short:'机长的罐头',tag:'终章',
      hint:'三罐猪屎肉罐头：3号病房、护士站、太平间门口',
      goalName:'猪屎肉罐头',goalOne:'罐',goalText:'找齐 3 罐机长的猪屎肉罐头',
-     runText:'快跑！拎着罐头回东侧「电梯厅」输入最后的密码',exitLabel:'输入门禁密码 · 离开七楼',
+     runText:'快跑！拎着罐头回东侧「电梯厅」启动最后的图腾门禁',exitLabel:'启动图腾门禁 · 离开七楼',
      earlySpawn:4,
-     keyHint:'电梯门边的便签写着当前难度的两位数门禁密码（看门禁面板提示）',
-     radio:['……机长，托盘只认三样东西……','……三罐，三个编号……','……密码只有两位数，就写在门边……','……那是小雨留给你的最后一道门……'],
-     intro:['七楼 · 终章 · 03:17','林院长在电梯里留了最后一句话：「这扇门，只认机长亲手送出的最后三份东西。」','机长想起了自己藏在七楼的夜班口粮——三罐猪屎肉罐头，罐底分别印着 7F-01、7F-03、7F-12。','三年前没送完的最后一罐、护士站柜台下的一罐、还有太平间门口推车上的一罐。','这一次，电梯门禁要你亲手输入门边的两位数密码——那是小雨留给你的最后一道门。','目标：找齐 3 罐猪屎肉罐头，回东侧电梯输入最后的门禁密码，带小雨回家。'],
+     keyHint:'四象图腾记忆锁：看清四个符号亮起的顺序，再照着按一遍（按错会重播）',
+     radio:['……机长，托盘只认三样东西……','……三罐，三个编号……','……别看花眼，记清它们亮起的顺序……','……那是小雨留给你的最后一道门……'],
+     intro:['七楼 · 终章 · 03:17','林院长在电梯里留了最后一句话：「这扇门，只认机长亲手送出的最后三份东西。」','机长想起了自己藏在七楼的夜班口粮——三罐猪屎肉罐头，罐底分别印着 7F-01、7F-03、7F-12。','三年前没送完的最后一罐、护士站柜台下的一罐、还有太平间门口推车上的一罐。','这一次，电梯门禁要你亲手按对亮起的四象图腾——那是小雨留给你的最后一道门。','目标：找齐 3 罐猪屎肉罐头，回东侧电梯按对最后的图腾门禁，带小雨回家。'],
      objs:[{id:'fragA',name:'猪屎肉罐头·一',sub:['猪屎肉罐头 · 一 / 3','3 号病房床底：一罐压扁的猪屎肉罐头，罐身用马克笔写着「机长夜班专用 · 小雨收」。\n罐头还是温的。罐底编号 7F-01。']},
            {id:'fragC',name:'猪屎肉罐头·二',sub:['猪屎肉罐头 · 二 / 3','护士站柜台下：第二罐，盖子已经掀开一半。\n旁边压着张字条：『机长，吃完这罐，就该带小雨下班了。』罐底编号 7F-12。']},
            {id:'bat3',name:'猪屎肉罐头·三',sub:['猪屎肉罐头 · 三 / 3','太平间门口：第三罐端端正正摆在停尸推车上。\n标签背面写着：『给机长留的最后一罐。——林』罐底编号 7F-03，正是小雨的床号。']}],
@@ -20633,13 +20663,13 @@ syncSettingsUI(); updateHud();
     var d='';
     for(var j=0;j<HR_DIFF_ORDER.length;j++){
       var df=HR_DIFFS[HR_DIFF_ORDER[j]], on=(HR_SEL.diff===df.id);
-      d+='<button type="button" class="hr-diff'+(on?' on':'')+'" data-diff="'+df.id+'" style="--dc:'+df.color+'"><span class="hr-diff-name" style="color:'+df.color+'">'+df.name+'</span><span class="hr-diff-tag">'+df.tag+'</span><span class="hr-diff-line">速度×'+df.spd.toFixed(2)+' · 出现 '+df.visit+'s/歇 '+df.rest+'s · 隔离间 '+df.tasks+' 个</span></button>';
+      d+='<button type="button" class="hr-diff'+(on?' on':'')+'" data-diff="'+df.id+'" style="--dc:'+df.color+'"><span class="hr-diff-name" style="color:'+df.color+'">'+df.name+'</span><span class="hr-diff-tag">'+df.tag+'</span><span class="hr-diff-line">速度×'+df.spd.toFixed(2)+' · 出现 '+df.visit+'s/歇 '+df.rest+'s · 隔离'+df.tasks+'个 · 图腾'+df.seq.length+'符</span></button>';
     }
     dfs.innerHTML=d;
     var tip=$('hrPrepTip');
     if(tip){
       var c2=HR_CH[HR_SEL.ch-1], d2=HR_DIFFS[HR_SEL.diff];
-      tip.innerHTML='当前：<b>'+c2.tag+' '+c2.title+'</b> · 难度 <b style="color:'+d2.color+'">'+d2.name+'</b>（'+d2.tag+'）<br>多人时由房主选择、全员同步；怪物每隔一阵出现一次、退走休息一阵再回来；被抓会进 60 秒隔离间，按墙上顺序拆束缚扣，拆错 -5 秒，超时死亡并只能观战；电梯门边有两位数密码便签；通关后点「继续游戏」进入下一章，队友一起复活。';
+      tip.innerHTML='当前：<b>'+c2.tag+' '+c2.title+'</b> · 难度 <b style="color:'+d2.color+'">'+d2.name+'</b>（'+d2.tag+'）<br>多人时由房主选择、全员同步；怪物每隔一阵出现一次、退走休息一阵再回来；被抓会进 60 秒隔离间，按墙上顺序拆束缚扣，拆错 -5 秒，超时死亡并只能观战；电梯门禁是四象图腾记忆锁，看清符号亮起的顺序再按一遍，按错会重播；通关后点「继续游戏」进入下一章，队友一起复活。';
     }
   }
   window.__hrPrepOpen=function(){
@@ -20658,76 +20688,122 @@ syncSettingsUI(); updateHud();
   };
   window.__hrSel=function(ch,d){ if(ch) HR_SEL.ch=Math.max(1,Math.min(HR_CH.length,ch|0)); if(d&&HR_DIFFS[d]) HR_SEL.diff=d; if(HR_DIFFS[HR_SEL.diff]){ HR_PROG.diff=HR_SEL.diff; } };
 
-  /* ---------- 3.143 电梯门禁：两位数密码，按难度不同（简单12 / 普通24 / 困难36 / 噩梦48） ---------- */
-  var HR_KEY={buf:''};
+  /* ---------- 3.144 电梯门禁：四象图腾记忆锁（不用数字；四图标按难度不同闪烁序列） ---------- */
+  var HR_SYMS=[
+    {id:'can',short:'罐头',color:'#ffb347',svg:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="13" width="32" height="41" rx="6" stroke-width="4"/><ellipse cx="32" cy="13" rx="16" ry="5.5" stroke-width="4"/><path d="M16 24h32M16 43h32" stroke-width="3"/><circle cx="32" cy="33.5" r="5" stroke-width="3"/><path d="M29.5 33.5h5M32 31v5" stroke-width="2.5"/></svg>'},
+    {id:'rain',short:'小雨',color:'#63c9ff',svg:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7C24.5 19.5 17 29 17 39.5a15 15 0 0 0 30 0C47 29 39.5 19.5 32 7Z" stroke-width="4"/><path d="M24 40a8 8 0 0 0 8 8" stroke-width="3"/><path d="M46 12l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Z" fill="currentColor" stroke="none" opacity=".65"/></svg>'},
+    {id:'pilot',short:'机长',color:'#8ff0a8',svg:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M57 8 7 29l19 6.5L32 55l8.5-13.5L53 47 57 8Z" stroke-width="4"/><path d="M26 35.5 57 8" stroke-width="3"/><path d="M26 35.5 32 55" stroke-width="3" opacity=".6"/></svg>'},
+    {id:'ward',short:'病房',color:'#ff6b6e',svg:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="10" stroke-width="4"/><path d="M32 20v24M20 32h24" stroke-width="6"/></svg>'}
+  ];
+  var HR_KEY={buf:[],pos:0,playing:false,timers:[],gen:0};
+  function hrKeySeq(){ var d=HR_DIFFS[HR.diff]||HR_DIFFS.normal; return d.seq||[0,1,3]; }
+  function hrKeyClearTimers(){ var a=HR_KEY.timers||[]; for(var i=0;i<a.length;i++){ clearTimeout(a[i]); } HR_KEY.timers=[]; }
   function hrKeyBuild(){
     var ov=$('hrKey'); if(ov) return ov;
     ov=document.createElement('div'); ov.id='hrKey'; ov.className='hr-key hide';
-    ov.innerHTML='<div class="hr-key-card"><div class="hr-key-tag">电梯门禁 · 2 位密码</div><h2>请输入门禁密码</h2>'+
-      '<div class="hr-key-clue" id="hrKeyClue"></div>'+
-      '<div class="hr-key-disp"><span id="hrKeyD0">_</span><span id="hrKeyD1">_</span></div>'+
+    var symHtml='';
+    for(var i=0;i<HR_SYMS.length;i++){
+      var sy=HR_SYMS[i], key='ASDF'.charAt(i);
+      symHtml+='<button type="button" class="hr-sym" data-k="sym'+i+'" style="--sc:'+sy.color+'" aria-label="'+sy.short+'"><span class="hr-sym-key">'+key+'</span>'+sy.svg+'<span class="hr-sym-name">'+sy.short+'</span></button>';
+    }
+    ov.innerHTML='<div class="hr-key-card hr-sym-card"><div class="hr-key-tag">电梯门禁 · 四象图腾锁</div><h2 id="hrKeyTitle">看它亮完，再按一遍</h2>'+
+      '<div class="hr-key-clue"><div class="hr-key-hint">门边的小雨涂鸦：『先别急着按——看清亮起的顺序，再照着按一遍。按错也没关系，它会把整段重新亮给你看。』</div><div class="hr-key-pc">电脑：A / S / D / F 对应四个符号 · 空格重播 · Esc 离开面板</div></div>'+
+      '<div class="hr-key-pips" id="hrKeyPips"></div><div class="hr-key-status" id="hrKeyStatus"></div>'+
+      '<div class="hr-key-syms" id="hrKeySyms">'+symHtml+'</div>'+
       '<div class="hr-key-err" id="hrKeyErr"></div>'+
-      '<div class="hr-key-pad" id="hrKeyPad"></div>'+
-      '<div class="hr-key-btns"><button type="button" data-k="clear">清除</button><button type="button" data-k="ok" class="ok">确认</button><button type="button" data-k="close">离开面板</button></div></div>';
+      '<div class="hr-key-btns"><button type="button" data-k="replay">重播纹路</button><button type="button" data-k="close">离开面板</button></div></div>';
     document.body.appendChild(ov);
-    var pad=$('hrKeyPad'), keys=['1','2','3','4','5','6','7','8','9','del','0','ok'];
-    var ph='';
-    for(var i=0;i<keys.length;i++){ var k=keys[i]; ph+='<button type="button" data-k="'+k+'"'+(k==='ok'?' class="ok"':'')+(k==='del'?' class="del"':'')+'>'+(k==='del'?'⌫':(k==='ok'?'✓':k))+'</button>'; }
-    if(pad) pad.innerHTML=ph;
     ov.addEventListener('click',function(e){
-      var tg=e.target;
-      if(tg&&tg.dataset&&tg.dataset.k){ hrKeyPress(tg.dataset.k); return; }
+      var tg=e.target, b=(tg&&tg.closest)?tg.closest('[data-k]'):null;
+      if(b){ hrKeyPress(b.getAttribute('data-k')); return; }
       if(tg===ov) hrKeyClose();
     });
     return ov;
   }
-  function hrKeyRender(){
-    var dig=HR_KEY.buf.split('');
-    for(var i=0;i<2;i++){ var el=$('hrKeyD'+i); if(el) el.textContent=dig[i]||'_'; }
-    if(!$('hrKeyClue')) return;
-    var DF=hrCurDiff(), code=hrCurCode();
-    var sc=''; for(var j=0;j<code.length;j++) sc+='<b>'+code[j]+'</b>';
-    var clue='<div class="hr-key-hint">电梯门边贴着一张便签：『机长，今天的门禁密码是 <b>'+code+'</b>，别按错啦。』</div>'+
-      '<div class="hr-key-digits">当前难度：<b style="color:'+DF.color+'">'+DF.name+'</b> · 密码 <b>'+code+'</b>（两位数，按顺序输入）</div>'+
-      '<div class="hr-key-pc">电脑：直接按数字键输入 · Backspace 删除 · Enter 确认 · Esc 离开</div>';
-    var ce=$('hrKeyClue'); if(ce.innerHTML!==clue) ce.innerHTML=clue;
-  }
   function hrKeySetErr(txt){ var e=$('hrKeyErr'); if(e) e.textContent=txt||''; }
+  function hrSymTone(i){
+    if(!settings||settings.sound===false||!audioCtx) return;
+    try{
+      var t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      var fs=[392,523.25,659.25,783.99]; o.type='sine'; o.frequency.setValueAtTime(fs[i%4],t);
+      var out=(HR.aud&&HR.aud.master)?HR.aud.master:audioCtx.destination;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.08,t+0.025); g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+0.36);
+    }catch(e){}
+  }
+  function hrKeyClearLit(){ var bs=document.querySelectorAll('#hrKeySyms .hr-sym'); for(var i=0;i<bs.length;i++) bs[i].classList.remove('lit'); }
+  function hrKeyLight(idx,dur){
+    var gen=HR_KEY.gen;
+    hrKeyClearLit();
+    var b=document.querySelector('#hrKeySyms [data-k="sym'+idx+'"]');
+    if(b) b.classList.add('lit');
+    HR_KEY.timers.push(setTimeout(function(){ if(gen!==HR_KEY.gen) return; var bb=document.querySelector('#hrKeySyms [data-k="sym'+idx+'"]'); if(bb) bb.classList.remove('lit'); }, dur));
+  }
+  function hrKeyRender(){
+    var seq=hrKeySeq(); var card=document.querySelector('#hrKey .hr-key-card'); if(card) card.classList.toggle('sym-play',!!HR_KEY.playing);
+    var t=$('hrKeyTitle'); if(t){ var tt=HR_KEY.playing?'正在播放符号顺序…':'轮到你了 · 按同样顺序按一遍'; if(t.textContent!==tt) t.textContent=tt; }
+    var st=$('hrKeyStatus'); if(st){ var ss=HR_KEY.playing?'看仔细，记住亮起的顺序……':'照着刚才的顺序，点下面四个符号'; if(st.textContent!==ss) st.textContent=ss; }
+    var pp=$('hrKeyPips'); if(pp){
+      var ph=''; for(var i=0;i<seq.length;i++) ph+='<i class="'+(i<HR_KEY.pos?'on':'')+'"></i>';
+      if(pp.innerHTML!==ph) pp.innerHTML=ph;
+    }
+  }
+  function hrKeyPlay(delay){
+    hrKeyClearTimers(); hrKeyClearLit();
+    var gen=++HR_KEY.gen; HR_KEY.playing=true; HR_KEY.pos=0; HR_KEY.buf=[]; hrKeyRender();
+    var DF=hrCurDiff(), seq=DF.seq||[0,1,3], step=DF.flash||680; var t=(delay==null?420:delay);
+    for(var i=0;i<seq.length;i++){
+      (function(sym,at){
+        HR_KEY.timers.push(setTimeout(function(){ if(gen!==HR_KEY.gen||!HR.keyOpen) return; hrKeyLight(sym,Math.max(240,step-230)); hrSymTone(sym); }, at));
+      })(seq[i], t);
+      t+=step;
+    }
+    HR_KEY.timers.push(setTimeout(function(){
+      if(gen!==HR_KEY.gen||!HR.keyOpen) return;
+      HR_KEY.playing=false; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks');
+    }, t+90));
+  }
   function hrKeyOpen(){
     if(!HR.active||HR.intro||HR.dying||HR.escaping||HR.captured||HRS.ghost||HR.phase>=2) return;
-    hrKeyBuild(); HR.keyOpen=true; HR_KEY.buf=''; hrKeySetErr(''); hrKeyRender();
+    hrKeyBuild(); HR.keyOpen=true; HR_KEY.pos=0; HR_KEY.buf=[]; hrKeySetErr(''); HR_KEY.playing=false;
+    hrKeyRender();
     var ov=$('hrKey'); if(ov) ov.classList.remove('hide');
-    /* 不解锁鼠标——电脑端一解锁会触发暂停菜单；保持锁定，直接按数字键输入 */
     hrSfx('clicks');
+    hrKeyPlay(520);
   }
   function hrKeyClose(){
-    HR.keyOpen=false; HR_KEY.buf='';
+    hrKeyClearTimers(); HR_KEY.gen++; HR_KEY.playing=false; HR_KEY.pos=0;
+    HR.keyOpen=false; HR_KEY.buf=[];
+    hrKeyClearLit();
     var ov=$('hrKey'); if(ov) ov.classList.add('hide');
+  }
+  function hrKeySuccess(){
+    if(!HR.keyOpen) return;
+    hrKeyClose(); hrSfx('ding');
+    message('图腾门禁对上了——电梯解锁了！', true);
+    if(hrIsGuest()) hrSend({k:'ex'});
+    else hrTryExit();
   }
   function hrKeyPress(k){
     if(!HR.keyOpen) return;
     if(k==='close'){ hrKeyClose(); return; }
-    if(k==='clear'){ HR_KEY.buf=''; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); return; }
-    if(k==='del'){ HR_KEY.buf=HR_KEY.buf.slice(0,-1); hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); return; }
-    if(k==='ok'){ hrKeySubmit(); return; }
-    if(/^[0-9]$/.test(k)&&HR_KEY.buf.length<2){ HR_KEY.buf+=k; hrKeySetErr(''); hrKeyRender(); hrSfx('clicks'); }
-  }
-  function hrKeySubmit(){
-    if(!HR.keyOpen) return;
-    var code=hrCurCode();
-    if(HR_KEY.buf.length<2){ hrKeySetErr('请输入两位数字'); return; }
-    if(HR_KEY.buf===code){
-      hrKeyClose(); hrSfx('ding');
-      message('门禁密码正确——电梯解锁了！', true);
-      if(hrIsGuest()) hrSend({k:'ex'});
-      else hrTryExit();
+    if(k==='replay'){ if(HR_KEY.playing) return; hrKeySetErr(''); hrKeyPlay(60); return; }
+    var m=/^sym([0-3])$/.exec(String(k||'')); if(!m) return;
+    if(HR_KEY.playing) return;
+    var idx=+m[1], seq=hrKeySeq();
+    if(!seq.length) return;
+    hrKeyLight(idx,170); hrSymTone(idx);
+    if(idx===seq[HR_KEY.pos]){
+      HR_KEY.pos++;
+      hrKeyRender();
+      if(HR_KEY.pos>=seq.length) hrKeySuccess();
+      else hrSfx('clicks');
     }else{
-      HR_KEY.buf='';
-      hrKeySetErr('密码错误！门禁响了一声……看一眼门边便签上的两位数');
-      HR.san=Math.max(24,HR.san-6); HRX.surge=0.6; shake=Math.max(shake,0.20);
-      hrSfx('buzz'); hrKeyRender();
-      message('密码错误——门边便签上写着两位数，照着再输一次。', true);
-      hrUpdateHud();
+      HR_KEY.pos=0; HR_KEY.buf=[];
+      hrKeySetErr('按错了！别急——看它重新亮一遍，记住顺序再按。');
+      HR.san=Math.max(24,HR.san-4); HRX.surge=0.45; shake=Math.max(shake,0.14); hrSfx('buzz');
+      hrKeyRender(); hrUpdateHud();
+      hrKeyPlay(980);
     }
   }
   function hrApplyChapterMood(){
@@ -22753,7 +22829,7 @@ syncSettingsUI(); updateHud();
       if(HR.captured) objHtml='<span style="color:#ff6b5e">⛓ 隔离间！'+(HR.capT>0?HR.capT.toFixed(1):'0.0')+' 秒 · 按墙上顺序拆束缚扣 '+HR.capDone+'/'+hrCurNeed()+'（拆错 -5 秒）</span>';
       else if(HR.phase>=2) objHtml='目标：正在进入电梯……';
       else if(HR.phase>=1) objHtml=CH.runText;
-      else if(HR.fragments>=3) objHtml='<span style="color:#9ff3b0">['+CH.tag+' · '+hrColorName(DF.name,DF.color)+'] 目标已齐 · 进东侧电梯厅：先用铁链锁门（60 秒）→ 输入门禁密码</span>';
+      else if(HR.fragments>=3) objHtml='<span style="color:#9ff3b0">['+CH.tag+' · '+hrColorName(DF.name,DF.color)+'] 目标已齐 · 进东侧电梯厅：先用铁链锁门（60 秒）→ 启动图腾门禁</span>';
       else objHtml='['+CH.tag+' · '+hrColorName(DF.name,DF.color)+'] '+CH.goalText+' '+HR.fragments+'/3';
       if(obj&&obj.innerHTML!==objHtml) obj.innerHTML=objHtml;
       if(fr){
@@ -23085,7 +23161,7 @@ syncSettingsUI(); updateHud();
     var de=Math.hypot(EXIT_X-px,EXIT_Z-pz);
     if(de<2.7&&!hrWallBetween(px,pz,EXIT_X,EXIT_Z)&&(!best||de<bd+0.3)){
       var _CHx=hrCurCh();
-      best={type:'exit',label:(isTouch?'':'[E] ')+(HR.fragments>=3?('输入门禁密码 · '+_CHx.exitLabel):'电梯锁着 · 还差 '+(3-HR.fragments)+' '+_CHx.goalOne+_CHx.goalName)};
+      best={type:'exit',label:(isTouch?'':'[E] ')+(HR.fragments>=3?_CHx.exitLabel:'电梯锁着 · 还差 '+(3-HR.fragments)+' '+_CHx.goalOne+_CHx.goalName)};
     }
     return best;
   }
@@ -23131,7 +23207,7 @@ syncSettingsUI(); updateHud();
       return;
     }
     if(act.type==='exit'){
-      if(HR.fragments>=3){ hrKeyOpen(); return; }      /* 3.141：门禁密码谜题，解对才放行 */
+      if(HR.fragments>=3){ hrKeyOpen(); return; }      /* 3.144：四象图腾记忆锁，对上才放行 */
       if(hrIsGuest()) hrSend({k:'ex'}); else hrTryExit();
       return;
     }
@@ -23168,7 +23244,7 @@ syncSettingsUI(); updateHud();
         hrSub(sub[0],sub[1],11);
         if(HR.doorPanel) HR.doorPanel.material.color.setHex(0x4dff88);
         if(HR.panelGlow){ HR.panelGlow.color.setHex(0x4dff88); HR.panelGlow.intensity=0.4; }
-        hrTimer(1.8,function(){ if(HR.active&&HR.fragments>=3&&HR.phase<1&&!HR.lockActive) message('3 件都齐了！去东侧电梯厅：先用铁链锁门顶 60 秒，再输入门禁密码。', true); });
+        hrTimer(1.8,function(){ if(HR.active&&HR.fragments>=3&&HR.phase<1&&!HR.lockActive) message('3 件都齐了！去东侧电梯厅：先用铁链锁门顶 60 秒，再启动图腾门禁。', true); });
       }
       hrUpdateHud();
     }else if(it.kind==='pork'){
@@ -23481,7 +23557,7 @@ syncSettingsUI(); updateHud();
     if(HR.fragments<3){ hrSfx('buzz'); message('还差 '+(3-HR.fragments)+' 件目标，现在锁门也没用。', true); return; }
     HR.lockUsed=true; HR.lockT=60; hrLockSet(true);
     HRX.surge=0.78; hrSfx('slam'); hrSfx('clicks'); shake=Math.max(shake,0.28);
-    message('铁链锁“咔哒”一声顶死了门！门锁能撑 60 秒——趁现在去电梯门禁输入密码！', true);
+    message('铁链锁“咔哒”一声顶死了门！门锁能撑 60 秒——趁现在去电梯门按对图腾顺序！', true);
     try{ hrNetForceSnap(); }catch(e){}
     hrUpdateHud();
   }
@@ -24533,9 +24609,13 @@ syncSettingsUI(); updateHud();
           var c=e.code||'';
           if(c==='F5'||c==='F12'||c==='KeyR'&&e.ctrlKey) return;
           e.preventDefault(); e.stopImmediatePropagation();
-          if(/^Digit[0-9]$/.test(c)||/^Numpad[0-9]$/.test(c)) hrKeyPress(c.slice(-1));
-          else if(c==='Backspace') hrKeyPress('del');
-          else if(c==='Enter'||c==='NumpadEnter') hrKeyPress('ok');
+          if(e.repeat) return;
+          /* 3.144 四象图腾记忆锁：A/S/D/F 对应 罐头/小雨/机长/病房，空格重播 */
+          if(c==='KeyA') hrKeyPress('sym0');
+          else if(c==='KeyS') hrKeyPress('sym1');
+          else if(c==='KeyD') hrKeyPress('sym2');
+          else if(c==='KeyF') hrKeyPress('sym3');
+          else if(c==='Space') hrKeyPress('replay');
           else if(c==='Escape') hrKeyClose();
         },true);
       }
@@ -24582,7 +24662,7 @@ syncSettingsUI(); updateHud();
   window.__hrToggleTorch=hrToggleTorch;
   window.__hrTest={ buildPath:hrBuildPath, spawnMonster:hrSpawnMonster, finalChase:hrFinalChase, pick:hrPick, findAction:hrFindAction, blocked:hrBlocked, navEnsure:hrNavBuild, clear:hrClear, nav:HR_NAV };
   window.__hrNetMsg=hrNetMsg;   /* 主脚本收到 type:'hr' 的消息就往这里塞 */
-  window.__hrt={ HRS:HRS, send:hrSend, enterGhost:hrEnterGhost, guestState:hrGuestOnState, fragUp:hrGuestFragUp, snapNow:hrNetForceSnap, beginCapture:hrBeginCapture, capSuccess:hrCapSuccess, capFail:hrCapFail, capRoom:HR_CAP, prepOpen:window.__hrPrepOpen, sel:HR_SEL, prog:HR_PROG, chs:HR_CH, diffs:HR_DIFFS, keyOpen:hrKeyOpen, keyClose:hrKeyClose, keyPress:hrKeyPress, keySubmit:hrKeySubmit, mood:hrApplyChapterMood, KEY:HR_KEY, code:hrCurCode, lock:hrLockActivate, lockSet:hrLockSet, LK:HR_LK, period:hrMonsterPeriodTick, leave:hrMonsterLeave, spawn:hrSpawnMonster };
+  window.__hrt={ HRS:HRS, send:hrSend, enterGhost:hrEnterGhost, guestState:hrGuestOnState, fragUp:hrGuestFragUp, snapNow:hrNetForceSnap, beginCapture:hrBeginCapture, capSuccess:hrCapSuccess, capFail:hrCapFail, capRoom:HR_CAP, prepOpen:window.__hrPrepOpen, sel:HR_SEL, prog:HR_PROG, chs:HR_CH, diffs:HR_DIFFS, keyOpen:hrKeyOpen, keyClose:hrKeyClose, keyPress:hrKeyPress, keyPlay:hrKeyPlay, keySeq:hrKeySeq, mood:hrApplyChapterMood, KEY:HR_KEY, SYMS:HR_SYMS, lock:hrLockActivate, lockSet:hrLockSet, LK:HR_LK, period:hrMonsterPeriodTick, leave:hrMonsterLeave, spawn:hrSpawnMonster };
   window.__hrx={ X:HRX, hq:hrHqToggle, post:hrPostInit, amb:hrAmbientEvent };
 })();
 window.__plDenied=false;
